@@ -1,5 +1,9 @@
 # Preparatory cohort packets
 
+The separate [review-input contracts](cohort-review-inputs.md) for substantive or unresolved current
+owners are described in their own contract document. They do not change the
+eligibility or approval gates of the original contracts below.
+
 `mediaingredientmech.cohort_packet` is one parameterized runner for the
 `culturemech-v3-selected/v1` and `kg-selected-owner-payload-v2` contracts.
 Both use the same freshness, capture, publication and pairing engine. `prepare`
