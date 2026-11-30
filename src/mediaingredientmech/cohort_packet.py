@@ -1410,9 +1410,11 @@ def bound_inputs(manifest_path, manifest_sha256, *, capture=True, streams=None):
     text(manifest["cohort_id"], "cohort ID")
     closed(
         manifest["inputs"],
-        ACQUIRE_INPUTS
-        if acquisition
-        else (INPUTS if manifest["contract"] == CONTRACT else KG_INPUTS),
+        (
+            ACQUIRE_INPUTS
+            if acquisition
+            else (INPUTS if manifest["contract"] == CONTRACT else KG_INPUTS)
+        ),
         "input roles",
     )
     f = manifest["freshness"]
