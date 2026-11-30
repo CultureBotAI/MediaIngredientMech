@@ -17,6 +17,52 @@ from tests.test_cohort_packet import parent_binding, producer_shaped
 reviewed_writer = packet_fixtures.reviewed_writer
 
 
+@pytest.fixture(autouse=True)
+def _fresh_acquisition_csv_state():
+    """Model the fresh CLI process; restore other producer tests' shared state."""
+    previous = csv.field_size_limit(131072)
+    try:
+        yield
+    finally:
+        csv.field_size_limit(previous)
+
+
+def test_csv_fixture_restores_prior_producer_process_state():
+    previous = csv.field_size_limit(1 << 30)
+    scope = _fresh_acquisition_csv_state.__wrapped__()
+    try:
+        next(scope)
+        assert csv.field_size_limit() == 131072
+        scope.close()
+        assert csv.field_size_limit() == 1 << 30
+    finally:
+        scope.close()
+        csv.field_size_limit(previous)
+
+
+def test_changed_initial_csv_limit_remains_refused(tmp_path):
+    manifest, captured, _, _ = fixture()
+    csv.field_size_limit(1 << 30)
+    with pytest.raises(ValueError, match="CSV field limit changed"):
+        acquire_fixture(tmp_path, manifest, captured)
+    assert csv.field_size_limit() == 1 << 30
+
+
+def test_csv_limit_change_during_acquisition_remains_refused(tmp_path, monkeypatch):
+    manifest, captured, _, _ = fixture()
+    original = p.acquire_occurrences
+
+    def change_after_read(*args, **kwargs):
+        result = original(*args, **kwargs)
+        csv.field_size_limit(131073)
+        return result
+
+    monkeypatch.setattr(p, "acquire_occurrences", change_after_read)
+    with pytest.raises(ValueError, match="CSV field limit changed during acquisition"):
+        acquire_fixture(tmp_path, manifest, captured)
+    assert csv.field_size_limit() == 131073
+
+
 def tsv(rows):
     stream = io.StringIO(newline="")
     writer = csv.DictWriter(stream, list(rows[0]), delimiter="\t", lineterminator="\n")
@@ -419,7 +465,9 @@ def test_selected_historical_partition_must_satisfy_acquisition_policy(tmp_path)
         acquire_fixture(tmp_path, manifest, captured)
 
 
-def test_real_held_carrier_changed_bytes_and_final_state_refuse(tmp_path, reviewed_writer):  # noqa: F811
+def test_real_held_carrier_changed_bytes_and_final_state_refuse(
+    tmp_path, reviewed_writer
+):  # noqa: F811
     parent = tmp_path / "parent"
     parent.mkdir(mode=0o700)
     path = tmp_path / "carrier"
