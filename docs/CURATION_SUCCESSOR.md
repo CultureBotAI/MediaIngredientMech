@@ -108,6 +108,58 @@ alias. A genuine historical placeholder may be restored as the selected primary
 identifier, with collision checks and separate current scientific support.
 These decisions are owner-scoped, never global deletion of the external term.
 
+### Restore an explicit historical representative (#1587)
+
+A separate, closed `representative_restoration` member on an operation can add
+an **absent** `representative` to an existing `REJECTED` owner at its unchanged
+path. The only record delta is that field and one attributed
+`RESTORED_HISTORICAL_REPRESENTATIVE` event. The identifier, preferred term,
+permanent ID, rejected status, all original history, properties, aliases, roles,
+source quantities and residual holds remain unchanged. This is a historical
+name/record route, not a new merge or a whole-record/source approval.
+
+The member has exactly these fields:
+
+```json
+{
+  "scope": "historical_name_record_route_only",
+  "target": {
+    "path": "data/ingredients/mapped/Exact.yaml",
+    "sha256": "EXACT_CURRENT_TARGET_BYTE_SHA256",
+    "mim_id": "MIM:0000001",
+    "identifier": "NCIT:C80300"
+  },
+  "source_merge_event": {"index": 0, "sha256": "NATIVE_CANONICAL_EVENT_SHA256"},
+  "target_merge_event": {"index": 0, "sha256": "NATIVE_CANONICAL_EVENT_SHA256"}
+}
+```
+
+Indices are zero-based positions in the authentic complete current records'
+history prefixes. The source event must be `MERGED_INTO`; the target event must
+be `MERGED_FROM` or `MERGED_FROM_MAPPED_RECORD`, with the same original timestamp
+and curator. A subsequent source merge or status revival refuses this route.
+The complete pinned events and target record enter the native inspected payload;
+the API does not infer their scientific association from a prose substring or
+ignore generic `CORRECTED` events in consumers. Both current reviewers must
+assess that association, the full later history and every retained contradiction.
+
+The target must be the unique non-rejected owner of the exact representative
+identifier, currently `MAPPED`, active in the immutable permanent-ID registry,
+and a different permanent ID. It cannot carry another representative or be
+selected by any operation in the same request. Missing, stale, ambiguous,
+inactive, rejected, self-referential and chained/cyclic targets refuse. Replacing
+an existing representative (including an explicit null field), relocation,
+revival, reidentification and unrelated field changes are outside this route.
+
+Both native scientific reviews must include the complete exact target byte
+reference in their source inputs and explicitly bind
+`representative_restoration_sha256` to the canonical digest of the full inspected
+`representative_restoration` payload. Every existing source/preimage, inventory,
+schema, review-independence, hold, technical-acceptance and receipt gate remains
+required. Other corrections retain the original field/category rules. Mapping
+generation and publication remain separate; a route never certifies or transfers
+contradictory chemistry or rejected aliases.
+
 The rejection check uses structured active targets, not substrings in retained
 evidence or notes (#1435). A rejected resolving alias cannot remain the primary
 `ontology_id` or a `SUPPORTED` additional `skos:exactMatch`. Its original evidence
