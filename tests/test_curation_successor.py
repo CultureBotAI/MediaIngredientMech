@@ -27,6 +27,7 @@ class SuccessorFixture:
         publication_baseline=False,
         predecessor_sources=None,
         initial_identity="NCIT:C80300",
+        predecessor_records=None,
     ):
         extra = {name: ROOT / name for name in {*successor._CAPTURE.files, *pub._CAPTURE.files}}
         extra.update(predecessor_sources or {})
@@ -35,6 +36,7 @@ class SuccessorFixture:
             monkeypatch,
             additional_sources=extra,
             initial_identity=initial_identity,
+            original_records=predecessor_records,
         )
         original = self.original.root
         if publication_baseline:
@@ -210,6 +212,8 @@ class SuccessorFixture:
                 for k in ("context", "payloads", "source_context", "operational_policy")
             ]
             inputs += [op["before"]["path"], op["proposal"]["path"], "primary.txt"]
+            if "representative_restoration" in op:
+                inputs.append(op["representative_restoration"]["target"]["path"])
             report = f.report(
                 getattr(self, "review_prefix", "correction-") + role, [target], inputs
             )
@@ -225,6 +229,10 @@ class SuccessorFixture:
                 "corrective_delta_findings": "none",
                 "residual_findings_json": api.encoded([]).decode().strip(),
             }
+            if "representative_restoration" in op:
+                dims["representative_restoration_sha256"] = api.digest(
+                    view["payloads"][0]["representative_restoration"]
+                )
             report["assessments"] = [
                 {
                     "assessment_id": "correct",

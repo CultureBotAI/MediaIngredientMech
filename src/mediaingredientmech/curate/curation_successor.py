@@ -1345,6 +1345,102 @@ def _delta(before, after):
     }
 
 
+def _representative_restoration(loaded, operation, before, after, delta):
+    """Bind a historical route, never infer it from a history prose substring."""
+    api = native()
+    proof = operation["representative_restoration"]
+    api.keys(proof, {"scope", "target", "source_merge_event", "target_merge_event"})
+    require(
+        proof["scope"] == "historical_name_record_route_only"
+        and set(delta) == {"representative", "curation_history"}
+        and "representative" not in before
+        and before.get("mapping_status") == after.get("mapping_status") == "REJECTED"
+        and operation["after_path"] == operation["before"]["path"],
+        "representative restoration requires an absent same-path rejected route only",
+    )
+    target = proof["target"]
+    api.keys(target, {"path", "sha256", "mim_id", "identifier"})
+    records = loaded.original_records
+    name = target["path"]
+    require(name in records and name in loaded.owners, "representative target missing")
+    record = records[name]
+    require(
+        target["sha256"] == api.sha(loaded.owners[name].content)
+        and target["mim_id"] == record.get("mim_id") != before.get("mim_id")
+        and target["identifier"] == record.get("identifier") == after.get("representative")
+        and isinstance(target["identifier"], str)
+        and bool(target["identifier"])
+        and record.get("mapping_status") == "MAPPED"
+        and "representative" not in record,
+        "representative target identity, bytes or active mapping differs",
+    )
+    registry = parse_registry(loaded.inputs.read(LEDGERS[0]), loaded.inputs.read(LEDGERS[1]))
+    require(
+        registry.states.get(target["mim_id"]) == ("active", ""),
+        "representative target permanent ID is not active",
+    )
+    require(
+        [
+            path
+            for path, candidate in records.items()
+            if candidate.get("identifier") == target["identifier"]
+            and candidate.get("mapping_status") != "REJECTED"
+        ]
+        == [name],
+        "representative target is not the unique non-rejected identifier owner",
+    )
+    require(
+        all(
+            item["mim_id"] != target["mim_id"]
+            and item["before"]["path"] != name
+            and item["after_path"] != name
+            for item in loaded.request["operations"]
+        ),
+        "representative target is co-edited",
+    )
+    events = []
+    for key, owner, actions in (
+        ("source_merge_event", before, {"MERGED_INTO"}),
+        ("target_merge_event", record, {"MERGED_FROM", "MERGED_FROM_MAPPED_RECORD"}),
+    ):
+        selected = proof[key]
+        api.keys(selected, {"index", "sha256"})
+        history = owner.get("curation_history")
+        index = selected["index"]
+        require(
+            isinstance(history, list) and type(index) is int and 0 <= index < len(history),
+            "historical merge event is missing",
+        )
+        event = history[index]
+        require(
+            isinstance(event, dict)
+            and api.digest(event) == selected["sha256"]
+            and event.get("action") in actions
+            and event.get("curator")
+            and event.get("changes"),
+            "historical merge event differs",
+        )
+        events.append(event)
+    require(
+        events[0]["timestamp"] == events[1]["timestamp"]
+        and events[0]["curator"] == events[1]["curator"]
+        and datetime.fromisoformat(events[0]["timestamp"])
+        <= datetime.fromisoformat(after["curation_history"][-1]["timestamp"]),
+        "historical reciprocal merge attribution differs",
+    )
+    require(
+        all(
+            event.get("action") != "MERGED_INTO" and event.get("new_status") in {None, "REJECTED"}
+            for event in before["curation_history"][proof["source_merge_event"]["index"] + 1 :]
+        ),
+        "selected historical merge was superseded or source was revived",
+    )
+    require(
+        after["curation_history"][-1].get("action") == "RESTORED_HISTORICAL_REPRESENTATIVE",
+        "representative restoration needs its explicit native history action",
+    )
+
+
 def _validate_change(loaded, operation, before, after):
     api = native()
     require(
@@ -1352,8 +1448,13 @@ def _validate_change(loaded, operation, before, after):
         "permanent identity changed",
     )
     delta = _delta(before, after)
+    restoration = "representative_restoration" in operation
     require(
-        delta and set(delta) <= EDITABLE and set(delta) != {"curation_history"},
+        delta
+        and (
+            (restoration and set(delta) == {"representative", "curation_history"})
+            or (not restoration and set(delta) <= EDITABLE and set(delta) != {"curation_history"})
+        ),
         "unsupported or no-op source change",
     )
     require(operation["delta"] == delta, "declared complete field delta differs")
@@ -1386,6 +1487,8 @@ def _validate_change(loaded, operation, before, after):
         and event.get("new_status") == after.get("mapping_status"),
         "event status transition differs",
     )
+    if restoration:
+        _representative_restoration(loaded, operation, before, after, delta)
     require(
         operation["issues"]
         and all(
@@ -1461,10 +1564,13 @@ def _validate_change(loaded, operation, before, after):
         )
     oldpath, newpath = Path(operation["before"]["path"]), Path(operation["after_path"])
     require(
-        oldpath.name == newpath.name
-        and newpath.parent.as_posix()
-        == "data/ingredients/"
-        + ("mapped" if after.get("mapping_status") == "MAPPED" else "unmapped"),
+        (restoration and oldpath == newpath)
+        or (
+            oldpath.name == newpath.name
+            and newpath.parent.as_posix()
+            == "data/ingredients/"
+            + ("mapped" if after.get("mapping_status") == "MAPPED" else "unmapped")
+        ),
         "unsupported filename/category change",
     )
     require(
@@ -1619,6 +1725,7 @@ class Loaded:
             parse_registry(self.inputs.read(LEDGERS[0]), self.inputs.read(LEDGERS[1])), records
         )
         self.records = copy.deepcopy(records)
+        self.original_records = records
         index = build_record_index(records)
         self.payloads, self.moves, self.operations = [], {}, {}
         for op in req["operations"]:
@@ -1638,7 +1745,8 @@ class Loaded:
                     "rejected_labels",
                     "primary",
                     "skeptic",
-                },
+                }
+                | ({"representative_restoration"} if "representative_restoration" in op else set()),
             )
             require(op["mim_id"] not in self.operations, "duplicate selected owner")
             name = op["before"]["path"]
@@ -1707,6 +1815,19 @@ class Loaded:
                     "source_context_sha256": req["source_context"]["sha256"],
                 }
             )
+            if "representative_restoration" in op:
+                proof = op["representative_restoration"]
+                target_record = records[proof["target"]["path"]]
+                self.payloads[-1]["representative_restoration"] = {
+                    **copy.deepcopy(proof),
+                    "target_record": copy.deepcopy(target_record),
+                    "source_event": copy.deepcopy(
+                        records[name]["curation_history"][proof["source_merge_event"]["index"]]
+                    ),
+                    "target_event": copy.deepcopy(
+                        target_record["curation_history"][proof["target_merge_event"]["index"]]
+                    ),
+                }
         require(self.operations, "empty successor scope")
         validate_records(
             parse_registry(self.inputs.read(LEDGERS[0]), self.inputs.read(LEDGERS[1])), self.records
@@ -1900,6 +2021,14 @@ def _admitted(loaded):
                 }
             )
             required.update({x["path"]: x["sha256"] for x in op["evidence"]})
+            if "representative_restoration" in op:
+                proof = op["representative_restoration"]
+                required[proof["target"]["path"]] = proof["target"]["sha256"]
+                require(
+                    dimensions.get("representative_restoration_sha256")
+                    == api.digest(payload["representative_restoration"]),
+                    "explicit reviewed historical representative scope required",
+                )
             require(
                 all(source.get(k) == v for k, v in required.items()),
                 "scientific review omits current proposal/before/context/evidence",
