@@ -115,6 +115,37 @@ complete conservation and captures authority for every bound current candidate.
 Unbound historical candidates do not acquire fabricated current authority
 targets. Provenance is retained evidence, not native approval.
 
+The new preparation authority object has exactly `declarations`, `documents`,
+`tables`, and `local_records` (#1581). An asserted ontology target, or an external
+primary identifier without a separate ontology target, still requires exact
+captured external coverage. The existing preparation contracts retain their
+original three-field authority object and requirements.
+
+A record without an asserted external target can instead use its permanent MIM
+identity when its primary identifier is `UNMAPPED_NNNN`, that same `MIM:NNNNNNN`,
+or a `kgmicrobe.ingredient:`/`kgmicrobe.compound:` local identity. Each such bound
+current owner requires exactly one closed `local_records` entry:
+
+```json
+{
+  "owner": {"path": "/absolute/current-owner.yaml", "sha256": "<exact SHA256>", "bytes": 123},
+  "mim_id": "MIM:0000042",
+  "mapping_status": "UNMAPPED",
+  "scope": "CURRENT_LOCAL_RECORD_ONLY",
+  "external_target": null,
+  "scientific_support": false
+}
+```
+
+The owner reference, full raw bytes, parsed value, MIM ID and literal current
+schema status must agree. All current `MappingStatusEnum` values, including
+`PENDING_REVIEW`, remain factual evidence; none confers approval. Absent versus
+null ontology mappings remain distinct in the retained bytes. Missing or
+duplicate entries, stale bytes, invented IDs/statuses, or claimed external
+matches/support refuse. Local evidence cannot replace a genuine external
+declaration or enter the old authority API. This permits conservative WITHHOLD
+review of MIM-only records without manufacturing ontology grounding.
+
 New reviews use `mim-source-review-decisions/v1`. They retain the independent
 reviewer/role/freeze attestation and original per-case rationale, precise scope,
 limits, evidence and disposition. Each case additionally binds `family`,

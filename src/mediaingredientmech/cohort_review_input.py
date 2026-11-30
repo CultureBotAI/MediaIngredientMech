@@ -5,6 +5,7 @@ called only by the explicitly named review-input contracts in cohort_packet.
 Original source/native hash domains and the restrictive legacy APIs stay intact.
 """
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -530,3 +531,95 @@ def owners_for_authority(groups):
                 )
                 owners[pin["path"]] = value
     return owners
+
+
+def authority_requirements(owners):
+    """Separate actual external assertions from permanent local record identity."""
+    external, local = set(), {}
+    for path, item in owners.items():
+        p.reference(item["ref"])
+        raw = item["raw"].encode()
+        p.require(
+            path == item["ref"]["path"]
+            and len(raw) == item["ref"]["bytes"]
+            and p.content_sha256(raw) == item["ref"]["sha256"]
+            and p.same(p.typed(p.yaml_value(raw)), p.typed(item["value"])),
+            "Current authority owner bytes differ",
+        )
+        value = item["value"]
+        identifier = value["identifier"]
+        p.text(identifier, "current owner identifier")
+        mapping = value.get("ontology_mapping")
+        p.require(mapping is None or type(mapping) is dict, "Invalid current ontology mapping")
+        target = mapping.get("ontology_id") if mapping else None
+        if target is not None:
+            p.text(target, "current ontology target")
+            external.add(target)
+            continue
+        local_identifier = (
+            re.fullmatch(r"UNMAPPED_[0-9]+", identifier) is not None
+            or identifier == value.get("mim_id")
+            or identifier.startswith(("kgmicrobe.ingredient:", "kgmicrobe.compound:"))
+        )
+        if local_identifier:
+            # Literal MappingStatusEnum values; status is evidence, not approval.
+            p.require(
+                type(value.get("mapping_status")) is str
+                and value["mapping_status"]
+                in {
+                    "MAPPED",
+                    "UNMAPPED",
+                    "PENDING_REVIEW",
+                    "IN_PROGRESS",
+                    "NEEDS_EXPERT",
+                    "AMBIGUOUS",
+                    "REJECTED",
+                },
+                "Invalid local-record review state",
+            )
+            mim = value.get("mim_id")
+            p.require(
+                type(mim) is str and re.fullmatch(r"MIM:[0-9]{7}", mim),
+                "Local review authority requires a permanent MIM ID",
+            )
+            local[path] = item
+        else:
+            # An asserted external primary identifier still requires coverage,
+            # even when no separate ontology_mapping object is populated.
+            external.add(identifier)
+    return external, local
+
+
+def select_review_authorities(spec, read, owners):
+    p.closed(
+        spec, {"declarations", "documents", "tables", "local_records"}, "review authority scope"
+    )
+    external, local = authority_requirements(owners)
+    p.require(type(spec["local_records"]) is list, "Local record authority list required")
+    for entry in spec["local_records"]:
+        p.closed(
+            entry,
+            {"owner", "mim_id", "mapping_status", "scope", "external_target", "scientific_support"},
+            "local record authority",
+        )
+        p.reference(entry["owner"])
+    records = p.unique(spec["local_records"], lambda r: r["owner"]["path"], "local authority owner")
+    p.require(set(records) == set(local), "Local authority owner coverage differs")
+    selected = []
+    for path, entry in records.items():
+        owner = local[path]
+        p.require(
+            p.same(entry["owner"], owner["ref"])
+            and entry["mim_id"] == owner["value"]["mim_id"]
+            and p.same(entry["mapping_status"], owner["value"]["mapping_status"])
+            and entry["scope"] == "CURRENT_LOCAL_RECORD_ONLY"
+            and entry["external_target"] is None
+            and entry["scientific_support"] is False,
+            "Local record authority claims an external match/support",
+        )
+        selected.append({**entry, "complete_raw_utf8": owner["raw"]})
+    result = p.select_authorities(
+        {k: spec[k] for k in ("declarations", "documents", "tables")}, read, external
+    )
+    result["local_records"] = selected
+    return result

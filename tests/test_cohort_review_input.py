@@ -41,7 +41,9 @@ def pin(path, raw):
     return {"path": str(path), "sha256": p.content_sha256(raw), "bytes": len(raw)}
 
 
-def cm_fixture(root, kind="base", mode="changed", status="WITHHOLD"):
+def cm_fixture(
+    root, kind="base", mode="changed", status="WITHHOLD", local_status=None, local_mapping="null"
+):
     manifest, captured, selected, _ = cm.fixture(kind, root)
     case = deepcopy(selected["cases"][0])
     original = deepcopy(selected["decisions"][0]["complete_original_decision"])
@@ -52,6 +54,11 @@ def cm_fixture(root, kind="base", mode="changed", status="WITHHOLD"):
     after = p.yaml_value(captured[original_delta["after"]["path"]])
     after["synonyms"] = [{"synonym_text": "new exact source form"}]
     after["curation_history"] = [{"action": "different historical text retained for review"}]
+    if local_status is not None:
+        after.update(identifier="UNMAPPED_0042", mim_id="MIM:0000042", mapping_status=local_status)
+        after.pop("ontology_mapping", None)
+        if local_mapping == "null":
+            after["ontology_mapping"] = None
     deltas, references, history, current, routes, route_bindings = [], [], [], [], [], []
     number = 0 if mode == "zero" else 2 if mode in {"multi", "mixed"} else 1
     for index in range(number):
@@ -243,7 +250,9 @@ def test_full_cm_source_review_conservation(tmp_path, kind, mode, status):
         p.assemble_selected(selected, manifest["positions"], conserved["counts"])
 
 
-def kg_fixture(root, mode="changed", origin=True, providers=1):
+def kg_fixture(
+    root, mode="changed", origin=True, providers=1, local_status=None, local_mapping="null"
+):
     number = 0 if mode == "zero" else 2 if mode in {"multi", "mixed"} else 1
     manifest, captured, node, decision = kg.fixture(
         root, owners=number, origin=origin, providers=providers
@@ -254,6 +263,13 @@ def kg_fixture(root, mode="changed", origin=True, providers=1):
         ref = delta["after"]
         obj = p.yaml_value(captured[ref["path"]])
         obj["synonyms"] = [{"synonym_text": f"changed form {i}"}]
+        if local_status is not None:
+            obj.update(
+                identifier="UNMAPPED_0042", mim_id="MIM:0000042", mapping_status=local_status
+            )
+            obj.pop("ontology_mapping", None)
+            if local_mapping == "null":
+                obj["ontology_mapping"] = None
         raw = yaml.safe_dump(obj).encode()
         captured[ref["path"]] = raw
         ref.update(sha256=p.content_sha256(raw), bytes=len(raw))
@@ -601,6 +617,235 @@ def disk_ref(path):
     return pin(path, path.read_bytes())
 
 
+def local_authority_fixture(root, status="UNMAPPED", mapping_present=True):
+    value = {"identifier": "UNMAPPED_0042", "mim_id": "MIM:0000042", "mapping_status": status}
+    if mapping_present:
+        value["ontology_mapping"] = None
+    raw = yaml.safe_dump(value, sort_keys=False)
+    ref = pin(root / "local-owner.yaml", raw.encode())
+    owners = {ref["path"]: {"ref": ref, "raw": raw, "value": value}}
+    entry = {
+        "owner": deepcopy(ref),
+        "mim_id": "MIM:0000042",
+        "mapping_status": status,
+        "scope": "CURRENT_LOCAL_RECORD_ONLY",
+        "external_target": None,
+        "scientific_support": False,
+    }
+    return owners, {"declarations": [], "documents": [], "tables": [], "local_records": [entry]}
+
+
+def no_authority_read(_):
+    pytest.fail("Local record evidence must not invent an external document read")
+
+
+@pytest.mark.parametrize(
+    "status",
+    [
+        "MAPPED",
+        "UNMAPPED",
+        "PENDING_REVIEW",
+        "IN_PROGRESS",
+        "NEEDS_EXPERT",
+        "AMBIGUOUS",
+        "REJECTED",
+    ],
+)
+@pytest.mark.parametrize("mapping_present", [True, False])
+def test_local_record_authority_preserves_exact_current_state(tmp_path, status, mapping_present):
+    owners, spec = local_authority_fixture(tmp_path, status, mapping_present)
+    original = deepcopy((owners, spec))
+    result = ri.select_review_authorities(spec, no_authority_read, owners)
+    item = next(iter(owners.values()))
+    assert result["local_records"] == [
+        {**spec["local_records"][0], "complete_raw_utf8": item["raw"]}
+    ]
+    assert result["declarations"] == result["documents"] == result["tables"] == []
+    assert result["local_records"][0]["external_target"] is None
+    assert result["local_records"][0]["scientific_support"] is False
+    assert (owners, spec) == original
+    schema = yaml.safe_load(
+        (
+            Path(__file__).parents[1] / "src/mediaingredientmech/schema/mediaingredientmech.yaml"
+        ).read_bytes()
+    )
+    assert status in schema["enums"]["MappingStatusEnum"]["permissible_values"]
+
+
+@pytest.mark.parametrize(
+    "identifier",
+    ["MIM:0000042", "kgmicrobe.ingredient:local_material", "kgmicrobe.compound:local_form"],
+)
+def test_local_record_identifier_forms_need_no_invented_external_target(tmp_path, identifier):
+    owners, spec = local_authority_fixture(tmp_path)
+    item = next(iter(owners.values()))
+    item["value"]["identifier"] = identifier
+    item["raw"] = yaml.safe_dump(item["value"], sort_keys=False)
+    item["ref"] = pin(Path(item["ref"]["path"]), item["raw"].encode())
+    spec["local_records"][0]["owner"] = deepcopy(item["ref"])
+    result = ri.select_review_authorities(spec, no_authority_read, owners)
+    assert result["local_records"][0]["mim_id"] == "MIM:0000042"
+    assert result["declarations"] == []
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "missing",
+        "duplicate",
+        "extra_owner",
+        "wrong_path",
+        "wrong_sha",
+        "wrong_bytes",
+        "wrong_mim",
+        "wrong_status",
+        "status_zero",
+        "missing_status",
+        "unknown_field",
+        "wrong_scope",
+        "external_match",
+        "support_true",
+        "support_zero",
+        "support_null",
+        "raw_drift",
+        "parsed_drift",
+        "non_mapping_entry",
+        "missing_owner_field",
+    ],
+)
+def test_local_record_authority_refuses_wrong_binding_or_promotion(tmp_path, mutation):
+    owners, spec = local_authority_fixture(tmp_path)
+    entry = spec["local_records"][0]
+    item = next(iter(owners.values()))
+    if mutation == "missing":
+        spec["local_records"] = []
+    elif mutation == "duplicate":
+        spec["local_records"].append(deepcopy(entry))
+    elif mutation == "extra_owner":
+        other = deepcopy(entry)
+        other["owner"]["path"] = str(tmp_path / "extra.yaml")
+        spec["local_records"].append(other)
+    elif mutation == "wrong_path":
+        entry["owner"]["path"] = str(tmp_path / "wrong.yaml")
+    elif mutation == "wrong_sha":
+        entry["owner"]["sha256"] = "a" * 64
+    elif mutation == "wrong_bytes":
+        entry["owner"]["bytes"] += 1
+    elif mutation == "wrong_mim":
+        entry["mim_id"] = "MIM:0000043"
+    elif mutation == "wrong_status":
+        entry["mapping_status"] = "PENDING_REVIEW"
+    elif mutation == "status_zero":
+        entry["mapping_status"] = 0
+    elif mutation == "missing_status":
+        del entry["mapping_status"]
+    elif mutation == "unknown_field":
+        entry["approved"] = False
+    elif mutation == "wrong_scope":
+        entry["scope"] = "SUPPORTED_IDENTITY"
+    elif mutation == "external_match":
+        entry["external_target"] = "CHEBI:42"
+    elif mutation.startswith("support_"):
+        entry["scientific_support"] = {
+            "support_true": True,
+            "support_zero": 0,
+            "support_null": None,
+        }[mutation]
+    elif mutation == "raw_drift":
+        item["raw"] += "# changed bytes\n"
+    elif mutation == "parsed_drift":
+        item["value"]["mim_id"] = "MIM:0000043"
+    elif mutation == "non_mapping_entry":
+        spec["local_records"] = [None]
+    elif mutation == "missing_owner_field":
+        del entry["owner"]["sha256"]
+    with pytest.raises(ValueError):
+        ri.select_review_authorities(spec, no_authority_read, owners)
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("mim_id", None),
+        ("mim_id", "MIM:42"),
+        ("mim_id", False),
+        ("mapping_status", "PENDING"),
+        ("mapping_status", None),
+        ("mapping_status", False),
+        ("ontology_mapping", False),
+        ("ontology_mapping", []),
+        ("ontology_mapping", {"ontology_id": ""}),
+    ],
+)
+def test_invalid_local_identity_cannot_be_declared_authority(tmp_path, field, value):
+    owners, spec = local_authority_fixture(tmp_path)
+    item = next(iter(owners.values()))
+    item["value"][field] = value
+    item["raw"] = yaml.safe_dump(item["value"], sort_keys=False)
+    item["ref"] = pin(Path(item["ref"]["path"]), item["raw"].encode())
+    spec["local_records"][0]["owner"] = deepcopy(item["ref"])
+    with pytest.raises(ValueError):
+        ri.select_review_authorities(spec, no_authority_read, owners)
+
+
+@pytest.mark.parametrize("external_in_mapping", [True, False])
+def test_mixed_local_and_real_external_authority_stays_separate(tmp_path, external_in_mapping):
+    owners, spec = local_authority_fixture(tmp_path)
+    value = {
+        "identifier": "UNMAPPED_0043" if external_in_mapping else "CHEBI:42",
+        "mim_id": "MIM:0000043",
+        "mapping_status": "PENDING_REVIEW",
+    }
+    if external_in_mapping:
+        value["ontology_mapping"] = {"ontology_id": "CHEBI:42"}
+    raw = yaml.safe_dump(value, sort_keys=False)
+    ref = pin(tmp_path / "external-owner.yaml", raw.encode())
+    owners[ref["path"]] = {"ref": ref, "raw": raw, "value": value}
+    with pytest.raises(ValueError, match="Missing/extra authority target coverage"):
+        ri.select_review_authorities(spec, no_authority_read, owners)
+    invented_local = {
+        **deepcopy(spec["local_records"][0]),
+        "owner": ref,
+        "mim_id": "MIM:0000043",
+        "mapping_status": "PENDING_REVIEW",
+    }
+    spec["local_records"].append(invented_local)
+    with pytest.raises(ValueError, match="Local authority owner coverage differs"):
+        ri.select_review_authorities(spec, no_authority_read, owners)
+    spec["local_records"].pop()
+    declaration = b'{"CHEBI:42":{"id":"CHEBI:42","label":"exact synthetic declaration"}}'
+    source = pin(tmp_path / "external-declaration.json", declaration)
+    spec["declarations"] = [{"source": source, "ids": ["CHEBI:42"]}]
+    reads = []
+
+    def read_declaration(r):
+        assert r == source
+        reads.append(r)
+        return declaration
+
+    result = ri.select_review_authorities(spec, read_declaration, owners)
+    assert reads == [source]
+    assert result["declarations"] == [
+        {
+            "source": source,
+            "declarations": {
+                "CHEBI:42": {"id": "CHEBI:42", "label": "exact synthetic declaration"}
+            },
+        }
+    ]
+    assert len(result["local_records"]) == 1
+    assert result["local_records"][0]["scientific_support"] is False
+
+
+def test_legacy_authority_contract_remains_strict(tmp_path):
+    _, spec = local_authority_fixture(tmp_path)
+    with pytest.raises(ValueError, match="authority scope: fields differ"):
+        p.select_authorities(spec, no_authority_read, set())
+    del spec["local_records"]
+    with pytest.raises(ValueError, match="Missing/extra authority target coverage"):
+        p.select_authorities(spec, no_authority_read, {"UNMAPPED_0042"})
+
+
 def physicalize(root, manifest, captured, writer, monkeypatch):
     for name, raw in captured.items():
         path = Path(name)
@@ -651,13 +896,27 @@ def add_metadata(manifest, refs, writer):
 
 
 @pytest.mark.parametrize(
-    "family,mode",
-    [("cm", "zero"), ("cm", "mixed"), ("cm", "changed"), ("kg", "unbound"), ("kg", "changed")],
+    "family,mode,local_status,local_mapping",
+    [
+        ("cm", "zero", None, "null"),
+        ("cm", "mixed", None, "null"),
+        ("cm", "changed", None, "null"),
+        ("kg", "unbound", None, "null"),
+        ("kg", "changed", None, "null"),
+    ]
+    + [
+        (family, "changed", status, mapping)
+        for family in ("cm", "kg")
+        for status in ("UNMAPPED", "PENDING_REVIEW")
+        for mapping in ("null", "absent")
+    ],
 )
 def test_real_writer_new_acquire_prepare_pair_end_to_end(
-    tmp_path, monkeypatch, reviewed_writer, family, mode
+    tmp_path, monkeypatch, reviewed_writer, family, mode, local_status, local_mapping
 ):
-    manifest, captured, *_ = (cm_fixture if family == "cm" else kg_fixture)(tmp_path, mode=mode)
+    manifest, captured, *_ = (cm_fixture if family == "cm" else kg_fixture)(
+        tmp_path, mode=mode, local_status=local_status, local_mapping=local_mapping
+    )
     parent = physicalize(tmp_path, manifest, captured, reviewed_writer, monkeypatch)
     source = tmp_path / "acquire.json"
     source.write_bytes(p.canonical_json(manifest))
@@ -699,10 +958,29 @@ def test_real_writer_new_acquire_prepare_pair_end_to_end(
         else [s["owner_candidates"] for s in data["selected"]]
     )
     owners = ri.owners_for_authority(groups)
-    ids = {
-        x["value"].get("ontology_mapping", {}).get("ontology_id", x["value"]["identifier"])
-        for x in owners.values()
-    }
+    ids = (
+        set()
+        if local_status
+        else {
+            x["value"].get("ontology_mapping", {}).get("ontology_id", x["value"]["identifier"])
+            for x in owners.values()
+        }
+    )
+    prepare["authority"]["local_records"] = (
+        [
+            {
+                "owner": item["ref"],
+                "mim_id": "MIM:0000042",
+                "mapping_status": local_status,
+                "scope": "CURRENT_LOCAL_RECORD_ONLY",
+                "external_target": None,
+                "scientific_support": False,
+            }
+            for item in owners.values()
+        ]
+        if local_status
+        else []
+    )
     authority = tmp_path / "authority.json"
     authority.write_bytes(
         p.canonical_json({term: {"id": term, "statements": ["exact capture"]} for term in ids})
@@ -721,6 +999,16 @@ def test_real_writer_new_acquire_prepare_pair_end_to_end(
     prepared_objects, _ = p.packet_objects(prepared_ref)
     conserved = p.read_private_json(prepared_objects["conservation"])
     assert conserved["counts"] == values["counts"]
+    authority_result = p.read_private_json(prepared_objects["authority"])
+    assert authority_result["local_records"] == [
+        {**entry, "complete_raw_utf8": owners[entry["owner"]["path"]]["raw"]}
+        for entry in prepare["authority"]["local_records"]
+    ]
+    if local_status:
+        assert authority_result["declarations"] == []
+        assert ("ontology_mapping" in next(iter(owners.values()))["value"]) == (
+            local_mapping == "null"
+        )
     docs = decisions(conserved["cases"][0], "WITHHOLD")
     refs = []
     for name, doc in zip(("primary", "skeptic"), docs, strict=True):

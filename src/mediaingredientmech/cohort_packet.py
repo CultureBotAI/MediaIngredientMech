@@ -2680,10 +2680,6 @@ def run(manifest_path, manifest_sha256):
             require(set(current) == set(review_owners), "Current review owner coverage differs")
             for path, item in review_owners.items():
                 require(current[path] == item["raw"].encode(), "Current review owner bytes differ")
-            target_ids = {
-                x["value"].get("ontology_mapping", {}).get("ontology_id", x["value"]["identifier"])
-                for x in review_owners.values()
-            }
         else:
             require(
                 set(current)
@@ -2700,8 +2696,14 @@ def run(manifest_path, manifest_sha256):
                 x["after"].get("ontology_mapping", {}).get("ontology_id", x["after"]["identifier"])
                 for x in owners.values()
             }
-        authority = select_authorities(
-            manifest["authority"], lambda r: captured[r["path"]], target_ids
+        authority = (
+            ri.select_review_authorities(
+                manifest["authority"], lambda r: captured[r["path"]], review_owners
+            )
+            if review
+            else select_authorities(
+                manifest["authority"], lambda r: captured[r["path"]], target_ids
+            )
         )
         objects = {k: captured[r["path"]] for k, r in manifest["inputs"].items()}
         objects.update(
