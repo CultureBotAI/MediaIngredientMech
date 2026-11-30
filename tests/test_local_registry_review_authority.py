@@ -1,5 +1,6 @@
 """A local self-assertion is preserved evidence, never external approval (#1589)."""
 
+import json
 from copy import deepcopy
 from pathlib import Path
 
@@ -7,7 +8,12 @@ import pytest
 import yaml
 
 from mediaingredientmech import cohort_review_input as ri
-from tests.test_cohort_review_input import local_authority_fixture, no_authority_read, pin
+from tests.test_cohort_review_input import (
+    additional_assertion,
+    local_authority_fixture,
+    no_authority_read,
+    pin,
+)
 
 
 def self_fixture(root, prefix="kgmicrobe.ingredient", status="MAPPED"):
@@ -174,3 +180,113 @@ def test_absent_mapping_cannot_be_relabelled_registry_self_assertion(tmp_path):
     )
     with pytest.raises(ValueError, match="local record authority: fields differ"):
         ri.select_review_authorities(spec, no_authority_read, owners)
+
+
+def external_declarations(root, spec, targets):
+    values = {target: {"id": target, "label": "Synthetic declaration"} for target in targets}
+    raw = json.dumps(values).encode()
+    source = pin(root / "additional-declarations.json", raw)
+    spec["declarations"] = [{"source": source, "ids": targets}]
+
+    def read(ref):
+        assert ref == source
+        return raw
+
+    return read, values
+
+
+@pytest.mark.parametrize("primary", ["self", "null", "absent", "external"])
+@pytest.mark.parametrize("status", ["SUPPORTED", "WITHHOLD"])
+def test_additional_claims_require_complete_coverage_without_losing_status(
+    tmp_path, primary, status
+):
+    owners, spec = (
+        self_fixture(tmp_path) if primary == "self" else local_authority_fixture(tmp_path)
+    )
+    value = next(iter(owners.values()))["value"]
+    if primary == "absent":
+        value.pop("ontology_mapping")
+    elif primary == "external":
+        value["ontology_mapping"] = {"ontology_id": "CHEBI:99"}
+    value["additional_ontology_mappings"] = [
+        additional_assertion(status),
+        additional_assertion("WITHHOLD", "FOODON:0000043", "skos:closeMatch"),
+    ]
+    rebind(owners, spec)
+    if primary == "external":
+        spec["local_records"] = []
+    before = deepcopy(owners)
+    with pytest.raises(ValueError, match="Missing/extra authority target coverage"):
+        ri.select_review_authorities(spec, no_authority_read, owners)
+    targets = ["CHEBI:42", "FOODON:0000043"] + (["CHEBI:99"] if primary == "external" else [])
+    for incomplete in [targets[:-1], targets + ["CHEBI:44"], ["CHEBI:44"] + targets[1:]]:
+        read, _ = external_declarations(tmp_path, spec, incomplete)
+        with pytest.raises(ValueError, match="Missing/extra authority target coverage"):
+            ri.select_review_authorities(spec, read, owners)
+    read, values = external_declarations(tmp_path, spec, targets)
+    result = ri.select_review_authorities(spec, read, owners)
+    assert result["declarations"] == [
+        {"source": spec["declarations"][0]["source"], "declarations": values}
+    ]
+    assert owners == before
+    if primary != "external":
+        entry = result["local_records"][0]
+        assert entry["scientific_support"] is False
+        assert entry["external_target"] is None
+        assert entry["complete_raw_utf8"] == next(iter(owners.values()))["raw"]
+        assert (
+            yaml.safe_load(entry["complete_raw_utf8"])["additional_ontology_mappings"]
+            == value["additional_ontology_mappings"]
+        )
+    else:
+        assert result["local_records"] == []
+
+
+@pytest.mark.parametrize(
+    "invalid",
+    [
+        {},
+        {"ontology_id": "CHEBI:42"},
+        "CHEBI:42",
+        False,
+        0,
+        [None],
+        ["CHEBI:42"],
+        [{}],
+        [{"ontology_id": None}],
+        [{"ontology_id": ""}],
+        [{"ontology_id": "   "}],
+        [{"ontology_id": False}],
+        [{"ontology_id": 42}],
+    ],
+)
+@pytest.mark.parametrize("primary", ["self", "external"])
+def test_malformed_additional_assertions_refuse_before_authority_selection(
+    tmp_path, invalid, primary
+):
+    owners, spec = self_fixture(tmp_path)
+    value = next(iter(owners.values()))["value"]
+    value["additional_ontology_mappings"] = invalid
+    if primary == "external":
+        value["ontology_mapping"] = {"ontology_id": "CHEBI:99"}
+    rebind(owners, spec)
+    if primary == "external":
+        spec["local_records"] = []
+    with pytest.raises(ValueError, match="additional ontology"):
+        ri.select_review_authorities(spec, no_authority_read, owners)
+
+
+@pytest.mark.parametrize("presence", ["absent", "null", "empty"])
+def test_optional_additional_field_preserves_exact_raw_distinction(tmp_path, presence):
+    owners, spec = self_fixture(tmp_path)
+    value = next(iter(owners.values()))["value"]
+    if presence != "absent":
+        value["additional_ontology_mappings"] = None if presence == "null" else []
+    rebind(owners, spec)
+    before = deepcopy((owners, spec))
+    result = ri.select_review_authorities(spec, no_authority_read, owners)
+    assert result["declarations"] == result["documents"] == []
+    raw = result["local_records"][0]["complete_raw_utf8"]
+    assert raw == next(iter(owners.values()))["raw"]
+    assert yaml.safe_load(raw) == value
+    assert (owners, spec) == before

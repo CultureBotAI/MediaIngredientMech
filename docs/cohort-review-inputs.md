@@ -161,6 +161,15 @@ declaration. A different local target, an external target, or a malformed handle
 retains the external coverage requirement. The original local form and older
 preparation APIs are unchanged; neither permits this extra field implicitly.
 
+Every explicit `additional_ontology_mappings` target also requires captured
+external authority, including when the primary is a local self-assertion or has
+no target (#1589). Both `SUPPORTED` and `WITHHOLD` assertions remain complete in
+the original owner bytes, with their distinct predicates, evidence and review
+statuses. Neither status exempts an asserted target from factual coverage or
+grants approval through this capture. Non-list additional mappings, non-object
+entries, and missing, empty or non-text targets refuse. Absent, null and empty
+additional fields retain their original raw representation.
+
 New reviews use `mim-source-review-decisions/v1`. They retain the independent
 reviewer/role/freeze attestation and original per-case rationale, precise scope,
 limits, evidence and disposition. Each case additionally binds `family`,

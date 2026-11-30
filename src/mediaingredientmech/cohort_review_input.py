@@ -562,6 +562,17 @@ def authority_requirements(owners):
         value = item["value"]
         identifier = value["identifier"]
         p.text(identifier, "current owner identifier")
+        additional = value.get("additional_ontology_mappings")
+        if additional is not None:
+            p.require(type(additional) is list, "Invalid additional ontology mappings")
+            for assertion in additional:
+                p.require(type(assertion) is dict, "Invalid additional ontology assertion")
+                additional_target = assertion.get("ontology_id")
+                p.text(additional_target, "additional ontology target")
+                # This is factual capture coverage, including WITHHOLD proposals.
+                # The complete owner retains each predicate, evidence and status;
+                # selecting its authority does not approve the assertion.
+                external.add(additional_target)
         mapping = value.get("ontology_mapping")
         p.require(mapping is None or type(mapping) is dict, "Invalid current ontology mapping")
         target = mapping.get("ontology_id") if mapping else None
