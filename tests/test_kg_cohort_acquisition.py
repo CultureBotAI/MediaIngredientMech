@@ -228,6 +228,7 @@ def fixture(root, *, owners=1, origin=False, providers=1):
         ]
     }
     inputs["source_manifest"] = obj("producer.json", {"files": files})
+    inputs["review_coverage"] = obj("review-coverage.json", {"cases": []})
     expected = {
         "cases": 1,
         "occurrences": providers,
@@ -426,8 +427,31 @@ def test_kg_prior_rosters_are_ignored_inclusive_and_repeated_case_is_refused(tmp
     hidden = parent / ".hidden"
     hidden.mkdir()
     (hidden / "ROSTER.json").write_text("[]")
+    p.check_acquisition_namespace(manifest["acquisition"], Path(manifest["output"]))
+    unlisted = tmp_path / "current-kg-other-assignment"
+    unlisted.mkdir()
+    (unlisted / "ROSTER.json").write_text("[]")
     with pytest.raises(ValueError, match="namespace"):
         p.check_acquisition_namespace(manifest["acquisition"], Path(manifest["output"]))
+
+
+@pytest.mark.parametrize(
+    "mode,error",
+    [
+        ("reserved", "KG case already has a recorded review"),
+        ("foreign", "Prior review source/position differs"),
+        ("duplicate", "Duplicate prior KG review case"),
+    ],
+)
+def test_actual_cross_family_review_coverage_prevents_duplicate_assignment(tmp_path, mode, error):
+    manifest, captured, _, _ = fixture(tmp_path)
+    previous = {"family": "kg", "source_position": 8, "source_id": "kg:one"}
+    if mode == "foreign":
+        previous["source_id"] = "kg:other"
+    cases = [previous, deepcopy(previous)] if mode == "duplicate" else [previous]
+    rewrite(manifest, captured, "review_coverage", lambda value: value.update(cases=cases))
+    with pytest.raises(ValueError, match=error):
+        acquire(tmp_path, manifest, captured)
 
 
 def test_substantive_owner_change_still_requires_separate_contract(tmp_path):

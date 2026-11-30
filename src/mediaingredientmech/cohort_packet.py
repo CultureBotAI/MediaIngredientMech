@@ -54,6 +54,7 @@ KG_ACQUIRE_INPUTS = {
     "origins",
     "position_map",
     "source_manifest",
+    "review_coverage",
 }
 ACQUIRE_INPUTS = {
     "readiness",
@@ -1362,16 +1363,21 @@ def acquisition_contract(manifest):
 def check_acquisition_namespace(spec, output):
     """Finite ignored-inclusive legacy and parameterized reservation inventories."""
     root = Path(spec["exclusions"]["root"])
-    observed = {
-        str(p)
-        for d in root.glob(
-            "current-kg*"
-            if spec.get("policy") == KG_ACQUIRE_POLICY
-            else "current-cm-source-science*"
-        )
-        if d.is_dir()
-        for p in d.rglob("ROSTER.json")
-    }
+    if spec.get("policy") == KG_ACQUIRE_POLICY:
+        # Direct legacy assignments are reservations; nested diagnostic fixtures
+        # are not. Cross-family actual reviews have a separate coverage input.
+        observed = {
+            str(d / "ROSTER.json")
+            for d in root.glob("current-kg*")
+            if d.is_dir() and os.path.lexists(d / "ROSTER.json")
+        }
+    else:
+        observed = {
+            str(p)
+            for d in root.glob("current-cm-source-science*")
+            if d.is_dir()
+            for p in d.rglob("ROSTER.json")
+        }
     require(
         observed == {r["path"] for r in spec["exclusions"]["rosters"]},
         "Prior roster namespace changed",
@@ -1781,6 +1787,26 @@ def acquire_kg_selected(manifest, captured, streams):
     }
     require(not excluded.intersection(positions), "KG case already reserved")
     indexed = unique(data["readiness"], lambda x: x["source_position"], "readiness position")
+    coverage = data["review_coverage"]["cases"]
+    require(type(coverage) is list, "Invalid prior review coverage")
+    kg_coverage = []
+    for previous in coverage:
+        require(previous["family"] in {"cm", "kg"}, "Unknown prior review family")
+        position = previous["source_position"]
+        integer(position, "Prior review position", 1)
+        require(
+            position in indexed
+            and indexed[position]["family"] == previous["family"]
+            and indexed[position]["source_id"] == previous["source_id"],
+            "Prior review source/position differs",
+        )
+        if previous["family"] == "kg":
+            kg_coverage.append(previous)
+    unique(kg_coverage, lambda x: x["source_position"], "prior KG review case")
+    require(
+        not {x["source_position"] for x in kg_coverage}.intersection(positions),
+        "KG case already has a recorded review",
+    )
     roster = [indexed[n] for n in positions]
     require(
         all(

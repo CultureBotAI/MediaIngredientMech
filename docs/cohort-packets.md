@@ -122,13 +122,20 @@ filter. The reviewed manifest selects exact, ordered, previously unreserved KG
 source positions; the complete readiness rows are retained.
 
 `exclusions` uses the same root/rosters/acquired shape. KG legacy rosters are
-every `ROSTER.json` recursively below `current-kg*`, including ignored/hidden
-paths. All parameterized acquisitions share the existing
+the direct `ROSTER.json` leaves in each `current-kg*` directory, including
+gitignored files. Nested synthetic diagnostic fixtures are outside this
+assignment namespace. A newly added or unlisted direct roster still refuses.
+All parameterized acquisitions share the existing
 `current-cohort-acquisition*` reservation namespace. Repeated source positions
 refuse rather than duplicate an accepted review assignment.
 
-The seven input roles are `readiness`, `owner_deltas`, `provider_cases`,
-`context`, `origins`, `position_map`, and `source_manifest`. The two held
+The eight input roles are `readiness`, `owner_deltas`, `provider_cases`,
+`context`, `origins`, `position_map`, `source_manifest` and `review_coverage`.
+The last is the complete captured prior-review coverage document. Each case's
+family, position and source ID must match readiness; all its KG cases are
+excluded even when their review lives in a cross-family packet without a KG
+roster. This is duplicate-assignment protection, not approval of earlier
+science or a completeness claim for the final release. The two held
 `carriers` are the complete combined `nodes` TSV and the original KG
 `occurrences` TSV. `occurrence_table` is the exact original table key in the
 native position map. Both carriers are authenticated in full and then streamed
