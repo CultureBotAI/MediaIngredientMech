@@ -398,36 +398,27 @@ def test_changed_content_ref_and_symlink(tmp_path):
         p.read_ref(ref)
 
 
-class FakeWriter:
-    """Synthetic output harness; never claims descriptor-bound publication."""
+@pytest.fixture
+def reviewed_writer():
+    path = os.environ.get("MIM_PACKET_TEST_WRITER")
+    if not path:
+        pytest.skip("supply the exact reviewed private writer for filesystem tests")
+    raw = Path(path).read_bytes()
+    return p.load_writer({"path": path, "sha256": p.content_sha256(raw), "bytes": len(raw)})
 
-    @staticmethod
-    def identity(s):
-        return [s.st_dev, s.st_ino, s.st_mode]
 
-    class EvidenceWriter:
-        def __init__(self, parent, names, protected):
-            assert protected == []
-            self.parent = Path(parent["path"])
-
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *a):
-            pass
-
-        def write(self, name, raw):
-            (self.parent / name).write_bytes(raw)
-
-        def finish(self):
-            pass
-
-        def check(self):
-            pass
+def parent_binding(path, writer):
+    return {
+        "path": str(path),
+        "identity": writer.identity(path.lstat()),
+        "ancestors": [
+            {"path": str(a), "identity": writer.identity(a.lstat())} for a in reversed(path.parents)
+        ],
+    }
 
 
 @pytest.mark.parametrize("target", ["COMMAND.json", "object", "extra"])
-def test_late_output_mutation_after_external_guard_refuses(tmp_path, target):
+def test_late_output_mutation_after_external_guard_refuses(tmp_path, target, reviewed_writer):
     output = tmp_path / "new"
     calls = []
     raw = b'{"complete":"payload"}'
@@ -439,15 +430,31 @@ def test_late_output_mutation_after_external_guard_refuses(tmp_path, target):
             name = object_name if target == "object" else target
             (output / name).write_bytes(b"late mutation")
 
-    with pytest.raises(ValueError, match="Output membership|Final output"):
-        p.publish(output, {"case": raw}, {"argv": ["synthetic"]}, FakeWriter, guard)
+    with pytest.raises(
+        (ValueError, RuntimeError), match="Output membership|Final output|output state"
+    ):
+        p.publish(
+            output,
+            {"case": raw},
+            {"argv": ["synthetic"]},
+            reviewed_writer,
+            guard,
+            lambda: None,
+            parent_binding(tmp_path, reviewed_writer),
+        )
     assert len(calls) == 2
 
 
-def test_content_addressed_output_and_command(tmp_path):
+def test_content_addressed_output_and_command(tmp_path, reviewed_writer):
     out = tmp_path / "packet"
     result = p.publish(
-        out, {"case": b'{"source":"complete"}'}, {"argv": ["synthetic"]}, FakeWriter, lambda: None
+        out,
+        {"case": b'{"source":"complete"}'},
+        {"argv": ["synthetic"]},
+        reviewed_writer,
+        lambda: None,
+        lambda: None,
+        parent_binding(tmp_path, reviewed_writer),
     )
     manifest = json.loads((out / "MANIFEST.json").read_bytes())
     assert result["scientific_approval"] is False and result["native_R"] is None
@@ -461,6 +468,7 @@ def reviews():
     decision = {
         "case_id": case["case_id"],
         "case_sha256": case["case_sha256"],
+        "case_digest_domain": case["case_digest_domain"],
         "owner_sha256": case["current_owner_sha256"],
         "disposition": "LIMITED_PREPARATION",
         "scope": "declared source material identity only",
@@ -471,7 +479,7 @@ def reviews():
 
     def doc(role):
         return {
-            "schema": "mim-cohort-decisions/v1",
+            "schema": "mim-cohort-decisions/v2",
             "packet_sha256": "f" * 64,
             "reviewer": role,
             "role": role,
@@ -530,7 +538,7 @@ def test_runtime_link_rechecked_after_physical_read(tmp_path, monkeypatch, mutat
     def state(s):
         return [s.st_dev, s.st_ino, s.st_mode, s.st_nlink, s.st_size, s.st_mtime_ns, s.st_ctime_ns]
 
-    writer = types.SimpleNamespace(state=state, identity=FakeWriter.identity)
+    writer = types.SimpleNamespace(state=state, identity=lambda s: [s.st_dev, s.st_ino, s.st_mode])
     spec = {
         "literal_argv0": str(link),
         "physical": {"path": str(physical)},
@@ -641,17 +649,19 @@ def test_real_reviewed_writer_with_synthetic_inputs(tmp_path, monkeypatch):
             "runtime": {"physical": ref(facts)},
         },
         "output": str(tmp_path / "packet"),
+        "output_parent": parent_binding(tmp_path, writer),
     }
     manifest_path = tmp_path / "cohort.json"
     manifest_path.write_bytes(p.canonical_json(manifest))
     # Dedicated pure controls above exercise these external/runtime branches.
     monkeypatch.setattr(p, "check_git", lambda _: None)
     monkeypatch.setattr(p, "check_runtime", lambda *_: None)
+    monkeypatch.setattr(p, "check_runtime_links", lambda *_: None)
     actual = p.run(manifest_path, ref(manifest_path)["sha256"])
     packet_ref = ref(tmp_path / "packet" / "MANIFEST.json")
     assert actual["manifest_sha256"] == packet_ref["sha256"]
     objects, _ = p.packet_objects(packet_ref)
-    conservation = p.read_json(objects["conservation"])
+    conservation = p.read_private_json(objects["conservation"])
     assert conservation["counts"] == expected
     cases, primary, skeptic = reviews()
     for d in (primary, skeptic):
@@ -669,7 +679,9 @@ def test_real_reviewed_writer_with_synthetic_inputs(tmp_path, monkeypatch):
     result = p.run_pair(packet_ref, *paths, tmp_path / "paired")
     assert result["source_approval"] is False
     paired_objects, _ = p.packet_objects(ref(tmp_path / "paired" / "MANIFEST.json"))
-    assert p.read_json(paired_objects["comparison"])["pairs"][0]["disposition"] == "WITHHOLD"
+    assert (
+        p.read_private_json(paired_objects["comparison"])["pairs"][0]["disposition"] == "WITHHOLD"
+    )
 
 
 def installed_fixture(monkeypatch):
@@ -941,7 +953,172 @@ def test_kg_conflicting_owner_cannot_become_limited_preparation():
     for document in (a, b):
         d = document["decisions"][0]
         d.update(
-            case_id="kg:one", case_sha256=assembled["cases"][0]["case_sha256"], owner_sha256=None
+            case_id="kg:one",
+            case_sha256=assembled["cases"][0]["case_sha256"],
+            case_digest_domain=assembled["cases"][0]["case_digest_domain"],
+            owner_sha256=None,
         )
     with pytest.raises(ValueError, match="Unresolved owner"):
         p.pair_decisions("f" * 64, assembled["cases"], a, b)
+
+
+@pytest.mark.parametrize("mode", ["late_output", "late_source"])
+def test_final_long_read_mutations_refuse(tmp_path, monkeypatch, reviewed_writer, mode):
+    """Exact #1566 ordering: mutate after the second final manifest read."""
+    w = reviewed_writer
+    source = tmp_path / "source"
+    source.write_bytes(b"original")
+    ref = {
+        "path": str(source),
+        "sha256": p.content_sha256(b"original"),
+        "state": w.state(source.lstat()),
+        "ancestors": parent_binding(source, w)["ancestors"],
+    }
+    tree = w.HeldPaths([ref])
+    held = w.Source(tree, ref)
+    output = tmp_path / "packet"
+    raw = b'{"whole":"original"}'
+    blob = output / (p.content_sha256(raw) + ".blob")
+    read = Path.read_bytes
+    hits = []
+
+    def intercepted(path):
+        data = read(path)
+        if path == output / "MANIFEST.json":
+            hits.append(1)
+            if len(hits) == 2:
+                (blob if mode == "late_output" else source).write_bytes(b"changed")
+        return data
+
+    monkeypatch.setattr(Path, "read_bytes", intercepted)
+    try:
+        with pytest.raises(RuntimeError, match="changed"):
+            p.publish(
+                output,
+                {"case": raw},
+                {"argv": ["synthetic"]},
+                w,
+                held.check,
+                held.check,
+                parent_binding(tmp_path, w),
+            )
+        assert len(hits) == 2
+    finally:
+        held.close()
+        tree.close()
+
+
+@pytest.mark.parametrize("mode", ["replace", "symlink", "occupied"])
+def test_output_parent_is_bound_before_first_guard(tmp_path, reviewed_writer, mode):
+    w = reviewed_writer
+    parent = tmp_path / "parent"
+    parent.mkdir(mode=0o700)
+    binding = parent_binding(parent, w)
+    output = parent / "packet"
+    if mode == "occupied":
+        output.mkdir(mode=0o700)
+    calls = []
+
+    def guard():
+        calls.append(1)
+        if len(calls) == 1 and mode != "occupied":
+            parent.rename(tmp_path / "original-parent")
+            if mode == "replace":
+                parent.mkdir(mode=0o700)
+            else:
+                target = tmp_path / "other"
+                target.mkdir(mode=0o700)
+                parent.symlink_to(target, target_is_directory=True)
+
+    with pytest.raises((RuntimeError, OSError)):
+        p.publish(output, {"case": b"original"}, {}, w, guard, lambda: None, binding)
+    assert len(calls) == 1
+    assert not (output / "MANIFEST.json").exists()
+
+
+def test_new_output_child_membership_refuses(tmp_path, monkeypatch, reviewed_writer):
+    w = reviewed_writer
+    output = tmp_path / "packet"
+    sync = os.fsync
+    changed = []
+
+    def fsync(fd):
+        sync(fd)
+        if output.exists() and not changed:
+            (output / "unexpected").write_bytes(b"foreign")
+            changed.append(1)
+
+    monkeypatch.setattr(os, "fsync", fsync)
+    with pytest.raises(ValueError, match="not empty"):
+        p.publish(
+            output,
+            {"case": b"original"},
+            {},
+            w,
+            lambda: None,
+            lambda: None,
+            parent_binding(tmp_path, w),
+        )
+    assert changed == [1]
+
+
+@pytest.mark.parametrize("literal", ["\udca0", "\\udca0", "\ud83d\ude00", "\U0001f600", "é", "\\n"])
+def test_private_unicode_domain_round_trips_exact_code_points(literal):
+    value = {literal: [literal, {"nested": literal}, False, 0, None, 1.0]}
+    encoded = p.private_json(value)
+    decoded = p.read_private_json(encoded)
+    assert list(decoded) == [literal]
+    assert [ord(x) for x in decoded[literal][0]] == [ord(x) for x in literal]
+    assert type(decoded[literal][2]) is bool and type(decoded[literal][3]) is int
+    assert type(decoded[literal][5]) is float
+    assert p.private_json(decoded) == encoded
+
+
+def test_private_domain_does_not_merge_surrogates_or_change_native_digest():
+    assert not p.same("\ud83d\ude00", "\U0001f600")
+    assert not p.same("\udca0", "\\udca0")
+    assert not p.same(False, 0)
+    value = {"native": "é", "count": 1}
+    assert p.digest(value) == p.content_sha256(p.canonical_json(value))
+    assert p.private_digest(value) != p.digest(value)
+
+
+def test_nonprivate_parent_refuses_before_guard(tmp_path, reviewed_writer):
+    parent = tmp_path / "public-parent"
+    parent.mkdir(mode=0o755)
+    called = []
+    with pytest.raises(ValueError, match="must be private"):
+        p.publish(
+            parent / "packet",
+            {"case": b"x"},
+            {},
+            reviewed_writer,
+            lambda: called.append(1),
+            lambda: None,
+            parent_binding(parent, reviewed_writer),
+        )
+    assert not called and not (parent / "packet").exists()
+
+
+def test_review_cannot_substitute_digest_domain():
+    cases, a, b = reviews()
+    b["decisions"][0]["case_digest_domain"] = p.PRIVATE_JSON_DOMAIN
+    with pytest.raises(ValueError, match="Review scope differs"):
+        p.pair_decisions("f" * 64, cases, a, b)
+
+
+def test_kg_escaped_surrogate_preserves_complete_private_payload():
+    data, expected = kg_synthetic()
+    occurrence = data["selected"][0]["occurrences"][0]
+    occurrence["context"]["source_literal"] = "\udca0"
+    occurrence["whole_row"]["context_json"] = json.dumps(occurrence["context"], ensure_ascii=True)
+    original = deepcopy(data)
+    assembled, _ = p.assemble_kg(data, [8], expected)
+    decoded = p.read_private_json(p.private_json(assembled))
+    assert decoded["contexts"][0]["complete_occurrence"]["context"]["source_literal"] == "\udca0"
+    assert decoded["cases"][0]["case_digest_domain"] == p.PRIVATE_JSON_DOMAIN
+    assert p.same(data, original)
+    assert (
+        p.digest(data["selected"][0]["complete_source_node"])
+        == data["roster"][0]["source_row_canonical_sha256"]
+    )

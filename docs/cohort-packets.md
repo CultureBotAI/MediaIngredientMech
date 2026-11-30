@@ -49,7 +49,7 @@ failed operation evidence and confer no acceptance.
 
 The closed top-level fields are:
 
-- `schema: mim-preparatory-cohort/v1`, `contract`, `cohort_id`;
+- `schema: mim-preparatory-cohort/v2`, `contract`, `cohort_id`;
 - exact ordered `positions` and `expected` conservation counts;
 - `inputs`: references for `roster`, `cases`, `occurrences`, `recipes`,
   `owners`, `decisions`, `routes`, `historical_bindings`;
@@ -62,7 +62,9 @@ The closed top-level fields are:
 - `freshness`: the reviewed writer, exact Git/index/status/installed context,
   physical runtime and literal symlink chain, dependency versions, and inherited
   metadata references;
-- `output`: the new absolute packet directory.
+- `output`: the new absolute packet directory;
+- `output_parent`: the existing private parent path, exact physical identity
+  and complete ancestor identities, using the reviewed writer's binding shape.
 
 A content reference is exactly `{path, sha256, bytes}`. The root manifest's
 digest comes from the reviewed command, not from a mutable adjacent default.
@@ -103,10 +105,24 @@ and selected captured authorities have their own objects. Provenance is
 retained as evidence, not interpreted as a new scientific vote.
 
 After all external Git/runtime calls, the runner checks the final output
-membership, exact bytes and the reviewed writer's held output state. This
-covers the retained late-binding/command mutation finding. A zero exit requires
-those checks. Independent actual-output conservation/readback is still a
+membership and exact bytes. After the last long read it checks every held
+input, runtime link and output's full metadata state, plus parent identities
+and membership. It then only closes descriptors; no further read or external
+command follows. The parent is held before the first guard and child creation
+uses its directory descriptor. This covers the retained late-binding/command
+and parent replacement findings. A zero exit requires those checks.
+Independent actual-output conservation/readback is still a
 separate prerequisite before scientists use a real packet.
+
+Derived conservation, authority and comparison objects use the explicit
+private domain `mim-preparatory-unicode-escape-json/v1`. Every JSON string key
+and value is reversibly encoded with Python's `unicode_escape` before JSON
+serialization; `read_private_json` decodes and checks canonical roundtrip.
+This preserves individual surrogate code points, literal backslash escapes
+and the distinction between an adjacent surrogate pair and a non-BMP scalar.
+The packet manifest names the encoding for each derived object. Original input and review blobs stay
+byte-exact. KG whole selected-payload digests name this private domain;
+native source-node, CM case and historical binding digests remain unchanged.
 
 Every packet and pairing keeps `scientific_approval`, `source_approval` and
 `native_operation` false; native R, after-payload and transition-entry hashes
@@ -122,14 +138,15 @@ with this closed structure:
 
 ```json
 {
-  "schema": "mim-cohort-decisions/v1",
+  "schema": "mim-cohort-decisions/v2",
   "packet_sha256": "sha256 of the original packet MANIFEST.json",
   "reviewer": "distinct reviewer identity",
   "role": "primary",
   "opposing_reasons_read_before_freeze": false,
   "decisions": [{
     "case_id": "exact case ID",
-    "case_sha256": "complete accepted payload digest",
+    "case_sha256": "complete case payload digest in the declared domain",
+    "case_digest_domain": "exact domain copied from this packet's case account",
     "owner_sha256": "exact current owner digest",
     "disposition": "WITHHOLD",
     "scope": "precise whole-source/form scope assessed",
@@ -151,7 +168,8 @@ not create native scientific reports or edit either original.
 
 Pairing rechecks inherited input state without rescanning the already captured
 large authority inputs. It rereads the packet and frozen review bytes against
-their exact content hashes.
+their exact content hashes, then holds their metadata through the final tail.
+The pair output uses the same bound existing parent as the packet.
 
 ## Validation and rollout
 

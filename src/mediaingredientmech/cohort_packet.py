@@ -11,6 +11,7 @@ import argparse
 import csv
 import importlib.metadata
 import io
+import json
 import os
 import platform
 import re
@@ -36,7 +37,9 @@ from mediaingredientmech.intake.culturemech import (
     require,
 )
 
-SCHEMA = "mim-preparatory-cohort/v1"
+SCHEMA = "mim-preparatory-cohort/v2"
+PRIVATE_JSON_DOMAIN = "mim-preparatory-unicode-escape-json/v1"
+NATIVE_JSON_DOMAIN = "ingredient_bundle_contract.canonical_json"
 CONTRACT = "culturemech-v3-selected/v1"
 KG_CONTRACT = "kg-selected-owner-payload-v2"
 KG_INPUTS = {"roster", "selected", "result", "extraction_inputs"}
@@ -85,11 +88,58 @@ def closed(value, keys, label):
 
 def same(left, right):
     """JSON type-sensitive equality: false, zero and null are distinct."""
-    return canonical_json(left) == canonical_json(right)
+    return private_json(left) == private_json(right)
 
 
 def digest(value):
     return content_sha256(canonical_json(value))
+
+
+def private_strings(value, *, decode=False):
+    """Reversible private string domain, including individual surrogate code points.
+
+    Native UTF-8 canonical/source hashes are deliberately not changed. Ordinary
+    ensure_ascii JSON alone merges a surrogate pair and a non-BMP scalar on read.
+    This domain escapes every string's backslashes before JSON serialization.
+    """
+    if type(value) is str:
+        return (
+            value.encode("ascii").decode("unicode_escape")
+            if decode
+            else value.encode("unicode_escape").decode("ascii")
+        )
+    if type(value) is list:
+        return [private_strings(v, decode=decode) for v in value]
+    if type(value) is dict:
+        result = {}
+        for key, item in value.items():
+            require(type(key) is str, "Private JSON object keys must be strings")
+            new_key = private_strings(key, decode=decode)
+            require(new_key not in result, "Private JSON key collision")
+            result[new_key] = private_strings(item, decode=decode)
+        return result
+    require(value is None or type(value) in (bool, int, float), "Non-JSON private value")
+    return value
+
+
+def private_json(value):
+    return json.dumps(
+        private_strings(value),
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=True,
+        allow_nan=False,
+    ).encode("ascii")
+
+
+def read_private_json(raw):
+    value = private_strings(read_json(raw), decode=True)
+    require(private_json(value) == raw.removesuffix(b"\n"), "Noncanonical private JSON")
+    return value
+
+
+def private_digest(value):
+    return content_sha256(PRIVATE_JSON_DOMAIN.encode() + b"\0" + private_json(value))
 
 
 def text(value, label):
@@ -427,6 +477,7 @@ def assemble_selected(data, positions, expected):
                 "source_id": r["source_id"],
                 "lanes": dict(lane),
                 "case_sha256": digest(case),
+                "case_digest_domain": NATIVE_JSON_DOMAIN,
                 "historical_row_sha256": digest(row),
                 "historical_decision_sha256": [
                     digest(d["complete_original_decision"]) for d in decisions
@@ -674,7 +725,8 @@ def assemble_kg(data, positions, expected):
                 "source_position": source["source_position"],
                 "source_id": sid,
                 "case_id": sid,
-                "case_sha256": digest(source),
+                "case_sha256": private_digest(source),
+                "case_digest_domain": PRIVATE_JSON_DOMAIN,
                 "lanes": None,
                 "observations": len(occurrences),
                 "current_owner_sha256": (
@@ -859,40 +911,41 @@ def load_writer(ref):
     return module
 
 
+def check_runtime_links(spec, writer):
+    """Metadata-only runtime tail; no physical executable or package reads."""
+    for ref in spec["links"]:
+        closed(ref, {"path", "state", "ancestors", "link_text"}, "Runtime link")
+        p = Path(ref["path"])
+        require(
+            p.is_symlink()
+            and os.readlink(p) == ref["link_text"]
+            and writer.state(p.lstat()) == ref["state"],
+            "Runtime link changed",
+        )
+        for parent in ref["ancestors"]:
+            require(
+                writer.identity(Path(parent["path"]).lstat()) == parent["identity"],
+                "Runtime link ancestry changed",
+            )
+    require(
+        Path(sys.executable).resolve() == Path(spec["physical"]["path"]),
+        "Runtime physical target changed",
+    )
+
+
 def check_runtime(spec, writer):
     closed(spec, {"literal_argv0", "physical", "links", "version", "packages"}, "Runtime")
     require(
         sys.executable == spec["literal_argv0"] and platform.python_version() == spec["version"],
         "Runtime invocation/version differs",
     )
-
-    def links():
-        for ref in spec["links"]:
-            closed(ref, {"path", "state", "ancestors", "link_text"}, "Runtime link")
-            p = Path(ref["path"])
-            require(
-                p.is_symlink()
-                and os.readlink(p) == ref["link_text"]
-                and writer.state(p.lstat()) == ref["state"],
-                "Runtime link changed",
-            )
-            for parent in ref["ancestors"]:
-                require(
-                    writer.identity(Path(parent["path"]).lstat()) == parent["identity"],
-                    "Runtime link ancestry changed",
-                )
-        require(
-            Path(sys.executable).resolve() == Path(spec["physical"]["path"]),
-            "Runtime physical target changed",
-        )
-
-    links()
+    check_runtime_links(spec, writer)
     read_ref(spec["physical"])
     require(
         {k: importlib.metadata.version(k) for k in spec["packages"]} == spec["packages"],
         "Runtime dependencies changed",
     )
-    links()  # Required after physical capture: retained late-link regression.
+    check_runtime_links(spec, writer)
 
 
 def all_content_refs(manifest):
@@ -932,6 +985,7 @@ def bound_inputs(manifest_path, manifest_sha256, *, capture=True):
             "code",
             "freshness",
             "output",
+            "output_parent",
         },
         "cohort manifest",
     )
@@ -967,20 +1021,42 @@ def bound_inputs(manifest_path, manifest_sha256, *, capture=True):
             and metadata[ref["path"]]["state"][4] == ref["bytes"],
             "Full-read content reference lacks its exact held-state binding",
         )
-    tree = writer.HeldPaths(list(metadata.values()))
+    # The command-pinned manifest is held through the final metadata tail.
+    require(manifest_ref["path"] not in metadata, "Manifest cannot bind itself")
+    metadata[manifest_ref["path"]] = {
+        "path": manifest_ref["path"],
+        "sha256": manifest_ref["sha256"],
+        "state": writer.state(manifest_path.lstat()),
+        "ancestors": [
+            {"path": str(p), "identity": writer.identity(p.lstat())}
+            for p in reversed(manifest_path.parents)
+        ],
+    }
+    closed(manifest["output_parent"], {"path", "identity", "ancestors"}, "Output parent")
+    require(manifest["output_parent"]["identity"][2] == 0o40700, "Output parent must be private")
+    require(
+        Path(manifest["output"]).parent == Path(manifest["output_parent"]["path"]),
+        "Output parent binding differs",
+    )
+    tree = writer.HeldPaths(list(metadata.values()), output_parent=manifest["output_parent"])
     held = {}
     try:
         for path, ref in metadata.items():
             held[path] = writer.Source(tree, ref)
 
-        def guard():
-            check_git(f["git"])
-            check_runtime(f["runtime"], writer)
+        def state_guard():
+            check_runtime_links(f["runtime"], writer)
             tree.check_dirs()
             for source in held.values():
                 source.check()
+            tree.check_dirs()
+
+        def guard():
+            check_git(f["git"])
+            check_runtime(f["runtime"], writer)
             # The manifest is an external root of trust, never self-referenced.
             read_ref(manifest_ref)
+            state_guard()
 
         guard()
         captured = {}
@@ -994,7 +1070,7 @@ def bound_inputs(manifest_path, manifest_sha256, *, capture=True):
             if name.startswith("mediaingredientmech") and getattr(m, "__file__", None)
         }
         require(loaded <= code_paths, "Manifest omits loaded native implementation")
-        yield manifest, raw, captured, guard, writer, refs + [manifest_ref]
+        yield manifest, raw, captured, guard, state_guard, writer, refs + [manifest_ref]
     finally:
         for source in held.values():
             source.close()
@@ -1012,8 +1088,8 @@ def verify_outputs(directory, expected):
     require(set(os.listdir(directory)) == set(expected), "Output membership changed during read")
 
 
-def publish(output, objects, command, writer, guard):
-    """Use the existing held writer, with a final content check after external calls."""
+def publish(output, objects, command, writer, guard, state_guard, output_parent):
+    """Held-parent creation and metadata-only final tail; issues #1566/#1334."""
     payloads: dict[str, bytes] = {}
     inventory = {}
     for role, raw in objects.items():
@@ -1021,30 +1097,65 @@ def publish(output, objects, command, writer, guard):
         require(name not in payloads or payloads[name] == raw, "Digest collision")
         payloads[name] = raw
         inventory[role] = {"path": name, "sha256": content_sha256(raw), "bytes": len(raw)}
-    manifest = {"schema": "mim-cohort-packet-manifest/v1", "objects": inventory, **GATES}
+    manifest = {
+        "schema": "mim-cohort-packet-manifest/v2",
+        "objects": inventory,
+        "private_object_encoding": {
+            role: PRIVATE_JSON_DOMAIN
+            for role in objects
+            if role in {"conservation", "authority", "comparison"}
+        },
+        **GATES,
+    }
     payloads["COMMAND.json"] = canonical_json(command) + b"\n"
     manifest["command_sha256"] = content_sha256(payloads["COMMAND.json"])
     payloads["MANIFEST.json"] = canonical_json(manifest) + b"\n"
-    require(output.parent.is_dir() and not output.exists(), "Fresh output parent required")
-    guard()
-    output.mkdir(mode=0o700)
-    parent = {
-        "path": str(output),
-        "identity": writer.identity(output.lstat()),
-        "ancestors": [
-            {"path": str(p), "identity": writer.identity(p.lstat())}
-            for p in reversed(output.parents)
-        ],
-    }
-    with writer.EvidenceWriter(parent, list(payloads), []) as sink:
+    closed(output_parent, {"path", "identity", "ancestors"}, "Output parent")
+    require(output_parent["identity"][2] == 0o40700, "Output parent must be private")
+    require(output.parent == Path(output_parent["path"]), "Output parent binding differs")
+    writer.leaf_name(output.name)
+    parent_tree = writer.HeldPaths([], output_parent=output_parent)
+    sink = None
+    try:
+        guard()
+        parent_tree.check_dirs()
+        parentfd = parent_tree.fds[output.parent]
+        os.mkdir(output.name, mode=0o700, dir_fd=parentfd)
+        os.fsync(parentfd)
+        parent_tree.check_dirs()
+        child = os.stat(output.name, dir_fd=parentfd, follow_symlinks=False)
+        require(child.st_mode == 0o40700, "Fresh output child must be private directory")
+        parent = {
+            "path": str(output),
+            "identity": writer.identity(child),
+            "ancestors": [
+                *output_parent["ancestors"],
+                {"path": str(output.parent), "identity": output_parent["identity"]},
+            ],
+        }
+        sink = writer.EvidenceWriter(parent, list(payloads), [])
+        require(not os.listdir(sink.tree.fds[output]), "Fresh output child is not empty")
         for name, raw in payloads.items():
             sink.write(name, raw)
         sink.finish()
-        guard()  # Last Git/subprocess/runtime reads precede final output verification.
+        guard()
         sink.check()
         verify_outputs(output, payloads)
-    # Writer exit performs only its held filesystem verification, no external calls.
-    verify_outputs(output, payloads)
+        verify_outputs(output, payloads)
+        # No payload read, external command or writer.finish follows this tail.
+        state_guard()
+        for completed in sink.outputs.values():
+            completed.check_state()
+        sink.tree.check_dirs()
+        parent_tree.check_dirs()
+        require(
+            set(os.listdir(sink.tree.fds[output])) == set(payloads),
+            "Final output membership changed",
+        )
+    finally:
+        if sink is not None:
+            sink.close()  # Close only; __exit__ would perform further long reads.
+        parent_tree.close()
     return {
         "manifest_sha256": content_sha256(payloads["MANIFEST.json"]),
         "output": str(output),
@@ -1055,7 +1166,7 @@ def publish(output, objects, command, writer, guard):
 
 def run(manifest_path, manifest_sha256):
     with bound_inputs(manifest_path, manifest_sha256) as bound:
-        manifest, raw, captured, guard, writer, refs = bound
+        manifest, raw, captured, guard, state_guard, writer, refs = bound
         output = Path(manifest["output"])
         require(
             output.is_absolute() and str(output) == manifest["output"] and ".." not in output.parts,
@@ -1100,8 +1211,8 @@ def run(manifest_path, manifest_sha256):
         objects.update(
             {
                 "cohort": raw,
-                "conservation": canonical_json(assembled) + b"\n",
-                "authority": canonical_json(authority) + b"\n",
+                "conservation": private_json(assembled) + b"\n",
+                "authority": private_json(authority) + b"\n",
             }
         )
         # Complete captured source documents and provenance remain byte-exact objects.
@@ -1114,15 +1225,29 @@ def run(manifest_path, manifest_sha256):
             "cohort_manifest_sha256": manifest_sha256,
             **GATES,
         }
-        return publish(output, objects, command, writer, guard)
+        return publish(
+            output, objects, command, writer, guard, state_guard, manifest["output_parent"]
+        )
 
 
 def packet_objects(ref):
     raw = read_ref(ref)
     packet = read_json(raw)
-    closed(packet, {"schema", "objects", "command_sha256", *GATES}, "packet manifest")
+    closed(
+        packet,
+        {"schema", "objects", "command_sha256", "private_object_encoding", *GATES},
+        "packet manifest",
+    )
     require(
-        packet["schema"] == "mim-cohort-packet-manifest/v1"
+        packet["schema"] == "mim-cohort-packet-manifest/v2"
+        and same(
+            packet["private_object_encoding"],
+            {
+                role: PRIVATE_JSON_DOMAIN
+                for role in packet["objects"]
+                if role in {"conservation", "authority", "comparison"}
+            },
+        )
         and all(same(packet[k], v) for k, v in GATES.items()),
         "Packet claims approval",
     )
@@ -1152,12 +1277,12 @@ def packet_objects(ref):
 
 def run_pair(packet_ref, primary_ref, skeptic_ref, output):
     objects, packet_refs = packet_objects(packet_ref)
-    conservation = read_json(objects["conservation"])
+    conservation = read_private_json(objects["conservation"])
     # Original manifest remains the authority for fresh original input checks.
     command = read_json(read_ref(packet_refs[-1]))
     original_manifest = Path(command["cohort_manifest_path"])
     with bound_inputs(original_manifest, command["cohort_manifest_sha256"], capture=False) as bound:
-        manifest, raw, captured, guard, writer, refs = bound
+        manifest, raw, captured, guard, state_guard, writer, refs = bound
         require(raw == objects["cohort"], "Packet cohort manifest differs")
         primary_raw, skeptic_raw = read_ref(primary_ref), read_ref(skeptic_ref)
         primary, skeptic = read_json(primary_raw), read_json(skeptic_raw)
@@ -1171,28 +1296,61 @@ def run_pair(packet_ref, primary_ref, skeptic_ref, output):
             + [Path(manifest["freshness"]["git"]["root"])],
         )
 
-        def final_guard():
-            guard()
-            for ref in packet_refs + [primary_ref, skeptic_ref]:
-                read_ref(ref)
+        extra_refs = []
+        for ref in {r["path"]: r for r in packet_refs + [primary_ref, skeptic_ref]}.values():
+            path = Path(ref["path"])
+            extra_refs.append(
+                {
+                    "path": ref["path"],
+                    "sha256": ref["sha256"],
+                    "state": writer.state(path.lstat()),
+                    "ancestors": [
+                        {"path": str(p), "identity": writer.identity(p.lstat())}
+                        for p in reversed(path.parents)
+                    ],
+                }
+            )
+        extra_tree = writer.HeldPaths(extra_refs)
+        extra_sources = []
+        try:
+            for ref in extra_refs:
+                extra_sources.append(writer.Source(extra_tree, ref))
 
-        return publish(
-            output,
-            {
-                "primary": primary_raw,
-                "skeptic": skeptic_raw,
-                "comparison": canonical_json(paired) + b"\n",
-                "packet_manifest": read_ref(packet_ref),
-            },
-            {
-                "argv": list(sys.orig_argv),
-                "cwd": str(Path.cwd()),
-                "packet_sha256": packet_ref["sha256"],
-                **GATES,
-            },
-            writer,
-            final_guard,
-        )
+            def pair_state_guard():
+                state_guard()
+                for source in extra_sources:
+                    source.check()
+                extra_tree.check_dirs()
+
+            def final_guard():
+                guard()
+                for ref in packet_refs + [primary_ref, skeptic_ref]:
+                    read_ref(ref)
+                pair_state_guard()
+
+            return publish(
+                output,
+                {
+                    "primary": primary_raw,
+                    "skeptic": skeptic_raw,
+                    "comparison": private_json(paired) + b"\n",
+                    "packet_manifest": read_ref(packet_ref),
+                },
+                {
+                    "argv": list(sys.orig_argv),
+                    "cwd": str(Path.cwd()),
+                    "packet_sha256": packet_ref["sha256"],
+                    **GATES,
+                },
+                writer,
+                final_guard,
+                pair_state_guard,
+                manifest["output_parent"],
+            )
+        finally:
+            for source in extra_sources:
+                source.close()
+            extra_tree.close()
 
 
 def pair_decisions(packet_digest, cases, primary, skeptic):
@@ -1212,7 +1370,7 @@ def pair_decisions(packet_digest, cases, primary, skeptic):
             "frozen decisions",
         )
         require(
-            document["schema"] == "mim-cohort-decisions/v1"
+            document["schema"] == "mim-cohort-decisions/v2"
             and document["packet_sha256"] == packet_digest,
             "Review packet differs",
         )
@@ -1238,6 +1396,7 @@ def pair_decisions(packet_digest, cases, primary, skeptic):
                 {
                     "case_id",
                     "case_sha256",
+                    "case_digest_domain",
                     "owner_sha256",
                     "disposition",
                     "reason",
@@ -1249,6 +1408,7 @@ def pair_decisions(packet_digest, cases, primary, skeptic):
             )
             require(
                 item["case_sha256"] == c["case_sha256"]
+                and item["case_digest_domain"] == c["case_digest_domain"]
                 and item["owner_sha256"] == c["current_owner_sha256"],
                 "Review scope differs",
             )
@@ -1289,10 +1449,11 @@ def pair_decisions(packet_digest, cases, primary, skeptic):
             }
         )
     return {
-        "schema": "mim-paired-preparation/v1",
+        "schema": "mim-paired-preparation/v2",
         "packet_sha256": packet_digest,
-        "primary_canonical_sha256": digest(primary),
-        "skeptic_canonical_sha256": digest(skeptic),
+        "primary_private_sha256": private_digest(primary),
+        "private_digest_domain": PRIVATE_JSON_DOMAIN,
+        "skeptic_private_sha256": private_digest(skeptic),
         "primary": primary,
         "skeptic": skeptic,
         "pairs": pairs,

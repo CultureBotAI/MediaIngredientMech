@@ -85,3 +85,18 @@ Pairing remains preparation only and cannot emit native approval.
 
 No public push, merge, tags, paid research or cleanup is in this task. Root owns
 the unified gate ledger and archival tags. This plan does not close issue #1431.
+
+## Independent review repair
+
+The original implementation at `2e5b3893722aec6c03f504833b6d1758940a4989`
+and private proposal remain preserved. Independent synthetic probes confirmed
+late held-input/output changes and replacement of the output parent; these
+were filed in [#1566](https://github.com/CultureBotAI/MediaIngredientMech/issues/1566)
+before repair. Escaped KG surrogate preservation was added to existing
+[#1334](https://github.com/CultureBotAI/MediaIngredientMech/issues/1334#issuecomment-7266372992).
+The successor binds the existing parent before guards, uses the same reviewed
+held-path APIs and a metadata-only final tail after all long reads. A named
+private lossless JSON domain preserves every selected-payload code point;
+native canonical source/case/binding hashing remains unchanged. Exact late
+mutation, parent replacement and typed Unicode controls are required before
+independent re-review. No real canary was authorized by the original review.
