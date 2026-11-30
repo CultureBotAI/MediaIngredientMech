@@ -4,7 +4,7 @@
 `culturemech-v3-selected/v1` and `kg-selected-owner-payload-v2` contracts.
 Both use the same freshness, capture, publication and pairing engine. `prepare`
 consumes already selected, independently audited input packets. The separate
-`acquire` entry below produces a finite CM selection for independent audit.
+`acquire` entry below produces a finite CM or KG selection for independent audit.
 Neither entry calls a provider, changes records, invokes a native exporter or
 grants approval.
 
@@ -63,8 +63,8 @@ failed operation evidence and confer no acceptance.
 
 The `acquire --cohort-manifest PATH --sha256 HASH` subcommand uses the same
 runtime, Git, content references, held-source checks and publication engine.
-Its explicit contract is `culturemech-v3-acquisition/v1`; KG acquisition is not
-implemented. Existing KG selected-payload preparation is unchanged.
+Its explicit contract is `culturemech-v3-acquisition/v1`. The distinct KG
+acquisition contract is described below; existing selected preparation is unchanged.
 
 The additional closed `acquisition` object contains:
 
@@ -111,6 +111,57 @@ These are not native source inputs or approved scientific reports. `prepare`
 still requires a separate exact selected-payload manifest, including actual
 audit provenance and captured authority selections; it does not silently reuse
 an acquisition manifest. Do not pair acquisition output as scientific review.
+
+### Finite KG acquisition
+
+The same `acquire` command accepts `kg-source-acquisition/v1`. Its closed
+`acquisition` object has `policy: explicit-whole-kg-source-selection/v1`,
+`exclusions`, `carriers`, `historical_documents`, `historical_owners`, and
+`occurrence_table`. There is no chemical-name matcher or historical-support
+filter. The reviewed manifest selects exact, ordered, previously unreserved KG
+source positions; the complete readiness rows are retained.
+
+`exclusions` uses the same root/rosters/acquired shape. KG legacy rosters are
+every `ROSTER.json` recursively below `current-kg*`, including ignored/hidden
+paths. All parameterized acquisitions share the existing
+`current-cohort-acquisition*` reservation namespace. Repeated source positions
+refuse rather than duplicate an accepted review assignment.
+
+The seven input roles are `readiness`, `owner_deltas`, `provider_cases`,
+`context`, `origins`, `position_map`, and `source_manifest`. The two held
+`carriers` are the complete combined `nodes` TSV and the original KG
+`occurrences` TSV. `occurrence_table` is the exact original table key in the
+native position map. Both carriers are authenticated in full and then streamed
+from their held descriptors. The source manifest pins the node, provider and
+position-map inputs. Every original occurrence has one original/combined join;
+duplicate, missing, foreign or differently pinned joins refuse.
+
+Each selected source remains one whole identity across all its providers.
+The original node's case/provider inventories, full provider objects, complete
+historical decisions and readiness references must agree. Historical owner
+candidates must match the original provider owner lists, their exact pointer
+lineage and both byte versions in the delta index. Every candidate link remains,
+including repeated references to one pair. Zero or multiple distinct pairs
+leave the singular owner projection null. No current owner is selected.
+The existing owner-change contract remains limited to permanent-ID,
+legacy-ID and appended-history changes. A selected substantive owner change
+refuses the packet; it is not silently omitted or admitted under this extension.
+
+Original proposal documents are selected through the declared operation and
+proposal binding, checked against their original bytes and captured context.
+A worker prefix is attribution only, never a guessed document route. The
+manifest must bind exactly the required original proposal documents and
+historical/current owner files; extra or missing selected content refuses.
+
+`expected` contains the same seven KG conservation counts as selected
+preparation. Output retains `roster`, `selected`, `result`, and
+`extraction_inputs` in the existing owner-payload-v2 shape, plus conservation,
+the original manifest, provenance and acquisition-scope objects. The result's
+selected/input references resolve to the exact content-addressed output bytes.
+Independent actual-output audit is required before a separately reviewed
+`kg-selected-owner-payload-v2` preparation manifest supplies authority context.
+Neither extraction nor preparation grants native R, source or scientific
+approval, changes occurrence units, or introduces CM lane semantics.
 
 ### Selected preparation
 
@@ -243,7 +294,7 @@ The pair output uses the same bound existing parent as the packet.
 Run the focused tests with the checkout's import path:
 
 ```sh
-PYTHONPATH=src python3 -m pytest tests/test_cohort_packet.py -q --no-cov
+PYTHONPATH=src python3 -m pytest tests/test_cohort_packet.py tests/test_cohort_acquisition.py tests/test_kg_cohort_acquisition.py -q --no-cov
 ```
 
 The optional `MIM_PACKET_TEST_WRITER` variable enables synthetic integration
@@ -251,8 +302,8 @@ against the exact reviewed writer. It does not point to any campaign input.
 The integration test mocks external Git/runtime calls; dedicated controls
 exercise their refusal branches.
 
-The first real canary is the existing after3459 ten-case selected packet.
-Its authority/context runner has not executed. Only an independently reviewed
-code revision, exact manifest and sole authorized canary may establish actual
-behavior. No larger-batch or performance claim follows from synthetic tests.
+Each new acquisition contract requires an independently reviewed code revision,
+exact manifest, one actual bounded canary and independent output audit before
+larger cohorts. Retain genuine command/terminal receipts and all failed partial
+outputs. Synthetic tests do not establish real-campaign acceptance or speedup.
 
