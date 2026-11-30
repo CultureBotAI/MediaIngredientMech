@@ -405,6 +405,90 @@ def envelope(family, selected, counts):
     return {"schema": SCHEMA, "family": family, "selected": selected, "counts": counts, **SCOPE}
 
 
+def cm_publication_routes(source, raw_utf8, groups):
+    """Derive coverage from the complete pinned table, never an absence assertion."""
+    p.reference(source)
+    p.require(type(raw_utf8) is str, "Publication route table text required")
+    raw = raw_utf8.encode("utf-8")
+    p.require(
+        len(raw) == source["bytes"] and p.content_sha256(raw) == source["sha256"],
+        "Publication route table bytes differ",
+    )
+    table = p.read_json(raw)
+    p.require(type(table) is dict and type(table.get("rows")) is list, "Route table rows required")
+    by_path: dict[str, list[dict[str, Any]]] = {}
+    for index, row in enumerate(table["rows"]):
+        p.require(type(row) is dict and type(row.get("owner")) is dict, "Route row owner required")
+        owner = row["owner"]
+        relative_owner(owner["path"])
+        p.require(
+            type(owner.get("sha256")) is str
+            and re.fullmatch("[0-9a-f]{64}", owner["sha256"])
+            and type(row.get("evidence")) is list,
+            "Invalid captured route row",
+        )
+        by_path.setdefault(owner["path"], []).append(
+            {"pointer": "/rows/" + str(index), "complete_row": row}
+        )
+    current: dict[str, Any] = {}
+    for candidates in groups:
+        for candidate in candidates:
+            pin = candidate["current_owner_ref"]
+            if pin is None:
+                continue
+            p.reference(pin)
+            path = candidate["reference"]["current_owner"]["path"]
+            relative_owner(path)
+            p.require(
+                candidate["reference"]["current_owner"]["sha256"] == pin["sha256"]
+                and (path not in current or p.same(current[path], pin)),
+                "Conflicting publication route owner",
+            )
+            current[path] = pin
+    coverage = []
+    for path, pin in sorted(current.items()):
+        matches = by_path.get(path, [])
+        p.require(
+            all(item["complete_row"]["owner"]["sha256"] == pin["sha256"] for item in matches),
+            "Stale captured publication route owner",
+        )
+        coverage.append(
+            {
+                "owner_path": path,
+                "owner": pin,
+                "status": (
+                    "PRESENT_IN_CAPTURED_ROUTE_TABLE"
+                    if matches
+                    else "ABSENT_FROM_CAPTURED_ROUTE_TABLE"
+                ),
+                "routes": matches,
+                "scope": "EXACT_CAPTURED_TABLE_ONLY",
+                "scientific_support": False,
+                "current_owner_selection": None,
+            }
+        )
+    return {
+        "schema": "mim-cm-publication-route-coverage/v1",
+        "source": source,
+        "raw_utf8": raw_utf8,
+        "coverage": coverage,
+    }
+
+
+def validate_cm_publication_routes(value, groups, routes):
+    p.closed(value, {"schema", "source", "raw_utf8", "coverage"}, "CM publication route coverage")
+    expected = cm_publication_routes(value["source"], value["raw_utf8"], groups)
+    p.require(p.same(value, expected), "CM publication route coverage differs")
+    table = p.read_json(value["raw_utf8"].encode("utf-8"))
+    paths = {item["owner_path"] for item in expected["coverage"]}
+    projected = [
+        {"pointer": "/rows/" + str(index), "owner": row["owner"], "evidence": row["evidence"]}
+        for index, row in enumerate(table["rows"])
+        if row["owner"]["path"] in paths
+    ]
+    p.require(p.same(routes, projected), "Complete captured publication routes differ")
+
+
 def unpack(value, family):
     p.closed(value, {"schema", "family", "selected", "counts", *SCOPE}, "review input envelope")
     scope(value)
@@ -464,12 +548,30 @@ def prepare_inputs(manifest, captured):
     data, counts = unpack(p.read_private_json(captured[refs["review_inputs"]["path"]]), family)
     p.require(p.same(counts, manifest["expected"]), "Review acquisition counts differ")
     if family == "cm":
+        p.require(
+            p.same(data["publication_routes"]["source"], original["inputs"]["routes"]),
+            "Original publication route source differs",
+        )
         assembled = p._assemble_selected(data, manifest["positions"], counts, review=True)
         groups = [g["candidates"] for g in data["review_candidates"]]
     else:
         assembled, _ = p._assemble_kg(data, manifest["positions"], counts, review=True)
         groups = [s["owner_candidates"] for s in data["selected"]]
     return assembled, owners_for_authority(groups)
+
+
+def validate_cm_prepared_packet(manifest, objects, conservation):
+    """Pair validation reconstructs the captured review inputs, including absence."""
+    captured = {}
+    for role, ref in manifest["inputs"].items():
+        raw = objects[role]
+        p.require(
+            len(raw) == ref["bytes"] and p.content_sha256(raw) == ref["sha256"],
+            "Prepared CM review input bytes differ",
+        )
+        captured[ref["path"]] = raw
+    assembled, _ = prepare_inputs(manifest, captured)
+    p.require(p.same(assembled, conservation), "Prepared CM conservation differs")
 
 
 def validate_cm_roster(roster):

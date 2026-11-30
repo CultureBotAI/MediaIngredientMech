@@ -304,7 +304,7 @@ def _assemble_selected(data, positions, expected, *, review):
 
     closed(
         data,
-        (INPUTS - {"owners"}) | {"review_candidates"} if review else INPUTS,
+        (INPUTS - {"owners"}) | {"review_candidates", "publication_routes"} if review else INPUTS,
         "selected input roles",
     )
     require(
@@ -566,7 +566,14 @@ def _assemble_selected(data, positions, expected, *, review):
         used == set(rows) and used_recipes == set(recipes) and used_pairs == set(owners),
         "Unused or missing selected payload",
     )
-    require(required_routes == route_owners, "Current owner route coverage differs")
+    if review:
+        ri.validate_cm_publication_routes(
+            data["publication_routes"],
+            [g["candidates"] for g in data["review_candidates"]],
+            data["routes"],
+        )
+    else:
+        require(required_routes == route_owners, "Current owner route coverage differs")
     actual = dict(
         counts,
         cases=len(cases),
@@ -2554,6 +2561,12 @@ def _acquire_selected(manifest, captured, streams, *, review):
         "routes": routes,
         "historical_bindings": bindings,
     }
+    if review:
+        selected["publication_routes"] = ri.cm_publication_routes(
+            manifest["inputs"]["routes"],
+            captured[manifest["inputs"]["routes"]["path"]].decode("utf-8"),
+            [g["candidates"] for g in review_candidates],
+        )
     counts = {
         "cases": len(cases),
         "descriptors": sum(len(c["descriptors"]) for c in cases),
@@ -2784,6 +2797,8 @@ def run_pair(packet_ref, primary_ref, skeptic_ref, output):
     with bound_inputs(original_manifest, command["cohort_manifest_sha256"], capture=False) as bound:
         manifest, raw, captured, guard, state_guard, writer, refs = bound
         require(raw == objects["cohort"], "Packet cohort manifest differs")
+        if manifest["contract"] == ri.CM_SELECTED:
+            ri.validate_cm_prepared_packet(manifest, objects, conservation)
         primary_raw, skeptic_raw = read_ref(primary_ref), read_ref(skeptic_ref)
         primary, skeptic = read_json(primary_raw), read_json(skeptic_raw)
         paired = (

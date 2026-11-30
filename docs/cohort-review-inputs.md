@@ -58,6 +58,38 @@ and held lanes cannot become positive presence. KG retains complete source
 nodes, original/combined occurrence joins, providers, decisions and
 accepted/deferred origins without inventing CM lanes.
 
+### CM publication-route coverage (#1594)
+
+The opt-in CM selected payload also requires `publication_routes`, a closed
+`mim-cm-publication-route-coverage/v1` object with `source`, `raw_utf8`, and
+`coverage`. It retains the **complete original captured publication-route
+table**, including unselected rows, and its exact original content reference.
+The UTF-8 bytes must match that reference; preparation also binds it to the
+original acquisition manifest's `routes` input.
+
+Coverage is derived for each distinct bound current candidate path and bytes.
+Each entry contains `owner_path`, the full current `owner` reference, `status`,
+`routes`, `scope: EXACT_CAPTURED_TABLE_ONLY`, `scientific_support: false`, and
+`current_owner_selection: null`. A present entry has status
+`PRESENT_IN_CAPTURED_ROUTE_TABLE` and retains every matching complete row plus
+its original `/rows/N` pointer, including repeated genuine rows. An absent
+entry has status `ABSENT_FROM_CAPTURED_ROUTE_TABLE` and an empty route list.
+Absence describes only that exact captured table, never missing owner bytes,
+missing scientific evidence generally, or approval of a local record. Zero or
+unbound candidates do not acquire invented current coverage entries.
+
+A matching path with stale owner bytes refuses, even if another row matches.
+Missing, extra, duplicate, foreign, changed or approval-bearing coverage entries
+refuse. The existing selected `routes` projection must exactly reconstruct the
+matching original rows in table order. Acquisition derives this domain;
+preparation and pairing reconstruct and validate it from the retained table,
+candidate bytes and original source reference instead of trusting a caller's
+absence declaration. Pairing also checks the full prepared input bytes and
+reconstructed conservation. Older opt-in packets without this required domain
+remain attributable to their original producer; they are not restamped by this
+successor. Legacy positive CM APIs retain strict route equality, and KG route
+behavior and external-authority requirements are unchanged.
+
 ## Closed candidate union
 
 Every `mim-review-owner-candidate/v1` object retains its ordered original
