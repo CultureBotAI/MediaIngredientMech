@@ -141,6 +141,37 @@ Traversal rejection for preparation and receipt paths is tracked in
 The synthetic tests are code-contract evidence only. They neither constitute
 campaign eligibility decisions nor mint any actual campaign identifier.
 
+### Captured review-schema reuse
+
+One Capture retains the generated JSON schema for its captured
+`schema/record_review.yaml` as immutable Python text. Its first
+`scripts/record_review.py` load generates and verifies this value before the
+module escapes. Failed generation or failed currentness verification never
+installs a cache entry. A lock bounds concurrent first use to one successful
+generation. An independent Capture generates its own value.
+
+Every script load still creates a fresh module, exception classes and validator
+objects. Caller changes to a returned module or validator cannot become the
+schema for a later load. The cache holds neither a module nor a native review,
+approval, provenance result or currentness verdict. Other schema text follows
+the original module-local generator/cache; it does not populate the per-Capture
+entry. Keeping the generated value as Unicode text, rather than ASCII escapes
+or UTF-8 bytes, preserves admitted lone and adjacent surrogate code points.
+
+All original producer, input, Git, physical-identity and runtime checks remain
+at their original native boundaries; warm schema reuse does not replace or
+memoize any of them. `validate_review` still rereads the selected schema and
+performs its complete shape and semantic checks. The extra checks surrounding
+the first schema generation are not a substitute for the native operation's
+later currentness checks.
+
+This bounded storage does not repair the existing module-registration and
+escaped-owner lifetime concerns in #1545, and it does not change #1547's scalar
+policy. Focused tests cover generation counts, fresh mutable state, independent
+owners, failures, concurrency, Unicode and original drift refusal. A small
+schema-construction benchmark is not a measured speedup for an entire native
+operation, a diagnosis of #1450, or permission to switch an active producer.
+
 The unclassified-intake admission defect and residual-conclusion correction are
 tracked in [#1317](https://github.com/CultureBotAI/MediaIngredientMech/issues/1317).
 

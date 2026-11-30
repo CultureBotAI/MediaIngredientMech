@@ -9,8 +9,11 @@ from __future__ import annotations
 
 import importlib.abc
 import importlib.util
+import json
 import sys
+import threading
 import types
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -69,6 +72,13 @@ def load(root: Path, loader_bytes: bytes):
     CaptureBase: Any = helper.Capture
 
     class Capture(CaptureBase):
+        def __init__(self, root, loader_bytes):
+            super().__init__(root, loader_bytes)
+            # Only immutable generated schema text survives a fresh script load.
+            # Returned modules, validators and native results are never shared.
+            self._review_schema_json = None
+            self._review_schema_lock = threading.RLock()
+
         def imported(self, name, globals=None, locals=None, fromlist=(), level=0):
             if name == "importlib.util" and level == 0:
                 return types.SimpleNamespace(
@@ -102,11 +112,47 @@ def load(root: Path, loader_bytes: bytes):
             return importlib.util.spec_from_loader(self.prefix + name, ScriptLoader())
 
         def script(self, path):
+            review = path == "scripts/record_review.py"
             spec = self.spec(path.replace("/", "_"), self.root / path)
             module = importlib.util.module_from_spec(spec)
             sys.modules[spec.name] = module
             spec.loader.exec_module(module)
+            if review:
+                self._reuse_review_schema(module)
             return module
+
+        def _reuse_review_schema(self, module):
+            text = self.files["schema/record_review.yaml"][0].decode("utf-8")
+            original = module._schema_validator
+            with self._review_schema_lock:
+                if self._review_schema_json is None:
+                    self.verify()
+                    # Populate before the fresh module escapes to a caller. Its
+                    # mutable globals cannot contaminate a later script load.
+                    generated = original(text)
+                    # Keep this as Python text: ASCII escaping can combine an
+                    # admitted adjacent surrogate pair on JSON decoding.
+                    encoded = json.dumps(generated.schema, ensure_ascii=False, allow_nan=False)
+                    self.verify()
+                    self._review_schema_json = (text, encoded)
+                cached_text, encoded = self._review_schema_json
+                helper.require(cached_text == text, "captured review schema changed")
+
+            @lru_cache(maxsize=8)
+            def validator(schema_text):
+                if schema_text != text:
+                    # Other schemas retain the original module-local policy;
+                    # they never populate the per-Capture cache.
+                    return original(schema_text)
+                schema = json.loads(encoded)
+                cls = module.validator_for(schema)
+                cls.check_schema(schema)
+                return cls(schema)
+
+            # This is a shape cache, not a currentness result. Native callers'
+            # original Capture/Input checks still run at every original boundary.
+            # validate_review also rereads its selected schema on every call.
+            module._schema_validator = validator
 
     capture = Capture(root, loader_bytes)
     helper.require(capture.files[BASE][0] == raw, "capture helper changed")
