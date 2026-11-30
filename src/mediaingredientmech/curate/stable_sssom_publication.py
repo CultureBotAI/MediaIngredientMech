@@ -74,7 +74,7 @@ SOURCE_HANDOFF = "native-source-publication-handoff-v1"
 # Another revision needs an explicitly reviewed counterpart, never an inferred
 # exemption based on a claimed version string (#1401).
 SOURCE_HANDOFF_SOURCE = "src/mediaingredientmech/curate/curation_successor.py"
-SOURCE_HANDOFF_SOURCE_SHA = "30182aa967f4a78f3afc76b4cee3a9f82d4d58fc43617f8e31e804fa2b0b2e4f"
+SOURCE_HANDOFF_SOURCE_SHA = "6c64a13dad8fec92fcccce230fce53c545672325a2732d4ca4b3e2f930d9d908"
 SOURCE_HANDOFF_SOURCE_SHAS = frozenset(
     {
         "6b34ede05a681531d07715ea68a847692b90c51f25a0884d6f8a577eecd13766",  # #1401
@@ -82,7 +82,8 @@ SOURCE_HANDOFF_SOURCE_SHAS = frozenset(
         "d64bb16c03c65566f466bec34fdc89d04d05357d8296c986aa40fe6e9a404798",  # Original #1420/#1425 defensive recovery
         "7b37340f59057386c0ba4a4c85e70e14752b75ce4d362213749c90a9511648a0",  # #1430 type-only recovery
         "ed8dcf4328c17fc8e78dab08f357fa53b60bd5c037ca85b3810dc6b3440973c9",  # #1435 structured identity rejection
-        SOURCE_HANDOFF_SOURCE_SHA,  # #1448 installed replay runtime; endpoint guards unchanged
+        "30182aa967f4a78f3afc76b4cee3a9f82d4d58fc43617f8e31e804fa2b0b2e4f",  # #1448 installed replay runtime
+        SOURCE_HANDOFF_SOURCE_SHA,  # #1587 historical representative restoration; #1423 counterpart
     }
 )
 
