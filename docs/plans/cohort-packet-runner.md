@@ -1,0 +1,87 @@
+# Parameterized cohort packet runner: bounded implementation plan
+
+Recorded before implementation, 2026-11-30. Parent issue:
+https://github.com/CultureBotAI/MediaIngredientMech/issues/1431.
+Base: public main `fa7e877c42b87a641990c304a2ead008fb93065e`, verified through
+the GitHub API and the local checkout. Work is isolated on
+`feat/parameterized-cohort-packets-20261130`; no active candidate, runtime,
+record, cache, index or release input will be edited.
+
+## Evidence and findings
+
+- The owner-approved Neon research plan is dated evidence, SHA256
+  `ae33326dcefe18eb70e3efb17259f51d4bd3159dc859be8eed60dcd3b3298b4a`.
+  Its overhead estimates and larger-batch proposals are untested hypotheses.
+- `CM3459-CONTEXT-METADATA-FINAL-OUTPUT-001`, preserved private finding
+  `1e28ddf9a83fe28941034183489f79562d46c46be6329c808086acfa7a5035c2`,
+  demonstrates that late mutation of new binding/command files escaped the
+  obsolete preparer's final guard. That preparer remains unexecuted. The
+  consolidated runner must check final output and command digests after all
+  external calls, with a regression test of the actual failure pattern.
+- Repeated per-cohort code substitutions and receipt adapters create avoidable
+  review surfaces. Their completed evidence and genuine failures are retained;
+  the after3459 authority-context preparation has not executed and is incomplete.
+
+## Native interfaces audited
+
+`ingredient_bundle_contract.canonical_json`, `content_sha256` and `read_json`
+provide native canonical digests and strict JSON parsing. The CultureMech
+intake module provides duplicate-key-safe YAML loading, complete case payload
+hashes, exclusive writes, source-overlap checks and staging publication.
+`review_claims.validate_review_decision` binds the entire payload and owner;
+it does not turn a hash into scientific approval. `scripts/record_review.py`
+provides native structured reviews and current-source checking.
+
+The active candidate's `export.source_bindings` requires captured producers,
+whole-source/occurrence/owner inputs and completed native scientific reports.
+It is a downstream admission interface, not a preparatory packet publisher.
+The runner will not invoke it, construct native after/entry hashes, or import
+private active-candidate code into public main. Actual admission still requires
+genuine verify, transition, local data commit, postcommit verify and qualified R.
+
+## Implementation boundary
+
+One maintained module accepts a hash-pinned, closed cohort manifest. Initial
+support includes the already-audited CultureMech v3 selected-payload and KG
+owner-payload v2 contracts in a shared engine, with
+explicit rejection of unknown contracts. It consumes immutable selected cases,
+all occurrence rows and raw recipes, before/current owner bytes, routes,
+whole historical decisions and full 18-string CM historical binding rows. KG
+retains every provider case, original decision/origin and conflicting owner
+candidate; it does not acquire CM lane semantics or a fabricated native R. No
+selector, source-table extraction, provider call, native producer or scientific
+decision is hidden inside the runner.
+
+The same module reconstructs complete contexts, selects explicitly configured
+captured authority declarations and preserves complete evidence documents. It
+publishes a content-addressed packet and exact input/command manifest. Fresh
+Git, runtime and protected-input checks remain mandatory. Installed canonical
+maps are pinned context only; a dirty tree is accepted only as the exact
+reviewed manifest state, never through an override flag.
+
+A separate subcommand in the same runner pairs two previously frozen decision
+documents against the exact packet. It preserves both full originals and
+requires distinct reviewer identities and explicit prior independence
+attestations. Any hold or disagreement withholds the entire case. A supplied
+attestation is recorded as an attestation, not inferred proof of cognition.
+Pairing remains preparation only and cannot emit native approval.
+
+## Acceptance and staged validation
+
+1. Focused synthetic tests: strict types/keys, payload and raw-byte conservation,
+   source positions, forms, full REMOVE/REPLACE payloads, old history prefix,
+   historical 18-string domain, authority coverage, source/output overlap,
+   missing/changed inputs, HEAD/index/status drift, runtime changes, timeout
+   propagation and late output/command mutation after external calls.
+2. Independent exact-code review before any real packet run. No duplicate
+   old validators or full campaign suites.
+3. One prospective real canary: the ten actual after3459 cases and audited
+   179 occurrence rows (177 positive, two context-only), with existing exact
+   extraction and full historical projection. The new context/authority read
+   has not occurred. Root must approve the exact manifest and sole invocation.
+4. Independent actual-packet conservation/readback before scientific review;
+   independent primary and skeptic freezes before comparison. Larger cohorts
+   require the first canary's evidence and separate authorization.
+
+No public push, merge, tags, paid research or cleanup is in this task. Root owns
+the unified gate ledger and archival tags. This plan does not close issue #1431.
