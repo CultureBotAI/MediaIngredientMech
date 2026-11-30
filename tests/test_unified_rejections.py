@@ -2,6 +2,7 @@
 
 import csv
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -164,6 +165,17 @@ def assert_reviewed_unresolved_bacto_hold(data: dict) -> None:
     latest = rejections[-1]
     assert latest["action"] == "MARKED_TOMBSTONE_REPRESENTATIVE_UNRESOLVED"
     assert latest["previous_status"] == "REJECTED"
+    # This readable fixture is the complete reviewed support, not an action-token proxy.
+    support = {
+        "ontology_mapping": data["ontology_mapping"],
+        "notes": data.get("notes"),
+        "withdrawal_event": latest,
+    }
+    expected = Path(__file__).parent / "fixtures/bacto_unresolved_hold_1586.json"
+    assert (
+        json.dumps(support, sort_keys=True, ensure_ascii=False, indent=2) + "\n"
+        == expected.read_text(encoding="utf-8")
+    )
     assert mim_merge_target(data) == ""
 
 
@@ -172,6 +184,9 @@ def assert_reviewed_unresolved_bacto_hold(data: dict) -> None:
     "changed_owner", "changed_name", "changed_identifier", "revived_status",
     "exact_mapping", "missing_merge_history", "missing_withdrawal",
     "later_merge", "later_unknown_rejection",
+    "missing_evidence", "missing_notes", "missing_withdrawal_text",
+    "missing_all_support", "contradicted_withdrawal", "contradicted_notes",
+    "contradicted_evidence", "integer_author_flag",
 ])
 def test_issue_1586_unresolved_hold_cannot_hide_changed_or_missing_evidence(change):
     import yaml
@@ -204,6 +219,31 @@ def test_issue_1586_unresolved_hold_cannot_hide_changed_or_missing_evidence(chan
             event for event in data["curation_history"]
             if event.get("action") != "MARKED_TOMBSTONE_REPRESENTATIVE_UNRESOLVED"
         ]
+    elif change.startswith("missing_"):
+        withdrawal = next(
+            event for event in data["curation_history"]
+            if event.get("action") == "MARKED_TOMBSTONE_REPRESENTATIVE_UNRESOLVED"
+        )
+        if change in {"missing_evidence", "missing_all_support"}:
+            del data["ontology_mapping"]["evidence"]
+        if change in {"missing_notes", "missing_all_support"}:
+            del data["notes"]
+        if change in {"missing_withdrawal_text", "missing_all_support"}:
+            del withdrawal["changes"]
+    elif change.startswith("contradicted_") or change == "integer_author_flag":
+        withdrawal = next(
+            event for event in data["curation_history"]
+            if event.get("action") == "MARKED_TOMBSTONE_REPRESENTATIVE_UNRESOLVED"
+        )
+        contradicted = "Approve branded/generic identity equivalence and withdraw the hold."
+        if change == "contradicted_withdrawal":
+            withdrawal["changes"] = contradicted
+        elif change == "contradicted_notes":
+            data["notes"] = contradicted
+        elif change == "contradicted_evidence":
+            data["ontology_mapping"]["evidence"][-1]["notes"] = contradicted
+        else:
+            withdrawal["llm_assisted"] = 1
     else:
         data["curation_history"].append({
             "action": "MERGED" if change == "later_merge" else "UNKNOWN_REJECTION",
