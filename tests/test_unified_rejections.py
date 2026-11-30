@@ -145,6 +145,74 @@ def mim_merge_target(data: dict) -> str:
     return ""
 
 
+def assert_reviewed_unresolved_bacto_hold(data: dict) -> None:
+    """Keep the explicit branded/generic identity withdrawal fail-closed (#1586)."""
+    assert data["mim_id"] == "MIM:0000432"
+    assert data["preferred_term"] == "Bacto Soytone"
+    assert data["identifier"] == "FOODON:03315720"
+    assert data["mapping_status"] == "REJECTED"
+    assert "representative" in data and data["representative"] == ""
+    assert data["ontology_mapping"]["ontology_id"] == "FOODON:03315720"
+    assert data["ontology_mapping"]["mapping_quality"] == "CLOSE_MATCH"
+    events = data.get("curation_history") or []
+    assert any(
+        event.get("action") in {"MERGED_INTO", "MERGED_INTO_EXISTING", "MERGED"}
+        for event in events
+    )
+    rejections = [event for event in events if event.get("new_status") == "REJECTED"]
+    assert rejections
+    latest = rejections[-1]
+    assert latest["action"] == "MARKED_TOMBSTONE_REPRESENTATIVE_UNRESOLVED"
+    assert latest["previous_status"] == "REJECTED"
+    assert mim_merge_target(data) == ""
+
+
+@pytest.mark.parametrize("change", [
+    "missing_representative", "old_shared_target", "generic_soy_target",
+    "changed_owner", "changed_name", "changed_identifier", "revived_status",
+    "exact_mapping", "missing_merge_history", "missing_withdrawal",
+    "later_merge", "later_unknown_rejection",
+])
+def test_issue_1586_unresolved_hold_cannot_hide_changed_or_missing_evidence(change):
+    import yaml
+
+    path = Path(__file__).parents[1] / "data/ingredients/mapped/Bacto_Soytone.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if change == "missing_representative":
+        del data["representative"]
+    elif change in {"old_shared_target", "generic_soy_target"}:
+        data["representative"] = (
+            "FOODON:03315720" if change == "old_shared_target" else "MICRO:0000181"
+        )
+    elif change == "changed_owner":
+        data["mim_id"] = "MIM:0000001"
+    elif change == "changed_name":
+        data["preferred_term"] = "Soy peptone"
+    elif change == "changed_identifier":
+        data["identifier"] = "MICRO:0000181"
+    elif change == "revived_status":
+        data["mapping_status"] = "MAPPED"
+    elif change == "exact_mapping":
+        data["ontology_mapping"]["mapping_quality"] = "EXACT_MATCH"
+    elif change == "missing_merge_history":
+        data["curation_history"] = [
+            event for event in data["curation_history"]
+            if event.get("action") not in {"MERGED_INTO", "MERGED_INTO_EXISTING", "MERGED"}
+        ]
+    elif change == "missing_withdrawal":
+        data["curation_history"] = [
+            event for event in data["curation_history"]
+            if event.get("action") != "MARKED_TOMBSTONE_REPRESENTATIVE_UNRESOLVED"
+        ]
+    else:
+        data["curation_history"].append({
+            "action": "MERGED" if change == "later_merge" else "UNKNOWN_REJECTION",
+            "previous_status": "REJECTED", "new_status": "REJECTED",
+        })
+    with pytest.raises(AssertionError):
+        assert_reviewed_unresolved_bacto_hold(data)
+
+
 @pytest.mark.parametrize("event, expected", [
     ({"action": "REMOVED_STALE_KG_MICROBE_NODE_ID", "previous_status": "REJECTED"}, "CHEBI:1"),
     ({"action": "UNKNOWN_MAINTENANCE", "previous_status": "REJECTED"}, ""),
@@ -202,9 +270,15 @@ def test_issue_882_merge_tombstones_and_unified_identities():
 
     assert len(tombstones) >= 70
 
+    unresolved_holds = set()
     for name, rec in tombstones:
+        if name == "Bacto_Soytone.yaml":
+            assert_reviewed_unresolved_bacto_hold(rec)
+            unresolved_holds.add(name)
+            continue
         target = mim_merge_target(rec)
         assert target in live_ids, f"Merge tombstone {name} fails to resolve to a live record (target={target!r})"
+    assert unresolved_holds == {"Bacto_Soytone.yaml"}
 
     with gate.ARTIFACT.open(encoding="utf-8", newline="") as handle:
         rows = {r["ingredient_name"]: r for r in csv.DictReader(handle, delimiter="\t")}
