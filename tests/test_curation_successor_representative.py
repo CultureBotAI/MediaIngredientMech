@@ -292,8 +292,13 @@ def test_restoration_rejects_identity_provenance_and_scope_expansion(mutation):
         successor._validate_change(loaded, op, before, after)
 
 
-def representative_fixture(tmp_path, monkeypatch):
-    f = SuccessorFixture(tmp_path, monkeypatch, predecessor_records=original_records())
+def representative_fixture(tmp_path, monkeypatch, *, publication_baseline=False):
+    f = SuccessorFixture(
+        tmp_path,
+        monkeypatch,
+        predecessor_records=original_records(),
+        publication_baseline=publication_baseline,
+    )
     before = api.load_yaml(f.before[SOURCE])
     target = api.load_yaml(f.before[TARGET])
     op, after = propose(before, target, api.sha(f.before[TARGET]))

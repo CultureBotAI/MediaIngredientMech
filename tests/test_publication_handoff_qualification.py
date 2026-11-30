@@ -46,9 +46,11 @@ def test_representative_restoration_reaches_native_publication_without_new_suppo
     tmp_path, monkeypatch
 ):
     """Qualify #1423 with the actual #1587 operation, preserving its rejection."""
-    f, after = representative_fixture(tmp_path, monkeypatch)
+    f, after = representative_fixture(tmp_path, monkeypatch, publication_baseline=True)
     predecessor = maintained(f.predecessor)
     target_bytes = (f.target / TARGET).read_bytes()
+    baseline_suppressions = (f.target / publication.SUPPRESSIONS).read_bytes()
+    assert baseline_suppressions == publication._tsv(publication.SIDECAR_FIELDS, [])
     stage, acceptance, manifest = prepared(f)
     receipt = f.target / ".temp/representative-publication-source"
     result = successor.apply(f.target, stage, acceptance, receipt, enabled=True)
@@ -96,6 +98,7 @@ def test_representative_restoration_reaches_native_publication_without_new_suppo
     assert (receipt / "application.json").read_bytes() == source_receipt
     assert (stage / "manifest.json").read_bytes() == source_manifest
     assert maintained(f.predecessor) == predecessor
+    assert (f.predecessor / publication.SUPPRESSIONS).read_bytes() == baseline_suppressions
     table = "\n".join(
         line
         for line in (f.target / publication.CANONICAL).read_text().splitlines()
