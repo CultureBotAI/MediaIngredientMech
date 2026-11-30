@@ -1782,9 +1782,14 @@ def acquire_kg_selected(manifest, captured, streams):
     )
     for position in positions:
         integer(position, "KG position", 1)
-    excluded = {
-        x["source_position"] for rows in acquisition_exclusions(spec, captured) for x in rows
-    }
+    excluded = set()
+    for prior in acquisition_exclusions(spec, captured):
+        require(type(prior) is list, "Invalid KG prior roster")
+        for previous in prior:
+            require(type(previous) is dict, "Invalid KG prior roster row")
+            position = previous.get("source_position")
+            integer(position, "KG prior position", 1)
+            excluded.add(position)
     require(not excluded.intersection(positions), "KG case already reserved")
     indexed = unique(data["readiness"], lambda x: x["source_position"], "readiness position")
     coverage = data["review_coverage"]["cases"]
@@ -2006,7 +2011,13 @@ def acquire_kg_selected(manifest, captured, streams):
             )
             decisions.append({"reference": item, "payload": value})
         origins = []
-        for oid in r["original_origin_obligations"]:
+        origin_ids = r["original_origin_obligations"]
+        require(
+            type(origin_ids) is list and all(type(oid) is str and oid for oid in origin_ids),
+            "Invalid KG origin obligations",
+        )
+        unique(origin_ids, lambda oid: oid, "KG origin obligation")
+        for oid in origin_ids:
             origin, used = kg_origin(
                 oid, data["origins"][oid], data["context"], documents, captured
             )

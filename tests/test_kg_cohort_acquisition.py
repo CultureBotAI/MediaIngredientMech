@@ -1,6 +1,7 @@
 """KG acquisition conserves native-shaped source/provider/owner provenance (#1431)."""
 
 import csv
+import io
 import json
 import os
 from copy import deepcopy
@@ -435,6 +436,162 @@ def test_kg_prior_rosters_are_ignored_inclusive_and_repeated_case_is_refused(tmp
         p.check_acquisition_namespace(manifest["acquisition"], Path(manifest["output"]))
 
 
+def add_prior_roster(manifest, captured, root, kind, position):
+    """Bind a complete prior reservation without normalizing its coordinate (#1576)."""
+    raw = p.canonical_json([{"source_position": position}])
+    digest = p.content_sha256(raw)
+    if kind == "legacy":
+        path = root / "current-kg-prior" / "ROSTER.json"
+    else:
+        path = root / "current-cohort-acquisition-kg-prior" / "packet" / (digest + ".blob")
+    pin = {"path": str(path), "sha256": digest, "bytes": len(raw)}
+    captured[str(path)] = raw
+    if kind == "legacy":
+        manifest["acquisition"]["exclusions"]["rosters"] = [pin]
+    else:
+        prior = {
+            "schema": "mim-cohort-packet-manifest/v2",
+            **p.GATES,
+            "objects": {"roster": dict(pin, path=path.name)},
+        }
+        prior_path = path.parent / "MANIFEST.json"
+        prior_raw = p.canonical_json(prior)
+        captured[str(prior_path)] = prior_raw
+        manifest["acquisition"]["exclusions"]["acquired"] = [
+            {
+                "manifest": {
+                    "path": str(prior_path),
+                    "sha256": p.content_sha256(prior_raw),
+                    "bytes": len(prior_raw),
+                },
+                "roster": pin,
+            }
+        ]
+
+
+@pytest.mark.parametrize("kind", ["legacy", "acquired"])
+@pytest.mark.parametrize("position", ["8", 8.0, True, False, 0, -1, None, [], {}])
+def test_malformed_prior_coordinates_refuse_without_coercion(tmp_path, kind, position):
+    manifest, captured, _, _ = fixture(tmp_path)
+    add_prior_roster(manifest, captured, tmp_path, kind, position)
+    with pytest.raises(ValueError, match="KG prior position: invalid integer"):
+        acquire(tmp_path, manifest, captured)
+    assert not Path(manifest["output"]).exists()
+
+
+@pytest.mark.parametrize("kind", ["legacy", "acquired"])
+def test_valid_prior_reservations_preserve_the_selected_boundary(tmp_path, kind):
+    manifest, captured, _, _ = fixture(tmp_path)
+    add_prior_roster(manifest, captured, tmp_path, kind, 8)
+    with pytest.raises(ValueError, match="KG case already reserved"):
+        acquire(tmp_path, manifest, captured)
+    add_prior_roster(manifest, captured, tmp_path, kind, 9)
+    data, _ = acquire(tmp_path, manifest, captured)
+    assert [row["source_position"] for row in data["selected"]] == [8]
+
+
+def test_repeated_origin_obligation_refuses_even_with_adjusted_expected_count(tmp_path):
+    manifest, captured, _, _ = fixture(tmp_path, origin=True)
+    rewrite(
+        manifest,
+        captured,
+        "readiness",
+        lambda rows: rows[0]["original_origin_obligations"].append(
+            rows[0]["original_origin_obligations"][0]
+        ),
+    )
+    pin = manifest["inputs"]["readiness"]
+    pin.update(sha256=p.content_sha256(captured[pin["path"]]), bytes=len(captured[pin["path"]]))
+    manifest["expected"]["origin_proposals"] = 2
+    with pytest.raises(ValueError, match="Duplicate KG origin obligation"):
+        acquire(tmp_path, manifest, captured)
+    assert not Path(manifest["output"]).exists()
+
+
+def test_same_original_proposal_can_remain_linked_to_distinct_sources(tmp_path):
+    manifest, captured, _, _ = fixture(tmp_path, owners=0, origin=True)
+    pins = manifest["inputs"]
+    carriers = manifest["acquisition"]["carriers"]
+
+    def update(pin, raw):
+        captured[pin["path"]] = raw
+        pin.update(sha256=p.content_sha256(raw), bytes=len(raw))
+
+    def read(pin):
+        return p.read_json(captured[pin["path"]])
+
+    providers = read(pins["provider_cases"])
+    providers.append(dict(providers[0], case_id="second-source-case", source_case_id="kg:two"))
+    update(pins["provider_cases"], p.canonical_json(providers))
+    context = read(pins["context"])
+    decisions = context["origin_cores"]["decisions"]["decisions"]
+    decisions.append(dict(decisions[0], case_id="second-source-case"))
+    update(pins["context"], p.canonical_json(context))
+    nodes = list(
+        csv.DictReader(io.StringIO(captured[carriers["nodes"]["path"]].decode()), delimiter="\t")
+    )
+    nodes.append(
+        dict(nodes[-1], source_id="kg:two", original_case_ids_json='["second-source-case"]')
+    )
+    update(carriers["nodes"], tsv(nodes))
+    occurrences = list(
+        csv.DictReader(
+            io.StringIO(captured[carriers["occurrences"]["path"]].decode()), delimiter="\t"
+        )
+    )
+    occurrences.append(dict(occurrences[-1], source_id="kg:two"))
+    update(carriers["occurrences"], tsv(occurrences))
+    joins = read(pins["position_map"])
+    joins.append(dict(joins[-1], original_position=3, native_position=12))
+    for join in joins:
+        join["original_sha256"] = carriers["occurrences"]["sha256"]
+    update(pins["position_map"], p.canonical_json(joins))
+    roster = read(pins["readiness"])
+    roster.append(deepcopy(roster[0]))
+    for i, row in enumerate(roster):
+        case_id = providers[i]["case_id"]
+        row.update(
+            source_position=8 + i,
+            source_id=providers[i]["source_case_id"],
+            source_table=carriers["nodes"],
+            source_row_canonical_sha256=p.digest(nodes[7 + i]),
+            original_provider_case_ids=[case_id],
+            native_occurrence_positions_sha256=p.digest([11 + i]),
+        )
+        row["historical_KG_provider_context"][0].update(
+            case_id=case_id, input=pins["provider_cases"], pointer=f"/{i}"
+        )
+        row["original_case_obligations"][0].update(
+            case_id=case_id,
+            full_original_decision_ref=dict(
+                pins["context"], json_pointer=f"/origin_cores/decisions/decisions/{i}"
+            ),
+        )
+    update(pins["readiness"], p.canonical_json(roster))
+    producer = read(pins["source_manifest"])
+    for role, filename in (
+        ("provider_cases", "kg-provider-cases.json"),
+        ("position_map", "combined-position-map.json"),
+    ):
+        producer["files"][filename] = {k: pins[role][k] for k in ("sha256", "bytes")}
+    producer["files"]["source-nodes.tsv"] = {k: carriers["nodes"][k] for k in ("sha256", "bytes")}
+    update(pins["source_manifest"], p.canonical_json(producer))
+    manifest["positions"] = [8, 9]
+    manifest["expected"].update(
+        cases=2, occurrences=2, provider_cases=2, historical_decisions=2, origin_proposals=2
+    )
+    data, _ = acquire(tmp_path, manifest, captured)
+    assert [x["source_id"] for x in data["selected"]] == ["kg:one", "kg:two"]
+    assert [x["original_origins"][0]["origin_id"] for x in data["selected"]] == [
+        "w01::original-proposal"
+    ] * 2
+    assert all(
+        len(x["original_origins"]) == 1 and x["current_owner_selection"] is None
+        for x in data["selected"]
+    )
+    assert data["result"]["origin_proposals"] == 2
+
+
 @pytest.mark.parametrize(
     "mode,error",
     [
@@ -487,11 +644,35 @@ def test_duplicate_readiness_inventory_is_not_collapsed(tmp_path, field):
         acquire(tmp_path, manifest, captured)
 
 
-@pytest.mark.parametrize("mode", ["complete", "late-input", "late-output"])
+@pytest.mark.parametrize(
+    "mode",
+    [
+        "complete",
+        "late-input",
+        "late-output",
+        "bad-legacy-reservation",
+        "bad-acquired-reservation",
+        "repeated-origin",
+    ],
+)
 def test_kg_uses_real_held_publication_guards(
     tmp_path, monkeypatch, reviewed_writer, mode
 ):  # noqa: F811
     manifest, captured, _, _ = fixture(tmp_path, origin=True)
+    if mode in {"bad-legacy-reservation", "bad-acquired-reservation"}:
+        add_prior_roster(manifest, captured, tmp_path, mode.split("-")[1], "8")
+    elif mode == "repeated-origin":
+        rewrite(
+            manifest,
+            captured,
+            "readiness",
+            lambda rows: rows[0]["original_origin_obligations"].append(
+                rows[0]["original_origin_obligations"][0]
+            ),
+        )
+        pin = manifest["inputs"]["readiness"]
+        pin.update(sha256=p.content_sha256(captured[pin["path"]]), bytes=len(captured[pin["path"]]))
+        manifest["expected"]["origin_proposals"] = 2
     for name, raw in captured.items():
         path = Path(name)
         path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -563,6 +744,15 @@ def test_kg_uses_real_held_publication_guards(
         for name in ("selected", "extraction_inputs"):
             blob = packet_manifest["objects"][name]
             assert p.content_sha256((output / blob["path"]).read_bytes()) == blob["sha256"]
+    elif mode.startswith("bad-") or mode == "repeated-origin":
+        error = (
+            "Duplicate KG origin obligation"
+            if mode == "repeated-origin"
+            else "KG prior position: invalid integer"
+        )
+        with pytest.raises(ValueError, match=error):
+            p.run_acquire(path, p.content_sha256(raw))
+        assert not output.exists()
     else:
         with pytest.raises((ValueError, RuntimeError)) as failure:
             p.run_acquire(path, p.content_sha256(raw))
