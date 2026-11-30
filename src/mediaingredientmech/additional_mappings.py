@@ -13,7 +13,7 @@ from typing import Any
 
 FIELD = "additional_ontology_mappings"
 MARKER = "additional_ontology_mapping="
-PREDICATES = {"skos:exactMatch", "skos:closeMatch", "skos:broadMatch", "skos:narrowMatch"}
+PREDICATES = {"skos:exactMatch", "skos:closeMatch", "skos:narrowMatch", "skos:broadMatch"}
 SOURCES = {
     "CHEBI": "CHEBI",
     "FOODON": "FOODON",
