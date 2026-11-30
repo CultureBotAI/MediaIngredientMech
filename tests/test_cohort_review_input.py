@@ -250,6 +250,37 @@ def test_full_cm_source_review_conservation(tmp_path, kind, mode, status):
         p.assemble_selected(selected, manifest["positions"], conserved["counts"])
 
 
+@pytest.mark.parametrize(
+    ("coordinate", "valid"),
+    [
+        pytest.param(1, True, id="valid-int"),
+        pytest.param(1.0, False, id="integral-float"),
+        pytest.param(True, False, id="bool-true"),
+        pytest.param(False, False, id="bool-false"),
+        pytest.param(0, False, id="zero"),
+        pytest.param(-1, False, id="negative"),
+        pytest.param("1", False, id="string"),
+        pytest.param(None, False, id="null"),
+    ],
+)
+def test_cm_candidate_group_positive_integer_coordinate(tmp_path, coordinate, valid):
+    manifest, captured, *_ = cm_fixture(tmp_path)
+    readiness = read(manifest, captured, "readiness")
+    readiness[0]["source_position"] = 1
+    put(manifest, captured, "readiness", readiness)
+    manifest["positions"] = [1]
+    selected, conserved = acquire(tmp_path, manifest, captured)
+    assert selected["review_candidates"][0]["source_position"] == 1
+    selected["review_candidates"][0]["source_position"] = coordinate
+    if valid:
+        assert p.same(
+            p._assemble_selected(selected, [1], conserved["counts"], review=True), conserved
+        )
+    else:
+        with pytest.raises(ValueError, match="review candidate source position"):
+            p._assemble_selected(selected, [1], conserved["counts"], review=True)
+
+
 def kg_fixture(
     root, mode="changed", origin=True, providers=1, local_status=None, local_mapping="null"
 ):

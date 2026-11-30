@@ -323,12 +323,13 @@ def _assemble_selected(data, positions, expected, *, review):
     review_groups = {}
     if review:
         ri.validate_cm_roster(roster)
+        for group in data["review_candidates"]:
+            closed(group, {"source_position", "candidates"}, "candidate group")
+            integer(group["source_position"], "review candidate source position", 1)
         review_groups = unique(
             data["review_candidates"], lambda x: x["source_position"], "review candidate group"
         )
         require(set(review_groups) == set(positions), "Review candidate scope differs")
-        for group in review_groups.values():
-            closed(group, {"source_position", "candidates"}, "candidate group")
     recipes = data["recipes"]
     parsed = {}
     for path, item in recipes.items():
