@@ -1355,9 +1355,20 @@ def test_private_domain_does_not_merge_surrogates_or_change_native_digest():
     assert p.private_digest(value) != p.digest(value)
 
 
-def test_nonprivate_parent_refuses_before_guard(tmp_path, reviewed_writer):
+@pytest.mark.parametrize("creation_umask", [0o022, 0o077], ids=["umask022", "umask077"])
+def test_nonprivate_parent_refuses_before_guard(tmp_path, reviewed_writer, creation_umask):
     parent = tmp_path / "public-parent"
-    parent.mkdir(mode=0o755)
+    previous_umask = os.umask(creation_umask)
+    try:
+        parent.mkdir(mode=0o755)
+    finally:
+        os.umask(previous_umask)
+
+    # Verify both creation outcomes before making this synthetic fixture public.
+    assert parent.lstat().st_mode == (0o40000 | (0o755 & ~creation_umask))
+    parent.chmod(0o755)
+    assert parent.lstat().st_mode == 0o40755
+
     called = []
     with pytest.raises(ValueError, match="must be private"):
         p.publish(
