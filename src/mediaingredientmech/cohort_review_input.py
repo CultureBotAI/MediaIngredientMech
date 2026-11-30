@@ -533,6 +533,19 @@ def owners_for_authority(groups):
     return owners
 
 
+def registry_self_target(value):
+    """Recognize a recorded local handle, without certifying its scientific identity."""
+    mapping = value.get("ontology_mapping")
+    target = mapping.get("ontology_id") if type(mapping) is dict else None
+    if (
+        type(target) is str
+        and target == value.get("identifier")
+        and re.fullmatch(r"kgmicrobe\.(?:ingredient|compound):[A-Za-z0-9_][A-Za-z0-9_.-]*", target)
+    ):
+        return target
+    return None
+
+
 def authority_requirements(owners):
     """Separate actual external assertions from permanent local record identity."""
     external, local = set(), {}
@@ -554,8 +567,9 @@ def authority_requirements(owners):
         target = mapping.get("ontology_id") if mapping else None
         if target is not None:
             p.text(target, "current ontology target")
-            external.add(target)
-            continue
+            if registry_self_target(value) is None:
+                external.add(target)
+                continue
         local_identifier = (
             re.fullmatch(r"UNMAPPED_[0-9]+", identifier) is not None
             or identifier == value.get("mim_id")
@@ -597,22 +611,36 @@ def select_review_authorities(spec, read, owners):
     external, local = authority_requirements(owners)
     p.require(type(spec["local_records"]) is list, "Local record authority list required")
     for entry in spec["local_records"]:
-        p.closed(
-            entry,
-            {"owner", "mim_id", "mapping_status", "scope", "external_target", "scientific_support"},
-            "local record authority",
-        )
+        p.require(type(entry) is dict and "owner" in entry, "Invalid local record authority")
         p.reference(entry["owner"])
     records = p.unique(spec["local_records"], lambda r: r["owner"]["path"], "local authority owner")
     p.require(set(records) == set(local), "Local authority owner coverage differs")
     selected = []
     for path, entry in records.items():
         owner = local[path]
+        self_target = registry_self_target(owner["value"])
+        fields = {
+            "owner",
+            "mim_id",
+            "mapping_status",
+            "scope",
+            "external_target",
+            "scientific_support",
+        }
+        if self_target is not None:
+            fields.add("registry_self_target")
+        p.closed(entry, fields, "local record authority")
+        scope = (
+            "CURRENT_LOCAL_REGISTRY_SELF_ASSERTION_ONLY"
+            if self_target is not None
+            else "CURRENT_LOCAL_RECORD_ONLY"
+        )
         p.require(
             p.same(entry["owner"], owner["ref"])
             and entry["mim_id"] == owner["value"]["mim_id"]
             and p.same(entry["mapping_status"], owner["value"]["mapping_status"])
-            and entry["scope"] == "CURRENT_LOCAL_RECORD_ONLY"
+            and entry["scope"] == scope
+            and (self_target is None or entry["registry_self_target"] == self_target)
             and entry["external_target"] is None
             and entry["scientific_support"] is False,
             "Local record authority claims an external match/support",

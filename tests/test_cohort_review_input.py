@@ -59,6 +59,9 @@ def cm_fixture(
         after.pop("ontology_mapping", None)
         if local_mapping == "null":
             after["ontology_mapping"] = None
+        elif local_mapping in {"registry_ingredient", "registry_compound"}:
+            after["identifier"] = "kgmicrobe." + local_mapping.removeprefix("registry_") + ":fixture"
+            after["ontology_mapping"] = {"ontology_id": after["identifier"]}
     deltas, references, history, current, routes, route_bindings = [], [], [], [], [], []
     number = 0 if mode == "zero" else 2 if mode in {"multi", "mixed"} else 1
     for index in range(number):
@@ -301,6 +304,9 @@ def kg_fixture(
             obj.pop("ontology_mapping", None)
             if local_mapping == "null":
                 obj["ontology_mapping"] = None
+            elif local_mapping in {"registry_ingredient", "registry_compound"}:
+                obj["identifier"] = "kgmicrobe." + local_mapping.removeprefix("registry_") + ":fixture"
+                obj["ontology_mapping"] = {"ontology_id": obj["identifier"]}
         raw = yaml.safe_dump(obj).encode()
         captured[ref["path"]] = raw
         ref.update(sha256=p.content_sha256(raw), bytes=len(raw))
@@ -940,6 +946,11 @@ def add_metadata(manifest, refs, writer):
         for family in ("cm", "kg")
         for status in ("UNMAPPED", "PENDING_REVIEW")
         for mapping in ("null", "absent")
+    ]
+    + [
+        (family, "changed", "MAPPED", mapping)
+        for family in ("cm", "kg")
+        for mapping in ("registry_ingredient", "registry_compound")
     ],
 )
 def test_real_writer_new_acquire_prepare_pair_end_to_end(
@@ -1012,6 +1023,10 @@ def test_real_writer_new_acquire_prepare_pair_end_to_end(
         if local_status
         else []
     )
+    if local_mapping in {"registry_ingredient", "registry_compound"}:
+        for entry in prepare["authority"]["local_records"]:
+            entry["scope"] = "CURRENT_LOCAL_REGISTRY_SELF_ASSERTION_ONLY"
+            entry["registry_self_target"] = owners[entry["owner"]["path"]]["value"]["identifier"]
     authority = tmp_path / "authority.json"
     authority.write_bytes(
         p.canonical_json({term: {"id": term, "statements": ["exact capture"]} for term in ids})
@@ -1037,9 +1052,18 @@ def test_real_writer_new_acquire_prepare_pair_end_to_end(
     ]
     if local_status:
         assert authority_result["declarations"] == []
-        assert ("ontology_mapping" in next(iter(owners.values()))["value"]) == (
-            local_mapping == "null"
-        )
+        if local_mapping in {"registry_ingredient", "registry_compound"}:
+            for item in owners.values():
+                assert item["value"]["ontology_mapping"]["ontology_id"] == item["value"]["identifier"]
+            assert all(
+                entry["scope"] == "CURRENT_LOCAL_REGISTRY_SELF_ASSERTION_ONLY"
+                and entry["external_target"] is None and entry["scientific_support"] is False
+                for entry in authority_result["local_records"]
+            )
+        else:
+            assert ("ontology_mapping" in next(iter(owners.values()))["value"]) == (
+                local_mapping == "null"
+            )
     docs = decisions(conserved["cases"][0], "WITHHOLD")
     refs = []
     for name, doc in zip(("primary", "skeptic"), docs, strict=True):

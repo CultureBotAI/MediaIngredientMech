@@ -116,7 +116,7 @@ Unbound historical candidates do not acquire fabricated current authority
 targets. Provenance is retained evidence, not native approval.
 
 The new preparation authority object has exactly `declarations`, `documents`,
-`tables`, and `local_records` (#1581). An asserted ontology target, or an external
+`tables`, and `local_records` (#1581). An asserted external ontology target, or an external
 primary identifier without a separate ontology target, still requires exact
 captured external coverage. The existing preparation contracts retain their
 original three-field authority object and requirements.
@@ -145,6 +145,21 @@ duplicate entries, stale bytes, invented IDs/statuses, or claimed external
 matches/support refuse. Local evidence cannot replace a genuine external
 declaration or enter the old authority API. This permits conservative WITHHOLD
 review of MIM-only records without manufacturing ontology grounding.
+
+An explicit local registry **self-assertion** has a separate closed form (#1589).
+It applies only when `ontology_mapping.ontology_id` is exactly the primary
+`identifier`, with the literal `kgmicrobe.ingredient:` or `kgmicrobe.compound:`
+prefix and a nonempty ASCII handle matching `[A-Za-z0-9_][A-Za-z0-9_.-]*`.
+Use the same owner, MIM ID, status, null external target and false scientific
+support fields, but require `scope: CURRENT_LOCAL_REGISTRY_SELF_ASSERTION_ONLY`
+and the additional `registry_self_target` field containing that exact handle.
+The complete mapping object, evidence and raw owner remain preserved. This is
+evidence of a local assertion, not independent validation of the material,
+source binding, registry uniqueness, ontology grounding or release eligibility.
+Do not relabel this assertion as an absent mapping or fabricate an external
+declaration. A different local target, an external target, or a malformed handle
+retains the external coverage requirement. The original local form and older
+preparation APIs are unchanged; neither permits this extra field implicitly.
 
 New reviews use `mim-source-review-decisions/v1`. They retain the independent
 reviewer/role/freeze attestation and original per-case rationale, precise scope,
