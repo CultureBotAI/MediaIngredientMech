@@ -100,3 +100,12 @@ private lossless JSON domain preserves every selected-payload code point;
 native canonical source/case/binding hashing remains unchanged. Exact late
 mutation, parent replacement and typed Unicode controls are required before
 independent re-review. No real canary was authorized by the original review.
+
+The next review of `ad2a8ca064155674cb69fb62e03d39e98362a0f2` confirmed
+those counterexamples were repaired but found a remaining #1566 ordering
+case: replacement of the new output child during parent fsync could precede
+the child's initial identity capture. Preserve that proposal and bind/hold
+the child immediately after mkdir, before fsync. Recheck that same held child
+after fsync and before writing. Replacement, symlink and fsync-failure
+controls must refuse without publishing any payload; original source and
+digest-domain checks remain unchanged. Another independent review is required.

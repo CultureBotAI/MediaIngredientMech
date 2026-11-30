@@ -1121,8 +1121,6 @@ def publish(output, objects, command, writer, guard, state_guard, output_parent)
         parent_tree.check_dirs()
         parentfd = parent_tree.fds[output.parent]
         os.mkdir(output.name, mode=0o700, dir_fd=parentfd)
-        os.fsync(parentfd)
-        parent_tree.check_dirs()
         child = os.stat(output.name, dir_fd=parentfd, follow_symlinks=False)
         require(child.st_mode == 0o40700, "Fresh output child must be private directory")
         parent = {
@@ -1134,6 +1132,10 @@ def publish(output, objects, command, writer, guard, state_guard, output_parent)
             ],
         }
         sink = writer.EvidenceWriter(parent, list(payloads), [])
+        # Bind and hold the new child before the external fsync boundary (#1566).
+        os.fsync(parentfd)
+        parent_tree.check_dirs()
+        sink.tree.check_dirs()
         require(not os.listdir(sink.tree.fds[output]), "Fresh output child is not empty")
         for name, raw in payloads.items():
             sink.write(name, raw)

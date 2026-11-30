@@ -1062,6 +1062,43 @@ def test_new_output_child_membership_refuses(tmp_path, monkeypatch, reviewed_wri
     assert changed == [1]
 
 
+@pytest.mark.parametrize("mode", ["replacement", "symlink", "fsync_failure"])
+def test_new_child_is_held_before_parent_fsync(tmp_path, monkeypatch, reviewed_writer, mode):
+    w = reviewed_writer
+    output = tmp_path / "packet"
+    binding = parent_binding(tmp_path, w)
+    original_sync = os.fsync
+    triggered = []
+    original_identity = []
+
+    def fsync(fd):
+        if not triggered and w.identity(os.fstat(fd)) == binding["identity"]:
+            original_identity.append(w.identity(output.lstat()))
+            triggered.append(1)
+            if mode == "fsync_failure":
+                raise OSError("synthetic parent fsync failure")
+            output.rename(tmp_path / "preserved-original-child")
+            if mode == "replacement":
+                output.mkdir(mode=0o700)
+            else:
+                target = tmp_path / "symlink-target"
+                target.mkdir(mode=0o700)
+                output.symlink_to(target, target_is_directory=True)
+        return original_sync(fd)
+
+    monkeypatch.setattr(os, "fsync", fsync)
+    with pytest.raises((OSError, RuntimeError)):
+        p.publish(output, {"case": b"original"}, {}, w, lambda: None, lambda: None, binding)
+    assert triggered == [1]
+    assert not (output / "MANIFEST.json").exists()
+    if mode == "fsync_failure":
+        assert w.identity(output.lstat()) == original_identity[0]
+        assert list(output.iterdir()) == []
+    else:
+        assert w.identity(output.lstat()) != original_identity[0]
+        assert list((tmp_path / "preserved-original-child").iterdir()) == []
+
+
 @pytest.mark.parametrize("literal", ["\udca0", "\\udca0", "\ud83d\ude00", "\U0001f600", "é", "\\n"])
 def test_private_unicode_domain_round_trips_exact_code_points(literal):
     value = {literal: [literal, {"nested": literal}, False, 0, None, 1.0]}
