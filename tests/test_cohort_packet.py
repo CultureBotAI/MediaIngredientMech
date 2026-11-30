@@ -139,7 +139,7 @@ def synthetic(action=""):
         "current_R": None,
         "native_after_payload_sha256": None,
         "native_transition_entry_sha256": None,
-        "current_owner_selected": False,
+        "current_owner_selected": None,
         "science_approval": False,
         "source_approval": False,
         "rows": [
@@ -219,6 +219,58 @@ def test_full_context_and_change_conserved(action):
     assert data["historical_bindings"]["rows"][0]["binding_row"]["disposition"] == "WITHHOLD"
     if action:
         assert result["contexts"][0]["complete_enclosing_components"][-1]["action"] == action
+
+
+@pytest.mark.parametrize("disposition", ["SUPPORTED", "WITHHOLD"])
+def test_historical_null_selection_preserves_original_domain(disposition):
+    data, expected = synthetic()
+    historical = data["historical_bindings"]
+    row = historical["rows"][0]
+    row["partition"] = row["binding_row"]["disposition"] = disposition
+    row["binding_row_sha256"] = p.digest(row["binding_row"])
+    row["canonical_json_utf8"] = p.canonical_json(row["binding_row"]).decode()
+    before = p.canonical_json(historical)
+    result = p.assemble_selected(data, [7], expected)
+    assert historical["current_owner_selected"] is None
+    assert historical["science_approval"] is False and historical["source_approval"] is False
+    assert p.canonical_json(historical) == before
+    assert len(row["binding_row"]) == 18
+    assert all(type(value) is str for value in row["binding_row"].values())
+    assert result["cases"][0]["historical_row_sha256"] == row["binding_row_sha256"]
+
+
+@pytest.mark.parametrize("value", [False, True, 0, 1, "owner.yaml", {}, []])
+def test_historical_owner_selection_requires_null(value):
+    data, expected = synthetic()
+    data["historical_bindings"]["current_owner_selected"] = value
+    with pytest.raises(ValueError, match="current native claims"):
+        p.assemble_selected(data, [7], expected)
+
+
+@pytest.mark.parametrize("key", ["science_approval", "source_approval"])
+@pytest.mark.parametrize("value", [None, True, 0, 1, "false"])
+def test_historical_approval_stays_strict_false(key, value):
+    data, expected = synthetic()
+    data["historical_bindings"][key] = value
+    with pytest.raises(ValueError, match="approval cannot transfer"):
+        p.assemble_selected(data, [7], expected)
+
+
+@pytest.mark.parametrize(
+    "key", ["current_R", "native_after_payload_sha256", "native_transition_entry_sha256"]
+)
+def test_historical_native_claims_stay_unbound(key):
+    data, expected = synthetic()
+    data["historical_bindings"][key] = "invented"
+    with pytest.raises(ValueError, match="current native claims"):
+        p.assemble_selected(data, [7], expected)
+
+
+def test_historical_owner_selection_field_is_required():
+    data, expected = synthetic()
+    del data["historical_bindings"]["current_owner_selected"]
+    with pytest.raises(KeyError, match="current_owner_selected"):
+        p.assemble_selected(data, [7], expected)
 
 
 @pytest.mark.parametrize(

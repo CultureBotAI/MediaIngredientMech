@@ -14,6 +14,10 @@ owner changes. A substantive owner change refuses; it requires a separately
 reviewed contract, not an override. Full 18-string historical binding rows and
 whole original decision objects remain distinct digest domains. Historical
 SUPPORTED/WITHHOLD is retained literally and never transferred.
+The CM historical projection's `current_owner_selected` is strictly null,
+alongside its unbound current-R/after/transition claims. This unknown-selection
+value is distinct from the strictly false `science_approval` and
+`source_approval` flags; the runner does not coerce one domain into the other.
 
 The KG adapter consumes its audited full selected source objects, original
 extraction result and read-input ledger. It preserves whole source-node and

@@ -109,3 +109,14 @@ the child immediately after mkdir, before fsync. Recheck that same held child
 after fsync and before writing. Replacement, symlink and fsync-failure
 controls must refuse without publishing any payload; original source and
 digest-domain checks remain unchanged. Another independent review is required.
+
+The first real canary of `8f587cd27757d0e75e5a631ec5229c4cbef2022d`
+refused before creating a packet. The exact producer and historical projection
+use null for unbound `current_owner_selected`, but the consumer and its fixture
+incorrectly required false. [#1567](https://github.com/CultureBotAI/MediaIngredientMech/issues/1567)
+was filed before repair. The narrow successor moves only this field to the
+strict-null claim group, keeps approval flags strictly false, and corrects the
+fixture. Both historical dispositions, all 18 string cells and native digests
+must remain unchanged. Wrong non-null selections, missing fields, approval
+promotions and bound native claims must refuse. Preserve the failed real
+canary and require independent review before a fresh-root-authorized retry.

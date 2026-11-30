@@ -297,9 +297,14 @@ def assemble_selected(data, positions, expected):
     counts = Counter(positive=0, context_only=0, held=0)
     historical = data["historical_bindings"]
     require(historical["scope"] == "exact_historical_binding_rows_only", "Wrong historical domain")
-    for key in ("current_R", "native_after_payload_sha256", "native_transition_entry_sha256"):
+    for key in (
+        "current_R",
+        "current_owner_selected",
+        "native_after_payload_sha256",
+        "native_transition_entry_sha256",
+    ):
         require(historical[key] is None, "Historical input invents current native claims")
-    for key in ("current_owner_selected", "science_approval", "source_approval"):
+    for key in ("science_approval", "source_approval"):
         require(historical[key] is False, "Historical approval cannot transfer")
     bindings = unique(historical["rows"], lambda x: x["source_position"], "historical position")
     require(set(bindings) == set(positions), "Historical scope differs")
