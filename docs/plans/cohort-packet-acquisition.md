@@ -47,3 +47,22 @@ prospective exact next-ten canary manifest. Its real invocation requires
 independent code/manifest review and root's fresh preuse/authorization. No real
 acquisition, larger cohort, provider call, public push, native operation or
 shared source/runtime edit is authorized here.
+
+## Independent review repair
+
+The original `672280949e68f5121f10cd59c810b07868ecd63b` proposal and
+synthetic failures remain preserved. Independent review reproduced a late
+source mutation during the final namespace traversal, filed as a further
+[#1566 occurrence](https://github.com/CultureBotAI/MediaIngredientMech/issues/1566#issuecomment-7268448362),
+and incomplete historical eligibility joins, filed as
+[#1571](https://github.com/CultureBotAI/MediaIngredientMech/issues/1571).
+
+The narrow successor moves namespace traversal before the existing final
+runtime/source/ancestor checks. Acquisition also requires its selected original
+partition to be SUPPORTED and compares the complete original historical decision
+at its captured pointer with the readiness snapshot using typed equality.
+Separate historical author judgments remain complete, distinct and unconstrained
+by that policy. The selected-payload adapter still preserves historical WITHHOLD.
+Native hashes, all original inputs and the shared publisher remain unchanged.
+Focused late source/runtime/ancestor/output probes and native-shaped historical
+positive/mismatch/disagreement controls precede another independent review.

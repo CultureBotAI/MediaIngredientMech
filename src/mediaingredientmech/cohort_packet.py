@@ -731,6 +731,7 @@ def acquire_binding_rows(roster, raw, data, expected):
     selected = []
     for r in roster:
         row, status, ordinal = bindings[r["original_case_id"]]
+        require(status == "SUPPORTED", "Historical partition violates acquisition policy")
         link = r["eligible_same_path_pairs"][0]["historical_current_reference"]
         require(
             row["payload_sha256"] == r["accepted_case_sha256"]
@@ -1463,13 +1464,13 @@ def bound_inputs(manifest_path, manifest_sha256, *, capture=True, streams=None):
             held[path] = writer.Source(tree, ref)
 
         def state_guard():
+            if acquisition:
+                check_acquisition_namespace(manifest["acquisition"], manifest["output"])
             check_runtime_links(f["runtime"], writer)
             tree.check_dirs()
             for source in held.values():
                 source.check()
             tree.check_dirs()
-            if acquisition:
-                check_acquisition_namespace(manifest["acquisition"], manifest["output"])
 
         def guard():
             check_git(f["git"])
@@ -1687,11 +1688,16 @@ def acquire_selected(manifest, captured, streams):
     for r in roster:
         provenance = r["source_provenance"]
         refs = [provenance["historical_decision_input"], *provenance["historical_author_decisions"]]
-        for item in refs:
+        for ordinal, item in enumerate(refs):
             pin = item["input"]
             ref = documents[pin["path"]]
             require(pin["sha256"] == ref["sha256"], "Historical document pin differs")
             original, _ = pointer(read_json(captured[ref["path"]]), tokens(item["pointer"]))
+            if ordinal == 0:
+                require(
+                    same(original, item["decision"]) and original["disposition"] == "SUPPORTED",
+                    "Original historical decision differs from acquisition eligibility",
+                )
             used_documents.add(ref["path"])
             decisions.append(
                 {
