@@ -70,7 +70,8 @@ def test_sulfur_uses_elemental_sulfur_not_atom_or_polysulfur(mapped_records):
     mapping = record["ontology_mapping"]
     assert mapping["ontology_id"] == "CHEBI:33403"
     assert mapping["ontology_label"] == "elemental sulfur"
-    assert mapping["mapping_quality"] == "EXACT_MATCH"
+    # The recorded #1201 adjudication is a method, separate from Rule D identity (#1586).
+    assert mapping["mapping_quality"] == "MANUAL_CURATION"
 
 
 def test_duplicate_sulfur_records_are_tombstoned(mapped_records):
