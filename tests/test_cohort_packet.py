@@ -11,6 +11,8 @@ import pytest
 import yaml
 
 from mediaingredientmech import cohort_packet as p
+from mediaingredientmech.ingredient_bundle_contract import canonical_json
+from mediaingredientmech.review_claims import payload_sha256
 
 
 def synthetic(action=""):
@@ -158,7 +160,7 @@ def synthetic(action=""):
     data = {
         "roster": [roster],
         "cases": [case],
-        "occurrences": {"rows": [{"row": fullrow, "original_row_sha256": p.digest(fullrow)}]},
+        "occurrences": {"rows": [{"row": fullrow, "original_row_sha256": native_hash}]},
         "recipes": {
             "data/normalized_yaml/bacterial/example.yaml": {
                 "raw_utf8": raw,
@@ -206,6 +208,187 @@ def synthetic(action=""):
         "held": 0,
     }
     return data, expected
+
+
+def refresh_synthetic_case_bindings(data):
+    """Refresh only surrounding case receipts when targeting a deeper guard."""
+    case_hash = payload_sha256(data["cases"][0])
+    data["roster"][0]["accepted_case_sha256"] = case_hash
+    historical = data["historical_bindings"]["rows"][0]
+    historical["binding_row"]["payload_sha256"] = case_hash
+    historical["binding_row_sha256"] = payload_sha256(historical["binding_row"])
+    historical["canonical_json_utf8"] = canonical_json(historical["binding_row"]).decode()
+    data["decisions"][0]["complete_original_decision"]["row_sha256"] = case_hash
+
+
+def producer_shaped(kind):
+    """Fixed native-domain goldens, independent of the consumer's digest code."""
+    fixtures = json.loads(
+        (Path(__file__).parent / "fixtures/cohort_packet_cm_rows.json").read_bytes()
+    )["fixtures"]
+    source = fixtures[kind]
+    row, recipe = source["native_row"], source["recipe"]
+    assert payload_sha256(row) == source["native_sha256"]
+    data, expected = synthetic()
+    held, positive = kind == "held", source["counts_as_presence"] == "true"
+    context = {
+        key: row.get(key, "")
+        for key in (
+            "preferred_term",
+            "resolved_identifier",
+            "change_action",
+            "change_stage",
+            "descriptor_role",
+            "variant_name",
+        )
+    }
+    if held:
+        context.update(
+            preferred_term=row["source_label"],
+            change_action=row["reported_action"],
+            change_stage=row["stage"],
+            descriptor_role="held_mention",
+            held_fields=sorted(json.loads(row["held_fields_json"])),
+        )
+    cid = payload_sha256(context)
+    augmented = dict(
+        row,
+        case_id=cid,
+        source_product=source["product"],
+        source_row="1",
+        counts_as_presence=source["counts_as_presence"],
+    )
+    mention = {
+        "product": source["product"],
+        "row": 1,
+        "row_sha256": source["native_sha256"],
+        "recipe_id": row["recipe_id"],
+        "source_path": row["source_path"],
+        "descriptor_path": row["descriptor_path"],
+    }
+    if not held:
+        mention.update(
+            component_field=row["component_field"], component_index=row["component_index"]
+        )
+    component = json.loads(row["mention_json"] if held else row["ingredient_json"])
+    change = json.loads(row["change_json"]) if row.get("change_json") else None
+    case = data["cases"][0]
+    case.update(
+        case_id=cid,
+        context=context,
+        source_mentions=[mention],
+        descriptors={} if held else {payload_sha256(component): component},
+        change_payloads={payload_sha256(change): change} if change else {},
+        held_payloads={payload_sha256(component): component} if held else {},
+        positive_occurrences=int(positive),
+        context_only_mentions=int(not positive and not held),
+        held_source_mentions=int(held),
+    )
+    data["occurrences"]["rows"] = [
+        {"row": augmented, "original_row_sha256": source["native_sha256"]}
+    ]
+    raw = yaml.safe_dump(recipe, sort_keys=False)
+    data["recipes"] = {
+        "data/normalized_yaml/"
+        + row["source_path"]: {
+            "raw_utf8": raw,
+            "bytes": len(raw.encode()),
+            "sha256": p.content_sha256(raw.encode()),
+        }
+    }
+    data["roster"][0].update(
+        original_case_id=cid,
+        expected_lanes={
+            "positive_inventory": int(positive),
+            "context_only": int(not positive and not held),
+            "held": int(held),
+        },
+    )
+    historical = data["historical_bindings"]["rows"][0]
+    historical["case_id"] = historical["binding_row"]["case_id"] = cid
+    for key in ("positive_occurrences", "context_only_mentions", "held_source_mentions"):
+        historical["binding_row"][key] = str(case[key])
+    data["decisions"][0]["complete_original_decision"]["case_id"] = cid
+    expected.update(
+        descriptors=int(not held),
+        positive=int(positive),
+        context_only=int(not positive and not held),
+        held=int(held),
+    )
+    refresh_synthetic_case_bindings(data)
+    return data, expected, source["native_sha256"]
+
+
+@pytest.mark.parametrize("kind", ["base", "variant", "context", "held"])
+def test_native_producer_golden_hash_and_full_row_conserved(kind):
+    data, expected, golden = producer_shaped(kind)
+    original = deepcopy(data)
+    occurrence = data["occurrences"]["rows"][0]
+    # Neither expected digest comes from the consumer under test.
+    assert payload_sha256(occurrence["row"]) != golden
+    assert occurrence["original_row_sha256"] == golden
+    result = p.assemble_selected(data, [7], expected)
+    assert data == original
+    assert result["counts"] == expected
+    assert result["contexts"][0]["full_occurrence"] == occurrence
+    if kind == "held":
+        row = dict(occurrence["row"])
+        for key in ("case_id", "source_product", "source_row"):
+            row.pop(key)
+        assert payload_sha256(row) == golden
+        row.pop("counts_as_presence")
+        assert payload_sha256(row) != golden
+
+
+@pytest.mark.parametrize("kind", ["base", "variant", "context", "held"])
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "native_payload",
+        "extra_payload",
+        "missing_payload",
+        "stored_hash",
+        "mention_hash",
+        "wrapper_hash",
+        "case_coordinate",
+        "product_coordinate",
+        "row_coordinate",
+        "presence",
+        "unknown_presence",
+        "cell_type",
+    ],
+)
+def test_native_producer_row_mutations_refuse(kind, mutation):
+    data, expected, _ = producer_shaped(kind)
+    occurrence = data["occurrences"]["rows"][0]
+    row = occurrence["row"]
+    if mutation == "native_payload":
+        row["source_text"] += " changed"
+    elif mutation == "extra_payload":
+        row["unexpected_native_cell"] = "not present in the native digest"
+    elif mutation == "missing_payload":
+        row.pop("source_text")
+    elif mutation == "stored_hash":
+        occurrence["original_row_sha256"] = "0" * 64
+    elif mutation == "mention_hash":
+        data["cases"][0]["source_mentions"][0]["row_sha256"] = "0" * 64
+        refresh_synthetic_case_bindings(data)
+    elif mutation == "wrapper_hash":
+        occurrence["original_row_sha256"] = payload_sha256(row)
+    elif mutation == "case_coordinate":
+        row["case_id"] = "foreign"
+    elif mutation == "product_coordinate":
+        row["source_product"] = "foreign.tsv"
+    elif mutation == "row_coordinate":
+        row["source_row"] = "2"
+    elif mutation == "presence":
+        row["counts_as_presence"] = "false" if row["counts_as_presence"] == "true" else "true"
+    elif mutation == "unknown_presence":
+        row["counts_as_presence"] = "unknown"
+    else:
+        row["source_text"] = False
+    with pytest.raises(ValueError):
+        p.assemble_selected(data, [7], expected)
 
 
 @pytest.mark.parametrize("action", ["", "REMOVE", "REPLACE"])

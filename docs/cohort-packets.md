@@ -14,6 +14,12 @@ owner changes. A substantive owner change refuses; it requires a separately
 reviewed contract, not an override. Full 18-string historical binding rows and
 whole original decision objects remain distinct digest domains. Historical
 SUPPORTED/WITHHOLD is retained literally and never transferred.
+The selected occurrence's `original_row_sha256` and the source mention's hash
+both cover the native inventory payload, before the intake adds attribution.
+The complete augmented row remains in the packet, with its case/product/row
+coordinates and presence/lane checks intact. Base and variant native hashes
+exclude the appended presence flag; held native hashes include the original
+`counts_as_presence` cell. These are not augmented-row digests.
 The CM historical projection's `current_owner_selected` is strictly null,
 alongside its unbound current-R/after/transition claims. This unknown-selection
 value is distinct from the strictly false `science_approval` and

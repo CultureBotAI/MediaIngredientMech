@@ -382,15 +382,16 @@ def assemble_selected(data, positions, expected):
                 all(type(v) is str for v in source_row.values()),
                 "Occurrence cells must remain strings",
             )
-            require(
-                digest(source_row) == occurrence["original_row_sha256"],
-                "Complete occurrence hash differs",
-            )
             removed = {"source_product", "source_row", "case_id"}
             if mention["product"] != "variant_ingredient_holds.tsv":
                 removed.add("counts_as_presence")
             native_row = {k: v for k, v in source_row.items() if k not in removed}
-            require(digest(native_row) == mention["row_sha256"], "Native row digest differs")
+            # Intake hashes the original row before appending attribution fields.
+            # A held row already contains counts_as_presence in its native payload.
+            require(
+                digest(native_row) == occurrence["original_row_sha256"] == mention["row_sha256"],
+                "Native original row digest differs",
+            )
             path = "data/normalized_yaml/" + mention["source_path"]
             recipe = parsed[path]
             used_recipes.add(path)
