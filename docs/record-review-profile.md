@@ -10,6 +10,10 @@ unassessed members or close their issues. Keep their remaining scope explicit.
 Follow [Structured Record Reviews](record-reviews.md). Active routes and
 local rubrics are enumerated in `conf/record_review.yaml`.
 
+Fresh checkouts must retain the [public historical review bases](review-history.md)
+before running the native review gate. This acquisition does not change review
+bytes, provenance semantics, or scientific approval.
+
 ## Routes And Native Rubrics
 
 - `review-yaml-record`: exact ingredient identity and claim review.
