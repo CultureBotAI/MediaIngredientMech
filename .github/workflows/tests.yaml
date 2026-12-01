@@ -49,6 +49,9 @@ jobs:
         # pulled for a hermetic unit-test run.
         run: uv sync --frozen
 
+      - name: Acquire exact public review-history bases
+        run: uv run --frozen python scripts/fetch_review_history.py
+
       - name: Validate structured record reviews
         run: just test-record-reviews
 
