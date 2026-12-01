@@ -41,8 +41,38 @@ def pin(path, raw):
     return {"path": str(path), "sha256": p.content_sha256(raw), "bytes": len(raw)}
 
 
+def additional_assertion(status, target="CHEBI:42", predicate="skos:broadMatch"):
+    """A fully retained synthetic claim, never actual scientific approval (#1589)."""
+    return {
+        "subject_id": "MIM:0000042",
+        "ontology_id": target,
+        "ontology_label": "Synthetic external target",
+        "ontology_source": target.split(":")[0],
+        "predicate_id": predicate,
+        "review_status": status,
+        "reviewed_by": "synthetic-reviewer",
+        "reviewed_at": "2026-01-01T00:00:00+00:00",
+        "review_note": "Recorded synthetic assertion; not a scientific approval.",
+        "llm_assisted": False,
+        "mapping_justification": "semapv:ManualMappingCuration",
+        "evidence": [
+            {
+                "source": "https://example.invalid/synthetic",
+                "supports": True,
+                "explanation": "Synthetic scoped evidence retained for complete review.",
+            }
+        ],
+    }
+
+
 def cm_fixture(
-    root, kind="base", mode="changed", status="WITHHOLD", local_status=None, local_mapping="null"
+    root,
+    kind="base",
+    mode="changed",
+    status="WITHHOLD",
+    local_status=None,
+    local_mapping="null",
+    additional_status=None,
 ):
     manifest, captured, selected, _ = cm.fixture(kind, root)
     case = deepcopy(selected["cases"][0])
@@ -59,6 +89,13 @@ def cm_fixture(
         after.pop("ontology_mapping", None)
         if local_mapping == "null":
             after["ontology_mapping"] = None
+        elif local_mapping in {"registry_ingredient", "registry_compound"}:
+            after["identifier"] = (
+                "kgmicrobe." + local_mapping.removeprefix("registry_") + ":fixture"
+            )
+            after["ontology_mapping"] = {"ontology_id": after["identifier"]}
+    if additional_status is not None:
+        after["additional_ontology_mappings"] = [additional_assertion(additional_status)]
     deltas, references, history, current, routes, route_bindings = [], [], [], [], [], []
     number = 0 if mode == "zero" else 2 if mode in {"multi", "mixed"} else 1
     for index in range(number):
@@ -282,7 +319,13 @@ def test_cm_candidate_group_positive_integer_coordinate(tmp_path, coordinate, va
 
 
 def kg_fixture(
-    root, mode="changed", origin=True, providers=1, local_status=None, local_mapping="null"
+    root,
+    mode="changed",
+    origin=True,
+    providers=1,
+    local_status=None,
+    local_mapping="null",
+    additional_status=None,
 ):
     number = 0 if mode == "zero" else 2 if mode in {"multi", "mixed"} else 1
     manifest, captured, node, decision = kg.fixture(
@@ -301,6 +344,13 @@ def kg_fixture(
             obj.pop("ontology_mapping", None)
             if local_mapping == "null":
                 obj["ontology_mapping"] = None
+            elif local_mapping in {"registry_ingredient", "registry_compound"}:
+                obj["identifier"] = (
+                    "kgmicrobe." + local_mapping.removeprefix("registry_") + ":fixture"
+                )
+                obj["ontology_mapping"] = {"ontology_id": obj["identifier"]}
+        if additional_status is not None:
+            obj["additional_ontology_mappings"] = [additional_assertion(additional_status)]
         raw = yaml.safe_dump(obj).encode()
         captured[ref["path"]] = raw
         ref.update(sha256=p.content_sha256(raw), bytes=len(raw))
@@ -940,13 +990,29 @@ def add_metadata(manifest, refs, writer):
         for family in ("cm", "kg")
         for status in ("UNMAPPED", "PENDING_REVIEW")
         for mapping in ("null", "absent")
+    ]
+    + [
+        (family, "changed", "MAPPED", mapping)
+        for family in ("cm", "kg")
+        for mapping in ("registry_ingredient", "registry_compound")
     ],
 )
 def test_real_writer_new_acquire_prepare_pair_end_to_end(
-    tmp_path, monkeypatch, reviewed_writer, family, mode, local_status, local_mapping
+    tmp_path,
+    monkeypatch,
+    reviewed_writer,
+    family,
+    mode,
+    local_status,
+    local_mapping,
+    additional_status=None,
 ):
     manifest, captured, *_ = (cm_fixture if family == "cm" else kg_fixture)(
-        tmp_path, mode=mode, local_status=local_status, local_mapping=local_mapping
+        tmp_path,
+        mode=mode,
+        local_status=local_status,
+        local_mapping=local_mapping,
+        additional_status=additional_status,
     )
     parent = physicalize(tmp_path, manifest, captured, reviewed_writer, monkeypatch)
     source = tmp_path / "acquire.json"
@@ -997,6 +1063,11 @@ def test_real_writer_new_acquire_prepare_pair_end_to_end(
             for x in owners.values()
         }
     )
+    ids.update(
+        assertion["ontology_id"]
+        for item in owners.values()
+        for assertion in item["value"].get("additional_ontology_mappings", [])
+    )
     prepare["authority"]["local_records"] = (
         [
             {
@@ -1012,6 +1083,10 @@ def test_real_writer_new_acquire_prepare_pair_end_to_end(
         if local_status
         else []
     )
+    if local_mapping in {"registry_ingredient", "registry_compound"}:
+        for entry in prepare["authority"]["local_records"]:
+            entry["scope"] = "CURRENT_LOCAL_REGISTRY_SELF_ASSERTION_ONLY"
+            entry["registry_self_target"] = owners[entry["owner"]["path"]]["value"]["identifier"]
     authority = tmp_path / "authority.json"
     authority.write_bytes(
         p.canonical_json({term: {"id": term, "statements": ["exact capture"]} for term in ids})
@@ -1035,11 +1110,37 @@ def test_real_writer_new_acquire_prepare_pair_end_to_end(
         {**entry, "complete_raw_utf8": owners[entry["owner"]["path"]]["raw"]}
         for entry in prepare["authority"]["local_records"]
     ]
-    if local_status:
-        assert authority_result["declarations"] == []
-        assert ("ontology_mapping" in next(iter(owners.values()))["value"]) == (
-            local_mapping == "null"
+    if additional_status is not None:
+        assert authority_result["declarations"] == [
+            {
+                "source": disk_ref(authority),
+                "declarations": {"CHEBI:42": {"id": "CHEBI:42", "statements": ["exact capture"]}},
+            }
+        ]
+        assert all(
+            p.yaml_value(entry["complete_raw_utf8"].encode())["additional_ontology_mappings"]
+            == [additional_assertion(additional_status)]
+            and entry["scientific_support"] is False
+            for entry in authority_result["local_records"]
         )
+    elif local_status:
+        assert authority_result["declarations"] == []
+    if local_status:
+        if local_mapping in {"registry_ingredient", "registry_compound"}:
+            for item in owners.values():
+                assert (
+                    item["value"]["ontology_mapping"]["ontology_id"] == item["value"]["identifier"]
+                )
+            assert all(
+                entry["scope"] == "CURRENT_LOCAL_REGISTRY_SELF_ASSERTION_ONLY"
+                and entry["external_target"] is None
+                and entry["scientific_support"] is False
+                for entry in authority_result["local_records"]
+            )
+        else:
+            assert ("ontology_mapping" in next(iter(owners.values()))["value"]) == (
+                local_mapping == "null"
+            )
     docs = decisions(conserved["cases"][0], "WITHHOLD")
     refs = []
     for name, doc in zip(("primary", "skeptic"), docs, strict=True):
@@ -1053,6 +1154,23 @@ def test_real_writer_new_acquire_prepare_pair_end_to_end(
     assert comparison["schema"] == "mim-paired-source-review/v1"
     assert comparison["pairs"][0]["disposition"] == "WITHHOLD"
     assert comparison["primary"] == docs[0] and comparison["skeptic"] == docs[1]
+
+
+@pytest.mark.parametrize("family", ["cm", "kg"])
+@pytest.mark.parametrize("additional_status", ["SUPPORTED", "WITHHOLD"])
+def test_real_writer_preserves_additional_claims_with_coverage_and_no_approval(
+    tmp_path, monkeypatch, reviewed_writer, family, additional_status
+):
+    test_real_writer_new_acquire_prepare_pair_end_to_end(
+        tmp_path,
+        monkeypatch,
+        reviewed_writer,
+        family,
+        "changed",
+        "MAPPED",
+        "registry_ingredient",
+        additional_status=additional_status,
+    )
 
 
 @pytest.mark.parametrize("family", ["cm", "kg"])
