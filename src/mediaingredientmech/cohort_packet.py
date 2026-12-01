@@ -1,8 +1,8 @@
 """Lossless preparatory cohort packets. Never a native source/release approval.
 
-One parameterized runner consumes already selected, audited CM v3 or KG v2 payloads.
-It does not select cases, extract original archives, infer chemistry or invoke
-a native exporter. See docs/cohort-packets.md for the trust boundary.
+One runner acquires finite CM v3 payloads or prepares audited CM/KG selections.
+It never infers chemistry or invokes a native exporter. Acquisition requires a
+separate actual conservation audit before scientific use. See docs/cohort-packets.md.
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ import platform
 import re
 import subprocess
 import sys
+import tarfile
 import types
 from collections import Counter
 from contextlib import contextmanager
@@ -42,6 +43,23 @@ PRIVATE_JSON_DOMAIN = "mim-preparatory-unicode-escape-json/v1"
 NATIVE_JSON_DOMAIN = "ingredient_bundle_contract.canonical_json"
 CONTRACT = "culturemech-v3-selected/v1"
 KG_CONTRACT = "kg-selected-owner-payload-v2"
+ACQUIRE_CONTRACT = "culturemech-v3-acquisition/v1"
+ACQUIRE_INPUTS = {
+    "readiness",
+    "delta_index",
+    "pair_index",
+    "coverage",
+    "case_packet",
+    "recipe_manifest",
+    "owner_deltas",
+    "routes",
+    "binding_package",
+    "binding_manifest",
+    "dispositions",
+    "supported",
+    "withheld",
+}
+ACQUIRE_POLICY = "historical-supported-single-owner-id-history-only/v1"
 KG_INPUTS = {"roster", "selected", "result", "extraction_inputs"}
 WRITER_SHA256 = "2a7233a6144e4d0eb1df1fdd35d21139b51e8bae78cc5caaf238728b113efdf9"
 INPUTS = {
@@ -54,12 +72,13 @@ INPUTS = {
     "routes",
     "historical_bindings",
 }
-BINDING_FIELDS = set("""
+BINDING_COLUMNS = """
 case_id payload_sha256 source_label change_action change_stage descriptor_role
 positive_occurrences context_only_mentions held_source_mentions held_fields_json
 owner_record owner_record_sha256 mim_identifier canonical_row_sha256 disposition
 review_reason review_evidence evidence_key
-""".split())
+""".split()
+BINDING_FIELDS = set(BINDING_COLUMNS)
 GATES = {
     "scientific_approval": False,
     "source_approval": False,
@@ -516,6 +535,328 @@ def assemble_selected(data, positions, expected):
     }
 
 
+def tsv_rows(raw):
+    """Native literal TSV domain: keep every cell a string, including empty cells."""
+    reader = csv.DictReader(io.StringIO(raw.decode("utf-8"), newline=""), delimiter="\t")
+    require(
+        reader.fieldnames and len(set(reader.fieldnames)) == len(reader.fieldnames),
+        "Invalid TSV header",
+    )
+    rows = list(reader)
+    require(
+        all(None not in row and all(type(v) is str for v in row.values()) for row in rows),
+        "Malformed TSV row",
+    )
+    return rows
+
+
+def acquisition_roster(data, positions, spec, exclusions):
+    """The declared historical eligibility stratum is metadata, never current support."""
+    require(spec["policy"] == ACQUIRE_POLICY, "Unsupported acquisition selection policy")
+    integer(spec["lower_bound_exclusive"], "lower bound")
+    require(
+        type(positions) is list and positions and positions == sorted(set(positions)),
+        "Acquisition positions must be ordered and unique",
+    )
+    for pos in positions:
+        integer(pos, "source position", 1)
+    prior = set()
+    for roster in exclusions:
+        require(type(roster) is list, "Prior roster must be a complete list")
+        for row in roster:
+            integer(row["source_position"], "prior position", 1)
+            prior.add(row["source_position"])
+    require(spec["lower_bound_exclusive"] in prior, "Unbound prior frontier")
+    readiness = data["readiness"]
+    unique(readiness, lambda x: x["source_position"], "readiness position")
+    deltas = unique(data["delta_index"], lambda x: x["source_position"], "delta position")
+    pairs = unique(data["pair_index"], lambda x: x["pair_id"], "pair ID")
+    coverage = unique(data["coverage"], lambda x: x["case_id"], "coverage case")
+    result = []
+    for index, row in enumerate(readiness):
+        pos = row["source_position"]
+        if row["family"] != "cm" or pos <= spec["lower_bound_exclusive"]:
+            continue
+        delta = deltas[pos]
+        require(
+            delta["source_id"] == row["source_id"]
+            and delta["readiness_index_pointer"] == "/" + str(index),
+            "Readiness/delta join differs",
+        )
+        if (
+            pos in prior
+            or row.get("historical_CM_decision", {}).get("decision", {}).get("disposition")
+            != "SUPPORTED"
+        ):
+            continue
+        candidates = row["historical_owner_candidates"]
+        if len(candidates) != 1 or not candidates[0].get("current_owner"):
+            continue
+        candidate = candidates[0]
+        current = candidate["current_owner"]
+        joined = []
+        for pid in delta["owner_pair_ids"]:
+            pair = pairs.get(pid)
+            if pair is not None and (
+                pair["historical_owner_path"]
+                == candidate["historical_owner_path"]
+                == current["path"]
+                and pair["before_sha256"] == candidate["historical_owner_sha256"]
+                and pair["after_sha256"] == current["sha256"]
+                and pair["only_id_legacy_history_value_changes"] == "True"
+                and pair["old_history_prefix_preserved"] == "True"
+                and pair["additional_changed_fields"] == ""
+            ):
+                joined.append(
+                    {
+                        "pair_id": pid,
+                        "literal_pair_index": pair,
+                        "historical_current_reference": candidate,
+                    }
+                )
+        cv = coverage.get(row["original_case_id"])
+        if (
+            len(joined) != 1
+            or cv is None
+            or not (
+                cv["exact_reconstruction"] is True
+                and cv["full_case_sha256"] == row["accepted_case_sha256"]
+                and same(cv["occurrence_count"], row["occurrence_count"])
+                and same(cv["lanes"], row["expected_lanes"])
+            )
+        ):
+            continue
+        integer(pos, "selected source position", 1)
+        integer(row["occurrence_count"], "selected occurrence count")
+        closed(
+            row["expected_lanes"], {"positive_inventory", "context_only", "held"}, "selected lanes"
+        )
+        for value in row["expected_lanes"].values():
+            integer(value, "selected lane count")
+        result.append(
+            {
+                **{
+                    key: row[key]
+                    for key in (
+                        "source_position",
+                        "source_label",
+                        "source_id",
+                        "original_case_id",
+                        "accepted_case_sha256",
+                        "occurrence_count",
+                        "expected_lanes",
+                    )
+                },
+                "readiness_index_pointer": "/" + str(index),
+                "eligible_same_path_pairs": joined,
+                "native_selector_reference_only": row["native_selector"],
+                "source_provenance": {
+                    "historical_decision_input": row["historical_CM_decision"],
+                    "historical_author_decisions": row["historical_author_decisions"],
+                    "complete_reconstruction": row["accepted_complete_case_reconstruction"],
+                    "accepted_payload_preserved": row[
+                        "accepted_case_and_occurrence_payloads_preserved"
+                    ],
+                },
+                "current_owner_selected": False,
+                "current_verdict": None,
+                "scientific_assessed_at_selection": False,
+            }
+        )
+        if len(result) == len(positions):
+            break
+    require(
+        same([r["source_position"] for r in result], positions),
+        "Requested positions differ from the eligible unreserved prefix",
+    )
+    unique(result, lambda x: x["original_case_id"], "selected case")
+    return result
+
+
+def acquire_binding_rows(roster, raw, data, expected):
+    """Complete accepted partition first, then a lossless 18-string projection."""
+    closed(expected, {"cases", "bindings", "supported", "withheld"}, "acquisition counts")
+    for value in expected.values():
+        integer(value, "acquisition count")
+    require(expected["cases"] == len(roster), "Acquisition case count differs")
+    package, reviewed = data["binding_package"], data["binding_manifest"]
+    bindings, full_ordinals, partitions = {}, {}, {}
+    full = []
+    for role, basename in (
+        ("dispositions", "binding-dispositions.tsv"),
+        ("supported", "supported-bindings.tsv"),
+        ("withheld", "withheld-bindings.tsv"),
+    ):
+        contents = raw[role]
+        pin = {"bytes": len(contents), "sha256": content_sha256(contents)}
+        require(
+            pin
+            == reviewed["files"][basename]
+            == package["files"]["consumer/" + package["reviewed_path"] + "/" + basename],
+            "Accepted binding package member differs",
+        )
+        rows = tsv_rows(contents)
+        for row in rows:
+            closed(row, BINDING_FIELDS, "historical 18-string row")
+            require(list(row) == BINDING_COLUMNS, "Historical column order differs")
+        if role == "dispositions":
+            full = rows
+            full_ordinals = unique(
+                [{"case_id": r["case_id"], "ordinal": n} for n, r in enumerate(rows, 1)],
+                lambda x: x["case_id"],
+                "disposition case",
+            )
+        else:
+            status = "SUPPORTED" if role == "supported" else "WITHHOLD"
+            partitions[role] = len(rows)
+            for n, row in enumerate(rows, 1):
+                require(
+                    row["disposition"] == status and row["case_id"] not in bindings,
+                    "Duplicate/misplaced historical partition",
+                )
+                bindings[row["case_id"]] = (row, status, n)
+    require(
+        Counter(digest(r) for r in full) == Counter(digest(r[0]) for r in bindings.values()),
+        "Complete historical partition multiset differs",
+    )
+    require(
+        len(full) == expected["bindings"]
+        and partitions == {"supported": expected["supported"], "withheld": expected["withheld"]}
+        and same(
+            reviewed["counts"],
+            {"SUPPORTED": expected["supported"], "WITHHOLD": expected["withheld"]},
+        ),
+        "Complete historical counts differ",
+    )
+    selected = []
+    for r in roster:
+        row, status, ordinal = bindings[r["original_case_id"]]
+        require(status == "SUPPORTED", "Historical partition violates acquisition policy")
+        link = r["eligible_same_path_pairs"][0]["historical_current_reference"]
+        require(
+            row["payload_sha256"] == r["accepted_case_sha256"]
+            and row["owner_record"] == link["historical_owner_path"]
+            and row["owner_record_sha256"] == link["historical_owner_sha256"],
+            "Historical selected owner/payload differs",
+        )
+        for lane, field in (
+            ("positive_inventory", "positive_occurrences"),
+            ("context_only", "context_only_mentions"),
+            ("held", "held_source_mentions"),
+        ):
+            require(
+                row[field] == str(r["expected_lanes"][lane]), "Historical selected lane differs"
+            )
+        selected.append(
+            {
+                "source_position": r["source_position"],
+                "source_id": r["source_id"],
+                "case_id": r["original_case_id"],
+                "binding_row": row,
+                "binding_row_sha256": digest(row),
+                "canonical_json_utf8": canonical_json(row).decode(),
+                "disposition_row_ordinal_1based": full_ordinals[row["case_id"]]["ordinal"],
+                "partition": status,
+                "partition_row_ordinal_1based": ordinal,
+            }
+        )
+    return {
+        "scope": "exact_historical_binding_rows_only",
+        "rows": selected,
+        "current_R": None,
+        "current_owner_selected": None,
+        "native_after_payload_sha256": None,
+        "native_transition_entry_sha256": None,
+        "science_approval": False,
+        "source_approval": False,
+    }
+
+
+def acquire_occurrences(stream, cases, *, held=False):
+    """Keep every selected augmented row; final assembly checks each native domain."""
+    ids = {c["case_id"] for c in cases}
+    mentions = unique(
+        [
+            dict(m, case_id=c["case_id"])
+            for c in cases
+            for m in c["source_mentions"]
+            if (m["product"] == "variant_ingredient_holds.tsv") == held
+        ],
+        lambda m: (m["case_id"], m["product"], str(m["row"])),
+        "source mention",
+    )
+    reader = csv.DictReader(stream, delimiter="\t")
+    require(
+        reader.fieldnames and len(set(reader.fieldnames)) == len(reader.fieldnames),
+        "Invalid occurrence header",
+    )
+    rows, seen = [], set()
+    for ordinal, row in enumerate(reader, 1):
+        require(
+            None not in row and all(type(v) is str for v in row.values()), "Malformed occurrence"
+        )
+        if row["case_id"] not in ids:
+            continue
+        key = (row["case_id"], row["source_product"], row["source_row"])
+        require(key in mentions and key not in seen, "Extra/duplicate selected occurrence")
+        mention = mentions[key]
+        coordinates: tuple[str, ...] = ("recipe_id", "source_path", "descriptor_path")
+        if not held:
+            coordinates += ("component_field", "component_index")
+        require(
+            all(row[k] == mention[k] for k in coordinates),
+            "Selected occurrence attribution differs",
+        )
+        seen.add(key)
+        rows.append(
+            {
+                "physical_source_mentions_row": ordinal,
+                "row": row,
+                "original_row_sha256": mention["row_sha256"],
+            }
+        )
+    require(seen == set(mentions), "Missing selected occurrences")
+    return {"header": reader.fieldnames, "rows": rows}
+
+
+def acquire_recipes(stream, cases, producer_manifest, prefix):
+    require(prefix == "producer/", "Unsupported archive member prefix")
+    wanted = {
+        "data/normalized_yaml/" + m["source_path"] for c in cases for m in c["source_mentions"]
+    }
+    require(
+        all(not Path(p).is_absolute() and ".." not in Path(p).parts for p in wanted),
+        "Unsafe recipe source path",
+    )
+    recipes = {}
+    with tarfile.open(fileobj=stream, mode="r|gz") as archive:
+        for member in archive:
+            if not member.name.startswith(prefix) or member.name[len(prefix) :] not in wanted:
+                continue
+            name = member.name[len(prefix) :]
+            require(
+                member.isfile()
+                and not member.issym()
+                and not member.islnk()
+                and name not in recipes,
+                "Unsafe/duplicate selected archive member",
+            )
+            pin = producer_manifest["inputs"][name.removeprefix("data/normalized_yaml/")]
+            integer(pin["bytes"], "recipe byte count")
+            require(member.size == pin["bytes"], "Recipe archive length differs")
+            source = archive.extractfile(member)
+            if source is None:
+                raise ValueError("Unreadable selected archive member")
+            raw = source.read()
+            require(
+                len(raw) == pin["bytes"] and content_sha256(raw) == pin["sha256"],
+                "Complete recipe hash differs",
+            )
+            recipes[name] = {**pin, "raw_utf8": raw.decode("utf-8"), "tar_member": member.name}
+    require(set(recipes) == wanted, "Missing complete selected recipes")
+    return recipes
+
+
 def assemble_kg(data, positions, expected):
     """Adapter for audited KG owner-payload v2; not a native R inspection.
 
@@ -959,11 +1300,75 @@ def all_content_refs(manifest):
     a = manifest["authority"]
     refs += [x["source"] for key in ("declarations", "documents", "tables") for x in a[key]]
     refs += manifest["current_owners"]
+    if manifest["contract"] == ACQUIRE_CONTRACT:
+        spec = manifest["acquisition"]
+        refs += spec["historical_documents"] + spec["historical_owners"]
+        refs += spec["exclusions"]["rosters"]
+        refs += [r for item in spec["exclusions"]["acquired"] for r in item.values()]
     return refs
 
 
+def acquisition_contract(manifest):
+    spec = manifest["acquisition"]
+    closed(
+        spec,
+        {
+            "policy",
+            "lower_bound_exclusive",
+            "exclusions",
+            "carriers",
+            "historical_documents",
+            "historical_owners",
+            "archive_prefix",
+        },
+        "acquisition",
+    )
+    closed(spec["exclusions"], {"root", "rosters", "acquired"}, "acquisition exclusions")
+    closed(spec["carriers"], {"occurrences", "held_occurrences", "recipes"}, "acquisition carriers")
+    for item in spec["exclusions"]["acquired"]:
+        closed(item, {"manifest", "roster"}, "prior acquisition")
+    require(
+        same(manifest["authority"], {"declarations": [], "documents": [], "tables": []}),
+        "Acquisition does not select authority or make scientific decisions",
+    )
+    for role in ("occurrences", "recipes"):
+        reference(spec["carriers"][role])
+    root = Path(spec["exclusions"]["root"])
+    require(
+        root.is_absolute() and ".." not in root.parts and not root.is_symlink(),
+        "Invalid exclusion namespace",
+    )
+    return [r for r in spec["carriers"].values() if r is not None]
+
+
+def check_acquisition_namespace(spec, output):
+    """Finite ignored-inclusive legacy and parameterized reservation inventories."""
+    root = Path(spec["exclusions"]["root"])
+    observed = {
+        str(p)
+        for d in root.glob("current-cm-source-science*")
+        if d.is_dir()
+        for p in d.rglob("ROSTER.json")
+    }
+    require(
+        observed == {r["path"] for r in spec["exclusions"]["rosters"]},
+        "Prior roster namespace changed",
+    )
+    observed = {
+        str(p)
+        for d in root.glob("current-cohort-acquisition*")
+        if d.is_dir()
+        for p in d.rglob("MANIFEST.json")
+        if p != Path(output) / "MANIFEST.json"
+    }
+    require(
+        observed == {r["manifest"]["path"] for r in spec["exclusions"]["acquired"]},
+        "Prior acquisition namespace changed",
+    )
+
+
 @contextmanager
-def bound_inputs(manifest_path, manifest_sha256, *, capture=True):
+def bound_inputs(manifest_path, manifest_sha256, *, capture=True, streams=None):
     """Reuse the reviewed held-source implementation, without a new wrapper layer.
 
     Full reads are explicit. Other inherited source/cache references are checked
@@ -976,6 +1381,7 @@ def bound_inputs(manifest_path, manifest_sha256, *, capture=True):
     }
     raw = read_ref(manifest_ref)
     manifest = read_json(raw)
+    acquisition = manifest.get("contract") == ACQUIRE_CONTRACT
     closed(
         manifest,
         {
@@ -992,21 +1398,30 @@ def bound_inputs(manifest_path, manifest_sha256, *, capture=True):
             "freshness",
             "output",
             "output_parent",
-        },
+        }
+        | ({"acquisition"} if acquisition else set()),
         "cohort manifest",
     )
     require(
-        manifest["schema"] == SCHEMA and manifest["contract"] in {CONTRACT, KG_CONTRACT},
+        manifest["schema"] == SCHEMA
+        and manifest["contract"] in {CONTRACT, KG_CONTRACT, ACQUIRE_CONTRACT},
         "Unsupported preparatory contract",
     )
     text(manifest["cohort_id"], "cohort ID")
     closed(
-        manifest["inputs"], INPUTS if manifest["contract"] == CONTRACT else KG_INPUTS, "input roles"
+        manifest["inputs"],
+        (
+            ACQUIRE_INPUTS
+            if acquisition
+            else (INPUTS if manifest["contract"] == CONTRACT else KG_INPUTS)
+        ),
+        "input roles",
     )
     f = manifest["freshness"]
     closed(f, {"writer", "git", "runtime", "metadata"}, "freshness contract")
     writer = load_writer(f["writer"])
     refs = all_content_refs(manifest) + [f["writer"]]
+    carriers = acquisition_contract(manifest) if acquisition else []
     metadata = unique(f["metadata"], lambda r: r["path"], "metadata path")
     for ref in metadata.values():
         closed(ref, {"path", "sha256", "state", "ancestors"}, "retained metadata reference")
@@ -1019,7 +1434,7 @@ def bound_inputs(manifest_path, manifest_sha256, *, capture=True):
         installed = f["git"]["installed"]
         context_refs += [installed["application"], *installed["files"].values()]
         context_refs += [r for r in installed["beforeimages"].values() if r is not None]
-    for ref in refs + context_refs:
+    for ref in refs + context_refs + carriers:
         reference(ref)
         require(
             ref["path"] in metadata
@@ -1051,6 +1466,8 @@ def bound_inputs(manifest_path, manifest_sha256, *, capture=True):
             held[path] = writer.Source(tree, ref)
 
         def state_guard():
+            if acquisition:
+                check_acquisition_namespace(manifest["acquisition"], manifest["output"])
             check_runtime_links(f["runtime"], writer)
             tree.check_dirs()
             for source in held.values():
@@ -1069,6 +1486,9 @@ def bound_inputs(manifest_path, manifest_sha256, *, capture=True):
         for ref in refs:
             if capture and ref["path"] not in captured:
                 captured[ref["path"]] = held[ref["path"]].read(retain=True)
+        if acquisition:
+            require(type(streams) is dict and not streams, "Acquisition stream handles required")
+            streams.update({r["path"]: held[r["path"]] for r in carriers})
         code_paths = {r["path"] for r in manifest["code"]}
         loaded = {
             str(Path(str(m.__file__)).absolute())
@@ -1076,7 +1496,7 @@ def bound_inputs(manifest_path, manifest_sha256, *, capture=True):
             if name.startswith("mediaingredientmech") and getattr(m, "__file__", None)
         }
         require(loaded <= code_paths, "Manifest omits loaded native implementation")
-        yield manifest, raw, captured, guard, state_guard, writer, refs + [manifest_ref]
+        yield manifest, raw, captured, guard, state_guard, writer, refs + carriers + [manifest_ref]
     finally:
         for source in held.values():
             source.close()
@@ -1172,9 +1592,228 @@ def publish(output, objects, command, writer, guard, state_guard, output_parent)
     }
 
 
+@contextmanager
+def acquisition_stream(source, *, text_mode=False):
+    """Authenticate the carrier without retaining it, then parse from its held fd.
+
+    The second sequential read retains only selected rows/members. The existing
+    Source state/ancestry checks cover both reads and the final publication tail;
+    no second path-based file open or new filesystem wrapper is introduced.
+    """
+    source.read(retain=False)
+    os.lseek(source.fd, 0, os.SEEK_SET)
+    with os.fdopen(os.dup(source.fd), "rb") as raw:
+        if text_mode:
+            with io.TextIOWrapper(raw, encoding="utf-8", newline="") as stream:
+                yield stream
+        else:
+            yield raw
+    source.check()
+
+
+def acquire_selected(manifest, captured, streams):
+    """Produce the same selected CM roles; final pure assembly enforces conservation."""
+    spec = manifest["acquisition"]
+    raw = {role: captured[ref["path"]] for role, ref in manifest["inputs"].items()}
+    tables = {"pair_index", "dispositions", "supported", "withheld"}
+    data = {
+        role: (tsv_rows(value) if role in tables else read_json(value))
+        for role, value in raw.items()
+    }
+    exclusions = [read_json(captured[r["path"]]) for r in spec["exclusions"]["rosters"]]
+    for item in spec["exclusions"]["acquired"]:
+        packet = read_json(captured[item["manifest"]["path"]])
+        require(
+            packet["schema"] == "mim-cohort-packet-manifest/v2"
+            and all(same(packet[k], value) for k, value in GATES.items()),
+            "Invalid prior acquisition packet",
+        )
+        old = packet["objects"]["roster"]
+        require(
+            old["path"] == old["sha256"] + ".blob"
+            and item["roster"]
+            == dict(old, path=str(Path(item["manifest"]["path"]).parent / old["path"])),
+            "Prior acquired roster content binding differs",
+        )
+        exclusions.append(read_json(captured[item["roster"]["path"]]))
+    roster = acquisition_roster(data, manifest["positions"], spec, exclusions)
+    accepted = unique(data["case_packet"]["cases"], lambda x: x["case_id"], "accepted case")
+    cases = [accepted[r["original_case_id"]] for r in roster]
+    for r, case in zip(roster, cases, strict=True):
+        require(
+            digest(case) == r["accepted_case_sha256"]
+            and len(case["source_mentions"]) == r["occurrence_count"],
+            "Selected complete accepted case differs",
+        )
+    carriers = spec["carriers"]
+    limit = csv.field_size_limit()
+    require(limit == 131072, "CSV field limit changed")
+    with acquisition_stream(streams[carriers["occurrences"]["path"]], text_mode=True) as stream:
+        occurrences = acquire_occurrences(stream, cases)
+    if carriers["held_occurrences"] is None:
+        require(
+            not any(c["held_source_mentions"] for c in cases), "Missing held occurrence carrier"
+        )
+    else:
+        with acquisition_stream(
+            streams[carriers["held_occurrences"]["path"]], text_mode=True
+        ) as stream:
+            held = acquire_occurrences(stream, cases, held=True)
+        occurrences["held_header"] = held["header"]
+        occurrences["rows"].extend(held["rows"])
+    require(csv.field_size_limit() == limit, "CSV field limit changed during acquisition")
+    with acquisition_stream(streams[carriers["recipes"]["path"]]) as stream:
+        recipes = acquire_recipes(stream, cases, data["recipe_manifest"], spec["archive_prefix"])
+    owner_deltas = unique(data["owner_deltas"], lambda x: x["pair_id"], "owner delta")
+    pair_ids = {p["pair_id"] for r in roster for p in r["eligible_same_path_pairs"]}
+    owner_refs = spec["historical_owners"] + manifest["current_owners"]
+    owners_by_path = unique(owner_refs, lambda r: r["path"], "owner content path")
+    owners, used_owner_paths = [], set()
+    for pid in sorted(pair_ids):
+        delta = owner_deltas[pid]
+        item = {"pair_id": pid, "complete_delta": delta}
+        for side in ("before", "after"):
+            ref = delta[side]
+            expected = {key: ref[key] for key in ("path", "sha256", "bytes")}
+            require(expected == owners_by_path.get(ref["path"]), "Unbound selected owner")
+            used_owner_paths.add(ref["path"])
+            item[side + "_raw_utf8"] = captured[ref["path"]].decode("utf-8")
+        owners.append(item)
+    require(used_owner_paths == set(owners_by_path), "Extra/missing owner content references")
+    require(
+        {r["path"] for r in manifest["current_owners"]}
+        == {o["complete_delta"]["after"]["path"] for o in owners},
+        "Current owner side differs",
+    )
+    documents = unique(spec["historical_documents"], lambda r: r["path"], "historical document")
+    decisions, used_documents = [], set()
+    for r in roster:
+        provenance = r["source_provenance"]
+        refs = [provenance["historical_decision_input"], *provenance["historical_author_decisions"]]
+        for ordinal, item in enumerate(refs):
+            pin = item["input"]
+            ref = documents[pin["path"]]
+            require(pin["sha256"] == ref["sha256"], "Historical document pin differs")
+            original, _ = pointer(read_json(captured[ref["path"]]), tokens(item["pointer"]))
+            if ordinal == 0:
+                require(
+                    same(original, item["decision"]) and original["disposition"] == "SUPPORTED",
+                    "Original historical decision differs from acquisition eligibility",
+                )
+            used_documents.add(ref["path"])
+            decisions.append(
+                {
+                    "source_position": r["source_position"],
+                    "input": pin,
+                    "pointer": item["pointer"],
+                    "complete_original_decision": original,
+                    "approval_inherited": False,
+                }
+            )
+    require(used_documents == set(documents), "Extra/missing historical documents")
+    paths = {
+        r["eligible_same_path_pairs"][0]["historical_current_reference"]["current_owner"]["path"]
+        for r in roster
+    }
+    routes = [
+        {"pointer": "/rows/" + str(n), "owner": x["owner"], "evidence": x["evidence"]}
+        for n, x in enumerate(data["routes"]["rows"])
+        if x["owner"]["path"] in paths
+    ]
+    require(
+        data["binding_package"]["reviewed_sha256"]
+        == manifest["inputs"]["binding_manifest"]["sha256"],
+        "Accepted binding manifest link differs",
+    )
+    bindings = acquire_binding_rows(roster, raw, data, manifest["expected"])
+    selected = {
+        "roster": roster,
+        "cases": cases,
+        "occurrences": occurrences,
+        "recipes": recipes,
+        "owners": owners,
+        "decisions": decisions,
+        "routes": routes,
+        "historical_bindings": bindings,
+    }
+    counts = {
+        "cases": len(cases),
+        "descriptors": sum(len(c["descriptors"]) for c in cases),
+        "occurrences": sum(r["occurrence_count"] for r in roster),
+        "recipes": len(recipes),
+        "owner_pairs": len(pair_ids),
+        "historical_decisions": len(decisions),
+        "routes": len(routes),
+    }
+    for key, lane in (
+        ("positive", "positive_inventory"),
+        ("context_only", "context_only"),
+        ("held", "held"),
+    ):
+        counts[key] = sum(r["expected_lanes"][lane] for r in roster)
+    assembled = assemble_selected(selected, manifest["positions"], counts)
+    return selected, assembled
+
+
+def run_acquire(manifest_path, manifest_sha256):
+    streams: dict[str, Any] = {}
+    with bound_inputs(manifest_path, manifest_sha256, streams=streams) as bound:
+        manifest, raw, captured, guard, state_guard, writer, refs = bound
+        require(manifest["contract"] == ACQUIRE_CONTRACT, "Acquisition contract required")
+        output = Path(manifest["output"])
+        require(
+            output.is_absolute() and str(output) == manifest["output"] and ".." not in output.parts,
+            "Canonical absolute output required",
+        )
+        require(
+            output.parent.parent == Path(manifest["acquisition"]["exclusions"]["root"])
+            and output.parent.name.startswith("current-cohort-acquisition"),
+            "Acquisition output must participate in the reservation namespace",
+        )
+        output_preflight(
+            output, [reference(r) for r in refs] + [Path(manifest["freshness"]["git"]["root"])]
+        )
+        selected, assembled = acquire_selected(manifest, captured, streams)
+        objects = {role: canonical_json(value) + b"\n" for role, value in selected.items()}
+        objects.update(
+            {
+                "conservation": private_json(assembled),
+                "cohort_manifest": raw,
+                "acquisition_scope": canonical_json(
+                    {
+                        "contract": ACQUIRE_CONTRACT,
+                        "independent_actual_audit_required": True,
+                        "authority_context_not_selected": True,
+                        **GATES,
+                    }
+                ),
+            }
+        )
+        for n, ref in enumerate(manifest["provenance"]):
+            objects["provenance/" + str(n)] = captured[ref["path"]]
+        return publish(
+            output,
+            objects,
+            {
+                "argv": sys.argv,
+                "cwd": os.getcwd(),
+                "manifest_sha256": manifest_sha256,
+                "contract": ACQUIRE_CONTRACT,
+            },
+            writer,
+            guard,
+            state_guard,
+            manifest["output_parent"],
+        )
+
+
 def run(manifest_path, manifest_sha256):
     with bound_inputs(manifest_path, manifest_sha256) as bound:
         manifest, raw, captured, guard, state_guard, writer, refs = bound
+        require(
+            manifest["contract"] in {CONTRACT, KG_CONTRACT},
+            "Prepare requires audited selected inputs",
+        )
         output = Path(manifest["output"])
         require(
             output.is_absolute() and str(output) == manifest["output"] and ".." not in output.parts,
@@ -1475,6 +2114,11 @@ def main(argv=None):
     prepare = commands.add_parser("prepare", help="assemble one preparatory packet")
     prepare.add_argument("--cohort-manifest", required=True, type=Path)
     prepare.add_argument("--sha256", required=True)
+    acquire = commands.add_parser(
+        "acquire", help="acquire one finite CM selection for independent audit"
+    )
+    acquire.add_argument("--cohort-manifest", required=True, type=Path)
+    acquire.add_argument("--sha256", required=True)
     pair = commands.add_parser("pair", help="retain two frozen reviews and conservative comparison")
     for name in ("packet", "primary", "skeptic"):
         pair.add_argument("--" + name, required=True, type=Path)
@@ -1482,7 +2126,9 @@ def main(argv=None):
     pair.add_argument("--output", required=True, type=Path)
     args = parser.parse_args(argv)
     try:
-        if args.command == "prepare":
+        if args.command == "acquire":
+            result = run_acquire(args.cohort_manifest, args.sha256)
+        elif args.command == "prepare":
             result = run(args.cohort_manifest, args.sha256)
         else:
             refs = [

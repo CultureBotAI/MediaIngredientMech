@@ -2,9 +2,11 @@
 
 `mediaingredientmech.cohort_packet` is one parameterized runner for the
 `culturemech-v3-selected/v1` and `kg-selected-owner-payload-v2` contracts.
-Both use the same freshness, capture, publication and pairing engine. It consumes already selected, independently
-audited input packets. It never selects a cohort, replays an original archive,
-calls a provider, changes records, invokes a native exporter or grants approval.
+Both use the same freshness, capture, publication and pairing engine. `prepare`
+consumes already selected, independently audited input packets. The separate
+`acquire` entry below produces a finite CM selection for independent audit.
+Neither entry calls a provider, changes records, invokes a native exporter or
+grants approval.
 
 The runner reconstructs every selected source component from the complete raw
 recipe, checks the whole accepted case and occurrence payloads, preserves all
@@ -56,6 +58,61 @@ never resumed or overwritten. Partial outputs on failure are retained as
 failed operation evidence and confer no acceptance.
 
 ## Cohort manifest
+
+### Finite CM acquisition
+
+The `acquire --cohort-manifest PATH --sha256 HASH` subcommand uses the same
+runtime, Git, content references, held-source checks and publication engine.
+Its explicit contract is `culturemech-v3-acquisition/v1`; KG acquisition is not
+implemented. Existing KG selected-payload preparation is unchanged.
+
+The additional closed `acquisition` object contains:
+
+- `policy: historical-supported-single-owner-id-history-only/v1` and
+  `lower_bound_exclusive`. Requested positions must be the exact ordered next
+  eligible prefix of the pinned metadata, excluding every declared prior roster.
+  This policy selects a historical stratum; it does not transfer its support.
+- `exclusions: {root, rosters, acquired}`. `rosters` contains content references
+  for every recursively named `ROSTER.json` below `current-cm-source-science*`.
+  `acquired` contains `{manifest, roster}` references for every completed
+  `MANIFEST.json` below `current-cohort-acquisition*`. Enumeration includes
+  ignored and hidden files and is rechecked in the final metadata tail. Each
+  acquired roster must match its content-addressed packet reference.
+- `carriers: {occurrences, held_occurrences, recipes}`. These reference the
+  original ordinary TSV, separate native held TSV (null only when no selected
+  held rows exist), and original gzip tar archive. Each is hashed in full using
+  the reviewed held Source, without retaining the full carrier in memory, then
+  streamed from that same descriptor. Parsing retains complete selected rows or
+  members. The two sequential reads are explicit; no performance gain is claimed.
+- `historical_documents`, `historical_owners`: complete content-reference lists
+  for the selected whole original decision documents and before-owner bytes.
+  `current_owners` retains its existing complete after-owner meaning.
+- `archive_prefix: producer/`. Selected members must be unique regular files
+  with exact producer-manifest hashes and byte lengths. No archive member is
+  extracted into the filesystem.
+
+Acquisition `inputs` has thirteen exact roles: `readiness`, `delta_index`,
+`pair_index`, `coverage`, `case_packet`, `recipe_manifest`, `owner_deltas`,
+`routes`, `binding_package`, `binding_manifest`, `dispositions`, `supported`,
+`withheld`. These are existing captured sources, never regenerated producers.
+`authority` is three empty lists. `expected` contains only `cases`, `bindings`,
+`supported`, `withheld`: the case count and complete historical partition counts.
+Occurrence/lane counts come from the pinned roster metadata and native cases;
+remaining counts are observed and conserved by the unchanged selected adapter.
+The partition check preserves all 18 string columns, original ordinals and
+native canonical hashes before selecting any rows.
+
+Acquisition outputs occupy a fresh child of an existing private
+`root/current-cohort-acquisition*` parent, so later acquisition manifests must
+account for them. They contain the eight selected CM roles, whole conservation
+accounts, original manifest/provenance, and an `acquisition_scope` object that
+explicitly requires independent actual audit and subsequent authority context.
+These are not native source inputs or approved scientific reports. `prepare`
+still requires a separate exact selected-payload manifest, including actual
+audit provenance and captured authority selections; it does not silently reuse
+an acquisition manifest. Do not pair acquisition output as scientific review.
+
+### Selected preparation
 
 The closed top-level fields are:
 
