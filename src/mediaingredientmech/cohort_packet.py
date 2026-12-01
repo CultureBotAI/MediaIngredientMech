@@ -1665,36 +1665,96 @@ def content_pin(value):
 
 
 def kg_origin(oid, obligation, context, documents, captured):
-    """Resolve the declared operation/binding, never guess from a worker prefix."""
+    """Resolve an operation or the native complete deferred-origin universe."""
     worker, proposal_id = oid.split("::", 1)
     accounting = unique(
         context["original_origin_accounting"], lambda x: x["origin_id"], "original origin"
     )[oid]
-    require(
-        digest(accounting) == obligation["original_origin_sha256"]
-        and accounting["operation_id"] == obligation["operation_id"]
-        and accounting["status"] == obligation["historical_status"],
-        "KG original origin accounting differs",
-    )
-    operation = unique(
-        context["legacy_plan"]["records"], lambda x: x["operation_id"], "legacy operation"
-    )[obligation["operation_id"]]
-    origin = unique(operation["origins"], lambda x: x["proposal_id"], "operation proposal")[
-        proposal_id
-    ]
-    require(
-        re.fullmatch(r"w[0-9]+", worker) is not None
-        and origin["worker_slot"] == "worker-" + worker[1:],
-        "KG origin worker attribution differs",
-    )
-    binding_id = origin["proposal_binding"]
-    binding = unique(
-        context["legacy_plan"]["bindings"], lambda x: x["binding_id"], "legacy binding"
-    )[binding_id]
-    require(
-        binding["role"] == "proposal" and binding["published_head"] == origin["head_sha"],
-        "KG original proposal binding differs",
-    )
+    deferred = {}
+    if obligation["operation_id"] is None:
+        require(
+            digest(accounting) == obligation["original_origin_sha256"]
+            and accounting["status"] == obligation["historical_status"] == "deferred"
+            and "operation_id" not in accounting
+            and type(accounting["evidence_refs"]) is list
+            and bool(accounting["evidence_refs"]),
+            "KG deferred origin accounting differs",
+        )
+        proof = context["original_origin_proof"]
+        require(
+            proof["structurally_complete"] is True
+            and proof["scientific_approval"] is False
+            and proof["application_authorized"] is False
+            and all(
+                type(ref["path"]) is str
+                and bool(ref["path"])
+                and type(ref["sha256"]) is str
+                and re.fullmatch(r"[0-9a-f]{64}", ref["sha256"]) is not None
+                and proof["evidence_sha256"].get(ref["path"]) == ref["sha256"]
+                for ref in accounting["evidence_refs"]
+            ),
+            "KG deferred origin evidence differs",
+        )
+        bindings = unique(
+            context["legacy_plan"]["bindings"], lambda x: x["binding_id"], "legacy binding"
+        )
+        # This is the native stable_id_adoption original-universe rule, including
+        # supplemental proposal cores. A worker prefix alone is not a binding.
+        matches = [
+            (bid, i)
+            for bid in bindings
+            if re.fullmatch(r"w[0-9]{2}(?:-gyps)?-proposals", bid)
+            for i, proposal in enumerate(context["origin_cores"][bid]["proposals"])
+            if bid[:3] + "::" + proposal["proposal_id"] == oid
+        ]
+        require(len(matches) == 1, "KG deferred proposal lineage absent/ambiguous")
+        binding_id, _ = matches[0]
+        binding = bindings[binding_id]
+        slot = "worker-" + worker[1:]
+        require(
+            binding["role"] == "proposal"
+            and re.fullmatch(r"[0-9a-f]{40}", binding["published_head"]) is not None
+            and binding["published_head"] == context["legacy_plan"]["intake_heads"][slot]
+            and not any(
+                origin["worker_slot"] == slot and origin["proposal_id"] == proposal_id
+                for record in context["legacy_plan"]["records"]
+                for origin in record["origins"]
+            ),
+            "KG deferred origin binding or operation differs",
+        )
+        deferred = {
+            "original_accounting": accounting,
+            "proposal_binding": binding,
+            "operation_id": None,
+            "current_owner_selection": None,
+            **GATES,
+        }
+    else:
+        require(
+            digest(accounting) == obligation["original_origin_sha256"]
+            and accounting["operation_id"] == obligation["operation_id"]
+            and accounting["status"] == obligation["historical_status"],
+            "KG original origin accounting differs",
+        )
+        operation = unique(
+            context["legacy_plan"]["records"], lambda x: x["operation_id"], "legacy operation"
+        )[obligation["operation_id"]]
+        origin = unique(operation["origins"], lambda x: x["proposal_id"], "operation proposal")[
+            proposal_id
+        ]
+        require(
+            re.fullmatch(r"w[0-9]+", worker) is not None
+            and origin["worker_slot"] == "worker-" + worker[1:],
+            "KG origin worker attribution differs",
+        )
+        binding_id = origin["proposal_binding"]
+        binding = unique(
+            context["legacy_plan"]["bindings"], lambda x: x["binding_id"], "legacy binding"
+        )[binding_id]
+        require(
+            binding["role"] == "proposal" and binding["published_head"] == origin["head_sha"],
+            "KG original proposal binding differs",
+        )
     doc = documents[binding["sha256"]]
     raw = captured[doc["path"]]
     require(content_sha256(raw) == binding["sha256"], "KG proposal core hash differs")
@@ -1709,6 +1769,7 @@ def kg_origin(oid, obligation, context, documents, captured):
             "historical_obligation": obligation,
             "proposal": proposal,
             "proposal_pointer": f"/origin_cores/{binding_id}/proposals/{i}",
+            **deferred,
         },
         doc["path"],
     )

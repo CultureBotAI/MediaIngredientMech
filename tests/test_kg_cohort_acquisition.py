@@ -309,6 +309,212 @@ def rewrite(manifest, captured, role, mutation):
     captured[path] = p.canonical_json(value)
 
 
+def deferred_fixture(root, *, supplemental=False, owners=1):
+    """Native original-universe shape, without an invented legacy operation (#1578)."""
+    manifest, captured, node, decision = fixture(root, origin=True, owners=owners)
+    context = p.read_json(captured[manifest["inputs"]["context"]["path"]])
+    oid = "w01::original-proposal"
+    bid = "w01-gyps-proposals" if supplemental else "w01-proposals"
+    core = context["origin_cores"].pop("declared-binding")
+    context["origin_cores"][bid] = core
+    accounting = {
+        "origin_id": oid,
+        "status": "deferred",
+        "missing_requirement": "Preserve the unresolved original qualification",
+        "evidence_refs": [{"path": "original/reconciliation.json", "sha256": "e" * 64}],
+    }
+    context["original_origin_accounting"] = [accounting]
+    context["legacy_plan"]["records"] = []
+    context["legacy_plan"]["intake_heads"] = {"worker-01": "a" * 40}
+    context["legacy_plan"]["bindings"][0].update(
+        binding_id=bid,
+        path="original/proposals.json",
+        published_path="original/proposals.json",
+    )
+    context["original_origin_proof"] = {
+        "structurally_complete": True,
+        "scientific_approval": False,
+        "application_authorized": False,
+        "evidence_sha256": {"original/reconciliation.json": "e" * 64},
+    }
+    obligation = {
+        "original_origin_sha256": p.digest(accounting),
+        "operation_id": None,
+        "historical_status": "deferred",
+        "historical_evidence_refs": deepcopy(accounting["evidence_refs"]),
+        "historical_missing_requirement": accounting["missing_requirement"],
+    }
+    for role, value in (("context", context), ("origins", {oid: obligation})):
+        pin = manifest["inputs"][role]
+        captured[pin["path"]] = p.canonical_json(value)
+        pin.update(sha256=p.content_sha256(captured[pin["path"]]), bytes=len(captured[pin["path"]]))
+    readiness_pin = manifest["inputs"]["readiness"]
+    readiness = p.read_json(captured[readiness_pin["path"]])
+    for row in readiness:
+        for original in row["original_case_obligations"]:
+            original["full_original_decision_ref"].update(manifest["inputs"]["context"])
+    captured[readiness_pin["path"]] = p.canonical_json(readiness)
+    readiness_pin.update(
+        sha256=p.content_sha256(captured[readiness_pin["path"]]),
+        bytes=len(captured[readiness_pin["path"]]),
+    )
+    return manifest, captured, node, decision
+
+
+@pytest.mark.parametrize("supplemental", [False, True])
+@pytest.mark.parametrize("owners", [0, 1, 2])
+def test_deferred_origin_preserves_complete_originals_without_acceptance(
+    tmp_path, supplemental, owners
+):
+    manifest, captured, _, _ = deferred_fixture(tmp_path, supplemental=supplemental, owners=owners)
+    context = p.read_json(captured[manifest["inputs"]["context"]["path"]])
+    obligation = p.read_json(captured[manifest["inputs"]["origins"]["path"]])[
+        "w01::original-proposal"
+    ]
+    result, conserved = acquire(tmp_path, manifest, captured)
+    origin = result["selected"][0]["original_origins"][0]
+    assert origin["original_accounting"] == context["original_origin_accounting"][0]
+    assert "operation_id" not in origin["original_accounting"]
+    assert origin["operation_id"] is None and origin["current_owner_selection"] is None
+    assert all(origin[k] is value for k, value in p.GATES.items())
+    assert origin["historical_obligation"] == obligation
+    binding = context["legacy_plan"]["bindings"][0]
+    assert origin["proposal_binding"] == binding
+    assert origin["proposal"] == context["origin_cores"][binding["binding_id"]]["proposals"][0]
+    assert origin["proposal_pointer"] == f'/origin_cores/{binding["binding_id"]}/proposals/0'
+    assert conserved["counts"] == manifest["expected"]
+    p.assemble_kg(result, [8], manifest["expected"])
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "accounting-hash",
+        "accounting-status",
+        "obligation-status",
+        "operation-false",
+        "operation-empty",
+        "operation-string",
+        "accounting-operation-null",
+        "accounting-operation-false",
+        "accounting-operation-string",
+        "evidence-empty",
+        "evidence-changed",
+        "evidence-missing",
+        "evidence-null",
+        "evidence-invalid-hash",
+        "proof-incomplete",
+        "proof-science",
+        "proof-application",
+        "binding-role",
+        "binding-head",
+        "head-missing",
+        "worker-missing",
+        "binding-missing",
+        "binding-duplicate",
+        "foreign-worker",
+        "invalid-binding-name",
+        "proposal-missing",
+        "proposal-repeated",
+        "ambiguous-core",
+        "operation-claimed",
+        "document-missing",
+        "document-hash",
+        "captured-bytes",
+        "context-core",
+    ],
+)
+def test_deferred_origin_refuses_changed_or_unqualified_lineage(tmp_path, change):
+    manifest, captured, _, _ = deferred_fixture(tmp_path)
+    context = p.read_json(captured[manifest["inputs"]["context"]["path"]])
+    oid = "w01::original-proposal"
+    obligation = p.read_json(captured[manifest["inputs"]["origins"]["path"]])[oid]
+    accounting = context["original_origin_accounting"][0]
+    plan = context["legacy_plan"]
+    binding = plan["bindings"][0]
+    core = context["origin_cores"]["w01-proposals"]
+    proof = context["original_origin_proof"]
+    documents = {x["sha256"]: x for x in manifest["acquisition"]["historical_documents"]}
+    if change == "accounting-hash":
+        obligation["original_origin_sha256"] = "0" * 64
+    elif change == "accounting-status":
+        accounting["status"] = "apply"
+    elif change == "obligation-status":
+        obligation["historical_status"] = "retired"
+    elif change.startswith("operation-") and change != "operation-claimed":
+        obligation["operation_id"] = {
+            "operation-false": False,
+            "operation-empty": "",
+            "operation-string": "op",
+        }[change]
+    elif change.startswith("accounting-operation-"):
+        accounting["operation_id"] = {
+            "accounting-operation-null": None,
+            "accounting-operation-false": False,
+            "accounting-operation-string": "op",
+        }[change]
+    elif change == "evidence-empty":
+        accounting["evidence_refs"] = []
+    elif change == "evidence-changed":
+        accounting["evidence_refs"][0]["sha256"] = "d" * 64
+    elif change == "evidence-missing":
+        proof["evidence_sha256"] = {}
+    elif change in {"evidence-null", "evidence-invalid-hash"}:
+        value = None if change == "evidence-null" else "invalid"
+        accounting["evidence_refs"][0]["sha256"] = value
+        proof["evidence_sha256"]["original/reconciliation.json"] = value
+    elif change.startswith("proof-"):
+        key = {
+            "proof-incomplete": "structurally_complete",
+            "proof-science": "scientific_approval",
+            "proof-application": "application_authorized",
+        }[change]
+        proof[key] = not proof[key]
+    elif change == "binding-role":
+        binding["role"] = "review"
+    elif change == "binding-head":
+        binding["published_head"] = "b" * 40
+    elif change == "head-missing":
+        binding["published_head"] = None
+    elif change == "worker-missing":
+        plan["intake_heads"] = {}
+    elif change == "binding-missing":
+        plan["bindings"] = []
+    elif change == "binding-duplicate":
+        plan["bindings"].append(deepcopy(binding))
+    elif change in {"foreign-worker", "invalid-binding-name"}:
+        bid = "w02-proposals" if change == "foreign-worker" else "w01-guess-proposals"
+        binding["binding_id"] = bid
+        context["origin_cores"][bid] = core
+    elif change == "proposal-missing":
+        core["proposals"] = []
+    elif change == "proposal-repeated":
+        core["proposals"].append(deepcopy(core["proposals"][0]))
+    elif change == "ambiguous-core":
+        plan["bindings"].append(dict(binding, binding_id="w01-gyps-proposals"))
+        context["origin_cores"]["w01-gyps-proposals"] = deepcopy(core)
+    elif change == "operation-claimed":
+        plan["records"] = [
+            {
+                "operation_id": "undeclared",
+                "origins": [{"worker_slot": "worker-01", "proposal_id": "original-proposal"}],
+            }
+        ]
+    elif change == "document-missing":
+        documents.clear()
+    elif change == "document-hash":
+        binding["sha256"] = "0" * 64
+    elif change == "captured-bytes":
+        captured[next(iter(documents.values()))["path"]] += b" "
+    else:
+        core["proposals"][0]["complete"] = ["changed"]
+    if change != "accounting-hash":
+        # Re-pin only to isolate structural guards, rather than merely testing SHA drift.
+        obligation["original_origin_sha256"] = p.digest(accounting)
+    with pytest.raises((ValueError, KeyError, TypeError)):
+        p.kg_origin(oid, obligation, context, documents, captured)
+
+
 @pytest.mark.parametrize(
     "change,error",
     [
@@ -644,6 +850,7 @@ def test_duplicate_readiness_inventory_is_not_collapsed(tmp_path, field):
         acquire(tmp_path, manifest, captured)
 
 
+@pytest.mark.parametrize("origin_kind", ["declared", "deferred"])
 @pytest.mark.parametrize(
     "mode",
     [
@@ -656,9 +863,11 @@ def test_duplicate_readiness_inventory_is_not_collapsed(tmp_path, field):
     ],
 )
 def test_kg_uses_real_held_publication_guards(
-    tmp_path, monkeypatch, reviewed_writer, mode
+    tmp_path, monkeypatch, reviewed_writer, mode, origin_kind
 ):  # noqa: F811
-    manifest, captured, _, _ = fixture(tmp_path, origin=True)
+    manifest, captured, _, _ = (
+        deferred_fixture(tmp_path) if origin_kind == "deferred" else fixture(tmp_path, origin=True)
+    )
     if mode in {"bad-legacy-reservation", "bad-acquired-reservation"}:
         add_prior_roster(manifest, captured, tmp_path, mode.split("-")[1], "8")
     elif mode == "repeated-origin":

@@ -156,7 +156,16 @@ refuses the packet; it is not silently omitted or admitted under this extension.
 
 Original proposal documents are selected through the declared operation and
 proposal binding, checked against their original bytes and captured context.
-A worker prefix is attribution only, never a guessed document route. The
+For a deferred origin without an operation, the runner instead checks the native
+original-universe rule: a declared `wNN-proposals` or `wNN-gyps-proposals` binding
+and exact proposal ID must identify exactly one full origin. Its proposal role,
+published head and worker intake head must agree, its original accounting and
+evidence hashes must match the retained context, and no legacy operation may
+claim it. Only the authentic deferred shape (absent accounting operation key,
+explicit null obligation operation) is accepted by this path. The complete
+accounting, proposal, binding and obligation are retained with null operation
+and owner selection and false approval gates. Deferral is never acceptance.
+A worker prefix alone is attribution, never a guessed document route. The
 manifest must bind exactly the required original proposal documents and
 historical/current owner files; extra or missing selected content refuses.
 
