@@ -1,0 +1,201 @@
+# Preparatory cohort packets
+
+`mediaingredientmech.cohort_packet` is one parameterized runner for the
+`culturemech-v3-selected/v1` and `kg-selected-owner-payload-v2` contracts.
+Both use the same freshness, capture, publication and pairing engine. It consumes already selected, independently
+audited input packets. It never selects a cohort, replays an original archive,
+calls a provider, changes records, invokes a native exporter or grants approval.
+
+The runner reconstructs every selected source component from the complete raw
+recipe, checks the whole accepted case and occurrence payloads, preserves all
+REMOVE/REPLACE and held payloads, and checks both owner byte versions. This
+initial contract permits only permanent-ID, legacy-ID and appended-history
+owner changes. A substantive owner change refuses; it requires a separately
+reviewed contract, not an override. Full 18-string historical binding rows and
+whole original decision objects remain distinct digest domains. Historical
+SUPPORTED/WITHHOLD is retained literally and never transferred.
+The selected occurrence's `original_row_sha256` and the source mention's hash
+both cover the native inventory payload, before the intake adds attribution.
+The complete augmented row remains in the packet, with its case/product/row
+coordinates and presence/lane checks intact. Base and variant native hashes
+exclude the appended presence flag; held native hashes include the original
+`counts_as_presence` cell. These are not augmented-row digests.
+The CM historical projection's `current_owner_selected` is strictly null,
+alongside its unbound current-R/after/transition claims. This unknown-selection
+value is distinct from the strictly false `science_approval` and
+`source_approval` flags; the runner does not coerce one domain into the other.
+
+The KG adapter consumes its audited full selected source objects, original
+extraction result and read-input ledger. It preserves whole source-node and
+occurrence cells, every provider case, decision, origin and owner candidate.
+Multiple conflicting owners remain unselected and cannot become limited paired
+preparation. KG observations have no invented CM positive/context lane counts.
+Its historical domain is original provider decisions and origins; it never
+manufactures CM 18-cell rows or a current-R inspection.
+
+## Commands
+
+Use the maintained Python 3.13 environment with this checkout on its import
+path. Do not install into or repoint an active campaign environment.
+
+```sh
+PYTHONPATH=/absolute/isolated-checkout/src python3 -B -m mediaingredientmech.cohort_packet \
+  prepare --cohort-manifest /absolute/cohort.json --sha256 MANIFEST_SHA256
+
+PYTHONPATH=/absolute/isolated-checkout/src python3 -B -m mediaingredientmech.cohort_packet \
+  pair --packet /absolute/packet/MANIFEST.json --packet-sha256 PACKET_SHA256 \
+  --primary /absolute/primary.json --primary-sha256 PRIMARY_SHA256 \
+  --skeptic /absolute/skeptic.json --skeptic-sha256 SKEPTIC_SHA256 \
+  --output /absolute/new-paired-directory
+```
+
+The command and environment require independent review before real execution.
+Output paths must be new directories under an existing parent and cannot
+overlap an input or authoritative data/mappings directory. Existing output is
+never resumed or overwritten. Partial outputs on failure are retained as
+failed operation evidence and confer no acceptance.
+
+## Cohort manifest
+
+The closed top-level fields are:
+
+- `schema: mim-preparatory-cohort/v2`, `contract`, `cohort_id`;
+- exact ordered `positions` and `expected` conservation counts;
+- `inputs`: references for `roster`, `cases`, `occurrences`, `recipes`,
+  `owners`, `decisions`, `routes`, `historical_bindings`;
+- `authority`: explicit captured declaration IDs, complete other documents and
+  finite CSV column/regex selections. These are capture selections, not
+  chemical normalization or evidence endorsement;
+- `provenance`: exact actual execution/audit receipts to retain as bytes;
+- `current_owners`: the complete current owner paths and content references;
+- `code`: every loaded MediaIngredientMech implementation file;
+- `freshness`: the reviewed writer, exact Git/index/status/installed context,
+  physical runtime and literal symlink chain, dependency versions, and inherited
+  metadata references;
+- `output`: the new absolute packet directory;
+- `output_parent`: the existing private parent path, exact physical identity
+  and complete ancestor identities, using the reviewed writer's binding shape.
+
+A content reference is exactly `{path, sha256, bytes}`. The root manifest's
+digest comes from the reviewed command, not from a mutable adjacent default.
+The manifest is retained byte-for-byte in the packet.
+
+For KG, the input roles are instead `roster`, `selected`, `result` and
+`extraction_inputs`, matching the existing audited owner-payload version 2
+contract. Expected counts are cases, occurrences, provider_cases,
+historical_decisions, origin_proposals, owner_pairs and owner_candidate_links.
+All original candidate links remain, even when several refer to the same pair.
+
+The private writer is supplied as a content reference and must match the
+already-reviewed SHA256
+`2a7233a6144e4d0eb1df1fdd35d21139b51e8bae78cc5caaf238728b113efdf9`.
+The runner reuses its held-source and output interfaces; it adds no inode
+wrapper hierarchy. Full reads are declared in the manifest. Other inherited
+large-source/cache references receive metadata checks only. They are never
+passed to the writer as sources to rehash. Updating the writer requires separate
+code review.
+The smaller Git index, installed application/maps/beforeimages and physical
+runtime also receive full content checks during freshness checks.
+
+Only the exact recorded clean state or exact installed-candidate state is
+supported. The latter is limited to the two named modified canonical mapping
+files, all four installed output hashes, completed application and original
+beforeimages. It does not waive HEAD/index changes, an extra dirty path or a
+missing beforeimage, and does not claim the native verifier succeeded.
+All Git subprocesses have a 30-second timeout. Runtime links are checked again
+after reading the physical executable. Metadata bindings are not automatically
+refreshed on refusal.
+
+## Outputs and acceptance
+
+Objects use their SHA256 as a `.blob` filename. `MANIFEST.json` pins every
+role/object and the separate `COMMAND.json`. Input raw recipes, owner pairs,
+original decisions and full historical rows stay byte-exact. Derived contexts
+and selected captured authorities have their own objects. Provenance is
+retained as evidence, not interpreted as a new scientific vote.
+
+After all external Git/runtime calls, the runner checks the final output
+membership and exact bytes. After the last long read it checks every held
+input, runtime link and output's full metadata state, plus parent identities
+and membership. It then only closes descriptors; no further read or external
+command follows. The parent is held before the first guard and child creation
+uses its directory descriptor. This covers the retained late-binding/command
+and parent replacement findings. A zero exit requires those checks.
+Independent actual-output conservation/readback is still a
+separate prerequisite before scientists use a real packet.
+
+Derived conservation, authority and comparison objects use the explicit
+private domain `mim-preparatory-unicode-escape-json/v1`. Every JSON string key
+and value is reversibly encoded with Python's `unicode_escape` before JSON
+serialization; `read_private_json` decodes and checks canonical roundtrip.
+This preserves individual surrogate code points, literal backslash escapes
+and the distinction between an adjacent surrogate pair and a non-BMP scalar.
+The packet manifest names the encoding for each derived object. Original input and review blobs stay
+byte-exact. KG whole selected-payload digests name this private domain;
+native source-node, CM case and historical binding digests remain unchanged.
+
+Every packet and pairing keeps `scientific_approval`, `source_approval` and
+`native_operation` false; native R, after-payload and transition-entry hashes
+remain null. Qualifying a native R, replay/conservation, source transition,
+scientific RecordReview reports and release verification belong to their
+supported native workflows. Ordinary map bytes are context, never inherited
+scientific support.
+
+## Independently frozen decisions
+
+The pair command accepts two already saved, separately hash-pinned documents
+with this closed structure:
+
+```json
+{
+  "schema": "mim-cohort-decisions/v2",
+  "packet_sha256": "sha256 of the original packet MANIFEST.json",
+  "reviewer": "distinct reviewer identity",
+  "role": "primary",
+  "opposing_reasons_read_before_freeze": false,
+  "decisions": [{
+    "case_id": "exact case ID",
+    "case_sha256": "complete case payload digest in the declared domain",
+    "case_digest_domain": "exact domain copied from this packet's case account",
+    "owner_sha256": "exact current owner digest",
+    "disposition": "WITHHOLD",
+    "scope": "precise whole-source/form scope assessed",
+    "reason": "full independent rationale",
+    "limits": ["explicit unresolved scope or scientific limit"],
+    "evidence": ["captured source locator"]
+  }]
+}
+```
+
+The other role is `skeptic`. Preparation dispositions are
+`LIMITED_PREPARATION`, `WITHHOLD` and `CONTEXT_ONLY`. All cases must be covered;
+context/held lanes cannot be promoted to positive preparation. A differing
+disposition or exact scope conservatively withholds the whole case. Both
+complete original documents are preserved. The independence field is a
+reviewer attestation, not machine proof of cognition; genuine freeze receipts
+and comparison order must also be retained by the coordinator. Pairing does
+not create native scientific reports or edit either original.
+
+Pairing rechecks inherited input state without rescanning the already captured
+large authority inputs. It rereads the packet and frozen review bytes against
+their exact content hashes, then holds their metadata through the final tail.
+The pair output uses the same bound existing parent as the packet.
+
+## Validation and rollout
+
+Run the focused tests with the checkout's import path:
+
+```sh
+PYTHONPATH=src python3 -m pytest tests/test_cohort_packet.py -q --no-cov
+```
+
+The optional `MIM_PACKET_TEST_WRITER` variable enables synthetic integration
+against the exact reviewed writer. It does not point to any campaign input.
+The integration test mocks external Git/runtime calls; dedicated controls
+exercise their refusal branches.
+
+The first real canary is the existing after3459 ten-case selected packet.
+Its authority/context runner has not executed. Only an independently reviewed
+code revision, exact manifest and sole authorized canary may establish actual
+behavior. No larger-batch or performance claim follows from synthetic tests.
+

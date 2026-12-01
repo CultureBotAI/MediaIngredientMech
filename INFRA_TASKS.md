@@ -33,12 +33,20 @@ notes below keyed by the same stable task ID.
 <!-- mech-infra-tasks:start -->
 ```yaml
 schema_version: '1.0.0'
-tasks: []
+tasks:
+  - task_id: mediaingredientmech-infra-cohort-packets-001
+    summary: Consolidate preparatory cohort packets behind one content-addressed runner
+    status: open
+    issue_url: https://github.com/CultureBotAI/MediaIngredientMech/issues/1431
+    disposition: Isolated implementation and independent review pending; no native admission or campaign closure.
 ```
 <!-- mech-infra-tasks:end -->
 
 ## Tasks
 
-No infrastructure tasks have been entered through this workflow yet. This empty
-bootstrap ledger is not an audit result or a claim that the repository has no
-infrastructure needs. Add evidence-backed entries as work exposes them.
+### mediaingredientmech-infra-cohort-packets-001
+
+Owner-authorized engineering work on 2026-11-30, under campaign issue #1431.
+The bounded plan is [cohort-packet-runner.md](docs/plans/cohort-packet-runner.md).
+No workflow cycle or effective profile is changed. Existing source and release
+gates remain prerequisites; packet production is not their replacement.
