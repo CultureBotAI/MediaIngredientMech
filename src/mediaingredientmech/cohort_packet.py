@@ -44,6 +44,18 @@ NATIVE_JSON_DOMAIN = "ingredient_bundle_contract.canonical_json"
 CONTRACT = "culturemech-v3-selected/v1"
 KG_CONTRACT = "kg-selected-owner-payload-v2"
 ACQUIRE_CONTRACT = "culturemech-v3-acquisition/v1"
+KG_ACQUIRE_CONTRACT = "kg-source-acquisition/v1"
+KG_ACQUIRE_POLICY = "explicit-whole-kg-source-selection/v1"
+KG_ACQUIRE_INPUTS = {
+    "readiness",
+    "owner_deltas",
+    "provider_cases",
+    "context",
+    "origins",
+    "position_map",
+    "source_manifest",
+    "review_coverage",
+}
 ACQUIRE_INPUTS = {
     "readiness",
     "delta_index",
@@ -1300,7 +1312,7 @@ def all_content_refs(manifest):
     a = manifest["authority"]
     refs += [x["source"] for key in ("declarations", "documents", "tables") for x in a[key]]
     refs += manifest["current_owners"]
-    if manifest["contract"] == ACQUIRE_CONTRACT:
+    if manifest["contract"] in {ACQUIRE_CONTRACT, KG_ACQUIRE_CONTRACT}:
         spec = manifest["acquisition"]
         refs += spec["historical_documents"] + spec["historical_owners"]
         refs += spec["exclusions"]["rosters"]
@@ -1310,29 +1322,36 @@ def all_content_refs(manifest):
 
 def acquisition_contract(manifest):
     spec = manifest["acquisition"]
+    kg = manifest["contract"] == KG_ACQUIRE_CONTRACT
     closed(
         spec,
         {
             "policy",
-            "lower_bound_exclusive",
             "exclusions",
             "carriers",
             "historical_documents",
             "historical_owners",
-            "archive_prefix",
-        },
+        }
+        | ({"occurrence_table"} if kg else {"lower_bound_exclusive", "archive_prefix"}),
         "acquisition",
     )
     closed(spec["exclusions"], {"root", "rosters", "acquired"}, "acquisition exclusions")
-    closed(spec["carriers"], {"occurrences", "held_occurrences", "recipes"}, "acquisition carriers")
+    closed(
+        spec["carriers"],
+        {"nodes", "occurrences"} if kg else {"occurrences", "held_occurrences", "recipes"},
+        "acquisition carriers",
+    )
     for item in spec["exclusions"]["acquired"]:
         closed(item, {"manifest", "roster"}, "prior acquisition")
     require(
         same(manifest["authority"], {"declarations": [], "documents": [], "tables": []}),
         "Acquisition does not select authority or make scientific decisions",
     )
-    for role in ("occurrences", "recipes"):
+    for role in (("nodes", "occurrences") if kg else ("occurrences", "recipes")):
         reference(spec["carriers"][role])
+    if kg:
+        require(spec["policy"] == KG_ACQUIRE_POLICY, "Unsupported KG acquisition policy")
+        text(spec["occurrence_table"], "KG original occurrence table")
     root = Path(spec["exclusions"]["root"])
     require(
         root.is_absolute() and ".." not in root.parts and not root.is_symlink(),
@@ -1344,12 +1363,21 @@ def acquisition_contract(manifest):
 def check_acquisition_namespace(spec, output):
     """Finite ignored-inclusive legacy and parameterized reservation inventories."""
     root = Path(spec["exclusions"]["root"])
-    observed = {
-        str(p)
-        for d in root.glob("current-cm-source-science*")
-        if d.is_dir()
-        for p in d.rglob("ROSTER.json")
-    }
+    if spec.get("policy") == KG_ACQUIRE_POLICY:
+        # Direct legacy assignments are reservations; nested diagnostic fixtures
+        # are not. Cross-family actual reviews have a separate coverage input.
+        observed = {
+            str(d / "ROSTER.json")
+            for d in root.glob("current-kg*")
+            if d.is_dir() and os.path.lexists(d / "ROSTER.json")
+        }
+    else:
+        observed = {
+            str(p)
+            for d in root.glob("current-cm-source-science*")
+            if d.is_dir()
+            for p in d.rglob("ROSTER.json")
+        }
     require(
         observed == {r["path"] for r in spec["exclusions"]["rosters"]},
         "Prior roster namespace changed",
@@ -1381,7 +1409,7 @@ def bound_inputs(manifest_path, manifest_sha256, *, capture=True, streams=None):
     }
     raw = read_ref(manifest_ref)
     manifest = read_json(raw)
-    acquisition = manifest.get("contract") == ACQUIRE_CONTRACT
+    acquisition = manifest.get("contract") in {ACQUIRE_CONTRACT, KG_ACQUIRE_CONTRACT}
     closed(
         manifest,
         {
@@ -1404,14 +1432,14 @@ def bound_inputs(manifest_path, manifest_sha256, *, capture=True, streams=None):
     )
     require(
         manifest["schema"] == SCHEMA
-        and manifest["contract"] in {CONTRACT, KG_CONTRACT, ACQUIRE_CONTRACT},
+        and manifest["contract"] in {CONTRACT, KG_CONTRACT, ACQUIRE_CONTRACT, KG_ACQUIRE_CONTRACT},
         "Unsupported preparatory contract",
     )
     text(manifest["cohort_id"], "cohort ID")
     closed(
         manifest["inputs"],
         (
-            ACQUIRE_INPUTS
+            (KG_ACQUIRE_INPUTS if manifest["contract"] == KG_ACQUIRE_CONTRACT else ACQUIRE_INPUTS)
             if acquisition
             else (INPUTS if manifest["contract"] == CONTRACT else KG_INPUTS)
         ),
@@ -1611,6 +1639,469 @@ def acquisition_stream(source, *, text_mode=False):
     source.check()
 
 
+def acquisition_exclusions(spec, captured):
+    exclusions = [read_json(captured[r["path"]]) for r in spec["exclusions"]["rosters"]]
+    for item in spec["exclusions"]["acquired"]:
+        packet = read_json(captured[item["manifest"]["path"]])
+        require(
+            packet["schema"] == "mim-cohort-packet-manifest/v2"
+            and all(same(packet[k], value) for k, value in GATES.items()),
+            "Invalid prior acquisition packet",
+        )
+        old = packet["objects"]["roster"]
+        require(
+            old["path"] == old["sha256"] + ".blob"
+            and item["roster"]
+            == dict(old, path=str(Path(item["manifest"]["path"]).parent / old["path"])),
+            "Prior acquired roster content binding differs",
+        )
+        exclusions.append(read_json(captured[item["roster"]["path"]]))
+    return exclusions
+
+
+def content_pin(value):
+    """Project a richer retained reference without dropping its original payload."""
+    return {key: value[key] for key in ("path", "sha256", "bytes")}
+
+
+def kg_origin(oid, obligation, context, documents, captured):
+    """Resolve the declared operation/binding, never guess from a worker prefix."""
+    worker, proposal_id = oid.split("::", 1)
+    accounting = unique(
+        context["original_origin_accounting"], lambda x: x["origin_id"], "original origin"
+    )[oid]
+    require(
+        digest(accounting) == obligation["original_origin_sha256"]
+        and accounting["operation_id"] == obligation["operation_id"]
+        and accounting["status"] == obligation["historical_status"],
+        "KG original origin accounting differs",
+    )
+    operation = unique(
+        context["legacy_plan"]["records"], lambda x: x["operation_id"], "legacy operation"
+    )[obligation["operation_id"]]
+    origin = unique(operation["origins"], lambda x: x["proposal_id"], "operation proposal")[
+        proposal_id
+    ]
+    require(
+        re.fullmatch(r"w[0-9]+", worker) is not None
+        and origin["worker_slot"] == "worker-" + worker[1:],
+        "KG origin worker attribution differs",
+    )
+    binding_id = origin["proposal_binding"]
+    binding = unique(
+        context["legacy_plan"]["bindings"], lambda x: x["binding_id"], "legacy binding"
+    )[binding_id]
+    require(
+        binding["role"] == "proposal" and binding["published_head"] == origin["head_sha"],
+        "KG original proposal binding differs",
+    )
+    doc = documents[binding["sha256"]]
+    raw = captured[doc["path"]]
+    require(content_sha256(raw) == binding["sha256"], "KG proposal core hash differs")
+    core = read_json(raw)
+    require(same(core, context["origin_cores"][binding_id]), "KG proposal core differs")
+    matches = [(i, x) for i, x in enumerate(core["proposals"]) if x["proposal_id"] == proposal_id]
+    require(len(matches) == 1, "KG original proposal absent/repeated")
+    i, proposal = matches[0]
+    return (
+        {
+            "origin_id": oid,
+            "historical_obligation": obligation,
+            "proposal": proposal,
+            "proposal_pointer": f"/origin_cores/{binding_id}/proposals/{i}",
+        },
+        doc["path"],
+    )
+
+
+def kg_owner_candidates(row, deltas, owner_refs, captured, root):
+    candidates, used = [], set()
+    pairs: dict[str, Any] = {}
+    for i, original in enumerate(row["historical_owner_candidates"]):
+        current = original["current_owner"]
+        relative = Path(current["path"])
+        require(
+            not relative.is_absolute() and ".." not in relative.parts,
+            "Invalid KG current owner path",
+        )
+        matches = [
+            x
+            for x in deltas
+            if x["historical_owner_path"] == original["historical_owner_path"]
+            and x["before"]["sha256"] == original["historical_owner_sha256"]
+            and x["after"]["sha256"] == current["sha256"]
+            and x["after"]["path"] == str(root / relative)
+        ]
+        require(len(matches) == 1, "KG owner delta absent/ambiguous")
+        pair = matches[0]
+        value = {"candidate_index": i, "reference": original, "owner_pair": pair}
+        for label, side in (("historical", "before"), ("current", "after")):
+            pin = content_pin(pair[side])
+            require(owner_refs.get(pin["path"]) == pin, "KG owner content pin differs")
+            raw = captured[pin["path"]]
+            require(
+                len(raw) == pin["bytes"] and content_sha256(raw) == pin["sha256"],
+                "KG owner bytes differ",
+            )
+            value[label + "_owner_raw"] = raw.decode()
+            value[label + "_owner_ref"] = pin
+            used.add(pin["path"])
+        candidates.append(value)
+        require(
+            pair["pair_id"] not in pairs or same(pairs[pair["pair_id"]]["owner_pair"], pair),
+            "KG owner pair ID conflicts",
+        )
+        pairs[pair["pair_id"]] = value
+    return candidates, next(iter(pairs.values())) if len(pairs) == 1 else None, used
+
+
+def kg_stream_rows(stream):
+    reader = csv.DictReader(stream, delimiter="\t", strict=True)
+    require(
+        reader.fieldnames and len(set(reader.fieldnames)) == len(reader.fieldnames),
+        "Invalid KG TSV header",
+    )
+    for n, row in enumerate(reader, 1):
+        require(
+            None not in row and all(type(v) is str for v in row.values()), "Malformed KG TSV row"
+        )
+        yield n, row
+
+
+def acquire_kg_selected(manifest, captured, streams):
+    """Finite native source reconstruction; all candidates and original holds survive."""
+    limit = csv.field_size_limit()
+    require(limit == 131072, "CSV field limit changed")
+    spec, pins = manifest["acquisition"], manifest["inputs"]
+    require(spec["policy"] == KG_ACQUIRE_POLICY, "Unsupported KG acquisition policy")
+    data = {k: read_json(captured[r["path"]]) for k, r in pins.items()}
+    positions = manifest["positions"]
+    require(
+        type(positions) is list and positions and len(set(positions)) == len(positions),
+        "KG positions must be unique",
+    )
+    for position in positions:
+        integer(position, "KG position", 1)
+    excluded = set()
+    for prior in acquisition_exclusions(spec, captured):
+        require(type(prior) is list, "Invalid KG prior roster")
+        for previous in prior:
+            require(type(previous) is dict, "Invalid KG prior roster row")
+            position = previous.get("source_position")
+            integer(position, "KG prior position", 1)
+            excluded.add(position)
+    require(not excluded.intersection(positions), "KG case already reserved")
+    indexed = unique(data["readiness"], lambda x: x["source_position"], "readiness position")
+    coverage = data["review_coverage"]["cases"]
+    require(type(coverage) is list, "Invalid prior review coverage")
+    kg_coverage = []
+    for previous in coverage:
+        require(previous["family"] in {"cm", "kg"}, "Unknown prior review family")
+        position = previous["source_position"]
+        integer(position, "Prior review position", 1)
+        require(
+            position in indexed
+            and indexed[position]["family"] == previous["family"]
+            and indexed[position]["source_id"] == previous["source_id"],
+            "Prior review source/position differs",
+        )
+        if previous["family"] == "kg":
+            kg_coverage.append(previous)
+    unique(kg_coverage, lambda x: x["source_position"], "prior KG review case")
+    require(
+        not {x["source_position"] for x in kg_coverage}.intersection(positions),
+        "KG case already has a recorded review",
+    )
+    roster = [indexed[n] for n in positions]
+    require(
+        all(
+            r["family"] == "kg"
+            and r["current_R"] is None
+            and r["current_owner_selection"] is None
+            and r["current_scientific_assessment"] is False
+            for r in roster
+        ),
+        "KG readiness includes another family or current approval",
+    )
+    by_sid = unique(roster, lambda x: x["source_id"], "selected KG identity")
+    carriers = spec["carriers"]
+    for role, filename in (
+        ("provider_cases", "kg-provider-cases.json"),
+        ("position_map", "combined-position-map.json"),
+    ):
+        require(
+            all(
+                pins[role][k] == data["source_manifest"]["files"][filename][k]
+                for k in ("sha256", "bytes")
+            ),
+            "KG assembled source manifest differs",
+        )
+    require(
+        all(
+            carriers["nodes"][k] == data["source_manifest"]["files"]["source-nodes.tsv"][k]
+            for k in ("sha256", "bytes")
+        ),
+        "KG source node manifest differs",
+    )
+    nodes = {}
+    with acquisition_stream(streams[carriers["nodes"]["path"]], text_mode=True) as stream:
+        for n, node in kg_stream_rows(stream):
+            if n in positions:
+                nodes[n] = node
+    require(set(nodes) == set(positions), "KG source node position absent")
+    unique(
+        [x for x in data["position_map"] if x["kind"] == "occurrences"],
+        lambda x: x["native_position"],
+        "global combined occurrence",
+    )
+    joins = [
+        x
+        for x in data["position_map"]
+        if x["kind"] == "occurrences" and x["original_table"] == spec["occurrence_table"]
+    ]
+    by_original = unique(joins, lambda x: x["original_position"], "KG original occurrence")
+    unique(joins, lambda x: x["native_position"], "KG combined occurrence")
+    for join in joins:
+        integer(join["original_position"], "KG original position", 1)
+        integer(join["native_position"], "KG combined position", 1)
+        require(
+            join["original_sha256"] == carriers["occurrences"]["sha256"],
+            "KG occurrence carrier pin differs",
+        )
+    occurrences: dict[str, list[dict[str, Any]]] = {sid: [] for sid in by_sid}
+    total = 0
+    with acquisition_stream(streams[carriers["occurrences"]["path"]], text_mode=True) as stream:
+        for n, row in kg_stream_rows(stream):
+            total = n
+            require(n in by_original, "Missing KG occurrence join")
+            if row["source_id"] in occurrences:
+                join = by_original[n]
+                occurrences[row["source_id"]].append(
+                    {
+                        "original_kg_position": n,
+                        "combined_position": join["native_position"],
+                        "position_join": join,
+                        "whole_row": row,
+                        "context": read_json(row["context_json"].encode()),
+                    }
+                )
+    require(set(by_original) == set(range(1, total + 1)), "Foreign KG occurrence join")
+    require(csv.field_size_limit() == limit, "CSV field limit changed during acquisition")
+    provider_index = unique(data["provider_cases"], lambda x: x["case_id"], "KG provider case")
+    owner_refs = unique(
+        spec["historical_owners"] + manifest["current_owners"],
+        lambda x: x["path"],
+        "KG owner content path",
+    )
+    documents = unique(spec["historical_documents"], lambda x: x["sha256"], "KG proposal bytes")
+    selected, used_owners, used_documents = [], set(), set()
+    for r in roster:
+        sid, node = r["source_id"], nodes[r["source_position"]]
+        require(
+            node["source_id"] == sid
+            and digest(node) == r["source_row_canonical_sha256"]
+            and content_pin(r["source_table"]) == carriers["nodes"],
+            "KG complete source node differs",
+        )
+        expected_provider_ids = [
+            x["case_id"] for x in data["provider_cases"] if x["source_case_id"] == sid
+        ]
+        node_cases = read_json(node["original_case_ids_json"].encode())
+        node_providers = read_json(node["providers_json"].encode())
+        for inventory in (
+            node_cases,
+            node_providers,
+            r["original_provider_case_ids"],
+            r["providers"],
+        ):
+            require(
+                type(inventory) is list
+                and inventory
+                and all(type(x) is str for x in inventory)
+                and len(inventory) == len(set(inventory)),
+                "KG node/readiness inventory is not unique",
+            )
+        require(
+            len(expected_provider_ids) == len(set(expected_provider_ids))
+            and set(node_cases)
+            == set(expected_provider_ids)
+            == set(r["original_provider_case_ids"]),
+            "KG complete provider-case coverage differs",
+        )
+        providers = []
+        for item in r["historical_KG_provider_context"]:
+            require(
+                content_pin(item["input"]) == pins["provider_cases"],
+                "KG provider input binding differs",
+            )
+            payload, _ = pointer(data["provider_cases"], tokens(item["pointer"]))
+            require(
+                same(payload, provider_index[item["case_id"]])
+                and payload["source_case_id"] == sid
+                and payload["source"] == item["provider"],
+                "KG provider source/position differs",
+            )
+            providers.append({"reference": item, "payload": payload})
+        require(
+            Counter(x["payload"]["case_id"] for x in providers) == Counter(expected_provider_ids),
+            "KG provider omitted/repeated",
+        )
+        require(
+            Counter(x["case_id"] for x in r["original_case_obligations"])
+            == Counter(expected_provider_ids),
+            "KG historical decision coverage differs",
+        )
+        require(
+            set(node_providers)
+            == {x["payload"]["source"] for x in providers}
+            == set(r["providers"]),
+            "KG provider family coverage differs",
+        )
+        expected_owners = Counter(
+            (x["payload"]["case_id"], o["path"], o["sha256"])
+            for x in providers
+            for o in x["payload"]["original_kg_entry"]["owners"]
+        )
+        require(
+            expected_owners
+            == Counter(
+                (o["original_case_id"], o["historical_owner_path"], o["historical_owner_sha256"])
+                for o in r["historical_owner_candidates"]
+            ),
+            "KG original owner candidate coverage differs",
+        )
+        for candidate in r["historical_owner_candidates"]:
+            link = candidate["historical_native_review_rows_ref"]
+            require(
+                content_pin(link["input"]) == pins["provider_cases"],
+                "KG owner/provider binding differs",
+            )
+            provider = next(
+                x for x in providers if x["payload"]["case_id"] == candidate["original_case_id"]
+            )
+            require(
+                link["pointer"] == provider["reference"]["pointer"] + "/original_kg_entry/owners",
+                "KG owner/provider pointer lineage differs",
+            )
+            owners_at_pointer, _ = pointer(data["provider_cases"], tokens(link["pointer"]))
+            require(
+                any(
+                    o["path"] == candidate["historical_owner_path"]
+                    and o["sha256"] == candidate["historical_owner_sha256"]
+                    for o in owners_at_pointer
+                ),
+                "KG owner provider pointer differs",
+            )
+        candidates, singular, used = kg_owner_candidates(
+            r,
+            data["owner_deltas"],
+            owner_refs,
+            captured,
+            Path(manifest["freshness"]["git"]["root"]),
+        )
+        used_owners.update(used)
+        decisions = []
+        for item in r["original_case_obligations"]:
+            require(
+                content_pin(item["full_original_decision_ref"]) == pins["context"],
+                "KG historical decision input differs",
+            )
+            value, _ = pointer(
+                data["context"], tokens(item["full_original_decision_ref"]["json_pointer"])
+            )
+            decisions.append({"reference": item, "payload": value})
+        origins = []
+        origin_ids = r["original_origin_obligations"]
+        require(
+            type(origin_ids) is list and all(type(oid) is str and oid for oid in origin_ids),
+            "Invalid KG origin obligations",
+        )
+        unique(origin_ids, lambda oid: oid, "KG origin obligation")
+        for oid in origin_ids:
+            origin, used = kg_origin(
+                oid, data["origins"][oid], data["context"], documents, captured
+            )
+            origins.append(origin)
+            used_documents.add(used)
+        source = {
+            "source_position": r["source_position"],
+            "source_id": sid,
+            "complete_source_node": node,
+            "occurrences": occurrences[sid],
+            "original_provider_cases": providers,
+            "original_decisions": decisions,
+            "original_origins": origins,
+            "owner_candidates": candidates,
+            "current_owner_selection": None,
+        }
+        for key in (
+            "owner_pair",
+            "historical_owner_raw",
+            "current_owner_raw",
+            "historical_owner_ref",
+            "current_owner_ref",
+        ):
+            source[key] = singular[key] if singular else None
+        selected.append(source)
+    require(used_owners == set(owner_refs), "Extra/missing KG owner content")
+    require(
+        used_documents == {x["path"] for x in documents.values()},
+        "Extra/missing KG original proposal document",
+    )
+    require(
+        {x["path"] for x in manifest["current_owners"]}
+        == {c["current_owner_ref"]["path"] for s in selected for c in s["owner_candidates"]},
+        "KG current owner side differs",
+    )
+    all_refs = [*pins.values(), *carriers.values(), *owner_refs.values(), *documents.values()]
+    extraction = list({r["path"]: r for r in all_refs}.values())
+    counts = {
+        "cases": len(selected),
+        "occurrences": sum(len(s["occurrences"]) for s in selected),
+        "provider_cases": sum(len(s["original_provider_cases"]) for s in selected),
+        "historical_decisions": sum(len(s["original_decisions"]) for s in selected),
+        "origin_proposals": sum(len(s["original_origins"]) for s in selected),
+        "owner_pairs": len(
+            {c["owner_pair"]["pair_id"] for s in selected for c in s["owner_candidates"]}
+        ),
+        "owner_candidate_links": sum(len(s["owner_candidates"]) for s in selected),
+    }
+    require(same(counts, manifest["expected"]), "KG acquisition expected counts differ")
+
+    def output_ref(value):
+        raw = canonical_json(value) + b"\n"
+        h = content_sha256(raw)
+        return {
+            "path": str(Path(manifest["output"]) / (h + ".blob")),
+            "sha256": h,
+            "bytes": len(raw),
+        }
+
+    result = {
+        "state": "COMPLETE_KG_ACQUISITION_PREPARATION_EXTRACTION_ONLY",
+        "source_positions": positions,
+        "owner_payload_schema_version": 2,
+        "scientific_assessment": False,
+        "native_call": False,
+        "current_owner_selection": None,
+        "outputs": {"selected": output_ref(selected), "inputs": output_ref(extraction)},
+        "occurrences": counts["occurrences"],
+        "provider_cases": counts["provider_cases"],
+        "original_decisions": counts["historical_decisions"],
+        "origin_proposals": counts["origin_proposals"],
+        "owner_pairs": counts["owner_pairs"],
+        "owner_candidate_links": counts["owner_candidate_links"],
+    }
+    data_out = {
+        "roster": roster,
+        "selected": selected,
+        "result": result,
+        "extraction_inputs": extraction,
+    }
+    assembled, _ = assemble_kg(data_out, positions, counts)
+    return data_out, assembled
+
+
 def acquire_selected(manifest, captured, streams):
     """Produce the same selected CM roles; final pure assembly enforces conservation."""
     spec = manifest["acquisition"]
@@ -1759,7 +2250,10 @@ def run_acquire(manifest_path, manifest_sha256):
     streams: dict[str, Any] = {}
     with bound_inputs(manifest_path, manifest_sha256, streams=streams) as bound:
         manifest, raw, captured, guard, state_guard, writer, refs = bound
-        require(manifest["contract"] == ACQUIRE_CONTRACT, "Acquisition contract required")
+        require(
+            manifest["contract"] in {ACQUIRE_CONTRACT, KG_ACQUIRE_CONTRACT},
+            "Acquisition contract required",
+        )
         output = Path(manifest["output"])
         require(
             output.is_absolute() and str(output) == manifest["output"] and ".." not in output.parts,
@@ -1773,7 +2267,10 @@ def run_acquire(manifest_path, manifest_sha256):
         output_preflight(
             output, [reference(r) for r in refs] + [Path(manifest["freshness"]["git"]["root"])]
         )
-        selected, assembled = acquire_selected(manifest, captured, streams)
+        acquire = (
+            acquire_kg_selected if manifest["contract"] == KG_ACQUIRE_CONTRACT else acquire_selected
+        )
+        selected, assembled = acquire(manifest, captured, streams)
         objects = {role: canonical_json(value) + b"\n" for role, value in selected.items()}
         objects.update(
             {
@@ -1781,7 +2278,7 @@ def run_acquire(manifest_path, manifest_sha256):
                 "cohort_manifest": raw,
                 "acquisition_scope": canonical_json(
                     {
-                        "contract": ACQUIRE_CONTRACT,
+                        "contract": manifest["contract"],
                         "independent_actual_audit_required": True,
                         "authority_context_not_selected": True,
                         **GATES,
@@ -1798,7 +2295,7 @@ def run_acquire(manifest_path, manifest_sha256):
                 "argv": sys.argv,
                 "cwd": os.getcwd(),
                 "manifest_sha256": manifest_sha256,
-                "contract": ACQUIRE_CONTRACT,
+                "contract": manifest["contract"],
             },
             writer,
             guard,
