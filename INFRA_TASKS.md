@@ -34,6 +34,11 @@ notes below keyed by the same stable task ID.
 ```yaml
 schema_version: '1.0.0'
 tasks:
+  - task_id: mediaingredientmech-infra-cohort-packets-001
+    summary: Consolidate preparatory cohort packets behind one content-addressed runner
+    status: open
+    issue_url: https://github.com/CultureBotAI/MediaIngredientMech/issues/1431
+    disposition: Isolated implementation and independent review pending; no native admission or campaign closure.
   - task_id: mediaingredientmech-infra-1325
     summary: Separate ordinary current reviewed exports from immutable historical projection replay
     status: open
@@ -54,6 +59,12 @@ tasks:
 
 ## Tasks
 
+### mediaingredientmech-infra-cohort-packets-001
+
+Owner-authorized engineering work on 2026-11-30, under campaign issue #1431.
+The bounded plan is [cohort-packet-runner.md](docs/plans/cohort-packet-runner.md).
+No workflow cycle or effective profile is changed. Existing source and release
+gates remain prerequisites; packet production is not their replacement.
 ### mediaingredientmech-infra-1325
 
 Origin: the #1303 campaign adoption prerequisite. The original projection proves

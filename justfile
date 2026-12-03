@@ -129,6 +129,10 @@ qc-reviewed-sssom report="reports/stable_ids_1265_20261108/mapping-review.json" 
     uv run --frozen python -m mediaingredientmech.export.reviewed_sssom --root . --review "$1" --output "$2" --validate-only
     uv run --frozen python scripts/validate_reviewed_sssom_schema.py "$2"
 
+# Immutable source intake and complete native source-binding review (#1453).
+# Uses a new output directory; never mutates an active campaign or MIM records.
+culturemech-intake *args:
+    uv run --frozen python -m mediaingredientmech.intake.culturemech "$@"
 # New ordinary current reviews still replay the immutable historical proof (#1325).
 # This does not select a review, create a historical root or export products.
 qc-current-reviewed-sssom report companion historical_root historical_revision output:
