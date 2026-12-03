@@ -81,3 +81,42 @@ annotations are preserved, including the open confidence-provenance question
 [#662](https://github.com/CultureBotAI/MediaIngredientMech/issues/662). They are
 not newly calibrated probabilities. This release does not approve ingredient
 roles, components or downstream media regeneration.
+
+## Withdrawal-only release boundary (2026-12-03)
+
+The default standalone commands first replay the unchanged frozen #1265 review,
+then apply `conf/sssom-release-withdrawals.json` through
+`mediaingredientmech.export.reviewed_sssom_release`. The layer binds exactly 16
+source positions to complete row hashes, unchanged owner hashes, reasons and
+committed negative evidence. It can only withdraw SUPPORTED rows. Promotions,
+missing/extra/duplicate positions, stale rows, changed owners and altered evidence
+are refused. The historical proof, canonical source and graph/companion decisions
+are not edited. This yields 1,723 supported and 1,291 withheld rows at this pin.
+The five alias-only rows remain unchanged; see the
+[release notes](sssom-release-20261203-notes.md).
+
+The default exporter requires a fresh output directory so earlier attempts are
+retained. Use a different `output` argument for subsequent builds. The separate
+ordinary post-migration review command remains unchanged.
+
+`just package-reviewed-sssom <new-directory>` builds a local candidate from a
+clean producer commit: the four native products, README, SHA256SUMS and a
+deterministic gzip/tar archive. The README names that exact commit and the
+archive contains the five payload files with fixed timestamps, modes and owners.
+This does not publish a release. Two clean builds must agree byte for byte, and
+an eventual publication must be rebuilt from the approved merged main commit.
+
+### Historical proof retention after squash
+
+`conf/review-history.json` continues to bind the existing structured-review
+archives. The native graph regression has an additional exact historical
+consumer, declared in `conf/native-proof-history.json`. It proposes the
+**lightweight** archival tag `review-source/20261110-4f57a1f3`, pointing at
+`4f57a1f3a9ed6b20d2c103c4e7f46d14c6b571f5`. This tag has not been created by this
+change; its publication needs separate owner approval before remote CI.
+`python scripts/fetch_native_proof_history.py` verifies the exact public
+advertisement, refuses conflicting refs, and acquires only that tag without
+force or changes to HEAD, the index or FETCH_HEAD. It verifies the historical
+native files and the current test consumer against their declared hashes.
+CI runs it before pytest so the graph-history test retains its exact source
+even after a squash. A local-only branch is not sufficient for a fresh CI clone.

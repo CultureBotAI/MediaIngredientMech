@@ -83,6 +83,9 @@ jobs:
       - name: Acquire exact public review-history bases
         run: uv run --frozen python scripts/fetch_review_history.py
 
+      - name: Acquire exact native graph-proof archive
+        run: uv run --frozen python scripts/fetch_native_proof_history.py
+
       - name: Validate structured record reviews
         run: just test-record-reviews
 

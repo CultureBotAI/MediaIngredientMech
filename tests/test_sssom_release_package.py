@@ -1,0 +1,100 @@
+"""Deterministic packaging does not turn candidate evidence into publication."""
+
+import hashlib
+import io
+import subprocess
+import tarfile
+from pathlib import Path
+
+import pytest
+
+from mediaingredientmech.export import sssom_release_package as package
+
+
+def fixture_products():
+    files = {
+        name: (name + "\n").encode()
+        for name in (
+            "ingredient_mappings.sssom.tsv",
+            "withheld_mappings.sssom.tsv",
+            "mapping-dispositions.tsv",
+            "manifest.json",
+        )
+    }
+    manifest = {
+        "counts": {"source": 3, "supported": 1, "withhold": 2},
+        "source_sha256": "1" * 64,
+        "review_sha256": "2" * 64,
+        "withdrawals": {"manifest_sha256": "3" * 64},
+    }
+    return files, manifest
+
+
+def test_archive_and_checksums_are_complete_deterministic_and_bound():
+    files, manifest = fixture_products()
+    first = package.package_products(files, manifest, "a" * 40, b"Known notes\n")
+    second = package.package_products(
+        dict(reversed(list(files.items()))), manifest, "a" * 40, b"Known notes\n"
+    )
+    assert first == second
+    assert len(first) == 7
+    for line in first["SHA256SUMS"].decode().splitlines():
+        digest, name = line.split("  ")
+        assert hashlib.sha256(first[name]).hexdigest() == digest
+    with tarfile.open(fileobj=io.BytesIO(first[package.ARCHIVE]), mode="r:gz") as archive:
+        members = archive.getmembers()
+        assert [m.name for m in members] == sorted([*files, "README.md"])
+        for member in members:
+            assert member.isfile() and member.mtime == member.uid == member.gid == 0
+            assert member.mode == 0o644 and member.uname == member.gname == ""
+            assert archive.extractfile(member).read() == first[member.name]
+    assert b"awaiting independent review and owner approval" in first["README.md"]
+    assert first != package.package_products(files, manifest, "b" * 40, b"Known notes\n")
+    assert first != package.package_products(files, manifest, "a" * 40, b"Changed notes\n")
+
+
+def test_clean_head_refuses_uncommitted_or_untracked_source(tmp_path):
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=tmp_path).decode().strip()
+
+    git("init", "-q")
+    git("config", "user.name", "Fixture")
+    git("config", "user.email", "fixture@example.invalid")
+    p = tmp_path / "file"
+    p.write_text("first")
+    git("add", "file")
+    git("commit", "-qm", "fixture")
+    assert package.clean_head(tmp_path) == git("rev-parse", "HEAD")
+    p.write_text("second")
+    with pytest.raises(ValueError, match="clean checkout"):
+        package.clean_head(tmp_path)
+    p.write_text("first")
+    (tmp_path / "unexpected").write_text("untracked")
+    with pytest.raises(ValueError, match="clean checkout"):
+        package.clean_head(tmp_path)
+
+
+def test_package_member_changes_and_existing_output_refused(tmp_path, monkeypatch):
+    files, manifest = fixture_products()
+    files = package.package_products(files, manifest, "a" * 40, b"Notes\n")
+    monkeypatch.setattr(package, "expected", lambda root: (files, manifest, {"input_snapshot": {}}))
+    monkeypatch.setattr(package, "clean_head", lambda root: "a" * 40)
+    output = tmp_path / "new"
+    result = package.build(tmp_path, output)
+    assert result["integrity"] == "PASS" and result["counts"] == manifest["counts"]
+    with pytest.raises(ValueError, match="must be new"):
+        package.build(tmp_path, output)
+    (output / "README.md").write_bytes(b"tampered")
+    with pytest.raises(ValueError, match="package differs: README"):
+        package.validate(tmp_path, output)
+    (output / "README.md").write_bytes(files["README.md"])
+    (output / "unexpected").write_bytes(b"x")
+    with pytest.raises(ValueError, match="unexpected or missing"):
+        package.validate(tmp_path, output)
+
+
+def test_notes_keep_five_alias_only_rows_explicit():
+    notes = (Path(__file__).resolve().parents[1] / package.NOTES).read_text()
+    for position in (1082, 1122, 1196, 1822, 2108):
+        assert f"| {position} |" in notes
+    assert "scientifically unapproved import" in notes

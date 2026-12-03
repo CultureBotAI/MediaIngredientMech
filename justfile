@@ -122,17 +122,22 @@ qc-supported-kgx report output="output/mim-supported-kgx":
 
 # Standalone reviewed mappings with complete dispositions and a separate backlog.
 export-reviewed-sssom report="reports/stable_ids_1265_20261108/mapping-review.json" output="output/mim-reviewed-sssom":
-    uv run --frozen python -m mediaingredientmech.export.reviewed_sssom --root . --review "$1" --output "$2"
+    uv run --frozen python -m mediaingredientmech.export.reviewed_sssom_release --root . --review "$1" --output "$2"
 
 qc-reviewed-sssom report="reports/stable_ids_1265_20261108/mapping-review.json" output="output/mim-reviewed-sssom":
     uv run --frozen python -m mediaingredientmech.validation.reviewed_export_route --route projected --review "$1"
-    uv run --frozen python -m mediaingredientmech.export.reviewed_sssom --root . --review "$1" --output "$2" --validate-only
+    uv run --frozen python -m mediaingredientmech.export.reviewed_sssom_release --root . --review "$1" --output "$2" --validate-only
     uv run --frozen python scripts/validate_reviewed_sssom_schema.py "$2"
 
 # Immutable source intake and complete native source-binding review (#1453).
 # Uses a new output directory; never mutates an active campaign or MIM records.
 culturemech-intake *args:
     uv run --frozen python -m mediaingredientmech.intake.culturemech "$@"
+
+# Build a deterministic local candidate from a clean producer commit (no publication).
+package-reviewed-sssom output:
+    uv run --frozen python -m mediaingredientmech.export.sssom_release_package --output "$1"
+
 # New ordinary current reviews still replay the immutable historical proof (#1325).
 # This does not select a review, create a historical root or export products.
 qc-current-reviewed-sssom report companion historical_root historical_revision output:
