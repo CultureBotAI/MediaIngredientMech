@@ -18,6 +18,7 @@ from mediaingredientmech.validation.current_semantic_release import (
 )
 from tests.test_retained_companion import ROOT
 from tests.test_retained_companion import current as current
+from tests.test_retained_companion import frozen as frozen
 from tests.test_retained_companion import original as original
 
 

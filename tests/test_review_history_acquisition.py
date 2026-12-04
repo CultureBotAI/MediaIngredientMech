@@ -164,7 +164,11 @@ def test_workflow_acquires_before_unchanged_native_gate():
     commands = [step.get("run") for step in steps]
     acquisition = "uv run --frozen python scripts/fetch_review_history.py"
     assert commands.count(acquisition) == 1
-    assert commands.index(acquisition) < commands.index("just test-record-reviews") < commands.index("uv run --with pytest --with pytest-cov pytest")
+    assert commands.index(acquisition) < commands.index("just test-record-reviews") < commands.index(
+        "uv run --with pytest --with pytest-cov --with pytest-xdist==3.8.0 "
+        "pytest -n 4 --dist loadfile "
+        "-o tmp_path_retention_policy=failed -o tmp_path_retention_count=1"
+    )
     assert next(step["with"]["fetch-depth"] for step in steps if step.get("uses", "").startswith("actions/checkout@")) == 0
 
 

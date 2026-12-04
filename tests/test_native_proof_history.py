@@ -104,7 +104,11 @@ def test_real_manifest_pins_graph_test_and_historical_native_files():
     commands = [s.get("run") for s in steps]
     assert commands.index(
         "uv run --frozen python scripts/fetch_native_proof_history.py"
-    ) < commands.index("uv run --with pytest --with pytest-cov pytest")
+    ) < commands.index(
+        "uv run --with pytest --with pytest-cov --with pytest-xdist==3.8.0 "
+        "pytest -n 4 --dist loadfile "
+        "-o tmp_path_retention_policy=failed -o tmp_path_retention_count=1"
+    )
 
 
 def test_frozen_postimage_archive_is_explicit_and_qualified():
