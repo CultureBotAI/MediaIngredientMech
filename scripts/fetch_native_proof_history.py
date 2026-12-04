@@ -12,6 +12,7 @@ import os
 import re
 import subprocess
 import sys
+import argparse
 from pathlib import Path, PurePosixPath
 
 if __package__:
@@ -22,8 +23,10 @@ else:
 MANIFEST = "conf/native-proof-history.json"
 
 
-def read_manifest(root: Path) -> dict:
-    value = json.loads((root / MANIFEST).read_text())
+def read_manifest(root: Path, manifest_path: str = MANIFEST) -> dict:
+    if manifest_path not in {MANIFEST, "conf/frozen-release-proof-history.json"}:
+        raise HistoryError("unexpected native proof manifest path")
+    value = json.loads((root / manifest_path).read_text())
     if (
         set(value)
         != {
@@ -86,8 +89,8 @@ def verify_sources(root: Path, manifest: dict) -> None:
             raise HistoryError("native proof source differs: " + name)
 
 
-def acquire(root: Path) -> dict:
-    manifest = read_manifest(root)
+def acquire(root: Path, manifest_path: str = MANIFEST) -> dict:
+    manifest = read_manifest(root, manifest_path)
     revision, ref = manifest["git_revision"], manifest["retained_ref"]
     advertised = git(
         root, "ls-remote", "--exit-code", "--tags", PUBLIC_REPOSITORY, ref, ref + "^{}"
@@ -104,7 +107,6 @@ def acquire(root: Path) -> dict:
             "fetch",
             "--no-tags",
             "--no-write-fetch-head",
-            "--depth=1",
             PUBLIC_REPOSITORY,
             ref + ":" + ref,
             timeout=180,
@@ -115,14 +117,17 @@ def acquire(root: Path) -> dict:
     ):
         raise HistoryError("acquired native proof ref differs")
     verify_sources(root, manifest)
-    if read_manifest(root) != manifest:
+    if read_manifest(root, manifest_path) != manifest:
         raise HistoryError("native proof manifest changed during acquisition")
     return {"git_revision": revision, "retained_ref": ref, "scientific_approval_added": False}
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", default=MANIFEST)
+    args = parser.parse_args()
     try:
-        result = acquire(Path(__file__).resolve().parents[1])
+        result = acquire(Path(__file__).resolve().parents[1], args.manifest)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         print(f"Native proof history acquisition failed: {exc}", file=sys.stderr)
         return 1

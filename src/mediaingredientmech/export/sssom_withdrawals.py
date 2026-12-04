@@ -33,13 +33,14 @@ def require(value: bool, message: str) -> None:
         raise ValueError("SSSOM withdrawal: " + message)
 
 
-def apply_withdrawals(root: Path, loaded: dict) -> dict:
+def apply_withdrawals(root: Path, loaded: dict, *, policy_root: Path | None = None) -> dict:
     """Apply the committed negative list to an already verified frozen projection."""
     from mediaingredientmech.export.reviewed_sssom import _check_snapshot, row_sha256
 
     if "identity_projection" not in loaded["review"]:
         return loaded
     root = root.resolve()
+    policy_root = (policy_root or root).resolve()
     require(
         loaded["review_path"].resolve() == safe_path(root, MAPPING_REVIEW),
         "unexpected projected review",
@@ -47,7 +48,7 @@ def apply_withdrawals(root: Path, loaded: dict) -> dict:
     snapshots = dict(loaded["input_snapshot"])
 
     def read(name: str, expected: str | None = None) -> tuple[dict, str]:
-        path = safe_path(root, name)
+        path = safe_path(policy_root, name)
         require(path.is_file(), "missing regular input: " + name)
         raw = path.read_bytes()
         digest = sha(raw)

@@ -125,7 +125,7 @@ export-reviewed-sssom report="reports/stable_ids_1265_20261108/mapping-review.js
     uv run --frozen python -m mediaingredientmech.export.reviewed_sssom_release --root . --review "$1" --output "$2"
 
 qc-reviewed-sssom report="reports/stable_ids_1265_20261108/mapping-review.json" output="output/mim-reviewed-sssom":
-    uv run --frozen python -m mediaingredientmech.validation.reviewed_export_route --route projected --review "$1"
+    uv run --frozen python -m mediaingredientmech.validation.frozen_release_proof --review "$1"
     uv run --frozen python -m mediaingredientmech.export.reviewed_sssom_release --root . --review "$1" --output "$2" --validate-only
     uv run --frozen python scripts/validate_reviewed_sssom_schema.py "$2"
 

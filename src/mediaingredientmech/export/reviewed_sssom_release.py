@@ -11,21 +11,33 @@ import json
 from pathlib import Path
 
 from mediaingredientmech.export import reviewed_sssom as native
+from mediaingredientmech.export.sssom_current_selection import select_current
 from mediaingredientmech.export.sssom_withdrawals import apply_withdrawals, require
 from mediaingredientmech.identity_projection import MAPPING_REVIEW
+from mediaingredientmech.validation.frozen_release_proof import load_frozen_review
 
 
-def load_release_review(root: Path, review_path: Path) -> dict:
-    loaded = native.load_review(root, review_path)
+def load_historical_release(root: Path) -> dict:
+    """Prove the pinned historical inventory and apply only its sixteen holds."""
+    loaded = load_frozen_review(root)
     require(
         "identity_projection" in loaded["review"], "release requires the frozen projected review"
     )
-    return apply_withdrawals(root, loaded)
+    frozen_root = loaded["review_path"].parents[2]
+    return apply_withdrawals(frozen_root, loaded, policy_root=root)
+
+
+def load_release_review(root: Path, review_path: Path) -> dict:
+    selected = review_path if review_path.is_absolute() else root / review_path
+    require(selected.resolve() == (root / MAPPING_REVIEW).resolve(), "unexpected release review")
+    return select_current(root, load_historical_release(root))
 
 
 def products(loaded: dict) -> tuple[dict[str, bytes], dict]:
     output, manifest = native._products(loaded)
     manifest["withdrawals"] = loaded["withdrawals"]
+    if "current_selection" in loaded:
+        manifest["current_selection"] = loaded["current_selection"]
     output["manifest.json"] = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode()
     return output, manifest
 

@@ -11,17 +11,20 @@ import subprocess
 import tarfile
 from pathlib import Path
 
+from mediaingredientmech import identity_projection as ip
+from mediaingredientmech.curie import mim_curie_for_stem
 from mediaingredientmech.export import reviewed_sssom as native
 from mediaingredientmech.export import reviewed_sssom_release as release
 from mediaingredientmech.export.sssom_withdrawals import require
 from mediaingredientmech.identity_projection import MAPPING_REVIEW
+from mediaingredientmech.validation.frozen_release_proof import frozen_root
 
 NOTES = "docs/sssom-release-20261203-notes.md"
 ARCHIVE = "mim-reviewed-sssom.tar.gz"
 
 
 def clean_head(root: Path) -> str:
-    def git(*args):
+    def git(*args: str) -> str:
         return subprocess.check_output(["git", *args], cwd=root, timeout=30).decode().strip()
 
     require(
@@ -45,10 +48,15 @@ def archive(files: dict[str, bytes]) -> bytes:
 
 
 def package_products(
-    files: dict[str, bytes], manifest: dict, head: str, notes: bytes
+    files: dict[str, bytes],
+    manifest: dict,
+    head: str,
+    notes: bytes,
+    subject_ids: bytes,
+    license_data: bytes,
 ) -> dict[str, bytes]:
     counts = manifest["counts"]
-    readme = f"""# MediaIngredientMech reviewed SSSOM candidate
+    readme = f"""# MediaIngredientMech reviewed SSSOM
 
 Producer commit: `{head}`.
 Source SSSOM SHA256: `{manifest['source_sha256']}`.
@@ -62,25 +70,55 @@ Use only `ingredient_mappings.sssom.tsv` as supported mappings.
 `mapping-dispositions.tsv` preserves every position, owner, row hash, reason and evidence reference.
 `manifest.json` binds the native selection, withdrawal inputs and table hashes.
 
-This is a local candidate awaiting independent review and owner approval.
-Rebuild from the merged main commit before any eventual publication.
+The exact producer and disposition evidence determine this package's contents.
+Publication authorization is separate from integrity validation.
 No imported positive scientific decisions, KGX installation or production update are implied.
 The supported graph is a separate, unchanged product and is not certified by this package.
 
-`SHA256SUMS` covers the five payload files and the archive.
-The archive contains only the five payload files, in sorted order, with fixed metadata.
-It excludes itself and `SHA256SUMS` to avoid a checksum cycle.
+`subject-id-migration.tsv` maps legacy filename subject IDs to permanent MIM IDs
+using the proved identity-only migration, including mapped and unmapped owners.
+The table does not approve external ontology mappings or merge concepts.
+Project-authored data are CC-BY-4.0; see `LICENSE-DATA`. Attribute MediaIngredientMech
+and contributors, retain source attributions and indicate changes. Third-party
+material retains its own terms; earlier releases retain their offered licences.
+
+`SHA256SUMS` covers the seven payload files and is included inside the archive.
+The archive contains payloads plus `SHA256SUMS`, in sorted order, with fixed metadata.
+`{ARCHIVE}.sha256` separately checks the archive, avoiding a checksum cycle.
 Check with `shasum -a 256 -c SHA256SUMS`.
 Reproduce from this clean producer commit using:
 `just package-reviewed-sssom <new-output-directory>`.
 
 """.encode() + notes
-    result = {**files, "README.md": readme}
-    result[ARCHIVE] = archive(result)
+    result = {
+        **files,
+        "README.md": readme,
+        "subject-id-migration.tsv": subject_ids,
+        "LICENSE-DATA": license_data,
+    }
     result["SHA256SUMS"] = "".join(
         f"{hashlib.sha256(raw).hexdigest()}  {name}\n" for name, raw in sorted(result.items())
     ).encode()
+    result[ARCHIVE] = archive(result)
+    result[ARCHIVE + ".sha256"] = (
+        hashlib.sha256(result[ARCHIVE]).hexdigest() + "  " + ARCHIVE + "\n"
+    ).encode()
     return result
+
+
+def subject_migration(root: Path) -> bytes:
+    frozen = frozen_root(root)
+    entries = ip.document((frozen / ip.MANIFEST).read_bytes())["records"]
+    rows = [
+        {
+            "old_subject_id": mim_curie_for_stem(Path(r["path"]).stem),
+            "new_subject_id": r["mim_id"],
+            "owner_record": r["path"],
+        }
+        for r in entries
+    ]
+    require(len({r["old_subject_id"] for r in rows}) == len(rows), "ambiguous historical subject")
+    return native._tsv(["old_subject_id", "new_subject_id", "owner_record"], rows)
 
 
 def expected(root: Path) -> tuple[dict[str, bytes], dict, dict]:
@@ -90,7 +128,9 @@ def expected(root: Path) -> tuple[dict[str, bytes], dict, dict]:
     files, manifest = release.products(loaded)
     notes = (root / NOTES).read_bytes()
     loaded["input_snapshot"][root / NOTES] = hashlib.sha256(notes).hexdigest()
-    result = package_products(files, manifest, head, notes)
+    license_data = (root / "LICENSE-DATA").read_bytes()
+    loaded["input_snapshot"][root / "LICENSE-DATA"] = hashlib.sha256(license_data).hexdigest()
+    result = package_products(files, manifest, head, notes, subject_migration(root), license_data)
     native._check_snapshot(loaded)
     require(clean_head(root) == head, "producer changed during packaging")
     return result, manifest, loaded

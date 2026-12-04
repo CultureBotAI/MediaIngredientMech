@@ -32,25 +32,41 @@ def fixture_products():
 
 def test_archive_and_checksums_are_complete_deterministic_and_bound():
     files, manifest = fixture_products()
-    first = package.package_products(files, manifest, "a" * 40, b"Known notes\n")
+    first = package.package_products(
+        files, manifest, "a" * 40, b"Known notes\n", b"old\tnew\n", b"CC-BY-4.0\n"
+    )
     second = package.package_products(
-        dict(reversed(list(files.items()))), manifest, "a" * 40, b"Known notes\n"
+        dict(reversed(list(files.items()))),
+        manifest,
+        "a" * 40,
+        b"Known notes\n",
+        b"old\tnew\n",
+        b"CC-BY-4.0\n",
     )
     assert first == second
-    assert len(first) == 7
+    assert len(first) == 10
     for line in first["SHA256SUMS"].decode().splitlines():
         digest, name = line.split("  ")
         assert hashlib.sha256(first[name]).hexdigest() == digest
     with tarfile.open(fileobj=io.BytesIO(first[package.ARCHIVE]), mode="r:gz") as archive:
         members = archive.getmembers()
-        assert [m.name for m in members] == sorted([*files, "README.md"])
+        assert [m.name for m in members] == sorted(
+            [*files, "README.md", "subject-id-migration.tsv", "LICENSE-DATA", "SHA256SUMS"]
+        )
         for member in members:
             assert member.isfile() and member.mtime == member.uid == member.gid == 0
             assert member.mode == 0o644 and member.uname == member.gname == ""
             assert archive.extractfile(member).read() == first[member.name]
-    assert b"awaiting independent review and owner approval" in first["README.md"]
-    assert first != package.package_products(files, manifest, "b" * 40, b"Known notes\n")
-    assert first != package.package_products(files, manifest, "a" * 40, b"Changed notes\n")
+    assert b"local candidate" not in first["README.md"]
+    assert b"CC-BY-4.0" in first["README.md"]
+    digest, name = first[package.ARCHIVE + ".sha256"].decode().strip().split("  ")
+    assert name == package.ARCHIVE and hashlib.sha256(first[name]).hexdigest() == digest
+    assert first != package.package_products(
+        files, manifest, "b" * 40, b"Known notes\n", b"old\tnew\n", b"CC-BY-4.0\n"
+    )
+    assert first != package.package_products(
+        files, manifest, "a" * 40, b"Changed notes\n", b"old\tnew\n", b"CC-BY-4.0\n"
+    )
 
 
 def test_clean_head_refuses_uncommitted_or_untracked_source(tmp_path):
@@ -76,7 +92,9 @@ def test_clean_head_refuses_uncommitted_or_untracked_source(tmp_path):
 
 def test_package_member_changes_and_existing_output_refused(tmp_path, monkeypatch):
     files, manifest = fixture_products()
-    files = package.package_products(files, manifest, "a" * 40, b"Notes\n")
+    files = package.package_products(
+        files, manifest, "a" * 40, b"Notes\n", b"old\tnew\n", b"CC-BY-4.0\n"
+    )
     monkeypatch.setattr(package, "expected", lambda root: (files, manifest, {"input_snapshot": {}}))
     monkeypatch.setattr(package, "clean_head", lambda root: "a" * 40)
     output = tmp_path / "new"
@@ -98,3 +116,19 @@ def test_notes_keep_five_alias_only_rows_explicit():
     for position in (1082, 1122, 1196, 1822, 2108):
         assert f"| {position} |" in notes
     assert "scientifically unapproved import" in notes
+    assert "mim-sssom-2026-09-21" in notes and "Every subject ID has changed" in notes
+    assert "CC-BY-4.0" in notes and "MIM:0000836" in notes and "MIM:0002339" in notes
+
+
+def test_subject_migration_preserves_all_frozen_owner_addresses():
+    import csv
+    from mediaingredientmech.validation.frozen_release_proof import frozen_root
+    from mediaingredientmech import identity_projection as ip
+    root = Path(__file__).resolve().parents[1]
+    rows = list(csv.DictReader(io.StringIO(package.subject_migration(root).decode()), delimiter="\t"))
+    records = ip.document((frozen_root(root) / ip.MANIFEST).read_bytes())["records"]
+    assert len(rows) == len(records) == 2956
+    assert len({r["old_subject_id"] for r in rows}) == len(rows)
+    assert len({r["new_subject_id"] for r in rows}) == len(rows)
+    assert {r["owner_record"]: r["new_subject_id"] for r in rows} == {r["path"]: r["mim_id"] for r in records}
+    assert all(r["old_subject_id"] in entry["legacy_identifiers"] for r, entry in zip(rows, records, strict=True))

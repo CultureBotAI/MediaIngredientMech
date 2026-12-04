@@ -380,7 +380,8 @@ def real_history(tmp_path_factory):
         check=True,
         capture_output=True,
     )
-    revision = git(ROOT, "rev-parse", "HEAD")
+    from mediaingredientmech.validation.frozen_release_proof import REVISION
+    revision = REVISION
     git(destination, "checkout", "--detach", revision)
     assert not (destination / ".git/objects/info/alternates").exists()
     return destination, revision
@@ -420,15 +421,15 @@ def test_real_native_checker_rejects_a_committed_scientific_change(tmp_path, rea
 def test_default_route_selectors_match_native_export_commands():
     workflow = yaml.safe_load((ROOT / ".github/workflows/qc-reviewed-sssom.yaml").read_text())
     runs = [x.get("run", "") for x in workflow["jobs"]["reviewed-sssom"]["steps"]]
-    checks = [x for x in runs if "mediaingredientmech.validation.reviewed_export_route" in x]
+    checks = [x for x in runs if "mediaingredientmech.validation.frozen_release_proof" in x and "--export-companion" not in x]
     assert len(checks) == 1
-    assert "--route projected" in checks[0]
+    assert "--historical-root" not in checks[0]  # fixed Git-object pin, never caller-selected
     assert f"--review {route.DEFAULT_REVIEW}" in checks[0]
     assert f"--companion-review {route.DEFAULT_COMPANION}" in checks[0]
     assert any(
         f"--review {route.DEFAULT_REVIEW}" in x and "export.reviewed_sssom" in x for x in runs
     )
     assert any(
-        f"--review {route.DEFAULT_COMPANION}" in x and "export.ingredient_bundle export" in x
+        f"--companion-review {route.DEFAULT_COMPANION}" in x and "--export-companion" in x
         for x in runs
     )

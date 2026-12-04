@@ -10,6 +10,7 @@ from mediaingredientmech.export import reviewed_sssom as export
 from mediaingredientmech.export import reviewed_sssom_release as release
 from mediaingredientmech.export import sssom_withdrawals as withdrawals
 from mediaingredientmech.identity_projection import MAPPING_REVIEW
+from mediaingredientmech.validation.frozen_release_proof import load_frozen_review
 
 ROOT = Path(__file__).resolve().parents[1]
 ALIAS_POSITIONS = (1082, 1122, 1196, 1822, 2108)
@@ -22,7 +23,7 @@ def write(path, value):
 
 @pytest.fixture(scope="module")
 def original():
-    return export.load_review(ROOT, ROOT / MAPPING_REVIEW)
+    return load_frozen_review(ROOT)
 
 
 @pytest.fixture
@@ -38,7 +39,8 @@ def layer(tmp_path, original):
         for name in (entry["owner_record"], entry["evidence"]["path"]):
             target = tmp_path / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes((ROOT / name).read_bytes())
+            source = original["review_path"].parents[2] if name.startswith("data/") else ROOT
+            target.write_bytes((source / name).read_bytes())
     return tmp_path, loaded, path, manifest
 
 
@@ -123,12 +125,14 @@ def test_input_change_after_layer_is_still_detected(layer):
         export._check_snapshot(result)
 
 
-def test_real_default_export_moves_only_the_sixteen_rows(original, tmp_path):
+def test_proved_frozen_release_moves_only_the_sixteen_rows(original, tmp_path):
     before = deepcopy(original)
-    manifest = release.export_reviewed(ROOT, Path(MAPPING_REVIEW), tmp_path / "output")
+    products, manifest = release.products(release.load_historical_release(ROOT))
     assert manifest["counts"] == {"source": 3014, "supported": 1723, "withhold": 1291}
     assert manifest["withdrawals"]["positions"] == sorted(withdrawals.POSITIONS)
-    assert manifest == release.validate_reviewed(ROOT, Path(MAPPING_REVIEW), tmp_path / "output")
+    (tmp_path / "output").mkdir()
+    for name, raw in products.items():
+        (tmp_path / "output" / name).write_bytes(raw)
     _, fields, supported = export.read_sssom(tmp_path / "output/ingredient_mappings.sssom.tsv")
     _, _, held = export.read_sssom(tmp_path / "output/withheld_mappings.sssom.tsv")
     assert fields == original["fields"]

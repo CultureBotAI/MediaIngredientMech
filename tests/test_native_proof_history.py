@@ -27,6 +27,10 @@ def test_squash_archive_acquisition_and_refusals(tmp_path, monkeypatch):
     git(source, "init", "-q")
     git(source, "config", "user.name", "Fixture")
     git(source, "config", "user.email", "fixture@example.invalid")
+    (source / "ancestor.txt").write_text("History must survive archive acquisition.\n")
+    git(source, "add", ".")
+    git(source, "commit", "-qm", "Historical parent")
+    parent = git(source, "rev-parse", "HEAD")
     (source / "proof.json").write_text('{"retained": true}\n')
     (source / "consumer.py").write_text("# immutable proof consumer\n")
     git(source, "add", ".")
@@ -76,6 +80,8 @@ def test_squash_archive_acquisition_and_refusals(tmp_path, monkeypatch):
         history.acquire(clone)
     git(source, "push", "-q", "--force", str(remote), revision + ":" + ref)
     assert history.acquire(clone)["git_revision"] == revision
+    assert git(clone, "rev-parse", revision + "^") == parent
+    assert git(clone, "show", parent + ":ancestor.txt") == "History must survive archive acquisition."
     assert git(clone, "rev-parse", "HEAD") == squash
     assert (clone / ".git/index").read_bytes() == before
     assert not (clone / ".git/FETCH_HEAD").exists()
@@ -99,6 +105,15 @@ def test_real_manifest_pins_graph_test_and_historical_native_files():
     assert commands.index(
         "uv run --frozen python scripts/fetch_native_proof_history.py"
     ) < commands.index("uv run --with pytest --with pytest-cov pytest")
+
+
+def test_frozen_postimage_archive_is_explicit_and_qualified():
+    from mediaingredientmech.validation.frozen_release_proof import REVISION
+    manifest = history.read_manifest(ROOT, "conf/frozen-release-proof-history.json")
+    assert manifest["git_revision"] == REVISION
+    assert manifest["retained_ref"] == "refs/tags/review-source/20261203-f1040cf7"
+    history.verify_sources(ROOT, manifest)
+    assert REVISION in (ROOT / manifest["consumer"]).read_text()
 
 
 @pytest.mark.parametrize(

@@ -84,13 +84,15 @@ roles, components or downstream media regeneration.
 
 ## Withdrawal-only release boundary (2026-12-03)
 
-The default standalone commands first replay the unchanged frozen #1265 review,
-then apply `conf/sssom-release-withdrawals.json` through
+The default standalone commands first replay the unchanged frozen #1265 review
+against an immutable capture of Git commit `f1040cf7ab66d14326e592a50596058fa6ec6f45`
+(tree `00f23dc4a2139d80acf7c400d65bb01bf16d8674`), then apply
+`conf/sssom-release-withdrawals.json` through
 `mediaingredientmech.export.reviewed_sssom_release`. The layer binds exactly 16
 source positions to complete row hashes, unchanged owner hashes, reasons and
 committed negative evidence. It can only withdraw SUPPORTED rows. Promotions,
-missing/extra/duplicate positions, stale rows, changed owners and altered evidence
-are refused. The historical proof, canonical source and graph/companion decisions
+missing/extra/duplicate positions, stale historical rows, changed captured owners
+and altered evidence are refused. The historical proof, canonical source and graph/companion decisions
 are not edited. This yields 1,723 supported and 1,291 withheld rows at this pin.
 The five alias-only rows remain unchanged; see the
 [release notes](sssom-release-20261203-notes.md).
@@ -99,10 +101,29 @@ The default exporter requires a fresh output directory so earlier attempts are
 retained. Use a different `output` argument for subsequent builds. The separate
 ordinary post-migration review command remains unchanged.
 
+Current record edits do not invalidate that historical proof. Current approval
+requires an identical complete row (including literal row bytes), unchanged
+owner bytes, an unambiguous active permanent identity and unchanged prefix and
+predicate context. New/changed rows and changed/missing owners are WITHHOLD;
+removed source rows are explicitly retained as withdrawn historical payloads in
+`manifest.json`, not reinserted into the current source. Added records without
+rows are recorded as unreviewed inventory changes, never invented mappings.
+No current edit promotes a row. All inputs and record membership are checked
+again before and after output. Ordinary invalid-file/security/schema guards
+remain in force. Changed bytes during an export are refused as a race, not
+treated as a new curation decision.
+
+The recurring CI companion step and regression fixtures replay only the pinned
+historical corpus. The resulting companion artifact is labelled historical proof
+and is not a current consumer release. This standalone SSSOM path does not
+certify a current graph or companion bundle.
+
 `just package-reviewed-sssom <new-directory>` builds a local candidate from a
-clean producer commit: the four native products, README, SHA256SUMS and a
-deterministic gzip/tar archive. The README names that exact commit and the
-archive contains the five payload files with fixed timestamps, modes and owners.
+clean producer commit: the four native products, old-to-new subject-ID table,
+README, licence text, SHA256SUMS and a deterministic gzip/tar archive with a
+separate archive checksum. The README names that exact commit. SHA256SUMS covers
+the seven payload files and is itself included in the archive with fixed
+timestamps, modes and owners; it does not hash itself or the archive.
 This does not publish a release. Two clean builds must agree byte for byte, and
 an eventual publication must be rebuilt from the approved merged main commit.
 
@@ -120,3 +141,11 @@ force or changes to HEAD, the index or FETCH_HEAD. It verifies the historical
 native files and the current test consumer against their declared hashes.
 CI runs it before pytest so the graph-history test retains its exact source
 even after a squash. A local-only branch is not sufficient for a fresh CI clone.
+
+The immutable release capture additionally requires the proposed lightweight
+tag `review-source/20261203-f1040cf7` at the full commit above, declared in
+`conf/frozen-release-proof-history.json`. It has not been created. Acquisition
+uses the same exact-ref checks without a shallow fetch, preserving ancestry.
+Both archival tags require separate owner approval before remote CI. Private
+negative observations in `withdrawal-evidence.json` explicitly identify their
+unpublished source revision; embedded observations do not make it public.

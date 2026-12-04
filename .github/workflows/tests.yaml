@@ -86,6 +86,9 @@ jobs:
       - name: Acquire exact native graph-proof archive
         run: uv run --frozen python scripts/fetch_native_proof_history.py
 
+      - name: Acquire the frozen release proof at its accepted postimage
+        run: uv run --frozen python scripts/fetch_native_proof_history.py --manifest conf/frozen-release-proof-history.json
+
       - name: Validate structured record reviews
         run: just test-record-reviews
 

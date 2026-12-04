@@ -71,15 +71,18 @@ def test_complete_graph_and_negative_review_replay_against_fixed_baseline(tmp_pa
     import subprocess
 
     from mediaingredientmech.export.kgx import export_graph
+    from mediaingredientmech.validation.frozen_release_proof import frozen_root
+
+    historical = frozen_root(ROOT)
 
     root = tmp_path / "repository"
     subprocess.run(
-        ["git", "clone", "--shared", "--no-checkout", "--quiet", str(ROOT), str(root)],
+        ["git", "clone", "--shared", "--no-checkout", "--quiet", str(historical), str(root)],
         check=True, capture_output=True,
     )
-    original = ip.document((ROOT / graph.OLD_REVIEW).read_bytes())
+    original = ip.document((historical / graph.OLD_REVIEW).read_bytes())
     inputs = {
-        *ip.record_paths(ROOT), ip.MANIFEST, ip.SOURCE, ip.REGISTRY, ip.LIFECYCLE,
+        *ip.record_paths(historical), ip.MANIFEST, ip.SOURCE, ip.REGISTRY, ip.LIFECYCLE,
         graph.OLD_REVIEW,
         *(f"data/curated/{group}_ingredients.yaml" for group in ("mapped", "unmapped")),
         *(graph.ARCHIVE + name + ".gz" for name in graph.GRAPH_FILES),
@@ -90,7 +93,7 @@ def test_complete_graph_and_negative_review_replay_against_fixed_baseline(tmp_pa
     def copy_input(name):
         target = ip.safe_path(root, name)
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(ip.safe_path(ROOT, name).read_bytes())
+        target.write_bytes(ip.safe_path(historical, name).read_bytes())
 
     for name in sorted(inputs):
         copy_input(name)
@@ -103,6 +106,6 @@ def test_complete_graph_and_negative_review_replay_against_fixed_baseline(tmp_pa
 
     proof = ip.prove_identity_migration(root)
     outputs = graph.products(proof)
-    assert outputs[graph.REVIEW] == (ROOT / graph.REVIEW).read_bytes()
-    assert outputs[graph.DISPOSITIONS] == (ROOT / graph.DISPOSITIONS).read_bytes()
+    assert outputs[graph.REVIEW] == (historical / graph.REVIEW).read_bytes()
+    assert outputs[graph.DISPOSITIONS] == (historical / graph.DISPOSITIONS).read_bytes()
     assert len(outputs) == 6
