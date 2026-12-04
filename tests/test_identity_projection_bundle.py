@@ -8,14 +8,16 @@ import yaml
 from mediaingredientmech import identity_projection as ip
 from mediaingredientmech import identity_projection_bundle as bundle
 from mediaingredientmech.ingredient_bundle_contract import reviewed_products
+from mediaingredientmech.validation.frozen_release_proof import frozen_root
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture(scope="module")
 def inputs():
-    review = ip.document((ROOT / bundle.REVIEW).read_bytes())
-    return review, {name: (ROOT / name).read_bytes() for name in bundle.declared_sources(review)}
+    historical = frozen_root(ROOT)
+    review = ip.document((historical / bundle.REVIEW).read_bytes())
+    return review, {name: (historical / name).read_bytes() for name in bundle.declared_sources(review)}
 
 
 def test_portable_projection_preserves_every_nonidentity_field(inputs):

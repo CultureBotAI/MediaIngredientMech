@@ -50,9 +50,10 @@ approval transferred to changed bytes.
 The review corrects 46 activity phrases that had been published as ingredient
 synonyms, retaining them as rejected provenance. It separates mapping evidence
 from unrelated role/component findings and withdraws earlier approvals that
-overstated source scope. All supported rows in this snapshot are `skos:exactMatch`;
-other relations remain in the backlog pending an explicit review of their
-meaning and aliases. A withheld decision can reflect missing evidence rather
+overstated source scope. The supported selection includes reviewed `skos:exactMatch` and form-specific
+`skos:broadMatch` rows. Its generated README lists the actual asymmetric
+selection; preserve each predicate and direction. Other relations remain
+withheld unless their exact current rows have explicit review support. A withheld decision can reflect missing evidence rather
 than a false assertion.
 
 The #875 receipt replaces the Na2HPO4·7H2O parent mapping and local registry
@@ -93,7 +94,8 @@ source positions to complete row hashes, unchanged owner hashes, reasons and
 committed negative evidence. It can only withdraw SUPPORTED rows. Promotions,
 missing/extra/duplicate positions, stale historical rows, changed captured owners
 and altered evidence are refused. The historical proof, canonical source and graph/companion decisions
-are not edited. This yields 1,723 supported and 1,291 withheld rows at this pin.
+are not edited. Read the generated manifest and package README for the actual
+supported and withheld counts at the selected commit.
 The five alias-only rows remain unchanged; see the
 [release notes](sssom-release-20261203-notes.md).
 
@@ -149,3 +151,32 @@ uses the same exact-ref checks without a shallow fetch, preserving ancestry.
 Both archival tags require separate owner approval before remote CI. Private
 negative observations in `withdrawal-evidence.json` explicitly identify their
 unpublished source revision; embedded observations do not make it public.
+
+
+### Frozen checker and current row context
+
+The historical proof executes the saved `src/` at the pinned Git revision in
+an isolated interpreter, including native child invocations. Current working
+checker code cannot replace that proof. Captures include the pinned
+`MAPPING_SEMANTICS.md`. They are built in a private sibling staging directory
+and atomically renamed only after completion. An interrupted build remains as
+`.building-*` evidence and a normal retry creates a new stage. If a completed
+capture is damaged, preserve it by renaming that exact directory to a new
+inspection name, then retry; never delete or silently repair its evidence.
+The v2 capture layout leaves earlier captures untouched.
+
+Current approval compares each row's populated fields, literal original-column
+cells, used prefix expansions and used extension definitions. Empty added
+columns and unused prefixes/extension definitions carry no assertion and do not
+withdraw unrelated support. Populating a new column requires new review.
+The effective license, subject_source and object_type defaults, predicate
+semantics and complete mapping-semantics document are also bound. An unreadable
+mint/lifecycle registry is an error, not an empty supported set; packaging
+refuses zero supported rows. Namespace or policy changes therefore cannot
+silently produce a successful empty release.
+
+Release-note counts and the comparison with `mim-sssom-2026-09-21` are generated
+from the pinned prior source/review and actual current selection. The comparison
+uses permanent subject, predicate and object after legacy-ID translation; it
+does not claim byte-identical annotations. The replacement data licence is
+CC BY 4.0, while the earlier CC0 artifacts retain their original licence.

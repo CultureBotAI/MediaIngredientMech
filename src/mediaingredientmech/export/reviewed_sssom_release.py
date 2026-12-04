@@ -38,6 +38,11 @@ def products(loaded: dict) -> tuple[dict[str, bytes], dict]:
     manifest["withdrawals"] = loaded["withdrawals"]
     if "current_selection" in loaded:
         manifest["current_selection"] = loaded["current_selection"]
+    if "frozen_checker" in loaded:
+        # Portable checker binding; the local capture directory is not a product identity.
+        manifest["frozen_checker"] = {
+            key: value for key, value in loaded["frozen_checker"].items() if key != "src"
+        }
     output["manifest.json"] = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode()
     return output, manifest
 

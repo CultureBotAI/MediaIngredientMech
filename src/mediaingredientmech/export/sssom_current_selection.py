@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -22,19 +23,81 @@ from mediaingredientmech.stable_ids import parse_registry
 from mediaingredientmech.validation.frozen_release_proof import REVISION
 
 
-def raw_rows(raw: bytes) -> list[str]:
+def raw_cells(record: str) -> tuple[list[str], str]:
+    """Retain literal CSV quoting/whitespace while projecting unused columns away."""
+    ending = "\r\n" if record.endswith("\r\n") else "\n" if record.endswith("\n") else ""
+    body = record[: -len(ending)] if ending else record
+    cells, start, index, quoted = [], 0, 0, False
+    while index < len(body):
+        char = body[index]
+        if char == '"' and (quoted or index == start):
+            if quoted and index + 1 < len(body) and body[index + 1] == '"':
+                index += 2
+                continue
+            quoted = not quoted
+        elif char == "\t" and not quoted:
+            cells.append(body[start:index])
+            start = index + 1
+        index += 1
+    cells.append(body[start:])
+    return cells, ending
+
+
+def raw_rows(raw: bytes, projected_fields: list[str]) -> list[str]:
     lines = raw.decode().splitlines(keepends=True)
     while lines and lines[0].startswith("#"):
         lines.pop(0)
     reader = csv.reader(io.StringIO("".join(lines)), delimiter="\t", strict=True)
-    next(reader)
+    fields = next(reader)
     start = reader.line_num
     result = []
     for row in reader:
         if row:
-            result.append(ip.sha("".join(lines[start : reader.line_num]).encode()))
+            cells, ending = raw_cells("".join(lines[start : reader.line_num]))
+            require(len(cells) == len(fields), "SSSOM raw field capture differs")
+            by_name = dict(zip(fields, cells, strict=True))
+            result.append(
+                ip.sha(("\t".join(by_name.get(f, "") for f in projected_fields) + ending).encode())
+            )
         start = reader.line_num
     return result
+
+
+def assertion_key(row: dict) -> str:
+    """Empty optional columns carry no assertion; every populated value remains bound."""
+    return native.row_sha256({key: value for key, value in row.items() if value != ""})
+
+
+def row_context(row: dict, metadata: dict) -> dict:
+    values = {
+        key: row.get(key) or metadata.get(key)
+        for key in ("license", "subject_source", "object_type")
+    }
+    definitions = metadata.get("extension_definitions", [])
+    require(isinstance(definitions, list), "unreadable SSSOM extension definitions")
+    extensions = {}
+    seen = set()
+    for entry in definitions:
+        require(
+            isinstance(entry, dict) and isinstance(entry.get("slot_name"), str),
+            "unreadable SSSOM extension definition",
+        )
+        slot = entry["slot_name"]
+        require(slot not in seen, "duplicate SSSOM extension definition")
+        seen.add(slot)
+        if row.get(slot):
+            extensions[slot] = entry
+    context_text = str([*row.values(), *values.values(), extensions])
+    prefixes = set(re.findall(r"(?<![\w])([A-Za-z][A-Za-z0-9._-]*):", context_text))
+    curies = metadata.get("curie_map")
+    require(isinstance(curies, dict), "unreadable SSSOM prefix map")
+    assert isinstance(curies, dict)
+    return {
+        "defaults": values,
+        "extensions": extensions,
+        "prefixes": {p: curies.get(p) for p in sorted(prefixes)},
+        "predicate_semantics": metadata.get("predicate_semantics"),
+    }
 
 
 @dataclass
@@ -62,7 +125,10 @@ def select_current(root: Path, historical: dict) -> dict:
     raw = ip.safe_path(root, ip.SOURCE).read_bytes()
     metadata, fields, rows = native.read_sssom(root / ip.SOURCE, content=raw)
     hashes = {name: ip.sha(content) for name, content in records.items()}
-    ledger = {n: ip.safe_path(root, n).read_bytes() for n in (ip.REGISTRY, ip.LIFECYCLE)}
+    ledger = {
+        n: ip.safe_path(root, n).read_bytes()
+        for n in (ip.REGISTRY, ip.LIFECYCLE, "MAPPING_SEMANTICS.md")
+    }
     capture = CurrentCapture(
         root, names, {**hashes, ip.SOURCE: ip.sha(raw), **{n: ip.sha(b) for n, b in ledger.items()}}
     )
@@ -72,20 +138,18 @@ def select_current(root: Path, historical: dict) -> dict:
         (frozen_root / ip.REGISTRY).read_bytes(), (frozen_root / ip.LIFECYCLE).read_bytes()
     )
     before_mints = {m.mim_id: m for m in original_registry.entries}
-    try:
-        current_registry = parse_registry(ledger[ip.REGISTRY], ledger[ip.LIFECYCLE])
-        current_mints = {m.mim_id: m for m in current_registry.entries}
-        states = current_registry.states
-    except ValueError:
-        current_mints, states = {}, {}
-    before_hashes = raw_rows(before_raw)
-    current_hashes = raw_rows(raw)
+    # An unreadable identity registry is an error, never a successful empty set.
+    current_registry = parse_registry(ledger[ip.REGISTRY], ledger[ip.LIFECYCLE])
+    current_mints = {m.mim_id: m for m in current_registry.entries}
+    states = current_registry.states
+    before_hashes = raw_rows(before_raw, historical["fields"])
+    current_hashes = raw_rows(raw, historical["fields"])
     require(
         len(before_hashes) == len(historical["rows"]) and len(current_hashes) == len(rows),
         "SSSOM row capture differs",
     )
-    old = {native.row_sha256(row): i for i, row in enumerate(historical["rows"])}
-    current_counts = Counter(native.row_sha256(row) for row in rows)
+    old = {assertion_key(row): i for i, row in enumerate(historical["rows"])}
+    current_counts = Counter(assertion_key(row) for row in rows)
     owner_ids: dict[str, list[str]] = defaultdict(list)
     for name, content in records.items():
         try:
@@ -111,17 +175,19 @@ def select_current(root: Path, historical: dict) -> dict:
         for name in sorted(set(before_records) | set(hashes))
         if before_records.get(name) != hashes.get(name)
     ]
-    context_same = (
-        fields == historical["fields"]
-        and metadata.get("curie_map") == historical["metadata"].get("curie_map")
-        and metadata.get("predicate_semantics") == historical["metadata"].get("predicate_semantics")
+    semantics_same = (
+        ledger["MAPPING_SEMANTICS.md"] == (frozen_root / "MAPPING_SEMANTICS.md").read_bytes()
     )
     decisions = []
     row_changes = []
     owner_hashes = dict(historical["review"]["record_inputs"])
     for position, row in enumerate(rows, 1):
         digest = native.row_sha256(row)
-        index = old.get(digest)
+        key = assertion_key(row)
+        index = old.get(key)
+        context_same = semantics_same and row_context(row, metadata) == row_context(
+            row, historical["metadata"]
+        )
         candidates = owner_ids.get(row["subject_id"], [])
         owner = candidates[0] if len(candidates) == 1 else ""
         if index is None:
@@ -149,7 +215,7 @@ def select_current(root: Path, historical: dict) -> dict:
                 reasons.append("stable_identity_registry_changed")
             if current_hashes[position - 1] != before_hashes[index]:
                 reasons.append("row_bytes_changed")
-            if current_counts[digest] != 1:
+            if current_counts[key] != 1:
                 reasons.append("duplicate_current_row")
             if not context_same:
                 reasons.append("row_semantic_context_changed")
@@ -190,7 +256,7 @@ def select_current(root: Path, historical: dict) -> dict:
     for row, decision in zip(rows, decisions, strict=True):
         if (
             decision["disposition"] == "SUPPORTED"
-            and row["predicate_id"] in {"skos:broadMatch", "skos:narrowMatch"}
+            and row["predicate_id"] in {"skos:narrowMatch", "skos:broadMatch"}
             and row["subject_id"] not in identities
         ):
             decision.update(
@@ -218,7 +284,7 @@ def select_current(root: Path, historical: dict) -> dict:
             "reason": "row_removed_or_replaced_in_current_source",
         }
         for i, row in enumerate(historical["rows"])
-        if native.row_sha256(row) not in current_counts
+        if assertion_key(row) not in current_counts
     ]
     review = dict(historical["review"], source_sha256=ip.sha(raw), record_inputs=owner_hashes)
     result = dict(

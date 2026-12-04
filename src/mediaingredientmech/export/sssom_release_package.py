@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import gzip
 import hashlib
 import io
 import json
 import subprocess
 import tarfile
+from collections import Counter
 from pathlib import Path
+from string import Template
 
 from mediaingredientmech import identity_projection as ip
 from mediaingredientmech.curie import mim_curie_for_stem
@@ -21,6 +24,9 @@ from mediaingredientmech.validation.frozen_release_proof import frozen_root
 
 NOTES = "docs/sssom-release-20261203-notes.md"
 ARCHIVE = "mim-reviewed-sssom.tar.gz"
+PREVIOUS_REVISION = "484082707b2a175cffebad3cbf46f3b39f66ca3d"
+PREVIOUS_SOURCE_SHA = "761b7dee1e7eef7ecd999a848f6188fe1a0d394c79a8b53b957c2e477cec9f3f"
+PREVIOUS_REVIEW_SHA = "2e621761622ca6573366958288024f9c71d74cf161858015f7e968d22b87e2c5"
 
 
 def clean_head(root: Path) -> str:
@@ -54,8 +60,18 @@ def package_products(
     notes: bytes,
     subject_ids: bytes,
     license_data: bytes,
+    comparison: dict | None = None,
 ) -> dict[str, bytes]:
     counts = manifest["counts"]
+    require(
+        counts["supported"] > 0, "package refuses zero supported rows; inspect selection failures"
+    )
+    values = {
+        **counts,
+        "withdrawal_count": len(manifest["withdrawals"].get("positions", [])),
+        **(comparison or {}),
+    }
+    rendered_notes = Template(notes.decode()).substitute(values).encode()
     readme = f"""# MediaIngredientMech reviewed SSSOM
 
 Producer commit: `{head}`.
@@ -78,7 +94,7 @@ The supported graph is a separate, unchanged product and is not certified by thi
 `subject-id-migration.tsv` maps legacy filename subject IDs to permanent MIM IDs
 using the proved identity-only migration, including mapped and unmapped owners.
 The table does not approve external ontology mappings or merge concepts.
-Project-authored data are CC-BY-4.0; see `LICENSE-DATA`. Attribute MediaIngredientMech
+Project-authored data are CC BY 4.0 (CC-BY-4.0); see `LICENSE-DATA`. Attribute MediaIngredientMech
 and contributors, retain source attributions and indicate changes. Third-party
 material retains its own terms; earlier releases retain their offered licences.
 
@@ -89,7 +105,7 @@ Check with `shasum -a 256 -c SHA256SUMS`.
 Reproduce from this clean producer commit using:
 `just package-reviewed-sssom <new-output-directory>`.
 
-""".encode() + notes
+""".encode() + rendered_notes
     result = {
         **files,
         "README.md": readme,
@@ -121,6 +137,74 @@ def subject_migration(root: Path) -> bytes:
     return native._tsv(["old_subject_id", "new_subject_id", "owner_record"], rows)
 
 
+def previous_release_comparison(root: Path, files: dict[str, bytes], subject_ids: bytes) -> dict:
+    """Count exact mapping keys after ID migration, using the pinned prior release.
+
+    Payload equality is not asserted: annotations and evidence have changed.
+    The previous commit is an ancestor of the retained f104 archival dependency.
+    No network acquisition or historical source modification occurs here.
+    """
+    review_name = "reports/sssom_completion_20260921/review.json"
+    prior = ip.revision_files(root, PREVIOUS_REVISION, [ip.SOURCE, review_name])
+    require(
+        ip.sha(prior[ip.SOURCE]) == PREVIOUS_SOURCE_SHA
+        and ip.sha(prior[review_name]) == PREVIOUS_REVIEW_SHA,
+        "previous release source/review differs",
+    )
+    review = ip.document(prior[review_name])
+    old_metadata, _, old_rows = native.read_sssom(root / ip.SOURCE, content=prior[ip.SOURCE])
+    _, _, current_rows = native.read_sssom(
+        root / ip.SOURCE, content=files["ingredient_mappings.sssom.tsv"]
+    )
+    aliases = {
+        r["old_subject_id"]: r["new_subject_id"]
+        for r in csv.DictReader(io.StringIO(subject_ids.decode()), delimiter="\t")
+    }
+    require(len(review["decisions"]) == len(old_rows), "incomplete previous release decisions")
+    old_keys = set()
+    dispositions: Counter[str] = Counter()
+    for position, (row, decision) in enumerate(zip(old_rows, review["decisions"], strict=True), 1):
+        require(
+            decision["source_position"] == position
+            and decision["row_sha256"] == native.row_sha256(row),
+            "previous release decision differs",
+        )
+        dispositions[decision["disposition"]] += 1
+        if decision["disposition"] == "SUPPORTED":
+            old_keys.add((aliases[row["subject_id"]], row["predicate_id"], row["object_id"]))
+    current_keys = {(r["subject_id"], r["predicate_id"], r["object_id"]) for r in current_rows}
+    require(
+        len(old_keys) == dispositions["SUPPORTED"] and len(current_keys) == len(current_rows),
+        "ambiguous release mapping keys",
+    )
+    asymmetric = [
+        r for r in current_rows if r["predicate_id"] in {"skos:narrowMatch", "skos:broadMatch"}
+    ]
+    asymmetric_table = (
+        "\n".join(
+            f"- `{r['subject_id']}` ({r['subject_label']}) `{r['predicate_id']}` `{r['object_id']}`."
+            for r in asymmetric
+        )
+        or "No asymmetric mappings are supported in this selection."
+    )
+    require(
+        old_metadata["license"] == "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previous release licence differs",
+    )
+    return {
+        "prior_source": len(old_rows),
+        "prior_supported": dispositions["SUPPORTED"],
+        "prior_withhold": dispositions["WITHHOLD"],
+        "kept": len(old_keys & current_keys),
+        "gone": len(old_keys - current_keys),
+        "new": len(current_keys - old_keys),
+        "asymmetric_count": len(asymmetric),
+        "asymmetric_table": asymmetric_table,
+        "prior_source_sha256": PREVIOUS_SOURCE_SHA,
+        "prior_review_sha256": PREVIOUS_REVIEW_SHA,
+    }
+
+
 def expected(root: Path) -> tuple[dict[str, bytes], dict, dict]:
     root = root.resolve()
     head = clean_head(root)
@@ -130,7 +214,9 @@ def expected(root: Path) -> tuple[dict[str, bytes], dict, dict]:
     loaded["input_snapshot"][root / NOTES] = hashlib.sha256(notes).hexdigest()
     license_data = (root / "LICENSE-DATA").read_bytes()
     loaded["input_snapshot"][root / "LICENSE-DATA"] = hashlib.sha256(license_data).hexdigest()
-    result = package_products(files, manifest, head, notes, subject_migration(root), license_data)
+    subject_ids = subject_migration(root)
+    comparison = previous_release_comparison(root, files, subject_ids)
+    result = package_products(files, manifest, head, notes, subject_ids, license_data, comparison)
     native._check_snapshot(loaded)
     require(clean_head(root) == head, "producer changed during packaging")
     return result, manifest, loaded

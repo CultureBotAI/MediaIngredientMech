@@ -23,8 +23,9 @@ from mediaingredientmech.identity_projection_bundle import (
 from mediaingredientmech.identity_projection_inventory import INVENTORY
 from mediaingredientmech.retained_companion import ARTIFACT, CAPABILITY
 from mediaingredientmech.stable_ids import LIFECYCLE_PATH, MIM_PREFIX, REGISTRY_PATH
+from mediaingredientmech.validation.frozen_release_proof import frozen_root
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = frozen_root(Path(__file__).resolve().parents[1])
 BSA = "data/ingredients/mapped/Bovine_Serum_Albumin.yaml"
 CLAIMS = "test-only/claims.json"
 PROOF = "test-only/claim-proof.json"

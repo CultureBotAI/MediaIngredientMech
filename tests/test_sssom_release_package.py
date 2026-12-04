@@ -124,11 +124,70 @@ def test_subject_migration_preserves_all_frozen_owner_addresses():
     import csv
     from mediaingredientmech.validation.frozen_release_proof import frozen_root
     from mediaingredientmech import identity_projection as ip
+
     root = Path(__file__).resolve().parents[1]
-    rows = list(csv.DictReader(io.StringIO(package.subject_migration(root).decode()), delimiter="\t"))
+    rows = list(
+        csv.DictReader(io.StringIO(package.subject_migration(root).decode()), delimiter="\t")
+    )
     records = ip.document((frozen_root(root) / ip.MANIFEST).read_bytes())["records"]
     assert len(rows) == len(records) == 2956
     assert len({r["old_subject_id"] for r in rows}) == len(rows)
     assert len({r["new_subject_id"] for r in rows}) == len(rows)
-    assert {r["owner_record"]: r["new_subject_id"] for r in rows} == {r["path"]: r["mim_id"] for r in records}
-    assert all(r["old_subject_id"] in entry["legacy_identifiers"] for r, entry in zip(rows, records, strict=True))
+    assert {r["owner_record"]: r["new_subject_id"] for r in rows} == {
+        r["path"]: r["mim_id"] for r in records
+    }
+    assert all(
+        r["old_subject_id"] in entry["legacy_identifiers"]
+        for r, entry in zip(rows, records, strict=True)
+    )
+
+
+def test_package_refuses_zero_supported_rows():
+    files, manifest = fixture_products()
+    manifest["counts"] = {"source": 3, "supported": 0, "withhold": 3}
+    with pytest.raises(ValueError, match="zero supported"):
+        package.package_products(files, manifest, "a" * 40, b"notes", b"old\tnew\n", b"licence")
+
+
+def test_previous_release_counts_are_derived_and_follow_selection():
+    from mediaingredientmech.export import reviewed_sssom as native
+    from mediaingredientmech.export import reviewed_sssom_release as release
+
+    root = Path(__file__).resolve().parents[1]
+    loaded = release.load_historical_release(root)
+    files, manifest = release.products(loaded)
+    ids = package.subject_migration(root)
+    comparison = package.previous_release_comparison(root, files, ids)
+    assert {k: comparison[k] for k in ["kept", "gone", "new"]} == {
+        "kept": 1692,
+        "gone": 71,
+        "new": 31,
+    }
+    assert comparison["asymmetric_count"] == 2
+    notes = (root / package.NOTES).read_bytes()
+    outputs = package.package_products(
+        files, manifest, "a" * 40, notes, ids, b"CC-BY-4.0", comparison
+    )
+    readme = outputs["README.md"].decode()
+    assert "1692 mappings are kept, 71 are" in readme and "31 are new" in readme
+    assert "CC0 to CC BY 4.0" in readme and "replaces `mim-sssom-2026-09-21`" in readme
+    assert (
+        "$kept" not in readme
+        and "this candidate" not in readme
+        and "in this checkpoint" not in readme
+    )
+    metadata, fields, rows = native.read_sssom(
+        root / "mappings/ingredient_mappings.sssom.tsv",
+        content=files["ingredient_mappings.sssom.tsv"],
+    )
+    import yaml
+
+    header = "".join(
+        "# " + line + "\n" for line in yaml.safe_dump(metadata, sort_keys=False).splitlines()
+    )
+    fewer = dict(
+        files, **{"ingredient_mappings.sssom.tsv": header.encode() + native._tsv(fields, rows[1:])}
+    )
+    changed = package.previous_release_comparison(root, fewer, ids)
+    assert changed["kept"] + changed["new"] == len(rows) - 1
+    assert changed != comparison

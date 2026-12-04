@@ -29,6 +29,7 @@ def corpus(tmp_path, historical):
     shutil.copytree(frozen / "data", tmp_path / "data")
     (tmp_path / "mappings").mkdir()
     (tmp_path / ip.SOURCE).write_bytes((frozen / ip.SOURCE).read_bytes())
+    (tmp_path / "MAPPING_SEMANTICS.md").write_bytes((frozen / "MAPPING_SEMANTICS.md").read_bytes())
     return tmp_path
 
 
@@ -164,7 +165,12 @@ def test_real_frozen_proof_and_export_survive_unmapped_edit(tmp_path):
     )
     frozen = frozen_root(ROOT)
     shutil.copytree(frozen / "data", root / "data")
-    for name in (ip.SOURCE, MANIFEST, "reports/sssom_release_20261203/withdrawal-evidence.json"):
+    for name in (
+        ip.SOURCE,
+        MANIFEST,
+        "reports/sssom_release_20261203/withdrawal-evidence.json",
+        "MAPPING_SEMANTICS.md",
+    ):
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((ROOT / name).read_bytes())
@@ -180,3 +186,95 @@ def test_real_frozen_proof_and_export_survive_unmapped_edit(tmp_path):
         ]["reason"]
         == "owner_bytes_changed"
     )
+
+
+def rewrite_source(root, metadata, fields, rows):
+    import yaml
+
+    header = "".join(
+        "# " + line + "\n" for line in yaml.safe_dump(metadata, sort_keys=False).splitlines()
+    )
+    (root / ip.SOURCE).write_bytes(header.encode() + native._tsv(fields, rows))
+
+
+@pytest.mark.parametrize("addition", ["unused_prefix", "empty_column", "unused_extension"])
+def test_unused_context_does_not_withdraw_other_rows(corpus, historical, addition):
+    metadata, fields, rows = native.read_sssom(corpus / ip.SOURCE)
+    if addition == "unused_prefix":
+        metadata["curie_map"]["UNUSED"] = "https://example.invalid/unused/"
+    else:
+        fields.append("unreviewed_extension")
+        for row in rows:
+            row["unreviewed_extension"] = ""
+        if addition == "unused_extension":
+            metadata["extension_definitions"].append(
+                {
+                    "slot_name": "unreviewed_extension",
+                    "property": "MIM:unused",
+                    "type_hint": "xsd:string",
+                }
+            )
+    rewrite_source(corpus, metadata, fields, rows)
+    selected = current.select_current(corpus, historical)
+    assert [d["disposition"] for d in selected["decisions"]] == [
+        d["disposition"] for d in historical["decisions"]
+    ]
+    assert selected["current_selection"]["retired_rows"] == []
+
+
+def test_populated_new_column_withholds_only_its_row(corpus, historical):
+    metadata, fields, rows = native.read_sssom(corpus / ip.SOURCE)
+    index = next(
+        i for i, d in enumerate(historical["decisions"]) if d["disposition"] == "SUPPORTED"
+    )
+    fields.append("unreviewed_extension")
+    for row in rows:
+        row["unreviewed_extension"] = ""
+    rows[index]["unreviewed_extension"] = "unreviewed assertion"
+    rewrite_source(corpus, metadata, fields, rows)
+    selected = current.select_current(corpus, historical)
+    expected = [d["disposition"] for d in historical["decisions"]]
+    expected[index] = "WITHHOLD"
+    assert [d["disposition"] for d in selected["decisions"]] == expected
+
+
+@pytest.mark.parametrize("line", [b"\n", b"broken\tregistry\tentry\n"])
+def test_unreadable_registry_is_refused_not_an_empty_release(corpus, historical, line):
+    path = corpus / ip.REGISTRY
+    path.write_bytes(path.read_bytes() + line)
+    with pytest.raises(ValueError, match="registry|Registry"):
+        current.select_current(corpus, historical)
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["license", "subject_source", "object_type", "extension_definitions", "mapping_semantics"],
+)
+def test_used_semantic_context_cannot_inherit_support(corpus, historical, field):
+    metadata, fields, rows = native.read_sssom(corpus / ip.SOURCE)
+    if field == "mapping_semantics":
+        path = corpus / "MAPPING_SEMANTICS.md"
+        path.write_bytes(path.read_bytes() + b"\nUnreviewed policy change\n")
+    else:
+        if field == "extension_definitions":
+            metadata[field][0]["property"] = "MIM:changed_provenance_meaning"
+        else:
+            metadata[field] = "MIM:changed_context"
+        rewrite_source(corpus, metadata, fields, rows)
+    selected = current.select_current(corpus, historical)
+    assert not supported(selected)
+    assert any("context" in d["review_reason"] for d in selected["decisions"])
+
+
+def test_used_prefix_change_withholds_only_rows_using_it(corpus, historical):
+    metadata, fields, rows = native.read_sssom(corpus / ip.SOURCE)
+    metadata["curie_map"]["CHEBI"] = "https://example.invalid/rebound/"
+    rewrite_source(corpus, metadata, fields, rows)
+    selected = current.select_current(corpus, historical)
+    affected = {i for i, row in enumerate(rows) if any("CHEBI:" in value for value in row.values())}
+    assert affected
+    expected = [
+        "WITHHOLD" if i in affected else d["disposition"]
+        for i, d in enumerate(historical["decisions"])
+    ]
+    assert [d["disposition"] for d in selected["decisions"]] == expected

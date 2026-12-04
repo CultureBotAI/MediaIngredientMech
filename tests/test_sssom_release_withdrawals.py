@@ -155,8 +155,10 @@ def test_frozen_proof_must_run_before_layer(monkeypatch):
     def refuse(*args):
         raise ValueError("native frozen proof refused")
 
-    monkeypatch.setattr(export, "load_review", refuse)
-    monkeypatch.setattr(release, "apply_withdrawals", lambda *a: pytest.fail("layer ran first"))
+    monkeypatch.setattr(release, "load_frozen_review", refuse)
+    monkeypatch.setattr(
+        release, "apply_withdrawals", lambda *a, **kw: pytest.fail("layer ran first")
+    )
     with pytest.raises(ValueError, match="native frozen proof refused"):
         release.load_release_review(ROOT, Path(MAPPING_REVIEW))
 
