@@ -25,7 +25,7 @@ from mediaingredientmech.retained_companion import ARTIFACT, CAPABILITY
 from mediaingredientmech.stable_ids import LIFECYCLE_PATH, MIM_PREFIX, REGISTRY_PATH
 from mediaingredientmech.validation.frozen_release_proof import frozen_root
 
-ROOT = frozen_root(Path(__file__).resolve().parents[1])
+ROOT = Path(__file__).resolve().parents[1]
 BSA = "data/ingredients/mapped/Bovine_Serum_Albumin.yaml"
 CLAIMS = "test-only/claims.json"
 PROOF = "test-only/claim-proof.json"
@@ -69,32 +69,39 @@ def decision(claim, owner_sha, key):
 
 
 @pytest.fixture(scope="module")
-def original():
-    raw = (ROOT / ARCHIVE / OLD_REVIEW).read_bytes()
-    assert native.content_sha256(raw) == OLD_REVIEW_SHA
-    report = native.read_json(raw)
-    return report, {name: (ROOT / ARCHIVE / name).read_bytes() for name in declared_sources(report)}
+def frozen():
+    return frozen_root(ROOT)
 
 
 @pytest.fixture(scope="module")
-def current(original):
+def original(frozen):
+    raw = (frozen / ARCHIVE / OLD_REVIEW).read_bytes()
+    assert native.content_sha256(raw) == OLD_REVIEW_SHA
+    report = native.read_json(raw)
+    return report, {
+        name: (frozen / ARCHIVE / name).read_bytes() for name in declared_sources(report)
+    }
+
+
+@pytest.fixture(scope="module")
+def current(original, frozen):
     old, old_sources = original
     previous = native.read_json(old_sources[old["claims_file"]])["claims"]
     claims = deepcopy(previous)
     sources = {"history/" + name: raw for name, raw in old_sources.items()}
-    sources["history/review.json"] = (ROOT / ARCHIVE / OLD_REVIEW).read_bytes()
+    sources["history/review.json"] = (frozen / ARCHIVE / OLD_REVIEW).read_bytes()
     transport = {
         name: {"path": "history/" + name, "sha256": native.content_sha256(raw)}
         for name, raw in old_sources.items()
     }
     # Complete real mint inventory and current records are fixture inputs, never
     # changed on disk. Only this test's explicit current claim/table is synthetic.
-    for path in sorted((ROOT / "data/ingredients").glob("*/*.yaml")):
-        sources[path.relative_to(ROOT).as_posix()] = path.read_bytes()
+    for path in sorted((frozen / "data/ingredients").glob("*/*.yaml")):
+        sources[path.relative_to(frozen).as_posix()] = path.read_bytes()
     for name in [REGISTRY_PATH.as_posix(), LIFECYCLE_PATH.as_posix(), MANIFEST, INVENTORY]:
-        sources[name] = (ROOT / name).read_bytes()
+        sources[name] = (frozen / name).read_bytes()
     for name in PATHS:
-        sources[name] = (ROOT / name).read_bytes()
+        sources[name] = (frozen / name).read_bytes()
     owner_paths = {c["owner_record"] for c in claims}
     owners = {name: yaml.safe_load(sources[name]) for name in owner_paths}
     records = {name: native.content_sha256(sources[name]) for name in owner_paths}

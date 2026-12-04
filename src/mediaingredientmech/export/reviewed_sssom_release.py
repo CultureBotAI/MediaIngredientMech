@@ -35,6 +35,7 @@ def load_release_review(root: Path, review_path: Path) -> dict:
 
 def products(loaded: dict) -> tuple[dict[str, bytes], dict]:
     output, manifest = native._products(loaded)
+    require(manifest["counts"]["supported"] > 0, "release refuses zero supported rows")
     manifest["withdrawals"] = loaded["withdrawals"]
     if "current_selection" in loaded:
         manifest["current_selection"] = loaded["current_selection"]

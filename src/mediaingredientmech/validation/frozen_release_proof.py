@@ -8,7 +8,7 @@ No fetch, checkout, source-ref update, cache repair or cleanup is performed.
 from __future__ import annotations
 
 import argparse
-import errno
+import fcntl
 import json
 import os
 import subprocess
@@ -92,18 +92,22 @@ def frozen_root(root: Path) -> Path:
     target = root / ".temp/sssom-frozen-proof/v2" / (REVISION + "-" + ip.sha(ip.encode(expected)))
     ip.safe_path(root, str(target.relative_to(root)))
     marker = target / "CAPTURE.json"
-    if not target.exists():
-        target.parent.mkdir(parents=True, exist_ok=True)
-        stage = Path(tempfile.mkdtemp(prefix=REVISION + ".building-", dir=target.parent))
-        try:
-            _populate(root, stage, files, expected)
-            stage.rename(target)
-        except OSError as exc:
-            if exc.errno not in {errno.EEXIST, errno.ENOTEMPTY} or not target.is_dir():
+    target.parent.mkdir(parents=True, exist_ok=True)
+    lock = ip.safe_path(root, str(target.with_name(target.name + ".lock").relative_to(root)))
+    # Prevent parallel pytest workers from each materializing a large loser stage.
+    # Kernel locks release on interruption; earlier partial stages remain evidence.
+    descriptor = os.open(lock, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(descriptor, "a+b") as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX)
+        if not target.exists():
+            stage = Path(tempfile.mkdtemp(prefix=REVISION + ".building-", dir=target.parent))
+            try:
+                _populate(root, stage, files, expected)
+                stage.rename(target)
+            except OSError as exc:
                 raise ValueError(
                     f"frozen capture build failed; partial retained at {stage}; retry to build a new capture"
                 ) from exc
-            # A concurrent complete capture won; verify it below. Keep our stage.
     recovery = f"preserve evidence: rename {target} to an unused inspection path, then retry"
     ip.require(
         marker.is_file()
@@ -116,6 +120,7 @@ def frozen_root(root: Path) -> Path:
         == sorted(n for n in files if n.startswith("data/ingredients/") and n.endswith(".yaml")),
         "frozen capture inventory changed; " + recovery,
     )
+    _verify_source_inventory(target, files)
     for name, raw in files.items():
         path = ip.safe_path(target, name)
         ip.require(
@@ -123,6 +128,16 @@ def frozen_root(root: Path) -> Path:
             "frozen capture bytes changed: " + name + "; " + recovery,
         )
     return target
+
+
+def _verify_source_inventory(captured: Path, files: dict[str, bytes]) -> None:
+    expected = {name for name in files if name.startswith("src/")}
+    paths = list((captured / "src").rglob("*"))
+    actual = {p.relative_to(captured).as_posix() for p in paths if p.is_file() or p.is_symlink()}
+    ip.require(
+        actual == expected and not any(p.is_symlink() for p in paths),
+        "frozen source inventory changed; preserve capture for inspection before retry",
+    )
 
 
 def _populate(root: Path, stage: Path, files: dict[str, bytes], expected: dict) -> None:
@@ -200,6 +215,7 @@ def run_pinned(captured: Path, action: str, output: Path | None = None) -> dict:
     response["frozen_checker"]["revision"] = REVISION
     # Recheck code and input bytes after the real child has finished.
     files = snapshot_files(captured)
+    _verify_source_inventory(captured, files)
     for name, raw in files.items():
         ip.require(
             (captured / name).read_bytes() == raw, "capture changed during saved-src proof: " + name

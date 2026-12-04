@@ -75,7 +75,7 @@ jobs:
 
       - name: Install runtime dependencies
         # --frozen fails if uv.lock is stale (no silent re-resolve in CI). Runtime
-        # deps only; pytest/pytest-cov are layered via `uv run --with` below so the
+        # deps only; pytest/pytest-cov/pytest-xdist are layered via `uv run --with` below so the
         # heavy py>=3.12 dev extras (edison-client / deep-research-client) aren't
         # pulled for a hermetic unit-test run.
         run: uv sync --frozen
@@ -95,7 +95,10 @@ jobs:
       - name: Run pytest
         env:
           CLAW_SRC: ${{ github.workspace }}/.temp/native-claw/src
-        run: uv run --with pytest --with pytest-cov pytest
+        run: >-
+          uv run --with pytest --with pytest-cov --with pytest-xdist==3.8.0
+          pytest -n 4 --dist loadfile
+          -o tmp_path_retention_policy=failed -o tmp_path_retention_count=1
 
       - name: Enforce maintained-package coverage
         run: uv run --with coverage coverage report --include='src/mediaingredientmech/*' --fail-under=35

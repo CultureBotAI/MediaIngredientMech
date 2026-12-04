@@ -158,7 +158,15 @@ def test_input_changes_during_export_are_refused(corpus, historical, change):
         native._check_snapshot(loaded)
 
 
-def test_real_frozen_proof_and_export_survive_unmapped_edit(tmp_path):
+def test_real_frozen_proof_and_export_survive_unmapped_edit(tmp_path, monkeypatch):
+    # RA5 N1: fixed expectations must not read the live source or policy fixture.
+    original_read = Path.read_bytes
+
+    def refuse_live_fixture(path):
+        assert path not in {ROOT / ip.SOURCE, ROOT / "MAPPING_SEMANTICS.md"}
+        return original_read(path)
+
+    monkeypatch.setattr(Path, "read_bytes", refuse_live_fixture)
     root = tmp_path / "repository"
     subprocess.run(
         ["git", "clone", "--shared", "--no-checkout", "--quiet", str(ROOT), str(root)], check=True
@@ -173,7 +181,8 @@ def test_real_frozen_proof_and_export_survive_unmapped_edit(tmp_path):
     ):
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes((ROOT / name).read_bytes())
+        source = frozen if name in {ip.SOURCE, "MAPPING_SEMANTICS.md"} else ROOT
+        path.write_bytes((source / name).read_bytes())
     owner = next((root / "data/ingredients/unmapped").glob("*.yaml"))
     owner.write_bytes(owner.read_bytes() + b"\n")
     output = tmp_path / "output"
@@ -248,7 +257,15 @@ def test_unreadable_registry_is_refused_not_an_empty_release(corpus, historical,
 
 @pytest.mark.parametrize(
     "field",
-    ["license", "subject_source", "object_type", "extension_definitions", "mapping_semantics"],
+    [
+        "license",
+        "subject_source",
+        "object_type",
+        "subject_type",
+        "predicate_type",
+        "extension_definitions",
+        "mapping_semantics",
+    ],
 )
 def test_used_semantic_context_cannot_inherit_support(corpus, historical, field):
     metadata, fields, rows = native.read_sssom(corpus / ip.SOURCE)
@@ -264,6 +281,8 @@ def test_used_semantic_context_cannot_inherit_support(corpus, historical, field)
     selected = current.select_current(corpus, historical)
     assert not supported(selected)
     assert any("context" in d["review_reason"] for d in selected["decisions"])
+    with pytest.raises(ValueError, match="zero supported rows"):
+        release.products(selected)
 
 
 def test_used_prefix_change_withholds_only_rows_using_it(corpus, historical):
@@ -278,3 +297,16 @@ def test_used_prefix_change_withholds_only_rows_using_it(corpus, historical):
         for i, d in enumerate(historical["decisions"])
     ]
     assert [d["disposition"] for d in selected["decisions"]] == expected
+
+
+@pytest.mark.parametrize("action", [release.export_reviewed, release.validate_reviewed])
+def test_export_and_qc_refuse_zero_supported_rows(corpus, historical, monkeypatch, action):
+    path = corpus / "MAPPING_SEMANTICS.md"
+    path.write_bytes(path.read_bytes() + b"\nUnreviewed semantics\n")
+    selected = current.select_current(corpus, historical)
+    assert not supported(selected)
+    monkeypatch.setattr(release, "load_release_review", lambda *args: selected)
+    output = corpus / "refused-output"
+    with pytest.raises(ValueError, match="zero supported rows"):
+        action(corpus, Path(ip.MAPPING_REVIEW), output)
+    assert not output.exists()

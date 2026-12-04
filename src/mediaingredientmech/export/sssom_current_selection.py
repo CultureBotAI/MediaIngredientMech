@@ -71,7 +71,7 @@ def assertion_key(row: dict) -> str:
 def row_context(row: dict, metadata: dict) -> dict:
     values = {
         key: row.get(key) or metadata.get(key)
-        for key in ("license", "subject_source", "object_type")
+        for key in ("license", "subject_source", "object_type", "subject_type", "predicate_type")
     }
     definitions = metadata.get("extension_definitions", [])
     require(isinstance(definitions, list), "unreadable SSSOM extension definitions")

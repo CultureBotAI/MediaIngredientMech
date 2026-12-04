@@ -58,7 +58,17 @@ def _assert_native_adoption_dependency(document, job):
     assert steps.index(candidate) < steps.index(reader) < steps.index(dependency) < steps.index(runner)
     assert reader.get("shell") == "bash"
     assert runner.get("env", {}).get("CLAW_SRC") == "${{ github.workspace }}/.temp/native-claw/src"
-    assert runner.get("run") == "uv run --with pytest --with pytest-cov pytest", "retain every native and pure test"
+    assert runner.get("run") == (
+        "uv run --with pytest --with pytest-cov --with pytest-xdist==3.8.0 "
+        "pytest -n 4 --dist loadfile "
+        "-o tmp_path_retention_policy=failed -o tmp_path_retention_count=1"
+    ), "retain every native and pure test with file-scoped parallelism"
+    coverage = [s for s in steps if s.get("name") == "Enforce maintained-package coverage"]
+    assert len(coverage) == 1
+    assert coverage[0].get("run") == (
+        "uv run --with coverage coverage report --include='src/mediaingredientmech/*' --fail-under=35"
+    ), "retain the combined maintained-package coverage floor"
+    assert "if" not in coverage[0] and not coverage[0].get("continue-on-error")
     assert "CLAW_SRC" not in document.get("env", {}) and "CLAW_SRC" not in job.get("env", {})
     assert "PYTHONPATH" not in runner.get("env", {}), "source capture must not broaden package imports"
     for step in (candidate, reader, dependency, runner):
@@ -270,3 +280,22 @@ def test_native_pin_reader_refuses_symlink(tmp_path):
     result, output = _run_native_pin_reader(tmp_path, b"a" * 40, symlink=True)
     assert result.returncode != 0
     assert not output.exists()
+
+
+@pytest.mark.parametrize("defect", ["coverage-floor", "coverage-skip", "serial", "distribution"])
+def test_parallel_suite_preserves_complete_coverage_gate(defect):
+    document = _load("tests.yaml")
+    _assert_required_workflow(document, REQUIRED_JOBS["tests.yaml"])
+    steps = document["jobs"]["pytest"]["steps"]
+    runner = next(s for s in steps if s.get("name") == "Run pytest")
+    coverage = next(s for s in steps if s.get("name") == "Enforce maintained-package coverage")
+    if defect == "coverage-floor":
+        coverage["run"] = coverage["run"].replace("--fail-under=35", "--fail-under=0")
+    elif defect == "coverage-skip":
+        coverage["if"] = "false"
+    elif defect == "serial":
+        runner["run"] = runner["run"].replace("-n 4", "-n 0")
+    else:
+        runner["run"] = runner["run"].replace("--dist loadfile", "--dist each")
+    with pytest.raises(AssertionError):
+        _assert_required_workflow(document, REQUIRED_JOBS["tests.yaml"])

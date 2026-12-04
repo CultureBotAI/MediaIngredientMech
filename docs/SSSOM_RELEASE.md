@@ -163,17 +163,34 @@ and atomically renamed only after completion. An interrupted build remains as
 `.building-*` evidence and a normal retry creates a new stage. If a completed
 capture is damaged, preserve it by renaming that exact directory to a new
 inspection name, then retry; never delete or silently repair its evidence.
-The v2 capture layout leaves earlier captures untouched.
+The v2 capture layout leaves earlier captures untouched. First-time builders
+share an exclusive capture lock and recheck the destination after taking it;
+concurrent workers reuse the completed capture without creating duplicate stages.
+Unexpected files or symlinks under the saved `src/` are refused, before and after
+checker execution. Interrupted stages remain preserved as evidence.
 
 Current approval compares each row's populated fields, literal original-column
 cells, used prefix expansions and used extension definitions. Empty added
 columns and unused prefixes/extension definitions carry no assertion and do not
 withdraw unrelated support. Populating a new column requires new review.
-The effective license, subject_source and object_type defaults, predicate
+The effective license, subject_source, subject_type, predicate_type and object_type defaults, predicate
 semantics and complete mapping-semantics document are also bound. An unreadable
-mint/lifecycle registry is an error, not an empty supported set; packaging
-refuses zero supported rows. Namespace or policy changes therefore cannot
+mint/lifecycle registry is an error, not an empty supported set; export, export
+validation and packaging all refuse zero supported rows. Namespace or policy changes therefore cannot
 silently produce a successful empty release.
+
+The later import PR must bring a list of the exact reviewed versions of
+`MAPPING_SEMANTICS.md`, with their hashes and review evidence, before changing
+which policy bytes can inherit support. The present release accepts only the
+frozen version. Editing that document withdraws inherited support and the
+zero-supported guard refuses export; it never approves a new policy implicitly.
+
+The required `pytest` job runs the entire suite with four pytest-xdist workers
+and `--dist loadfile`, preserving module fixtures in one worker. Coverage is
+combined across workers and the maintained-package floor stays at 35 percent.
+No test selection or failure suppression is introduced. Local reproductions
+must use the same pinned xdist 3.8.0 and retain failed temporary directories
+(`tmp_path_retention_policy=failed`, `tmp_path_retention_count=1`).
 
 Release-note counts and the comparison with `mim-sssom-2026-09-21` are generated
 from the pinned prior source/review and actual current selection. The comparison
