@@ -33,6 +33,10 @@ Rules implemented (see ``MAPPING_SEMANTICS.md`` for the full contract):
   consumer that walks the SSSOM by ``subject_label`` resolves the MIM
   child to its OBO parent (identity collapse).
 
+  Permanent numeric subjects instead require the complete validated active
+  owner/mint/lifecycle inventory and permanent MIM URI (#1371). This is
+  identity proof, not approval of an external mapping or a new registry alias.
+
   **Strict by default**: B1 contributes to exit-2 and the reject TSV
   on every run. The original warn-only stage shipped with PR #4 to
   let the validator land alongside the rest of Group B while the
@@ -131,6 +135,10 @@ _SRC = REPO_ROOT / "src"
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
+from mediaingredientmech.export.reviewed_sssom import (  # noqa: E402
+    capture_permanent_identity, permanent_subject,
+)
+
 from mediaingredientmech.synonym_policy import (  # noqa: E402
     is_resolving_synonym_text, preferred_term_owners,
 )
@@ -219,7 +227,11 @@ def _subject_to_path() -> dict[str, Path]:
     index: dict[str, Path] = {}
     for path in INGREDIENTS_DIR.glob("*.yaml"):
         escaped = _STEM_UNSAFE_RE.sub(lambda m: f"~{ord(m.group(0)):02X}", path.stem)
-        index[f"MIM:{escaped}"] = path
+        record = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        subject = record.get("mim_id") or f"MIM:{escaped}"
+        if subject in index:
+            raise ValueError(f"Duplicate record identity: {subject}")
+        index[subject] = path
     return index
 
 
@@ -374,6 +386,17 @@ def _registry_slug_for(subject_id: str) -> str | None:
     """``MIM:Vermont_Soil`` -> ``vermont_soil``. None if not a MIM CURIE."""
     if not subject_id.startswith("MIM:"):
         return None
+    if re.fullmatch(r"MIM:[0-9]{7}", subject_id):
+        path = _yaml_path_for_subject(subject_id)
+        if not path.is_file():
+            return None
+        record = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        mapping = _REGISTRY_OBJECT_RE.fullmatch(str(record.get("identifier", "")))
+        if mapping:
+            return mapping.group(2)
+        aliases = [alias[4:].lower() for alias in record.get("legacy_identifiers", [])
+                   if alias.startswith("MIM:") and not re.fullmatch(r"MIM:[0-9]{7}", alias)]
+        return aliases[0] if len(aliases) == 1 else None
     return subject_id[4:].lower()
 
 
@@ -421,6 +444,7 @@ def _other_exact_match_targets(
 
 def evaluate_rule_b1(
     rows: list[dict[str, str]],
+    *, metadata: dict | None = None,
 ) -> Iterator[tuple[int, dict[str, str], str]]:
     """Yield ``(row_number, row, reason)`` for every narrowMatch /
     broadMatch row whose subject lacks a matching registry row.
@@ -432,11 +456,31 @@ def evaluate_rule_b1(
     # subject_id -> True if registry row exists; cached because we may
     # ask many times per subject.
     cache: dict[str, bool] = {}
+    identity = None
+    identity_error = None
+    if any(
+        (row.get("predicate_id") or "").strip() in ASYMMETRIC_PREDICATES
+        and permanent_subject((row.get("subject_id") or "").strip())
+        for row in rows
+    ):
+        try:
+            identity = capture_permanent_identity(INGREDIENTS_DIR.parents[2], metadata or {})
+        except (ValueError, OSError, yaml.YAMLError) as exc:
+            identity_error = str(exc)
     for idx, row in enumerate(rows, start=1):
         predicate = (row.get("predicate_id") or "").strip()
         if predicate not in ASYMMETRIC_PREDICATES:
             continue
         subject_id = (row.get("subject_id") or "").strip()
+        if permanent_subject(subject_id):
+            try:
+                if identity_error is not None:
+                    raise ValueError(identity_error)
+                assert identity is not None
+                identity.require(subject_id, row.get("subject_label") or "")
+            except ValueError as exc:
+                yield idx, row, f"Rule B1: invalid permanent identity for {subject_id}: {exc}"
+            continue
         if not subject_id.startswith("MIM:"):
             continue
         if subject_id not in cache:
@@ -461,6 +505,8 @@ def evaluate_rule_b1(
             f"the SSSOM."
         )
         yield idx, row, reason
+    if identity is not None:
+        identity.verify()
 
 
 # ---------------------------------------------------------------------------
@@ -1004,9 +1050,16 @@ def _other_baseline() -> frozenset[tuple[str, str]]:
     """
     if not OTHER_BASELINE.exists():
         return frozenset()
+    aliases = {}
+    for subject, path in _subject_to_path().items():
+        record = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        for alias in record.get("legacy_identifiers", []):
+            if alias.startswith("MIM:"):
+                aliases.setdefault(alias, set()).add(subject)
     with OTHER_BASELINE.open(encoding="utf-8", newline="") as handle:
         return frozenset(
-            (row["subject_id"], row["token"].casefold())
+            (next(iter(aliases[row["subject_id"]])) if len(aliases.get(row["subject_id"], ())) == 1
+             else row["subject_id"], row["token"].casefold())
             for row in csv.DictReader(handle, delimiter="\t")
             if row.get("subject_id") and row.get("token")
         )
@@ -1222,6 +1275,7 @@ def main(argv: list[str]) -> int:
         return 1
 
     prelude, fieldnames, rows = _read_sssom(args.sssom_path)
+    metadata = yaml.safe_load("\n".join(line[1:].removeprefix(" ") for line in prelude)) or {}
 
     # Aggregate rejects across rules. A row may fail multiple rules; we
     # keep one entry per (row_number, rule) so the curator sees every
@@ -1237,12 +1291,12 @@ def main(argv: list[str]) -> int:
 
     _collect("Rule A", evaluate_rule_a(rows))
     if args.strict_b1:
-        _collect("Rule B1", evaluate_rule_b1(rows))
+        _collect("Rule B1", evaluate_rule_b1(rows, metadata=metadata))
     else:
         # Lenient (diagnostic) B1: emit per-row warnings to stderr but
         # do not contribute to exit-2 or the reject TSV. Triggered only
         # by --lenient-b1; CI runs strict.
-        b1_findings = list(evaluate_rule_b1(rows))
+        b1_findings = list(evaluate_rule_b1(rows, metadata=metadata))
         if b1_findings:
             print(
                 f"WARNING: Rule B1 (lenient mode, --lenient-b1): "

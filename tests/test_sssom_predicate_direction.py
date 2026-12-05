@@ -25,7 +25,12 @@ the tests below pin the rows and the declaration *together*.
 """
 
 import csv
+from tests.stable_id_helpers import legacy_registry_slug
 from pathlib import Path
+
+import yaml
+
+from mediaingredientmech.export.reviewed_sssom import capture_permanent_identity, permanent_subject
 
 ROOT = Path(__file__).parent.parent
 SSSOM = ROOT / "mappings" / "ingredient_mappings.sssom.tsv"
@@ -115,6 +120,7 @@ def test_no_script_emits_the_legacy_literal():
     input_consumers = {
         Path("src/mediaingredientmech/export/kgx.py"),
         Path("src/mediaingredientmech/validation/semantic_release.py"),
+        Path("src/mediaingredientmech/identity_projection.py"),  # historical read-only verifier
     }
     offenders = []
     for folder in ("scripts", "src"):
@@ -146,6 +152,10 @@ def test_every_asymmetric_subject_has_its_registry_row():
     for r in rows:
         by_subject.setdefault(r["subject_id"], []).append(r)
 
+    stable = None
+    if any(r["predicate_id"] in ASYMMETRIC and permanent_subject(r["subject_id"]) for r in rows):
+        metadata = yaml.safe_load("".join(line[1:].removeprefix(" ") for line in _header()))
+        stable = capture_permanent_identity(ROOT, metadata)
     missing = []
     for r in rows:
         if r["predicate_id"] not in ASYMMETRIC:
@@ -153,7 +163,11 @@ def test_every_asymmetric_subject_has_its_registry_row():
         subject = r["subject_id"]
         if not subject.startswith("MIM:"):
             continue
-        slug = subject[4:].lower()
+        if permanent_subject(subject):
+            assert stable is not None
+            stable.require(subject, r["subject_label"])
+            continue
+        slug = legacy_registry_slug(subject)
         ok = any(
             s["predicate_id"] == "skos:exactMatch"
             and s["object_id"].startswith(("kgmicrobe.ingredient:", "kgmicrobe.compound:"))
@@ -162,6 +176,8 @@ def test_every_asymmetric_subject_has_its_registry_row():
         )
         if not ok:
             missing.append(subject)
+    if stable is not None:
+        stable.verify()
     assert not missing, (
         f"{len(missing)} asymmetric subject(s) lack the registry exactMatch row "
         f"whose object local-part equals the subject slug: {sorted(set(missing))[:5]}. "

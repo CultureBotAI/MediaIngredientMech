@@ -121,18 +121,74 @@ qc-supported-kgx report output="output/mim-supported-kgx":
     uv run --frozen python -m mediaingredientmech.export.supported_kgx --root . --report "$1" --output "$2" --validate-only
 
 # Standalone reviewed mappings with complete dispositions and a separate backlog.
-export-reviewed-sssom report="reports/sssom_completion_20260921/review.json" output="output/mim-reviewed-sssom":
-    uv run --frozen python -m mediaingredientmech.export.reviewed_sssom --root . --review "$1" --output "$2"
+export-reviewed-sssom report="reports/stable_ids_1265_20261108/mapping-review.json" output="output/mim-reviewed-sssom":
+    uv run --frozen python -m mediaingredientmech.export.reviewed_sssom_release --root . --review "$1" --output "$2"
 
-qc-reviewed-sssom report="reports/sssom_completion_20260921/review.json" output="output/mim-reviewed-sssom":
-    uv run --frozen python reports/sssom_completion_20260921/assemble_review.py --check
-    uv run --frozen python -m mediaingredientmech.export.reviewed_sssom --root . --review "$1" --output "$2" --validate-only
+qc-reviewed-sssom report="reports/stable_ids_1265_20261108/mapping-review.json" output="output/mim-reviewed-sssom":
+    uv run --frozen python -m mediaingredientmech.validation.frozen_release_proof --review "$1"
+    uv run --frozen python -m mediaingredientmech.export.reviewed_sssom_release --root . --review "$1" --output "$2" --validate-only
     uv run --frozen python scripts/validate_reviewed_sssom_schema.py "$2"
 
 # Immutable source intake and complete native source-binding review (#1453).
 # Uses a new output directory; never mutates an active campaign or MIM records.
 culturemech-intake *args:
     uv run --frozen python -m mediaingredientmech.intake.culturemech "$@"
+
+# Build a deterministic local candidate from a clean producer commit (no publication).
+package-reviewed-sssom output:
+    uv run --frozen python -m mediaingredientmech.export.sssom_release_package --output "$1"
+
+# New ordinary current reviews still replay the immutable historical proof (#1325).
+# This does not select a review, create a historical root or export products.
+qc-current-reviewed-sssom report companion historical_root historical_revision output:
+    uv run --frozen python -m mediaingredientmech.validation.reviewed_export_route --route ordinary --review "$1" --companion-review "$2" --historical-root "$3" --historical-revision "$4"
+    uv run --frozen python -m mediaingredientmech.export.reviewed_sssom --root . --review "$1" --output "$5" --validate-only
+    uv run --frozen python scripts/validate_reviewed_sssom_schema.py "$5"
+
+# Separate reviewed source identities; inspection is not scientific approval.
+inspect-source-bindings review:
+    uv run --frozen python -m mediaingredientmech.export.source_bindings --root . --review "$1" --inspect
+
+export-source-bindings review output:
+    uv run --frozen python -m mediaingredientmech.export.source_bindings --root . --review "$1" --output "$2"
+
+qc-source-bindings review output:
+    uv run --frozen python -m mediaingredientmech.export.source_bindings --root . --review "$1" --output "$2" --validate-only
+
+# Exact native administrative adoption; each earlier review gate remains required.
+adoption-inspect request:
+    uv run --frozen python -m mediaingredientmech.curate.stable_id_adoption inspect --root . --request "$1"
+
+adoption-prepare request stage operational_policy:
+    uv run --frozen python -m mediaingredientmech.curate.stable_id_adoption prepare --root . --request "$1" --stage "$2" --operational-policy "$3"
+
+# Dry-run unless the caller explicitly supplies --apply as the final argument.
+adoption-apply stage acceptance receipt *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    uv run --frozen python -m mediaingredientmech.curate.stable_id_adoption apply --root . --stage "$1" --acceptance "$2" --receipt "$3" "${@:4}"
+
+adoption-verify stage receipt:
+    uv run --frozen python -m mediaingredientmech.curate.stable_id_adoption verify --root . --stage "$1" --receipt "$2"
+
+# Full canonical candidate installation only; ordinary supported export is separate (#1335).
+stable-sssom-generate claw kg adoption_stage adoption_receipt output:
+    uv run --frozen python -m mediaingredientmech.curate.stable_sssom_publication generate --root . --claw-root "$1" --kg-root "$2" --adoption-stage "$3" --adoption-receipt "$4" --stage "$5"
+
+stable-sssom-inspect request:
+    uv run --frozen python -m mediaingredientmech.curate.stable_sssom_publication inspect --root . --request "$1"
+
+stable-sssom-prepare request stage:
+    uv run --frozen python -m mediaingredientmech.curate.stable_sssom_publication prepare --root . --request "$1" --stage "$2"
+
+# Dry-run unless the caller explicitly supplies --apply; never copy the TSV alone.
+stable-sssom-apply stage acceptance receipt *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    uv run --frozen python -m mediaingredientmech.curate.stable_sssom_publication apply --root . --stage "$1" --acceptance "$2" --receipt "$3" "${@:4}"
+
+stable-sssom-verify stage receipt:
+    uv run --frozen python -m mediaingredientmech.curate.stable_sssom_publication verify --root . --stage "$1" --receipt "$2"
 
 # UNIFIED_INGREDIENT_MAPPING.tsv is built by claw from MIM's records plus
 # CultureMech's recipes and committed here. Nothing recorded what it was built
@@ -182,6 +238,10 @@ rebuild-unified CLAW="../../KG-Hub/KG-Microbe/culturebotai-claw" CULTUREMECH="..
 # Fail if a raw label MIM knows is unresolvable from docs/data/
 qc-flat-coverage:
     uv run --frozen python scripts/check_flat_export_coverage.py
+
+# Read-only stable identity inventory; supply a full trusted base for history.
+qc-stable-ids base="":
+    uv run python scripts/validate_stable_ids.py {{if base != "" { "--require-history --base " + quote(base) } else { "" }}}
 
 # `identifier` is a semantic identity, not a unique record address. Reviewed
 # families may share one, but a new or changed family still needs an explicit
@@ -298,7 +358,7 @@ report-label-drift:
 # `just validate-products` locally to reproduce the gate; `just report-label-drift`
 # writes the full drift TSV. Engine A (`just validate-terms-all`) is a local-only
 # LinkML cross-check (one validator process per record → too slow for CI).
-qc: validate-all validate-strict qc-evidence qc-sssom qc-roundtrip qc-duplicate-ids qc-kg-microbe-node-ids qc-component-partonomy qc-flat-coverage check-instruction-refs check-curation-targets
+qc: validate-all validate-strict qc-evidence qc-sssom qc-roundtrip qc-duplicate-ids qc-stable-ids qc-kg-microbe-node-ids qc-component-partonomy qc-flat-coverage check-instruction-refs check-curation-targets
 
 # Section 3 makes a hydration state a distinct substance, but the id-label gate
 # cannot see violations: its plausible waiver compares ontology_id against the

@@ -24,26 +24,31 @@ jobs:
       - uses: astral-sh/setup-uv@v3
       - name: Install locked runtime
         run: uv sync --frozen
-      - name: Reproduce every scientific disposition
-        run: uv run --frozen python reports/sssom_completion_20260921/assemble_review.py --check
+      - name: Acquire the pinned historical proof (no current-data authority)
+        run: uv run --frozen python scripts/fetch_native_proof_history.py --manifest conf/frozen-release-proof-history.json
+      - name: Verify inherited review and the identity-only projection
+        run: |
+          uv run --frozen python -m mediaingredientmech.validation.frozen_release_proof \
+            --review reports/stable_ids_1265_20261108/mapping-review.json \
+            --companion-review reports/stable_ids_1265_20261108/companion-review.json
       - name: Export and verify the supported mappings and separate backlog
         run: |
-          uv run --frozen python -m mediaingredientmech.export.reviewed_sssom \
-            --review reports/sssom_completion_20260921/review.json --output output/mim-reviewed-sssom
-          uv run --frozen python -m mediaingredientmech.export.reviewed_sssom \
-            --review reports/sssom_completion_20260921/review.json --output output/mim-reviewed-sssom --validate-only
+          uv run --frozen python -m mediaingredientmech.export.reviewed_sssom_release \
+            --review reports/stable_ids_1265_20261108/mapping-review.json --output output/mim-reviewed-sssom
+          uv run --frozen python -m mediaingredientmech.export.reviewed_sssom_release \
+            --review reports/stable_ids_1265_20261108/mapping-review.json --output output/mim-reviewed-sssom --validate-only
       - name: Validate both SSSOM tables
         run: uv run --frozen python scripts/validate_reviewed_sssom_schema.py output/mim-reviewed-sssom
-      - name: Export and replay the opt-in scoped ingredient cohort
+      - name: Replay the immutable historical companion (not a current release)
         run: |
-          uv run --frozen python -m mediaingredientmech.export.ingredient_bundle export \
-            --review reports/owned_name_deferred_669_20261103/companion-review.json \
-            --output output/mim-reviewed-ingredient-bundle
-      - name: Upload scoped cohort candidate for consumer acceptance
+          uv run --frozen python -m mediaingredientmech.validation.frozen_release_proof \
+            --companion-review reports/stable_ids_1265_20261108/companion-review.json \
+            --export-companion output/mim-historical-ingredient-proof
+      - name: Retain historical proof evidence (not current consumer acceptance)
         uses: actions/upload-artifact@v4
         with:
-          name: mim-reviewed-ingredient-bundle
-          path: output/mim-reviewed-ingredient-bundle/
+          name: mim-historical-ingredient-proof
+          path: output/mim-historical-ingredient-proof/
           if-no-files-found: error
       - name: Upload standalone SSSOM release
         uses: actions/upload-artifact@v4

@@ -32,6 +32,37 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Native adoption fixtures capture real transaction/lease source files.
+      # Reuse the existing immutable pin without installing Claw or its providers.
+      - name: Read immutable native Claw revision
+        id: native-claw-pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          pin_path = Path("scripts/.vendored_canon_ref")
+          if pin_path.is_symlink() or not pin_path.is_file():
+              raise SystemExit("Canonical pin must be a regular, non-symlink file")
+          with pin_path.open("rb") as stream:
+              pin = stream.read(64)
+          if re.fullmatch(rb"[0-9a-f]{40}\n?", pin) is None:
+              raise SystemExit("Canonical pin must contain one full lowercase commit SHA")
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+              output.write("ref=" + pin.decode("ascii").strip() + "\n")
+          PY
+
+      - name: Checkout pinned native Claw fixture source
+        uses: actions/checkout@v4
+        with:
+          repository: CultureBotAI/culturebotai-claw
+          ref: ${{ steps.native-claw-pin.outputs.ref }}
+          path: .temp/native-claw
+          persist-credentials: false
+
       # The worktree recipe regression test needs the real just executable.
       - uses: extractions/setup-just@v3
 
@@ -44,7 +75,7 @@ jobs:
 
       - name: Install runtime dependencies
         # --frozen fails if uv.lock is stale (no silent re-resolve in CI). Runtime
-        # deps only; pytest/pytest-cov are layered via `uv run --with` below so the
+        # deps only; pytest/pytest-cov/pytest-xdist are layered via `uv run --with` below so the
         # heavy py>=3.12 dev extras (edison-client / deep-research-client) aren't
         # pulled for a hermetic unit-test run.
         run: uv sync --frozen
@@ -52,11 +83,22 @@ jobs:
       - name: Acquire exact public review-history bases
         run: uv run --frozen python scripts/fetch_review_history.py
 
+      - name: Acquire exact native graph-proof archive
+        run: uv run --frozen python scripts/fetch_native_proof_history.py
+
+      - name: Acquire the frozen release proof at its accepted postimage
+        run: uv run --frozen python scripts/fetch_native_proof_history.py --manifest conf/frozen-release-proof-history.json
+
       - name: Validate structured record reviews
         run: just test-record-reviews
 
       - name: Run pytest
-        run: uv run --with pytest --with pytest-cov pytest
+        env:
+          CLAW_SRC: ${{ github.workspace }}/.temp/native-claw/src
+        run: >-
+          uv run --with pytest --with pytest-cov --with pytest-xdist==3.8.0
+          pytest -n 4 --dist loadfile
+          -o tmp_path_retention_policy=failed -o tmp_path_retention_count=1
 
       - name: Enforce maintained-package coverage
         run: uv run --with coverage coverage report --include='src/mediaingredientmech/*' --fail-under=35

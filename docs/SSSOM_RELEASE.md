@@ -1,5 +1,10 @@
 # Reviewed MIM SSSOM
 
+Stable-ID campaigns first use the [guarded stable publication workflow](STABLE_SSSOM_PUBLICATION.md)
+after verified native adoption. It installs the complete canonical candidate and
+its suppression/generation/provenance artifacts. Installation does not approve
+all rows; the supported/withheld release review below remains mandatory.
+
 The standalone release assigns every current MIM mapping row a supported or
 withheld disposition. Use the supported table for mapping. The withheld table
 preserves complete source rows for further curation; it is not an approved
@@ -45,9 +50,10 @@ approval transferred to changed bytes.
 The review corrects 46 activity phrases that had been published as ingredient
 synonyms, retaining them as rejected provenance. It separates mapping evidence
 from unrelated role/component findings and withdraws earlier approvals that
-overstated source scope. All supported rows in this snapshot are `skos:exactMatch`;
-other relations remain in the backlog pending an explicit review of their
-meaning and aliases. A withheld decision can reflect missing evidence rather
+overstated source scope. The supported selection includes reviewed `skos:exactMatch` and form-specific
+`skos:broadMatch` rows. Its generated README lists the actual asymmetric
+selection; preserve each predicate and direction. Other relations remain
+withheld unless their exact current rows have explicit review support. A withheld decision can reflect missing evidence rather
 than a false assertion.
 
 The #875 receipt replaces the Na2HPO4·7H2O parent mapping and local registry
@@ -76,3 +82,118 @@ annotations are preserved, including the open confidence-provenance question
 [#662](https://github.com/CultureBotAI/MediaIngredientMech/issues/662). They are
 not newly calibrated probabilities. This release does not approve ingredient
 roles, components or downstream media regeneration.
+
+## Withdrawal-only release boundary (2026-12-03)
+
+The default standalone commands first replay the unchanged frozen #1265 review
+against an immutable capture of Git commit `f1040cf7ab66d14326e592a50596058fa6ec6f45`
+(tree `00f23dc4a2139d80acf7c400d65bb01bf16d8674`), then apply
+`conf/sssom-release-withdrawals.json` through
+`mediaingredientmech.export.reviewed_sssom_release`. The layer binds exactly 16
+source positions to complete row hashes, unchanged owner hashes, reasons and
+committed negative evidence. It can only withdraw SUPPORTED rows. Promotions,
+missing/extra/duplicate positions, stale historical rows, changed captured owners
+and altered evidence are refused. The historical proof, canonical source and graph/companion decisions
+are not edited. Read the generated manifest and package README for the actual
+supported and withheld counts at the selected commit.
+The five alias-only rows remain unchanged; see the
+[release notes](sssom-release-20261203-notes.md).
+
+The default exporter requires a fresh output directory so earlier attempts are
+retained. Use a different `output` argument for subsequent builds. The separate
+ordinary post-migration review command remains unchanged.
+
+Current record edits do not invalidate that historical proof. Current approval
+requires an identical complete row (including literal row bytes), unchanged
+owner bytes, an unambiguous active permanent identity and unchanged prefix and
+predicate context. New/changed rows and changed/missing owners are WITHHOLD;
+removed source rows are explicitly retained as withdrawn historical payloads in
+`manifest.json`, not reinserted into the current source. Added records without
+rows are recorded as unreviewed inventory changes, never invented mappings.
+No current edit promotes a row. All inputs and record membership are checked
+again before and after output. Ordinary invalid-file/security/schema guards
+remain in force. Changed bytes during an export are refused as a race, not
+treated as a new curation decision.
+
+The recurring CI companion step and regression fixtures replay only the pinned
+historical corpus. The resulting companion artifact is labelled historical proof
+and is not a current consumer release. This standalone SSSOM path does not
+certify a current graph or companion bundle.
+
+`just package-reviewed-sssom <new-directory>` builds a local candidate from a
+clean producer commit: the four native products, old-to-new subject-ID table,
+README, licence text, SHA256SUMS and a deterministic gzip/tar archive with a
+separate archive checksum. The README names that exact commit. SHA256SUMS covers
+the seven payload files and is itself included in the archive with fixed
+timestamps, modes and owners; it does not hash itself or the archive.
+This does not publish a release. Two clean builds must agree byte for byte, and
+an eventual publication must be rebuilt from the approved merged main commit.
+
+### Historical proof retention after squash
+
+`conf/review-history.json` continues to bind the existing structured-review
+archives. The native graph regression has an additional exact historical
+consumer, declared in `conf/native-proof-history.json`. It proposes the
+**lightweight** archival tag `review-source/20261110-4f57a1f3`, pointing at
+`4f57a1f3a9ed6b20d2c103c4e7f46d14c6b571f5`. This tag has not been created by this
+change; its publication needs separate owner approval before remote CI.
+`python scripts/fetch_native_proof_history.py` verifies the exact public
+advertisement, refuses conflicting refs, and acquires only that tag without
+force or changes to HEAD, the index or FETCH_HEAD. It verifies the historical
+native files and the current test consumer against their declared hashes.
+CI runs it before pytest so the graph-history test retains its exact source
+even after a squash. A local-only branch is not sufficient for a fresh CI clone.
+
+The immutable release capture additionally requires the proposed lightweight
+tag `review-source/20261203-f1040cf7` at the full commit above, declared in
+`conf/frozen-release-proof-history.json`. It has not been created. Acquisition
+uses the same exact-ref checks without a shallow fetch, preserving ancestry.
+Both archival tags require separate owner approval before remote CI. Private
+negative observations in `withdrawal-evidence.json` explicitly identify their
+unpublished source revision; embedded observations do not make it public.
+
+
+### Frozen checker and current row context
+
+The historical proof executes the saved `src/` at the pinned Git revision in
+an isolated interpreter, including native child invocations. Current working
+checker code cannot replace that proof. Captures include the pinned
+`MAPPING_SEMANTICS.md`. They are built in a private sibling staging directory
+and atomically renamed only after completion. An interrupted build remains as
+`.building-*` evidence and a normal retry creates a new stage. If a completed
+capture is damaged, preserve it by renaming that exact directory to a new
+inspection name, then retry; never delete or silently repair its evidence.
+The v2 capture layout leaves earlier captures untouched. First-time builders
+share an exclusive capture lock and recheck the destination after taking it;
+concurrent workers reuse the completed capture without creating duplicate stages.
+Unexpected files or symlinks under the saved `src/` are refused, before and after
+checker execution. Interrupted stages remain preserved as evidence.
+
+Current approval compares each row's populated fields, literal original-column
+cells, used prefix expansions and used extension definitions. Empty added
+columns and unused prefixes/extension definitions carry no assertion and do not
+withdraw unrelated support. Populating a new column requires new review.
+The effective license, subject_source, subject_type, predicate_type and object_type defaults, predicate
+semantics and complete mapping-semantics document are also bound. An unreadable
+mint/lifecycle registry is an error, not an empty supported set; export, export
+validation and packaging all refuse zero supported rows. Namespace or policy changes therefore cannot
+silently produce a successful empty release.
+
+The later import PR must bring a list of the exact reviewed versions of
+`MAPPING_SEMANTICS.md`, with their hashes and review evidence, before changing
+which policy bytes can inherit support. The present release accepts only the
+frozen version. Editing that document withdraws inherited support and the
+zero-supported guard refuses export; it never approves a new policy implicitly.
+
+The required `pytest` job runs the entire suite with four pytest-xdist workers
+and `--dist loadfile`, preserving module fixtures in one worker. Coverage is
+combined across workers and the maintained-package floor stays at 35 percent.
+No test selection or failure suppression is introduced. Local reproductions
+must use the same pinned xdist 3.8.0 and retain failed temporary directories
+(`tmp_path_retention_policy=failed`, `tmp_path_retention_count=1`).
+
+Release-note counts and the comparison with `mim-sssom-2026-09-21` are generated
+from the pinned prior source/review and actual current selection. The comparison
+uses permanent subject, predicate and object after legacy-ID translation; it
+does not claim byte-identical annotations. The replacement data licence is
+CC BY 4.0, while the earlier CC0 artifacts retain their original licence.

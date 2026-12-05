@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -143,7 +144,8 @@ def stamp(artifact: Path, provenance: Path, inputs: Path) -> dict:
     return record
 
 
-def drift_since(rev: str, inputs: Path, repo: Path = _REPO) -> int | None:
+def drift_since(rev: str, inputs: Path, repo: Path = _REPO, *,
+                stamped_digest: str | None = None, stamped_count: int | None = None) -> int | None:
     """
     Return how many record files changed since `rev`, or None if unmeasurable.
 
@@ -168,20 +170,30 @@ def drift_since(rev: str, inputs: Path, repo: Path = _REPO) -> int | None:
         try:
             result = subprocess.run(
                 ["git", "-C", str(repo), *args],
-                capture_output=True, text=True, check=True, timeout=60,
+                capture_output=True, check=True, timeout=60,
             )
         except (subprocess.SubprocessError, OSError):
             return None
-        return [line for line in result.stdout.splitlines() if line.strip()]
+        # -z gives literal paths, including Unicode and embedded newlines.
+        # Filesystem decoding also preserves non-UTF-8 bytes without quoting.
+        return [os.fsdecode(path) for path in result.stdout.split(b"\0") if path]
 
-    changed = _git("diff", "--name-only", rev, "--", str(relative))
+    changed = _git("diff", "--name-only", "-z", rev, "--", str(relative))
     if changed is None:
         return None
     # `git diff` cannot see a file git does not know about, and adding a record
     # is the commonest curation action -- thirty new records read as zero drift
     # without this (#657).
-    untracked = _git("ls-files", "--others", "--exclude-standard", "--", str(relative))
-    return len(set(changed) | set(untracked or []))
+    untracked = _git("ls-files", "--others", "--exclude-standard", "-z", "--", str(relative))
+    candidates = set(changed) | set(untracked or [])
+    # Only the proved #1265 administrative address change is exempt. Existing
+    # scientific drift and later edits remain counted; the snapshot is not stamped.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+    from mediaingredientmech.identity_projection_frozen import eligible_identity_paths
+    exempt = (eligible_identity_paths(repo, sorted(candidates),
+              stamped_digest=stamped_digest, stamped_count=stamped_count)
+              if stamped_digest is not None and stamped_count is not None else set())
+    return len(candidates - exempt)
 
 
 def check(
@@ -232,7 +244,9 @@ def check(
     if digest == recorded.get("mim_inputs_digest"):
         return problems
 
-    drift = drift_since(str(recorded.get("mim_rev") or ""), inputs, repo)
+    drift = drift_since(str(recorded.get("mim_rev") or ""), inputs, repo,
+                        stamped_digest=recorded.get("mim_inputs_digest"),
+                        stamped_count=recorded.get("mim_record_count"))
     if drift is None:
         print(
             f"NOTE: data/ingredients has moved since the snapshot was stamped, and "

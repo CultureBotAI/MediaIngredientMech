@@ -9,6 +9,7 @@ import pytest
 import yaml
 
 from mediaingredientmech.export.ingredient_bundle import export_bundle
+from mediaingredientmech.validation.frozen_release_proof import frozen_root
 from mediaingredientmech.ingredient_bundle_contract import (
     ARTIFACTS,
     CAPABILITIES,
@@ -25,32 +26,34 @@ from mediaingredientmech.ingredient_bundle_contract import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-REVIEW = Path("reports/owned_name_deferred_669_20261103/companion-review.json")
+REVIEW = Path("reports/stable_ids_1265_20261108/companion-review.json")
+HISTORICAL_REVIEW = Path("reports/owned_name_deferred_669_20261103/companion-review.json")
+ARCHIVE = ROOT / "reports/stable_ids_1265_20261108/historical-companion"
 
 
-def test_current_corpus_companion_matches_release_workflow():
+def test_historical_companion_matches_frozen_release_workflow():
     workflow = yaml.safe_load((ROOT / ".github/workflows/qc-reviewed-sssom.yaml").read_text())
     exports = [
         step["run"]
         for step in workflow["jobs"]["reviewed-sssom"]["steps"]
-        if "-m mediaingredientmech.export.ingredient_bundle export" in step.get("run", "")
+        if "--export-companion" in step.get("run", "")
     ]
     assert len(exports) == 1
     command = shlex.split(exports[0].replace("\\\n", " "))
-    assert command.count("--review") == 1
-    assert command[command.index("--review") + 1] == REVIEW.as_posix()
+    assert command.count("--companion-review") == 1
+    assert command[command.index("--companion-review") + 1] == REVIEW.as_posix()
 
 
 @pytest.fixture(scope="module")
 def inputs():
-    review = read_json((ROOT / REVIEW).read_bytes())
+    review = read_json((ARCHIVE / HISTORICAL_REVIEW).read_bytes())
     names = {
         review["base_review"],
         review["claims_file"],
         *review["inputs"],
         *review["record_inputs"],
     }
-    sources = {name: (ROOT / name).read_bytes() for name in names}
+    sources = {name: (ARCHIVE / name).read_bytes() for name in names}
     return review, sources
 
 
@@ -62,7 +65,7 @@ def compiled(inputs):
 @pytest.fixture(scope="module")
 def exported(tmp_path_factory):
     output = tmp_path_factory.mktemp("reviewed-bundle") / "release"
-    result = export_bundle(ROOT, REVIEW, output)
+    result = export_bundle(frozen_root(ROOT), REVIEW, output)
     return output, result
 
 
@@ -159,7 +162,7 @@ def test_seven_bsa_recipes_and_explicit_product_alternatives(compiled):
 def test_deterministic_immutable_export_and_manifest_pin(exported, tmp_path):
     first, result = exported
     second = tmp_path / "second"
-    assert export_bundle(ROOT, REVIEW, second) == result
+    assert export_bundle(frozen_root(ROOT), REVIEW, second) == result
     files = [p.relative_to(first) for p in first.rglob("*") if p.is_file()]
     assert all((first / p).read_bytes() == (second / p).read_bytes() for p in files)
     assert (
@@ -169,7 +172,7 @@ def test_deterministic_immutable_export_and_manifest_pin(exported, tmp_path):
     with pytest.raises(ValueError, match="activation pin"):
         validate_bundle(first, expected_manifest_sha256="0" * 64)
     with pytest.raises(ValueError, match="immutable"):
-        export_bundle(ROOT, REVIEW, first)
+        export_bundle(frozen_root(ROOT), REVIEW, first)
 
 
 def rehash_member(bundle, name):
