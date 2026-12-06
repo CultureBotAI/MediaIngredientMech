@@ -352,11 +352,15 @@ def test_canonical_external_tables_match_the_complete_current_release():
         (ROOT / binding.REGISTRY_PATH).read_bytes(), (ROOT / binding.LIFECYCLE_PATH).read_bytes()
     )
     owners = {entry.mim_id: {"mim_id": entry.mim_id} for entry in registry.entries}
+    inputs.cm_external_proof = binding._external_proof(inputs, ref)
+    _, _, review_inputs = inputs.cm_external_proof
     actual, embedded = binding._external_products(inputs, ref, owners)
     expected, standalone = release.expected_products(ROOT, Path(name))
     assert actual == expected
     assert embedded == standalone
     policy = standalone["withdrawals"]
+    assert review_inputs[policy["manifest"]] == policy["manifest_sha256"]
+    assert all(review_inputs[path] == digest for path, digest in policy["evidence"].items())
     assert inputs.hashes[policy["manifest"]] == policy["manifest_sha256"]
     assert all(inputs.hashes[path] == digest for path, digest in policy["evidence"].items())
 
