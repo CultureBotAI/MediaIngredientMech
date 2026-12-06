@@ -370,6 +370,18 @@ def test_policy_refuses_an_alternate_external_review(fixture):
     assert not fixture.output.exists()
 
 
+def test_removed_committed_policy_refuses_an_alternate_external_review(fixture):
+    policy = fixture.root / binding.WITHDRAWAL_POLICY
+    policy.parent.mkdir(exist_ok=True)
+    policy.write_text("{}")
+    for args in (("add", binding.WITHDRAWAL_POLICY), ("commit", "-m", "Fixture release policy")):
+        subprocess.run(["git", *args], cwd=fixture.root, check=True, capture_output=True)
+    policy.unlink()
+    with pytest.raises(ValueError, match="selected revision requires the release withdrawal policy"):
+        binding.export_candidate(fixture.root, fixture.review_path, fixture.output)
+    assert not fixture.output.exists()
+
+
 def test_complete_candidate_preserves_external_predicates_and_mim_only(fixture):
     f = fixture
     manifest = binding.export_candidate(f.root, f.review_path, f.output)

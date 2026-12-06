@@ -13,6 +13,7 @@ import hashlib
 import io
 import json
 import re
+import subprocess
 import tempfile
 import types
 from pathlib import Path
@@ -168,6 +169,7 @@ class _Inputs:
         self.root = Path(root).resolve()
         self.hashes: dict[str, str] = {}
         self.bytes: dict[str, bytes] = {}
+        self.absent: set[Path] = set()
         self.reports: dict[str, tuple[dict[str, Any], dict[str, str], dict[str, str]]] = {}
         self.git_head = _require_capture().start_context(self.root)
 
@@ -202,6 +204,8 @@ class _Inputs:
     def recheck(self):
         for name, expected in list(self.hashes.items()):
             self._fresh(name, expected)
+        for path in self.absent:
+            _require(not path.exists() and not path.is_symlink(), "input appeared: " + str(path))
         _require_capture().check_context(self.root, self.git_head)
 
 
@@ -616,6 +620,13 @@ def _external_products(inputs, ref, records):
         loaded = release.load_release_review(inputs.root, review_path)
         _require(loaded["review_sha256"] == ref["sha256"], "frozen external review pin differs")
     else:
+        committed_policy = subprocess.check_output(
+            ["git", "ls-tree", "--name-only", inputs.git_head, "--", WITHDRAWAL_POLICY],
+            cwd=inputs.root,
+            timeout=30,
+        )
+        _require(not committed_policy, "selected revision requires the release withdrawal policy")
+        inputs.absent.add(policy)
         loaded = external.load_review(inputs.root, review_path)
     _require(
         loaded["review"]["source_sssom"] == EXTERNAL_SOURCE,

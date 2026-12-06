@@ -153,8 +153,8 @@ and separate source/occurrence/external counts. The products are:
   the producer embeds the four standalone release files byte-for-byte. It
   replays the frozen approval, applies the recorded withdrawals and checks the
   current owners and assertions. The candidate manifest pins the withdrawal
-  policy and its evidence. An ordinary review in a root without the release
-  policy keeps its native partition.
+  policy and its evidence. An ordinary review keeps its native partition when
+  both the selected Git revision and the working tree lack the release policy.
 
 Ownerless cases have no SSSOM row because no object identity exists to assert;
 `withheld_without_owner` and the full JSON ledger account for every such case.
