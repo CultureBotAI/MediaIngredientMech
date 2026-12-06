@@ -70,6 +70,7 @@ class _Occurrence(TypedDict):
 
 
 CAPABILITY = "reviewed-source-bindings-v1"
+SUBSET_CAPABILITY = "reviewed-original-source-subset-v1"
 REPOSITORY = "CultureBotAI/MediaIngredientMech"
 HELPER = "scripts/record_review.py"
 SCHEMA = "schema/record_review.yaml"
@@ -394,10 +395,10 @@ def _require_unique_source_uris(identifiers: list[str], prefixes: dict[str, str]
         seen[uri] = identifier
 
 
-def _integrated_request_inputs(inputs, review):
+def _integrated_request_inputs(inputs, review, case_key="cases"):
     """Require generic integration evidence without report hash cycles (#1431)."""
     pairs = {}
-    for case in review["cases"]:
+    for case in review[case_key]:
         for role in ("primary", "skeptic"):
             reference = case[role]
             if reference is None:  # Inspection precedes report creation.
@@ -976,9 +977,15 @@ def _source_capabilities(inputs, cm_proof):
     return capabilities
 
 
-def _prepare(root, review_path, *, selected_inspection=False):
+def _prepare(root, review_path, *, selected_inspection=False, reviewed_subset=False):
     inputs = _Inputs(root)
-    if selected_inspection:
+    positioned = selected_inspection or reviewed_subset
+    case_key = "cases"
+    if reviewed_subset:
+        case_key = "reviewed_cases"
+    elif selected_inspection:
+        case_key = "inspection_cases"
+    if positioned:
         _require_capture().bind(inputs)
     review_path = Path(review_path)
     if review_path.is_absolute():
@@ -994,12 +1001,14 @@ def _prepare(root, review_path, *, selected_inspection=False):
             "ledger_inputs",
             "inputs",
             "external_review",
-            "inspection_cases" if selected_inspection else "cases",
+            case_key,
         }
         | ({"culturemech_intake_replay"} if "culturemech_intake_replay" in review else set()),
     )
     _require(
-        review["schema_version"] == 1 and review["capability"] == CAPABILITY, "unsupported contract"
+        review["schema_version"] == 1
+        and review["capability"] == (SUBSET_CAPABILITY if reviewed_subset else CAPABILITY),
+        "unsupported contract",
     )
     source = review["source"]
     _keys(
@@ -1074,10 +1083,11 @@ def _prepare(root, review_path, *, selected_inspection=False):
     validate_records(registry, records)
     if "culturemech_intake_replay" in review:
         inputs.cm_replay = culturemech_replay.Selection(inputs, review["culturemech_intake_replay"])
+    if inputs.cm_replay or reviewed_subset:
         inputs.cm_external_proof = _external_proof(inputs, review["external_review"])
         _, _, current_external = inputs.cm_external_proof
         inputs.cm_required_inputs = {
-            **inputs.cm_replay.required_inputs,
+            **(inputs.cm_replay.required_inputs if inputs.cm_replay else {}),
             **review["record_inputs"],
             **review["ledger_inputs"],
             **current_external,
@@ -1085,11 +1095,10 @@ def _prepare(root, review_path, *, selected_inspection=False):
             source["occurrences"]: source["occurrences_sha256"],
         }
     inputs.cm_required_inputs.update(_combined_source_inputs(inputs, review, rows))
-    if selected_inspection:
-        cases = review["inspection_cases"]
+    cases = review[case_key]
+    if positioned:
         _require(isinstance(cases, list) and bool(cases), "select at least one inspection case")
     else:
-        cases = review["cases"]
         _require(
             isinstance(cases, list) and len(cases) == len(rows), "cases must cover every source row"
         )
@@ -1099,10 +1108,11 @@ def _prepare(root, review_path, *, selected_inspection=False):
         _keys(
             case,
             {"source_position", "owner_record", "holds"}
-            | ({"source_id"} if selected_inspection else {"primary", "skeptic"}),
+            | ({"source_id"} if positioned else set())
+            | (set() if selected_inspection else {"primary", "skeptic"}),
         )
         position = case["source_position"]
-        if selected_inspection:
+        if positioned:
             _require(
                 type(position) is int and previous < position <= len(rows),
                 "inspection positions must be distinct, in original order and in range",
@@ -1140,12 +1150,14 @@ def _prepare(root, review_path, *, selected_inspection=False):
             "holds": case["holds"],
         }
         payloads.append(payload)
-    if inputs.cm_replay:
+    if inputs.cm_replay or reviewed_subset:
         # Selected proposals contain no report references. Every explicit
         # generic input remains evidence. Only a complete request can identify
         # pinned report pairs for exclusion from the final evidence union.
         generic = (
-            review["inputs"] if selected_inspection else _integrated_request_inputs(inputs, review)
+            review["inputs"]
+            if selected_inspection
+            else _integrated_request_inputs(inputs, review, case_key)
         )
         inputs.cm_required_inputs.update(generic)
     return inputs, review, payloads, records, inventory, len(occurrences), len(rows)
@@ -1212,13 +1224,16 @@ def _inspection_result(prepared):
     return result
 
 
-def _load(root, review_path):
-    inputs, review, payloads, records, inventory, occurrence_count, _ = _prepare(root, review_path)
+def _load(root, review_path, *, reviewed_subset=False):
+    inputs, review, payloads, records, inventory, occurrence_count, source_count = _prepare(
+        root, review_path, reviewed_subset=reviewed_subset
+    )
     _require_capture().bind(inputs)
     native = _native(inputs)
     results = []
     source = review["source"]
-    for payload, case in zip(payloads, review["cases"], strict=True):
+    case_key = "reviewed_cases" if reviewed_subset else "cases"
+    for payload, case in zip(payloads, review[case_key], strict=True):
         owner, identifier = payload["owner_record"], payload["source_id"]
         record = records[owner] if owner else {}
         required = {
@@ -1278,7 +1293,7 @@ def _load(root, review_path):
     products, external_manifest = _external_products(inputs, review["external_review"], records)
     _require(inventory == _inventory(inputs.root), "record inventory changed")
     inputs.recheck()
-    return inputs, review, results, products, external_manifest, occurrence_count
+    return inputs, review, results, products, external_manifest, occurrence_count, source_count
 
 
 def _external_proof(inputs, ref):
@@ -1336,8 +1351,14 @@ def _external_products(inputs, ref, records):
 
 def expected_products(root, review_path, *, _generation_receipt=None):
     """Reconstruct all candidate bytes from current sources and native reviews."""
-    inputs, review, cases, external_products, external_manifest, occurrence_count = _load(
-        root, review_path
+    return _products(
+        root, review_path, reviewed_subset=False, generation_receipt=_generation_receipt
+    )
+
+
+def _products(root, review_path, *, reviewed_subset, generation_receipt=None):
+    inputs, review, cases, external_products, external_manifest, occurrence_count, source_count = (
+        _load(root, review_path, reviewed_subset=reviewed_subset)
     )
     cm_proof = culturemech_replay.replay(inputs.cm_replay) if inputs.cm_replay else None
     products = {"external-" + name: raw for name, raw in external_products.items()}
@@ -1374,8 +1395,8 @@ def expected_products(root, review_path, *, _generation_receipt=None):
     products["source-decisions.json"] = _json(cases)
     producer = (
         _require_capture().receipt(inputs)
-        if _generation_receipt is None
-        else _require_capture().validate_receipt(_generation_receipt, inputs)
+        if generation_receipt is None
+        else _require_capture().validate_receipt(generation_receipt, inputs)
     )
     products["producer.json"] = _json(producer)
     counts = {
@@ -1403,6 +1424,20 @@ def expected_products(root, review_path, *, _generation_receipt=None):
     }
     if cm_proof is not None:
         manifest["culturemech_intake_replay"] = cm_proof
+    if reviewed_subset:
+        reviewed_occurrences = sum(len(case["payload"]["occurrences"]) for case in cases)
+        counts["source_occurrences"] = reviewed_occurrences
+        manifest["required_capabilities"].append(SUBSET_CAPABILITY)
+        manifest["semantic_status"] = "REVIEWED_SUBSET_CANDIDATE_ONLY"
+        manifest["coverage"] = {
+            "source_entities": source_count,
+            "source_occurrences": occurrence_count,
+            "reviewed_positions": [case["payload"]["source_position"] for case in cases],
+            "reviewed_entities": len(cases),
+            "reviewed_occurrences": reviewed_occurrences,
+            "unreviewed_entities": source_count - len(cases),
+            "unreviewed_occurrences": occurrence_count - reviewed_occurrences,
+        }
     products["manifest.json"] = _json(manifest)
     if inputs.cm_replay:
         _require(
@@ -1416,13 +1451,24 @@ def expected_products(root, review_path, *, _generation_receipt=None):
 
 
 def validate_candidate(root, review_path, output):
+    return _validate_candidate(root, review_path, output, reviewed_subset=False)
+
+
+def validate_reviewed_subset(root, review_path, output):
+    """Rebuild a reviewed subset against the original full input and compare every file."""
+    return _validate_candidate(root, review_path, output, reviewed_subset=True)
+
+
+def _validate_candidate(root, review_path, output, *, reviewed_subset):
     output = Path(output)
     _require(
         not output.is_symlink() and not (output / "producer.json").is_symlink(),
         "symlink output refused",
     )
     receipt = external._json_bytes((output / "producer.json").read_bytes(), "producer.json")
-    products, manifest = expected_products(root, review_path, _generation_receipt=receipt)
+    products, manifest = _products(
+        root, review_path, reviewed_subset=reviewed_subset, generation_receipt=receipt
+    )
     _require(
         not output.is_symlink() and {path.name for path in output.iterdir()} == set(products),
         "unexpected output inventory",
@@ -1474,12 +1520,22 @@ def validate_sssom_partitions(output, manifest):
 
 def export_candidate(root, review_path, output):
     """Create one immutable candidate directory; never replace existing output."""
+    return _export_candidate(root, review_path, output, reviewed_subset=False)
+
+
+def export_reviewed_subset(root, review_path, output):
+    """Export only the explicitly paired decisions, in their original coordinates."""
+    return _export_candidate(root, review_path, output, reviewed_subset=True)
+
+
+def _export_candidate(root, review_path, output, *, reviewed_subset):
+    validate = validate_reviewed_subset if reviewed_subset else validate_candidate
     output = Path(output).absolute()
     _require(
         not any(path.is_symlink() for path in (output, *output.parents)), "symlink output refused"
     )
     _require(not output.exists(), "candidate output already exists")
-    products, manifest = expected_products(root, review_path)
+    products, manifest = _products(root, review_path, reviewed_subset=reviewed_subset)
     _require(
         not any(
             (Path(root) / name).resolve().is_relative_to(output) for name in manifest["inputs"]
@@ -1492,7 +1548,7 @@ def export_candidate(root, review_path, output):
         stage.mkdir()
         for name, raw in products.items():
             (stage / name).write_bytes(raw)
-        validate_candidate(root, review_path, stage)
+        validate(root, review_path, stage)
         # mkdir is the reservation: a competing writer cannot be overwritten.
         # This is a validated immutable candidate, not an atomic live promotion.
         output.mkdir()
@@ -1500,7 +1556,7 @@ def export_candidate(root, review_path, output):
             for name in [name for name in products if name != "manifest.json"] + ["manifest.json"]:
                 with (output / name).open("xb") as stream:
                     stream.write((stage / name).read_bytes())
-            return validate_candidate(root, review_path, output)
+            return validate(root, review_path, output)
         except BaseException as exc:
             # Keep diagnostic bytes; the additional failure marker makes exact
             # inventory verification fail even if a manifest was already written.
@@ -1550,6 +1606,8 @@ def main():
     parser.add_argument("--output", type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--validate-only", action="store_true")
+    mode.add_argument("--export-reviewed-subset", action="store_true")
+    mode.add_argument("--validate-reviewed-subset", action="store_true")
     mode.add_argument("--inspect", action="store_true")
     mode.add_argument(
         "--inspect-selected",
@@ -1565,7 +1623,12 @@ def main():
         return
     if args.output is None:
         parser.error("--output is required for export/validation")
-    operation = validate_candidate if args.validate_only else export_candidate
+    if args.export_reviewed_subset or args.validate_reviewed_subset:
+        operation = (
+            validate_reviewed_subset if args.validate_reviewed_subset else export_reviewed_subset
+        )
+    else:
+        operation = validate_candidate if args.validate_only else export_candidate
     print(json.dumps(operation(args.root, args.review, args.output), sort_keys=True))
 
 
