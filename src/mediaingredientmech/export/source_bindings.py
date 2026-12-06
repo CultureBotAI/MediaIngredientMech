@@ -877,6 +877,13 @@ if not globals().get("_SOURCE_BINDINGS_CAPTURED", False):
     _loader.__file__ = str(_loader_path)
     _sys.modules[_loader.__name__] = _loader
     exec(compile(_loader_raw, str(_loader_path), "exec"), _loader.__dict__)
+    # Companion and adoption proofs pin the shared loader. Configure only this
+    # private instance with the source candidate's independently captured modules.
+    _loader.MODULES = tuple(
+        path.removeprefix("src/").removesuffix(".py").replace("/", ".")
+        for path in PRODUCER_PATHS
+        if path.endswith(".py") and path != _loader.LOADER
+    )
     _capture, _implementation = _loader.captured_native_modules(_origin_root, _loader_raw)
     for _name, _value in _implementation.__dict__.items():
         if not _name.startswith("__"):
