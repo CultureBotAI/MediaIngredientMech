@@ -12,6 +12,7 @@ import hashlib
 import io
 import sys
 import tarfile
+import tempfile
 import types
 import uuid
 from pathlib import Path
@@ -456,17 +457,23 @@ def replay(selection):
     selection.recheck()
     inputs = selection.inputs
     base = inputs.root / ".temp/native-culturemech-replay"
-    scratch = base / uuid.uuid4().hex
     package_directory = (inputs.root / selection.package_root).resolve()
     require(
-        not scratch.resolve().is_relative_to(package_directory)
-        and not package_directory.is_relative_to(scratch.resolve()),
+        not base.resolve().is_relative_to(package_directory),
         "scratch overlaps selected input package",
     )
     require(not any(p.is_symlink() for p in (base, *base.parents)), "aliased scratch root")
     base.mkdir(parents=True, exist_ok=True)
     require(not any(p.is_symlink() for p in (base, *base.parents)), "aliased scratch root")
-    scratch.mkdir()
+    # Each fresh child is disjoint from pre-existing packages and peer replays.
+    # Every path in the returned proof refers to the original selected inputs.
+    with tempfile.TemporaryDirectory(prefix="replay-", dir=base) as scratch:
+        return _replay_in_scratch(selection, Path(scratch))
+
+
+def _replay_in_scratch(selection, scratch):
+    """Reconstruct both stages and verify every artifact before releasing scratch."""
+    inputs = selection.inputs
     historical = scratch / "historical"
     _materialize(historical, selection.consumer_files)
     historical_ids = _compare(historical, selection.consumer_files)

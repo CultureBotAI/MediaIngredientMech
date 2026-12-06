@@ -48,7 +48,13 @@ def test_genuine_source_and_both_historical_stages_replay_exactly(native_package
     assert fingerprint(package["modules"]["review"].__file__)["sha256"] == replay.VERIFICATION_SHA
     inputs = FixtureInputs(current.root)
     selected = replay.Selection(inputs, package["reference"])
+    scratch_base = current.root / ".temp/native-culturemech-replay"
+    peer = scratch_base / "another-replay" / "in-progress"
+    peer.parent.mkdir(parents=True)
+    peer.write_bytes(b"still in use")
     proof = replay.replay(selected)
+    assert list(scratch_base.iterdir()) == [peer.parent]
+    assert peer.read_bytes() == b"still in use"
     assert set(proof) == {
         "source_manifest",
         "prepared_intake",
@@ -117,6 +123,7 @@ def test_rehashed_artifact_still_requires_exact_native_reconstruction(
         ValueError, match="native reconstruction differs from accepted artifact bytes/membership"
     ):
         replay.replay(selected)
+    assert not any((current.root / ".temp/native-culturemech-replay").iterdir())
 
 
 @pytest.mark.parametrize("role", ["primary", "skeptic"])
