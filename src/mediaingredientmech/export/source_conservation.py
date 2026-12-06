@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import importlib.util
 import io
 import json
 import re
@@ -132,10 +133,31 @@ def _cell(value: Any) -> str:
     return codec._cell(value, "complete source table", codec._reader_limit())
 
 
-def _read_table(raw: bytes) -> tuple[tuple[str, ...], list[dict[str, str]]]:
+def _read_table(
+    raw: bytes, *, full_row_ledger: list[dict[str, Any]] | None = None
+) -> tuple[tuple[str, ...], list[dict[str, str]]]:
     _require(type(raw) is bytes, "TSV bytes required")
-    codec._reader_limit()
-    reader = csv.DictReader(io.StringIO(raw.decode("utf-8"), newline=""), delimiter="\t")
+    limit = codec._reader_limit()
+    stream = io.StringIO(raw.decode("utf-8"), newline="")
+    reader = csv.DictReader(stream, delimiter="\t")
+    wide = {}
+    if full_row_ledger is not None:
+        _require(type(full_row_ledger) is list, "invalid physical KG row ledger")
+        for index, entry in enumerate(full_row_ledger):
+            canonical = _canonical(entry)
+            if len(canonical) > limit:
+                wide[index] = canonical
+    if wide:
+        # Each stdlib _csv module instance owns its character limit. An isolated
+        # instance leaves the ordinary reader limit intact, including other threads.
+        spec = importlib.util.find_spec("_csv")
+        if spec is None or spec.loader is None:
+            raise ValueError("Cannot initialize isolated physical KG evidence reader")
+        parser = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(parser)
+        _require(parser.field_size_limit is not csv.field_size_limit, "shared evidence reader")
+        parser.field_size_limit(max(map(len, wide.values())))
+        reader.reader = parser.reader(stream, delimiter="\t")
     fields = reader.fieldnames
     _require(
         bool(fields) and all(fields or []) and len(set(fields or [])) == len(fields or []),
@@ -145,13 +167,19 @@ def _read_table(raw: bytes) -> tuple[tuple[str, ...], list[dict[str, str]]]:
     for field in fields:
         _cell(field)
     rows = list(reader)
-    for row in rows:
+    for index, row in enumerate(rows):
         _require(
             None not in row and all(value is not None for value in row.values()),
             "malformed TSV row",
         )
-        for value in row.values():
-            _cell(value)
+        for name, value in row.items():
+            if wide and len(value) > limit:
+                _require(
+                    name == "full_row_json" and value == wide.get(index),
+                    "oversized KG evidence differs from its independently selected JSON record",
+                )
+            else:
+                _cell(value)
     return tuple(fields), rows
 
 

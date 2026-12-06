@@ -8,6 +8,7 @@ create reports, inspect sources, export products or invoke historical replay.
 from __future__ import annotations
 
 import ast
+import csv
 import hashlib
 import io
 import json
@@ -25,6 +26,37 @@ from mediaingredientmech.export import source_input_selection as source_selectio
 from mediaingredientmech.review_claims import payload_sha256
 from tests.test_source_assembly import canonical, raw_table, rows
 from tests.test_source_input_writer import fixture, nested_count_fixture, pin, raw, select
+
+
+def test_wide_physical_ledger_matches_only_its_own_canonical_evidence(monkeypatch):
+    baseline = csv.field_size_limit()
+    ledger = [{"name": "short"}, {"name": "x" * baseline}]
+    fields = ("source_id", "full_row_json")
+    values = [
+        {"source_id": str(i), "full_row_json": conservation._canonical(entry)}
+        for i, entry in enumerate(ledger)
+    ]
+    raw = raw_table(fields, values)
+    with pytest.raises(csv.Error, match="field larger"):
+        conservation._read_table(raw)
+
+    original_cell = conservation._cell
+
+    def check_cell(value):
+        assert csv.field_size_limit() == baseline
+        return original_cell(value)
+
+    monkeypatch.setattr(conservation, "_cell", check_cell)
+    assert conservation._read_table(raw, full_row_ledger=ledger) == (fields, values)
+    for invalid in (
+        list(reversed(values)),
+        [values[0], {**values[1], "full_row_json": values[1]["full_row_json"].replace("x", "y")}],
+        [values[0], {**values[1], "source_id": values[1]["full_row_json"]}],
+    ):
+        with pytest.raises(ValueError, match="oversized KG evidence differs"):
+            conservation._read_table(raw_table(fields, invalid), full_row_ledger=ledger)
+    assert csv.field_size_limit() == baseline
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src/mediaingredientmech/export/source_bindings.py"

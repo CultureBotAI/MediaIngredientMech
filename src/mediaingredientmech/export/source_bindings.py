@@ -617,7 +617,9 @@ def _combined_kg_accounting(inputs, scope, result):
     nodes = conservation._read_table(inputs.bytes[refs["kg_nodes"]["path"]])[1]
     occurrences = conservation._read_table(inputs.bytes[refs["kg_occurrences"]["path"]])[1]
     node_ledger, ledger = role("kg_full_node_ledger"), role("kg_full_row_ledger_json")
-    fields, tsv = conservation._read_table(inputs.bytes[refs["kg_full_row_ledger_tsv"]["path"]])
+    fields, tsv = conservation._read_table(
+        inputs.bytes[refs["kg_full_row_ledger_tsv"]["path"]], full_row_ledger=ledger
+    )
     _require(
         fields
         == (
