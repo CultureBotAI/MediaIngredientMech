@@ -1,11 +1,13 @@
 """#1882: genuine synthetic source and both native historical replay stages."""
 
+import gc
 import io
 import json
 import os
 import sys
 import tarfile
 import types
+import weakref
 from pathlib import Path
 
 import pytest
@@ -94,6 +96,23 @@ def test_optional_route_binds_replay_into_both_reviews_and_native_export(native_
     assert binding.validate_candidate(current.root, current.review_path, current.output) == manifest
     data = json.loads((current.output / "source-decisions.json").read_text())
     assert len(data) == 4
+
+
+def test_culturemech_source_cache_is_released_between_native_passes(native_package):
+    current, package = native_package
+    current.review["culturemech_intake_replay"] = package["reference"]
+    current.seal()
+    was_enabled = gc.isenabled()
+    gc.disable()
+    try:
+        prepared = binding._prepare(current.root, current.review_path)
+        cache = weakref.ref(prepared[0])
+        assert prepared[0].cm_replay.inputs.root == current.root
+        del prepared
+        assert cache() is None
+    finally:
+        if was_enabled:
+            gc.enable()
 
 
 def test_ordinary_request_keeps_its_original_contract(tmp_path):
