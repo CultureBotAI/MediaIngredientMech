@@ -133,6 +133,13 @@ def _cell(value: Any) -> str:
     return codec._cell(value, "complete source table", codec._reader_limit())
 
 
+def _kg_physical_row_json(value: Any) -> str:
+    """Historical KG scripts/reconcile_kgm_source_rows.py::compact encoding."""
+    return json.dumps(
+        value, sort_keys=True, ensure_ascii=True, separators=(",", ":"), allow_nan=False
+    )
+
+
 def _read_table(
     raw: bytes, *, full_row_ledger: list[dict[str, Any]] | None = None
 ) -> tuple[tuple[str, ...], list[dict[str, str]]]:
@@ -144,7 +151,7 @@ def _read_table(
     if full_row_ledger is not None:
         _require(type(full_row_ledger) is list, "invalid physical KG row ledger")
         for index, entry in enumerate(full_row_ledger):
-            canonical = _canonical(entry)
+            canonical = _kg_physical_row_json(entry)
             if len(canonical) > limit:
                 wide[index] = canonical
     if wide:

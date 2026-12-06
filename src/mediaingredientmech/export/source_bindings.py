@@ -741,7 +741,10 @@ def _combined_kg_accounting(inputs, scope, result):
             ("combined_row_sha256", entry["combined_row"]),
             ("graph_row_sha256", entry["graph_full_row"]),
         ):
-            _require(entry[key] == payload_sha256(payload), "KG full row hash differs")
+            _require(
+                entry[key] == _sha(conservation._kg_physical_row_json(payload).encode("utf-8")),
+                "KG full row hash differs",
+            )
         source, identifier = entry["provider"], entry["source_id"]
         _require(
             source == occurrence["provider"]

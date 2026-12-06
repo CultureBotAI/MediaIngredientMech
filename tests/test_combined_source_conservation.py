@@ -30,10 +30,13 @@ from tests.test_source_input_writer import fixture, nested_count_fixture, pin, r
 
 def test_wide_physical_ledger_matches_only_its_own_canonical_evidence(monkeypatch):
     baseline = csv.field_size_limit()
-    ledger = [{"name": "short"}, {"name": "x" * baseline}]
+    ledger = [{"name": "short"}, {"name": "μ" + "x" * baseline}]
     fields = ("source_id", "full_row_json")
     values = [
-        {"source_id": str(i), "full_row_json": conservation._canonical(entry)}
+        {
+            "source_id": str(i),
+            "full_row_json": json.dumps(entry, sort_keys=True, separators=(",", ":")),
+        }
         for i, entry in enumerate(ledger)
     ]
     raw = raw_table(fields, values)
@@ -56,6 +59,13 @@ def test_wide_physical_ledger_matches_only_its_own_canonical_evidence(monkeypatc
         with pytest.raises(ValueError, match="oversized KG evidence differs"):
             conservation._read_table(raw_table(fields, invalid), full_row_ledger=ledger)
     assert csv.field_size_limit() == baseline
+
+
+def kg_physical_digest(row):
+    encoded = json.dumps(
+        row, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False
+    )
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -166,6 +176,7 @@ def combined_fixture(*, nested=False, literal_payload=False, opaque_kg_cell=None
                 "object": row["source_id"],
                 "source_assertion_id": row["source_locator"],
                 "literal_quantity": "0",
+                "source_text": "historical KG μ",
             }
             for row in occurrences
             if row["provider"] == provider
@@ -223,21 +234,21 @@ def combined_fixture(*, nested=False, literal_payload=False, opaque_kg_cell=None
         position = positions[provider]
         member = f"data/transformed/{provider}/edges.tsv"
         graph_row = graph_rows[provider, "edges"][position - 1]
-        combined = {**occurrence, "historical_only": "old CM offset"}
+        combined = {**occurrence, "historical_only": "old CM offset μ"}
         ledger.append(
             {
                 "provider": provider,
                 "source_id": occurrence["source_id"],
                 "kg_occurrence_row": ordinal,
-                "kg_occurrence_row_sha256": payload_sha256(occurrence),
+                "kg_occurrence_row_sha256": kg_physical_digest(occurrence),
                 "occurrence": occurrence,
                 "combined_global_row": 1000 + ordinal,
-                "combined_row_sha256": payload_sha256(combined),
+                "combined_row_sha256": kg_physical_digest(combined),
                 "combined_row": combined,
                 "graph_member": member,
                 "graph_sha256": pin(graph_bytes[member])["sha256"],
                 "graph_row": position,
-                "graph_row_sha256": payload_sha256(graph_row),
+                "graph_row_sha256": kg_physical_digest(graph_row),
                 "graph_full_row": graph_row,
             }
         )
@@ -679,6 +690,26 @@ def test_converse_incidence_refuses_an_extra_graph_edge_with_coherent_metadata()
     inputs.bytes[tsv_path] = raw_table(list(tsv[0]), tsv)
     inputs.bytes[proof_path], inputs.bytes[closure_path] = raw(proof), raw(closure)
     with pytest.raises(ValueError, match="converse incidence"):
+        function("_combined_kg_accounting")(
+            inputs, scope, conservation.validate_source_conservation(candidate, **args)
+        )
+
+
+def test_physical_graph_row_refuses_mim_scientific_digest_for_unicode():
+    inputs, _, scope, candidate, args = combined_fixture()
+    refs = scope["authorities"]
+    json_path = refs["kg_full_row_ledger_json"]["path"]
+    tsv_path = refs["kg_full_row_ledger_tsv"]["path"]
+    ledger = json.loads(inputs.bytes[json_path])
+    evidence = rows(inputs.bytes[tsv_path])
+    first = ledger[0]
+    alternate = payload_sha256(first["graph_full_row"])
+    assert alternate != first["graph_row_sha256"]
+    first["graph_row_sha256"] = evidence[0]["graph_row_sha256"] = alternate
+    evidence[0]["full_row_json"] = canonical(first)
+    inputs.bytes[json_path] = raw(ledger)
+    inputs.bytes[tsv_path] = raw_table(list(evidence[0]), evidence)
+    with pytest.raises(ValueError, match="KG full row hash differs"):
         function("_combined_kg_accounting")(
             inputs, scope, conservation.validate_source_conservation(candidate, **args)
         )

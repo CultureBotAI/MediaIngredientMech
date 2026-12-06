@@ -39,10 +39,20 @@ def main():
     )
     maximum = 0
     wide = 0
+    reviewed_hashes = 0
     for row, entry in zip(rows, ledger, strict=True):
         text = row["full_row_json"]
         if native._canonical(native._json(text)) != native._canonical(entry):
             raise ValueError("Physical KG row differs from independent JSON")
+        for column, field in (
+            ("kg_occurrence_row_sha256", "occurrence"),
+            ("combined_row_sha256", "combined_row"),
+            ("graph_row_sha256", "graph_full_row"),
+        ):
+            raw = native._kg_physical_row_json(entry[field]).encode("utf-8")
+            if not hashlib.sha256(raw).hexdigest() == row[column] == entry[column]:
+                raise ValueError("Historical KG row digest differs")
+            reviewed_hashes += 1
         maximum = max(maximum, len(text))
         wide += len(text) > before
     if csv.field_size_limit() != before:
@@ -59,6 +69,7 @@ def main():
                 "ordinary_cell_limit": before,
                 "maximum_evidence_chars": maximum,
                 "wide_exact_evidence_cells": wide,
+                "historical_row_hashes": reviewed_hashes,
             },
             sort_keys=True,
         )
