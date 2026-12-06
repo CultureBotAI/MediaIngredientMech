@@ -1,11 +1,13 @@
 """#1882: genuine synthetic source and both native historical replay stages."""
 
+import gc
 import io
 import json
 import os
 import sys
 import tarfile
 import types
+import weakref
 from pathlib import Path
 
 import pytest
@@ -48,7 +50,13 @@ def test_genuine_source_and_both_historical_stages_replay_exactly(native_package
     assert fingerprint(package["modules"]["review"].__file__)["sha256"] == replay.VERIFICATION_SHA
     inputs = FixtureInputs(current.root)
     selected = replay.Selection(inputs, package["reference"])
+    scratch_base = current.root / ".temp/native-culturemech-replay"
+    peer = scratch_base / "another-replay" / "in-progress"
+    peer.parent.mkdir(parents=True)
+    peer.write_bytes(b"still in use")
     proof = replay.replay(selected)
+    assert list(scratch_base.iterdir()) == [peer.parent]
+    assert peer.read_bytes() == b"still in use"
     assert set(proof) == {
         "source_manifest",
         "prepared_intake",
@@ -90,6 +98,23 @@ def test_optional_route_binds_replay_into_both_reviews_and_native_export(native_
     assert len(data) == 4
 
 
+def test_culturemech_source_cache_is_released_between_native_passes(native_package):
+    current, package = native_package
+    current.review["culturemech_intake_replay"] = package["reference"]
+    current.seal()
+    was_enabled = gc.isenabled()
+    gc.disable()
+    try:
+        prepared = binding._prepare(current.root, current.review_path)
+        cache = weakref.ref(prepared[0])
+        assert prepared[0].cm_replay.inputs.root == current.root
+        del prepared
+        assert cache() is None
+    finally:
+        if was_enabled:
+            gc.enable()
+
+
 def test_ordinary_request_keeps_its_original_contract(tmp_path):
     current = Fixture(tmp_path)
     manifest = binding.export_candidate(current.root, current.review_path, current.output)
@@ -117,6 +142,7 @@ def test_rehashed_artifact_still_requires_exact_native_reconstruction(
         ValueError, match="native reconstruction differs from accepted artifact bytes/membership"
     ):
         replay.replay(selected)
+    assert not any((current.root / ".temp/native-culturemech-replay").iterdir())
 
 
 @pytest.mark.parametrize("role", ["primary", "skeptic"])

@@ -16,6 +16,7 @@ import re
 import subprocess
 import tempfile
 import types
+import weakref
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Protocol, TypedDict, runtime_checkable
@@ -1082,7 +1083,11 @@ def _prepare(root, review_path, *, selected_inspection=False, reviewed_subset=Fa
     records = {name: _load_yaml(inputs.bytes[name].decode()) for name in inventory}
     validate_records(registry, records)
     if "culturemech_intake_replay" in review:
-        inputs.cm_replay = culturemech_replay.Selection(inputs, review["culturemech_intake_replay"])
+        # Each pass owns the input cache and its replay. A strong back-reference
+        # would retain the entire source snapshot into the next validation.
+        inputs.cm_replay = culturemech_replay.Selection(
+            weakref.proxy(inputs), review["culturemech_intake_replay"]
+        )
     if inputs.cm_replay or reviewed_subset:
         inputs.cm_external_proof = _external_proof(inputs, review["external_review"])
         _, _, current_external = inputs.cm_external_proof
