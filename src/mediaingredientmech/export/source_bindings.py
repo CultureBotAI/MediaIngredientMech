@@ -873,7 +873,7 @@ if not globals().get("_SOURCE_BINDINGS_CAPTURED", False):
     if any(path.is_symlink() for path in (_loader_path, *_loader_path.parents)):
         raise ValueError("Aliased producer loader")
     _loader_raw = _loader_path.read_bytes()
-    _loader = types.ModuleType("_mim_source_loader_" + _uuid.uuid4().hex)
+    _loader: Any = types.ModuleType("_mim_source_loader_" + _uuid.uuid4().hex)
     _loader.__file__ = str(_loader_path)
     _sys.modules[_loader.__name__] = _loader
     exec(compile(_loader_raw, str(_loader_path), "exec"), _loader.__dict__)
