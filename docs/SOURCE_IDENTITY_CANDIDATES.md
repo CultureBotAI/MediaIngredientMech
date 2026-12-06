@@ -30,7 +30,7 @@ The closed top-level JSON object has these fields (version 1):
 | `record_inputs` | Exact repository-relative path → SHA256 for **all** current mapped and unmapped ingredient YAML records |
 | `ledger_inputs` | Exact paths/hashes for `data/ids/mim_id_registry.tsv` and `data/ids/mim_id_lifecycle.tsv` |
 | `inputs` | Exact paths/hashes for both authoritative native `review.yaml` / derived `review.md` pairs and any additional captured evidence |
-| `external_review` | `{ "path": "…", "sha256": "…" }` identifying the complete external review. A root with the release withdrawal policy requires the canonical projected mapping review. |
+| `external_review` | `{ "path": "…", "sha256": "…" }` identifying an ordinary current complete review of this root's `mappings/ingredient_mappings.sssom.tsv` |
 | `cases` | One case per source row, in original order; no omissions or duplicate positions |
 
 `source` has exactly `nodes`, `nodes_sha256`, `occurrences`,
@@ -148,13 +148,8 @@ and separate source/occurrence/external counts. The products are:
 - `producer.json`: the generating implementation's captured source/dependency
   bytes, runtime versions, selected-root Git context and original generation
   origin attestation (#1305).
-- `external-*` contains the external review's complete supported and withheld
-  SSSOM files, dispositions and manifest. For the canonical projected review
-  the producer embeds the four standalone release files byte-for-byte. It
-  replays the frozen approval, applies the recorded withdrawals and checks the
-  current owners and assertions. The candidate manifest pins the withdrawal
-  policy and its evidence. An ordinary review keeps its native partition when
-  both the selected Git revision and the working tree lack the release policy.
+- `external-*`: the ordinary native external review's complete supported and
+  withheld SSSOM files, dispositions and manifest, retained byte-for-byte.
 
 Ownerless cases have no SSSOM row because no object identity exists to assert;
 `withheld_without_owner` and the full JSON ledger account for every such case.
