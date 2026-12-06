@@ -19,6 +19,8 @@ from pathlib import Path
 from typing import Any, Protocol, TypedDict, runtime_checkable
 
 from mediaingredientmech.export import reviewed_sssom as external
+from mediaingredientmech.export import reviewed_sssom_release as release
+from mediaingredientmech.export.sssom_withdrawals import MANIFEST as WITHDRAWAL_POLICY
 from mediaingredientmech.mapping_scope import _load_yaml
 from mediaingredientmech.review_claims import payload_sha256
 from mediaingredientmech.stable_ids import (
@@ -70,6 +72,10 @@ EXTERNAL_SOURCE = "mappings/ingredient_mappings.sssom.tsv"
 PRODUCER_PATHS = (
     "src/mediaingredientmech/export/source_bindings.py",
     "src/mediaingredientmech/export/reviewed_sssom.py",
+    "src/mediaingredientmech/export/reviewed_sssom_release.py",
+    "src/mediaingredientmech/export/sssom_current_selection.py",
+    "src/mediaingredientmech/export/sssom_withdrawals.py",
+    "src/mediaingredientmech/validation/frozen_release_proof.py",
     "src/mediaingredientmech/native_acquisition.py",
     "src/mediaingredientmech/stable_ids.py",
     "src/mediaingredientmech/review_claims.py",
@@ -587,10 +593,30 @@ def _load(root, review_path):
                 },
             }
         )
-    _keys(review["external_review"], {"path", "sha256"})
-    ref = review["external_review"]
+    products, external_manifest = _external_products(inputs, review["external_review"], records)
+    _require(inventory == _inventory(inputs.root), "record inventory changed")
+    inputs.recheck()
+    return inputs, review, results, products, external_manifest, occurrence_count
+
+
+def _external_products(inputs, ref, records):
+    """Use the current release partition when the selected root carries its policy."""
+    _keys(ref, {"path", "sha256"})
     inputs.read(ref["path"], ref["sha256"])
-    loaded = external.load_review(inputs.root, inputs.root / ref["path"])
+    review_path = inputs.root / ref["path"]
+    policy = inputs.root / WITHDRAWAL_POLICY
+    current_release = (
+        ref["path"] == release.MAPPING_REVIEW or policy.exists() or policy.is_symlink()
+    )
+    if current_release:
+        _require(
+            ref["path"] == release.MAPPING_REVIEW,
+            "withdrawal policy requires canonical release review",
+        )
+        loaded = release.load_release_review(inputs.root, review_path)
+        _require(loaded["review_sha256"] == ref["sha256"], "frozen external review pin differs")
+    else:
+        loaded = external.load_review(inputs.root, review_path)
     _require(
         loaded["review"]["source_sssom"] == EXTERNAL_SOURCE,
         "external review must cover the current root canonical SSSOM",
@@ -608,10 +634,7 @@ def _load(root, review_path):
         all(row["subject_id"] != row["object_id"] for row in loaded["rows"]),
         "external self-loop refused",
     )
-    products, external_manifest = external._products(loaded)
-    _require(inventory == _inventory(inputs.root), "record inventory changed")
-    inputs.recheck()
-    return inputs, review, results, products, external_manifest, occurrence_count
+    return release.products(loaded) if current_release else external._products(loaded)
 
 
 def expected_products(root, review_path, *, _generation_receipt=None):

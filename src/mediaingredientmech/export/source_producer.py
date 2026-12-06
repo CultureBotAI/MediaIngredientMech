@@ -23,6 +23,10 @@ LOADER = "src/mediaingredientmech/export/source_producer.py"
 MODULES = (
     "mediaingredientmech.export.source_bindings",
     "mediaingredientmech.export.reviewed_sssom",
+    "mediaingredientmech.export.reviewed_sssom_release",
+    "mediaingredientmech.export.sssom_current_selection",
+    "mediaingredientmech.export.sssom_withdrawals",
+    "mediaingredientmech.validation.frozen_release_proof",
     "mediaingredientmech.native_acquisition",
     "mediaingredientmech.stable_ids",
     "mediaingredientmech.review_claims",
