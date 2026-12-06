@@ -1,6 +1,7 @@
 """#1411: preserve original native CAS acquisitions across physical relocation."""
 
 import copy
+import importlib.util
 import json
 import shutil
 from pathlib import Path
@@ -218,7 +219,7 @@ def test_real_captured_consumers_use_only_captured_acquisition_code(
     relocated, kind, monkeypatch, tmp_path
 ):
     from mediaingredientmech import native_acquisition
-    from mediaingredientmech.export import companion_producer, source_bindings, source_producer
+    from mediaingredientmech.export import companion_producer, source_bindings
 
     def forbidden_public(*args, **kwargs):
         raise AssertionError("Ambient public acquisition implementation was reused")
@@ -245,9 +246,15 @@ def test_real_captured_consumers_use_only_captured_acquisition_code(
         shutil.copyfile(maintained / name, destination)
     commit(code_root)
     if kind == "source":
-        capture, _ = source_producer.captured_native_modules(
-            code_root, (code_root / source_producer.LOADER).read_bytes()
-        )
+        # The maintained source entry point sets up its own captured dependency list.
+        entry = code_root / "src/mediaingredientmech/export/source_bindings.py"
+        spec = importlib.util.spec_from_file_location("isolated_source_bindings", entry)
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        capture = module._capture
+        assert capture.root == code_root
+        assert "src/mediaingredientmech/export/reviewed_sssom_release.py" in capture.files
     else:
         capture = companion_producer.load(
             code_root, (code_root / companion_producer.LOADER).read_bytes()

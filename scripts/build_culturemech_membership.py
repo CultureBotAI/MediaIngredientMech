@@ -49,6 +49,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 from mediaingredientmech.utils.culturemech_occurrences import (  # noqa: E402
     mim_identifier_for_occurrence,
 )
+from mediaingredientmech.utils.wide_tsv import wide_tsv_reader  # noqa: E402
 
 CURATED = REPO_ROOT / "data" / "curated" / "mapped_ingredients.yaml"
 OUTPUT = REPO_ROOT / "mappings" / "culturemech_recipe_membership.tsv"
@@ -56,10 +57,6 @@ OUTPUT = REPO_ROOT / "mappings" / "culturemech_recipe_membership.tsv"
 # edges are in the artifact and the counts are in the records, but an identifier
 # CultureMech grounded that MIM has no record for exists nowhere else (#498).
 UNKNOWN_REPORT = REPO_ROOT / "reports" / "culturemech_membership_unknown_ids.tsv"
-
-# `ingredient_json` carries a whole serialized component.
-csv.field_size_limit(1 << 30)
-
 
 def provenance(occurrences: Path, edges: int, recipes: int, records: int) -> str:
     """Which CultureMech tree these edges came from (#486).
@@ -94,7 +91,7 @@ def collect(occurrences: Path, known: set[str]) -> tuple[dict, dict[str, int]]:
     edges: dict[tuple[str, str], int] = defaultdict(int)
     unknown: dict[str, set[str]] = defaultdict(set)
     with occurrences.open(newline="", encoding="utf-8") as fh:
-        reader = csv.DictReader(fh, delimiter="\t")
+        reader = wide_tsv_reader(fh, 1 << 30)
         for field in ("resolved_identifier", "recipe_id"):
             if field not in (reader.fieldnames or []):
                 raise SystemExit(
