@@ -1021,17 +1021,23 @@ def test_hook_precedes_targets_and_both_consumers_share_prepare():
             isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "_prepare"
             for n in ast.walk(node)
         )
-    expected = next(
-        n for n in TREE.body if isinstance(n, ast.FunctionDef) and n.name == "expected_products"
-    )
+    functions = {node.name: node for node in TREE.body if isinstance(node, ast.FunctionDef)}
+    for caller in ("expected_products", "_export_candidate", "_validate_candidate"):
+        assert any(
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id == "_products"
+            for node in ast.walk(functions[caller])
+        ), caller
+    products = functions["_products"]
     replay = next(
         n
-        for n in ast.walk(expected)
+        for n in ast.walk(products)
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "replay"
     )
     membership = next(
         n
-        for n in ast.walk(expected)
+        for n in ast.walk(products)
         if isinstance(n, ast.Call)
         and isinstance(n.func, ast.Name)
         and n.func.id == "_source_capabilities"
