@@ -970,22 +970,12 @@ def test_1555_unmarked_explicit_profile_cannot_fall_back_to_ordinary(scope):
 
 
 def test_capture_inventories_include_inverse_selector_codec_but_not_writer():
-    producer = ast.parse((ROOT / "src/mediaingredientmech/export/source_producer.py").read_text())
-    modules = ast.literal_eval(
-        next(
-            n.value
-            for n in producer.body
-            if isinstance(n, ast.Assign)
-            and any(isinstance(t, ast.Name) and t.id == "MODULES" for t in n.targets)
-        )
-    )
-    paths_node = next(
-        n.value
-        for n in TREE.body
-        if isinstance(n, ast.Assign)
-        and any(isinstance(t, ast.Name) and t.id == "PRODUCER_PATHS" for t in n.targets)
-    )
-    paths = {n.value for n in paths_node.elts if isinstance(n, ast.Constant)}
+    from mediaingredientmech.export import source_bindings
+
+    capture = source_bindings._require_capture()
+    modules = set(capture.modules)
+    paths = set(capture.files)
+    assert set(source_bindings.PRODUCER_PATHS) <= paths
     for name in ("source_input_selection", "source_conservation", "culturemech_layout"):
         assert "mediaingredientmech.export." + name in modules
         assert "src/mediaingredientmech/export/" + name + ".py" in paths
