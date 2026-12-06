@@ -32,6 +32,10 @@ def test_paired_subset_keeps_original_evidence_and_unreviewed_coverage(paired):
     assert manifest["production_authorized"] is False
     assert manifest["semantic_status"] == "REVIEWED_SUBSET_CANDIDATE_ONLY"
     assert binding.SUBSET_CAPABILITY in manifest["required_capabilities"]
+    assert binding.culturemech_replay.CAPABILITY in manifest["required_capabilities"]
+    package = json.loads((current.root / request["culturemech_intake_replay"]["path"]).read_bytes())
+    proof = manifest["culturemech_intake_replay"]
+    assert proof["reviewed_intake"]["sha256"] == package["reviewed_sha256"]
     assert manifest["coverage"] == {
         "source_entities": 4,
         "source_occurrences": 5,
