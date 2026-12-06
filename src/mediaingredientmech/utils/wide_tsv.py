@@ -25,6 +25,10 @@ class _Rows:
     def line_num(self):
         return self.reader.line_num
 
+    @property
+    def dialect(self):
+        return self.reader.dialect
+
 
 def wide_tsv_reader(lines: Iterable[str], field_limit: int) -> csv.DictReader:
     # CPython's _csv stores its field limit on the module instance. A private
@@ -38,5 +42,7 @@ def wide_tsv_reader(lines: Iterable[str], field_limit: int) -> csv.DictReader:
         raise RuntimeError("Wide TSV reader shares the process CSV limit")
     parser.field_size_limit(field_limit)
     result = csv.DictReader((), delimiter="\t")
-    result.reader = _Rows(parser, lines)
+    # DictReader consumes the iterator, line_num and dialect. Typeshed declares
+    # only the concrete C Reader here, which cannot be subclassed.
+    result.reader = _Rows(parser, lines)  # type: ignore[assignment]
     return result
