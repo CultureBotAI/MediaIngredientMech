@@ -74,6 +74,21 @@ REPOSITORY = "CultureBotAI/MediaIngredientMech"
 HELPER = "scripts/record_review.py"
 SCHEMA = "schema/record_review.yaml"
 EXTERNAL_SOURCE = "mappings/ingredient_mappings.sssom.tsv"
+# Capture selection runs before private modules load. Specify the capsule here
+# independently of any previously imported public culturemech_replay module.
+PRODUCER_RESOURCES = tuple(
+    "src/mediaingredientmech/export/_culturemech_capsule/v1/" + name
+    for name in (
+        "manifest.json",
+        "intake.culturemech.py.txt",
+        "intake.culturemech_review.py.txt",
+        "export.reviewed_sssom.py.txt",
+        "curie.py.txt",
+        "review_claims.py.txt",
+        "sssom_metadata.py.txt",
+        "synonym_policy.py.txt",
+    )
+)
 PRODUCER_PATHS = (
     "src/mediaingredientmech/export/source_bindings.py",
     "src/mediaingredientmech/export/reviewed_sssom.py",
@@ -95,7 +110,7 @@ PRODUCER_PATHS = (
     "src/mediaingredientmech/export/source_input_selection.py",
     "src/mediaingredientmech/export/source_conservation.py",
     "src/mediaingredientmech/export/culturemech_layout.py",
-    *culturemech_replay.RESOURCES,
+    *PRODUCER_RESOURCES,
 )
 PRODUCER_AUXILIARY = ("uv.lock", "pyproject.toml", ".python-version")
 ALGORITHM = "mim-source-identity-sha256-v1"
@@ -1515,6 +1530,14 @@ if not globals().get("_SOURCE_BINDINGS_CAPTURED", False):
     _loader.__file__ = str(_loader_path)
     _sys.modules[_loader.__name__] = _loader
     exec(compile(_loader_raw, str(_loader_path), "exec"), _loader.__dict__)
+    # Companion and adoption proofs pin the shared loader. Configure only this
+    # private instance with the source candidate's independently captured modules.
+    _loader.MODULES = tuple(
+        path.removeprefix("src/").removesuffix(".py").replace("/", ".")
+        for path in PRODUCER_PATHS
+        if path.endswith(".py") and path != _loader.LOADER
+    )
+    _loader.AUXILIARY = (*_loader.AUXILIARY, *PRODUCER_RESOURCES)
     _capture, _implementation = _loader.captured_native_modules(_origin_root, _loader_raw)
     for _name, _value in _implementation.__dict__.items():
         if not _name.startswith("__"):
