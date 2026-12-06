@@ -980,13 +980,11 @@ def _source_capabilities(inputs, cm_proof):
 def _prepare(root, review_path, *, selected_inspection=False, reviewed_subset=False):
     inputs = _Inputs(root)
     positioned = selected_inspection or reviewed_subset
-    case_key = (
-        "reviewed_cases"
-        if reviewed_subset
-        else "inspection_cases"
-        if selected_inspection
-        else "cases"
-    )
+    case_key = "cases"
+    if reviewed_subset:
+        case_key = "reviewed_cases"
+    elif selected_inspection:
+        case_key = "inspection_cases"
     if positioned:
         _require_capture().bind(inputs)
     review_path = Path(review_path)
