@@ -976,8 +976,10 @@ def _source_capabilities(inputs, cm_proof):
     return capabilities
 
 
-def _prepare(root, review_path):
+def _prepare(root, review_path, *, selected_inspection=False):
     inputs = _Inputs(root)
+    if selected_inspection:
+        _require_capture().bind(inputs)
     review_path = Path(review_path)
     if review_path.is_absolute():
         review_path = review_path.relative_to(inputs.root)
@@ -992,7 +994,7 @@ def _prepare(root, review_path):
             "ledger_inputs",
             "inputs",
             "external_review",
-            "cases",
+            "inspection_cases" if selected_inspection else "cases",
         }
         | ({"culturemech_intake_replay"} if "culturemech_intake_replay" in review else set()),
     )
@@ -1083,19 +1085,40 @@ def _prepare(root, review_path):
             source["occurrences"]: source["occurrences_sha256"],
         }
     inputs.cm_required_inputs.update(_combined_source_inputs(inputs, review, rows))
-    cases = review["cases"]
-    _require(
-        isinstance(cases, list) and len(cases) == len(rows), "cases must cover every source row"
-    )
-    payloads = []
-    for position, (row, case) in enumerate(zip(rows, cases, strict=True), 1):
-        _keys(case, {"source_position", "owner_record", "holds", "primary", "skeptic"})
+    if selected_inspection:
+        cases = review["inspection_cases"]
+        _require(isinstance(cases, list) and bool(cases), "select at least one inspection case")
+    else:
+        cases = review["cases"]
         _require(
-            type(case["source_position"]) is int and case["source_position"] == position,
-            "cases must retain complete source order",
+            isinstance(cases, list) and len(cases) == len(rows), "cases must cover every source row"
         )
+    payloads = []
+    previous = 0
+    for ordinal, case in enumerate(cases, 1):
+        _keys(
+            case,
+            {"source_position", "owner_record", "holds"}
+            | ({"source_id"} if selected_inspection else {"primary", "skeptic"}),
+        )
+        position = case["source_position"]
+        if selected_inspection:
+            _require(
+                type(position) is int and previous < position <= len(rows),
+                "inspection positions must be distinct, in original order and in range",
+            )
+            _require(case["source_id"] == identifiers[position - 1], "inspection source ID differs")
+            previous = position
+        else:
+            _require(
+                type(position) is int and position == ordinal,
+                "cases must retain complete source order",
+            )
+        row = rows[position - 1]
         owner = case["owner_record"]
-        _require(owner is None or owner in records, "unknown proposed owner")
+        _require(
+            owner is None or (isinstance(owner, str) and owner in records), "unknown proposed owner"
+        )
         _require(
             isinstance(case["holds"], list) and all(_text(item) for item in case["holds"]),
             "invalid scientific holds",
@@ -1118,15 +1141,28 @@ def _prepare(root, review_path):
         }
         payloads.append(payload)
     if inputs.cm_replay:
-        # Exemptions affect only generic request inputs, never the existing
-        # historical/current required closure. Both reports receive this union.
-        inputs.cm_required_inputs.update(_integrated_request_inputs(inputs, review))
-    return inputs, review, payloads, records, inventory, len(occurrences)
+        # Selected proposals contain no report references. Every explicit
+        # generic input remains evidence. Only a complete request can identify
+        # pinned report pairs for exclusion from the final evidence union.
+        generic = (
+            review["inputs"] if selected_inspection else _integrated_request_inputs(inputs, review)
+        )
+        inputs.cm_required_inputs.update(generic)
+    return inputs, review, payloads, records, inventory, len(occurrences), len(rows)
 
 
 def inspect_candidates(root, review_path):
     """Prepare exact native review targets and hashes, without an approval verdict."""
-    inputs, review, payloads, _, _, _ = _prepare(root, review_path)
+    return _inspection_result(_prepare(root, review_path))
+
+
+def inspect_selected_candidates(root, review_path):
+    """Inspect proposed cases in original coordinates against the complete source inputs."""
+    return _inspection_result(_prepare(root, review_path, selected_inspection=True))
+
+
+def _inspection_result(prepared):
+    inputs, review, payloads, _, _, occurrence_count, source_count = prepared
     targets = [
         {
             "target_id": "source-" + str(payload["source_position"]),
@@ -1150,7 +1186,7 @@ def inspect_candidates(root, review_path):
         for payload in payloads
     ]
     inputs.recheck()
-    return {
+    result = {
         "status": "inspection_only",
         "targets": targets,
         "payloads": payloads,
@@ -1163,10 +1199,21 @@ def inspect_candidates(root, review_path):
             or name in {review["source"]["nodes"], review["source"]["occurrences"]}
         },
     }
+    if "inspection_cases" in review:
+        result.update(
+            status="selected_inspection_only",
+            selected_git_revision=inputs.git_head,
+            scope={
+                "source_entities": source_count,
+                "source_occurrences": occurrence_count,
+                "selected_cases": len(payloads),
+            },
+        )
+    return result
 
 
 def _load(root, review_path):
-    inputs, review, payloads, records, inventory, occurrence_count = _prepare(root, review_path)
+    inputs, review, payloads, records, inventory, occurrence_count, _ = _prepare(root, review_path)
     _require_capture().bind(inputs)
     native = _native(inputs)
     results = []
@@ -1504,9 +1551,17 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--validate-only", action="store_true")
     mode.add_argument("--inspect", action="store_true")
+    mode.add_argument(
+        "--inspect-selected",
+        action="store_true",
+        help="inspect only the listed original source positions",
+    )
     args = parser.parse_args()
-    if args.inspect:
-        print(json.dumps(inspect_candidates(args.root, args.review), sort_keys=True))
+    if args.inspect or args.inspect_selected:
+        if args.inspect_selected and args.output is not None:
+            parser.error("--inspect-selected writes to stdout; omit --output")
+        inspect = inspect_selected_candidates if args.inspect_selected else inspect_candidates
+        print(json.dumps(inspect(args.root, args.review), sort_keys=True))
         return
     if args.output is None:
         parser.error("--output is required for export/validation")
