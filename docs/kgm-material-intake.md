@@ -42,6 +42,15 @@ so a later review can identify the source observations used for that entry.
 [ChEBI review list](../reports/kgm_material_intake_20261207/chebi-review-ids.tsv) ·
 [Screening decisions](../reports/kgm_material_intake_20261207/chebi-review-summary.json)
 
+Reaction inputs qualify for permanent MIM records in the distinct native
+category `BIOCHEMICAL_REACTION_SUBSTRATE`. The first native intake created
+5,375 permanent IDs and added the category to 154 existing records. M5 read
+all 5,529 back through KG-Microbe and persisted 8,818 material nodes. The
+native evidence identifies each substance as a reaction input. Culture-medium
+use and empirical testing require their own evidence.
+[Native records and review](https://github.com/CultureBotAI/MediaIngredientMech/pull/1666) ·
+[KG-Microbe reader](https://github.com/Knowledge-Graph-Hub/kg-microbe/pull/1973)
+
 Follow-up review covered all 84 empirical candidates on the original docket.
 It supported 59 distinct BacDive materials, held 23 identities for further
 evidence and excluded two cases. Review of all 32 MediaDive ingredients in the
