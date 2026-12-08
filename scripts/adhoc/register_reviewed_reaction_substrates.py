@@ -259,7 +259,7 @@ def canonical_rows(original, additions, when):
     return "".join(native.rewrite(lines, when[:10])[0]).encode() + data.getvalue()
 
 
-def collection(original, replacements, additions, when):
+def collection(original, replacements, additions, when, *, group="mapped"):
     """Replace only reviewed aggregate members at their original positions and append new members."""
     if not replacements and not additions:
         return original
@@ -271,7 +271,7 @@ def collection(original, replacements, additions, when):
     for key, value in (
         ("generation_date", repr(when)),
         ("total_count", str(len(before["ingredients"]) + len(additions))),
-        ("mapped_count", str(before["mapped_count"] + len(additions))),
+        (group + "_count", str(before[group + "_count"] + len(additions))),
     ):
         header, n = re.subn(r"(?m)^" + key + r": [^\n]+$", key + ": " + value, header, count=1)
         native.require(n == 1, "unknown collection header")
@@ -528,16 +528,27 @@ def persist_plans(
         }
         if rec.get("ingredient_type") == "CHEMICAL_CLASS":
             member_info[source_id]["ingredient_type"] = "CHEMICAL_CLASS"
+        if rec["mapping_status"] == "UNMAPPED":
+            member_info[source_id].update(
+                native_identifier=rec["identifier"],
+                external_target=None,
+                source_material_id=rows[source_id]["source_material_id"],
+            )
     validate_records(plan.registry, owners | {str(p): r for p, (r, _, _) in plans.items()})
     outputs[native.REGISTRY_PATH] = dump_registry(plan.registry)
     native.require(
         outputs[native.REGISTRY_PATH].startswith(originals[native.REGISTRY_PATH]),
         "prior mint bytes changed",
     )
-    outputs[native.SSSOM] = canonical_rows(originals[native.SSSOM], new, when)
+    additions = {
+        group: [r for r in new if r["mapping_status"] == group.upper()]
+        for group in ("mapped", "unmapped")
+    }
+    native.require(sum(map(len, additions.values())) == len(new), "unrecognized new owner status")
+    outputs[native.SSSOM] = canonical_rows(originals[native.SSSOM], additions["mapped"], when)
     for cat in ("mapped", "unmapped"):
         path = native.AGGREGATE.with_name(cat + "_ingredients.yaml")
-        updated = collection(originals[path], existing[cat], new if cat == "mapped" else [], when)
+        updated = collection(originals[path], existing[cat], additions[cat], when, group=cat)
         if updated != originals[path]:
             outputs[path] = updated
     digests = {str(p): native.sha(raw) for p, raw in outputs.items()}

@@ -1,11 +1,61 @@
 """Check the source-specific evidence for declared material inventory categories."""
 
+import hashlib
 import re
 from datetime import datetime
 
 REACTION_CATEGORY = "BIOCHEMICAL_REACTION_SUBSTRATE"
 REACTION_ACTION = "RECORDED_REACTION_INPUT_CATEGORY"
 EVIDENCE_FIELD = "inventory_category_evidence"
+COMMON_FIELDS = {
+    "category",
+    "source",
+    "source_role",
+    "source_material_id",
+    "source_evidence_sha256",
+    "identity_evidence_sha256",
+}
+POLYMER_FIELDS = {"original_source_key", "source_name_sha256", "polymer_index"}
+
+
+def _validate_local_polymer(record: dict, evidence: dict) -> None:
+    """Bind the original whole-compound endpoint and name to a source-defined polymer class."""
+    source_id = evidence["source_material_id"]
+    key = (
+        "KGMVOCABv1:"
+        + hashlib.sha256(("rhea_mappings\0endpoint\0" + source_id).encode()).hexdigest()
+    )
+    name = record.get("preferred_term")
+    if (
+        evidence["original_source_key"] != key
+        or not isinstance(name, str)
+        or not name.strip()
+        or evidence["source_name_sha256"] != hashlib.sha256(name.encode()).hexdigest()
+        or evidence["polymer_index"] != "n"
+    ):
+        raise ValueError(
+            "Source-defined polymer requires its original endpoint key, exact source name and index n"
+        )
+    identifier = record.get("identifier")
+    if (
+        record.get("ingredient_type") != "CHEMICAL_CLASS"
+        or record.get("mapping_status") != "UNMAPPED"
+        or not isinstance(identifier, str)
+        or not re.fullmatch(r"UNMAPPED_[0-9]{4,}", identifier)
+        or any(
+            record.get(field)
+            for field in (
+                "ontology_mapping",
+                "additional_ontology_mappings",
+                "chemical_properties",
+                "components",
+                "component_assertion",
+            )
+        )
+    ):
+        raise ValueError(
+            "Source-defined polymer requires an unmapped class with no external mapping or molecular fields"
+        )
 
 
 def validate_inventory_categories(record: dict) -> None:
@@ -43,14 +93,14 @@ def validate_inventory_categories(record: dict) -> None:
         except ValueError as exc:
             raise ValueError(f"{REACTION_ACTION} has an invalid timestamp") from exc
         evidence = event.get(EVIDENCE_FIELD)
-        if not isinstance(evidence, dict) or set(evidence) != {
-            "category",
-            "source",
-            "source_role",
-            "source_material_id",
-            "source_evidence_sha256",
-            "identity_evidence_sha256",
-        }:
+        if not isinstance(evidence, dict):
+            raise ValueError(f"{REACTION_ACTION} requires a complete {EVIDENCE_FIELD}")
+        source_id = evidence.get("source_material_id")
+        local_polymer = isinstance(source_id, str) and re.fullmatch(
+            r"rheav:Compound_[1-9][0-9]*", source_id
+        )
+        expected = COMMON_FIELDS | POLYMER_FIELDS if local_polymer else COMMON_FIELDS
+        if set(evidence) != expected:
             raise ValueError(f"{REACTION_ACTION} requires a complete {EVIDENCE_FIELD}")
         if (
             evidence["category"] != REACTION_CATEGORY
@@ -58,9 +108,10 @@ def validate_inventory_categories(record: dict) -> None:
             or evidence["source_role"] != "reaction_input"
         ):
             raise ValueError("Reaction-input evidence must declare its category, source and role")
-        source_id = evidence["source_material_id"]
-        if not isinstance(source_id, str) or not re.fullmatch(r"CHEBI:[1-9][0-9]*", source_id):
-            raise ValueError("Reaction-input evidence requires a source ChEBI material ID")
+        if local_polymer:
+            _validate_local_polymer(record, evidence)
+        elif not isinstance(source_id, str) or not re.fullmatch(r"CHEBI:[1-9][0-9]*", source_id):
+            raise ValueError("Reaction-input evidence requires a recognized whole material ID")
         for field in ("source_evidence_sha256", "identity_evidence_sha256"):
             digest = evidence[field]
             if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
