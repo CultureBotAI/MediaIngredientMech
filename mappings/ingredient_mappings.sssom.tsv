@@ -20,9 +20,9 @@
 #   cbclaw: "https://github.com/culturebotai/culturebotai-claw/blob/main/"
 # license: "https://creativecommons.org/licenses/by/4.0/"
 # mapping_set_id: "https://w3id.org/sssom/mappings/culturebotai_mim_ingredient"
-# mapping_set_version: "2026-11-03"
+# mapping_set_version: "2026-12-08"
 # mapping_set_description: "Canonical MediaIngredientMech → ingredient-ontology mappings (CHEBI + FOODON; UBERON/ENVO when populated). One row per mapped MIM ingredient record. Per-row object_source distinguishes ontologies. Predicate is skos:exactMatch by default; narrowMatch/broadMatch/closeMatch where residual-P2.5 triage found a specificity or symmetry difference, or where mapping_quality != EXACT_MATCH. The `source` extension column records the upstream origin (MIM evidence + kg-microbe source pipeline, CHEBI only). owned-name-policy-v1; suppression-sidecar-required"
-# mapping_date: "2026-11-03"
+# mapping_date: "2026-12-08"
 # predicate_semantics: skos
 # creator_id:
 #   - "orcid:0000-0001-8175-045X"
@@ -3049,3 +3049,4 @@ MIM:0001790	Na2-citrate	skos:exactMatch	cas:144-33-2	Na2-citrate	registry:cas	se
 MIM:0001790	Na2-citrate	skos:exactMatch	kgmicrobe.compound:na2-citrate	Na2-citrate	kgm:compound	semapv:ManualMappingCuration	MIM:CultureMech|MIM:curator=claude|MIM:MIM curation (#704)	2026-09-24	0.99	Registry/identity row (Rule B1) for broadMatch subject; kg-microbe primary id kgmicrobe.compound:na2-citrate alongside parent CHEBI:30769.	CAS:144-33-2	manual:apply_669_704_rulings|REGISTRY|2026-09-24
 MIM:0000836	D-(+)-melezitose monohydrate	skos:exactMatch	kgmicrobe.compound:d-_-melezitose_monohydrate	D-(+)-melezitose monohydrate	kgm:compound	semapv:ManualMappingCuration	MIM:CultureBotHT|MIM:anchor_cas_hydrate_records|MIM:MIM curation (#342)|MIM:MIM curation (#901); PubChem CID 16217716; ChEBI:6731|MIM:curator=claude|kgm:mediaingredientmech_reviewed[manifest=9bb29d5605d93dea351be9624d99c5d8ada57d4b9831b22764957b784bd685af]|kgm:native_ontology:chebi	2026-11-01	0.99	Registry/identity row (Rule B1) for broadMatch subject; kg-microbe primary id kgmicrobe.compound:d-_-melezitose_monohydrate alongside parent CHEBI:6731.	CAS:10030-67-8	
 MIM:0002339	Sodium perchlorate monohydrate	skos:exactMatch	kgmicrobe.compound:sodium_perchlorate_monohydrate	Sodium perchlorate monohydrate	kgm:compound	semapv:ManualMappingCuration	MIM:CultureBotHT|MIM:CHEBI via OLS (stem-substring)|MIM:MIM curation (#342)|MIM:MIM curation (#901); PubChem CID 516899; ChEBI:132103|MIM:curator=claude|kgm:native_ontology:chebi	2026-11-01	0.99	Registry/identity row (Rule B1) for broadMatch subject; kg-microbe primary id kgmicrobe.compound:sodium_perchlorate_monohydrate alongside parent CHEBI:132103.	CAS:7791-07-3	
+MIM:0003369	methylmalonic acid	skos:exactMatch	CHEBI:30860	methylmalonic acid	obo:chebi.owl	semapv:LexicalMatching	MIM:BacDive_assay_catalog|MIM:ChEBI|MIM:curator=codex_defined_substrate_intake	2026-12-08	0.99	Neutral acid confirmed by chemical structure and source identifier.		Curated source ID, canonical label and ChEBI structure

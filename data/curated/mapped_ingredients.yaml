@@ -1,6 +1,6 @@
-generation_date: '2026-11-14T05:30:50.372065+00:00'
-total_count: 3155
-mapped_count: 3085
+generation_date: '2026-12-08T05:04:36.309712+00:00'
+total_count: 3156
+mapped_count: 3086
 unmapped_count: 0
 ingredients:
 - identifier: CHEBI:338412
@@ -316298,3 +316298,32 @@ ingredients:
   - MIM:~391-D-Glucose_Monohydrate
   - UNMAPPED_0587
   - NCIT:C61629
+- identifier: CHEBI:30860
+  preferred_term: methylmalonic acid
+  ingredient_type: SINGLE_INGREDIENT
+  mapping_status: MAPPED
+  ontology_mapping:
+    ontology_id: CHEBI:30860
+    ontology_label: methylmalonic acid
+    ontology_source: CHEBI
+    mapping_quality: EXACT_MATCH
+    evidence:
+    - evidence_type: DATABASE_MATCH
+      evidence_source: DATABASE
+      source: BacDive assay catalog and ChEBI
+      notes: assay_kits_simple.json /metabolites/268 supplies this label and ChEBI
+        ID. ChEBI records the neutral acid, CAS 516-05-2, InChIKey ZIYVHBGGAOATLY-UHFFFAOYSA-N.
+  chemical_properties:
+    cas_rn: 516-05-2
+    molecular_formula: C4H6O4
+  curation_history:
+  - timestamp: '2026-12-08T05:04:36.309712+00:00'
+    curator: codex_defined_substrate_intake
+    action: CREATED_FROM_ASSAY_SUBSTRATE
+    changes: Created a record for the neutral acid. BacDive scalar /metabolites/268
+      lists a tested substrate. The catalog provides no medium membership or assay
+      result for this record.
+    new_status: MAPPED
+    llm_assisted: true
+    llm_model: GPT-6
+  mim_id: MIM:0003369
