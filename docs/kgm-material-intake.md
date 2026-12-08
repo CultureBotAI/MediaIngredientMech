@@ -51,6 +51,30 @@ use and empirical testing require their own evidence.
 [Native records and review](https://github.com/CultureBotAI/MediaIngredientMech/pull/1666) ·
 [KG-Microbe reader](https://github.com/Knowledge-Graph-Hub/kg-microbe/pull/1973)
 
+On the [completed Rhea intake](https://github.com/CultureBotAI/MediaIngredientMech/pull/1685)
+at `957dd442950317fad86a142110fff12b18915fb8`, the M5 registry had 9,979
+permanent IDs. Of 15,555 original Rhea material keys, 6,698 had a reviewed
+link to a permanent material in the native category evidence. The other
+8,857 remained open or held. The 6,698 include four unmapped, source-defined
+polymers. KG-Microbe retained all four IDs and their class granularity.
+
+| Native mapping status | Published December registry | Rhea intake candidate |
+| --- | ---: | ---: |
+| Mapped | 2,611 | 9,691 |
+| Unmapped | 262 | 202 |
+| Rejected | 82 | 84 |
+| Ambiguous | 1 | 2 |
+| **Permanent IDs** | **2,956** | **9,979** |
+
+Of the 262 originally unmapped owners, 64 are mapped on this candidate,
+two are rejected and 196 retain unmapped status. Each retains its permanent
+ID. Of the 1,723 supported SSSOM rows in the December release, 1,506 have
+byte-identical native owners on the candidate and 217 have changed owner
+records. The comparison identifies which records need their changes checked
+before carrying the original approval into another release. M5 also replayed
+the ordinary December registry transform and merge against the frozen release.
+All 7,430 graph nodes and 4,475 edges matched the previous output.
+
 Follow-up review covered all 84 empirical candidates on the original docket.
 It supported 59 distinct BacDive materials, held 23 identities for further
 evidence and excluded two cases. Review of all 32 MediaDive ingredients in the
