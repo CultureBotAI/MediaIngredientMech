@@ -1,12 +1,71 @@
 """Protect selected chemical owners and the earlier published rows, #1653."""
 
+import hashlib
+import json
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "adhoc"))
 import export_selected_substrate_flat_rows as selected  # noqa: E402
+
+
+def test_dsmz_unmapped_requires_original_readback_and_empty_target(tmp_path, monkeypatch):
+    owner, source = "MIM:0003442", "mediadive.ingredient:1035"
+    record = {
+        "mim_id": owner,
+        "identifier": "UNMAPPED_0853",
+        "preferred_term": "NaHSeO3",
+        "mapping_status": "UNMAPPED",
+        "ingredient_type": "SINGLE_INGREDIENT",
+    }
+    member = "data/ingredients/unmapped/NaHSeO3.yaml"
+    raw = yaml.safe_dump(record).encode()
+    previous = b"mim_id\tlabel_at_minting\tstatus\n"
+    ledger = previous + f"{owner}\tNaHSeO3\tactive\n".encode()
+    base, revision = "a" * 40, "b" * 40
+    proof = {
+        "baseline": base,
+        "registry_sha256": hashlib.sha256(ledger).hexdigest(),
+        "owners": {
+            source: {
+                "mim_id": owner,
+                "kgm_id": "MIM.ingredient:0003442",
+                "owner_path": member,
+                "owner_sha256": hashlib.sha256(raw).hexdigest(),
+                "native_identifier": "UNMAPPED_0853",
+                "record_mapping_status": "UNMAPPED",
+                "external_target": None,
+                "source_binding_decision": None,
+            }
+        },
+    }
+    path = tmp_path / "proof.json"
+    frozen = json.dumps(proof).encode()
+    path.write_bytes(frozen)
+    files = {
+        (base, selected.REGISTRY): previous,
+        (revision, selected.REGISTRY): ledger,
+        (revision, member): raw,
+        (revision, "reports/mediadive_owner_intake_20261208/native-readback.json"): frozen,
+    }
+    monkeypatch.setattr(selected, "blob", lambda revision, name: files[revision, name])
+    monkeypatch.setattr(selected, "git", lambda *args: b"")
+    args = SimpleNamespace(
+        base=base, revision=revision, flat_base=base, native_readback=[path], only=None
+    )
+    assert selected.new_owners(args) == [(record, "unmapped/NaHSeO3.yaml")]
+    proof["owners"][source]["external_target"] = "CHEBI:1"
+    changed = json.dumps(proof).encode()
+    path.write_bytes(changed)
+    with pytest.raises(ValueError, match="selected native revision"):
+        selected.new_owners(args)
+    files[revision, "reports/mediadive_owner_intake_20261208/native-readback.json"] = changed
+    with pytest.raises(ValueError, match="empty target"):
+        selected.new_owners(args)
 
 
 def test_existing_label_precedence_and_multiline_rows_are_preserved():

@@ -1,7 +1,7 @@
 # All Ingredients
 
-Generated: 2026-12-07T21:51:41-08:00
-Total: 3029 ingredients
+Generated: 2026-12-07T21:56:25-08:00
+Total: 3031 ingredients
 
 | Identifier | Ontology ID | Preferred Term | Status | Source | Quality | Occurrences |
 |---|---|---|---|---|---|---|
@@ -2759,6 +2759,7 @@ Total: 3029 ingredients
 | CHEBI:9751 | CHEBI:9751 | tritriacontane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
 | CHEBI:15760 | CHEBI:15760 | tyramine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
 | CHEBI:46342 | CHEBI:46342 | undecane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:27407 | CHEBI:27407 | Kinetin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
 | kgmicrobe.compound:24-diamino-67-di-iso-propylpteridine_phosphate |  | 0129 (2 | REJECTED |  |  | 0 |
 | UNMAPPED_0196 |  | 2-Carene-3-One | UNMAPPED |  |  | 0 |
 | UNMAPPED_0182 |  | 2-methyladeninyl cobamide | UNMAPPED |  |  | 0 |
@@ -3034,3 +3035,4 @@ Total: 3029 ingredients
 | UNMAPPED_0272 |  | ZMB_ALS | UNMAPPED |  |  | 33 |
 | UNMAPPED_0150 |  | Zinc-NTA | UNMAPPED |  |  | 0 |
 | UNMAPPED_0587 |  | α-D-Glucose monohydrate | UNMAPPED |  |  | 0 |
+| UNMAPPED_0853 |  | NaHSeO3 | UNMAPPED |  |  | Unknown (MISSING) |

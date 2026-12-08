@@ -1,7 +1,7 @@
 # Unmapped Ingredients
 
-Generated: 2026-11-08T22:05:52.945178+00:00
-Total: 275 ingredients
+Generated: 2026-12-07T21:56:25-08:00
+Total: 276 ingredients
 
 | Identifier | Ontology ID | Preferred Term | Status | Source | Quality | Occurrences |
 |---|---|---|---|---|---|---|
@@ -280,3 +280,4 @@ Total: 275 ingredients
 | UNMAPPED_0272 |  | ZMB_ALS | UNMAPPED |  |  | 33 |
 | UNMAPPED_0150 |  | Zinc-NTA | UNMAPPED |  |  | 0 |
 | UNMAPPED_0587 |  | α-D-Glucose monohydrate | UNMAPPED |  |  | 0 |
+| UNMAPPED_0853 |  | NaHSeO3 | UNMAPPED |  |  | Unknown (MISSING) |

@@ -1,7 +1,7 @@
 # Mapped Ingredients
 
-Generated: 2026-12-07T21:51:41-08:00
-Total: 2754 ingredients
+Generated: 2026-12-07T21:56:25-08:00
+Total: 2755 ingredients
 
 | Identifier | Ontology ID | Preferred Term | Status | Source | Quality | Occurrences |
 |---|---|---|---|---|---|---|
@@ -2759,3 +2759,4 @@ Total: 2754 ingredients
 | CHEBI:9751 | CHEBI:9751 | tritriacontane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
 | CHEBI:15760 | CHEBI:15760 | tyramine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
 | CHEBI:46342 | CHEBI:46342 | undecane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:27407 | CHEBI:27407 | Kinetin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
