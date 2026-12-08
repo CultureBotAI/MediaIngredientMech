@@ -112,7 +112,11 @@ def inspect(args, kgm_commit, directory):
         graph_id = stable_ingredient_kgx.stable_graph_id(owner)
         if graph_id != "MIM.ingredient:" + owner.removeprefix("MIM:"):
             raise ValueError(f"Unexpected KG-Microbe identifier for {owner}")
-        checked[owner] = {"kgm_id": graph_id, "record_sha256": new[owner]["sha256"]}
+        checked[owner] = {
+            "kgm_id": graph_id,
+            "native_mapping_status": new[owner]["mapping_status"],
+            "record_sha256": new[owner]["sha256"],
+        }
     return {
         "kgm_revision": kgm_commit,
         "base_revision": args.base,
