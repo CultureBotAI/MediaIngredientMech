@@ -1,5 +1,7 @@
 # Defined substrate intake
 
+After registering MIM:0003370, the existing composite MIM:0000794 refers to CHEBI:16133 with the native `MIM_CATALOG` scope. The referenced chemical identifier and component relationship are preserved. The complete native component check covers 3,382 records and 2,341 components. [Issue #1649](https://github.com/CultureBotAI/MediaIngredientMech/issues/1649)
+
 The dependent registry at `68bba8a68c79049e7602e4b10a12b1baf700d840` has 3,368 active owners. The December release at `865c13d8e6be03144d555babcc4e916ba98eef68` contains the same first 2,956 mint rows. This draft appends 14 native records to the longer ledger. Incorporating them into an official release requires reconciling that dependency with public main.
 
 | MIM ID | Chemical material | ChEBI | Source |
