@@ -141,8 +141,9 @@ def build(tmp_path, records, csv_rows, header=None):
         tmp_path / "src" / "mediaingredientmech" / "utils" / "culturemech_occurrences.py"
     ).write_text(OCCURRENCES.read_text())
     # Include the actual new producer dependency; retain all negative gate assertions.
-    coverage_module = ROOT / "src" / "mediaingredientmech" / "occurrence_coverage.py"
-    (tmp_path / "src" / "mediaingredientmech" / "occurrence_coverage.py").write_text(coverage_module.read_text())
+    for module in ("occurrence_coverage.py", "mapping_scope.py"):
+        member = Path("src", "mediaingredientmech", module)
+        (tmp_path / member).write_bytes((ROOT / member).read_bytes())
     return tmp_path
 
 
