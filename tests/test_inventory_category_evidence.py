@@ -39,6 +39,69 @@ def owner():
     }
 
 
+def source_polymer():
+    """Use the original standalone endpoint, name digest and material role projection."""
+    rec = owner()
+    rec.update(
+        identifier="UNMAPPED_0001",
+        preferred_term="linear maltodextrin",
+        ingredient_type="CHEMICAL_CLASS",
+        mapping_status="UNMAPPED",
+    )
+    rec["curation_history"][0]["inventory_category_evidence"].update(
+        source_material_id="rheav:Compound_14707",
+        original_source_key="KGMVOCABv1:492db3bbd3f615b4b4aea78d30239129cf0c534df290b1f749de5fc384a4e7ea",
+        source_name_sha256="bd1b48a44715dd4f26ca606440d592b20da5b3c31838a908ae14a98e2ebfd4da",
+        polymer_index="n",
+        source_evidence_sha256="4c55e13d618e90f11ae96e1799a2649063cb7db7f85fc87b6d62a1563f72af25",
+    )
+    return rec
+
+
+def test_source_polymer_native_roundtrip(tmp_path):
+    rec = source_polymer()
+    path = tmp_path / "owner.yaml"
+    write_validated_ingredient(rec, path)
+    assert yaml.safe_load(path.read_bytes()) == rec
+    assert validate_data(rec).is_valid
+    assert not validate_one(path)
+
+
+@pytest.mark.parametrize(
+    ("component", "key", "value"),
+    [
+        ("evidence", "original_source_key", "KGMVOCABv1:" + "0" * 64),
+        ("evidence", "source_material_id", "rheav:Compound_1"),
+        ("evidence", "source_material_id", "rheav:Compound_014707"),
+        ("evidence", "source_material_id", "CHEBI:18398"),
+        ("evidence", "source_name_sha256", None),
+        ("evidence", "polymer_index", "12"),
+        ("record", "preferred_term", "maltodextrin"),
+        ("record", "ingredient_type", "SINGLE_INGREDIENT"),
+        ("record", "mapping_status", "MAPPED"),
+        ("record", "identifier", "rheav:Compound_14707"),
+        ("record", "ontology_mapping", {"ontology_id": "CHEBI:18398"}),
+        ("record", "additional_ontology_mappings", [{"ontology_id": "CHEBI:18398"}]),
+        ("record", "chemical_properties", {"molecular_formula": "C6H12O6"}),
+        ("record", "components", [{"name": "glucose"}]),
+    ],
+)
+def test_source_polymer_requires_whole_named_unmapped_class(tmp_path, component, key, value):
+    rec = source_polymer()
+    fields = (
+        rec if component == "record" else rec["curation_history"][0]["inventory_category_evidence"]
+    )
+    if value is None:
+        del fields[key]
+    else:
+        fields[key] = value
+    path = tmp_path / "owner.yaml"
+    with pytest.raises(ValidationFailedError) as exc:
+        write_validated_ingredient(rec, path)
+    assert any(e.type == "inventory_category_evidence" for e in exc.value.errors)
+    assert not path.exists()
+
+
 def test_adoption_and_successor_capture_actual_category_validator():
     from mediaingredientmech.curate import curation_successor, stable_id_adoption
 
