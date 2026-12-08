@@ -31,6 +31,7 @@ def readback(repo, review, receipts, phase, transforms):
         }
     check(len(rows) == profile["class_count"], "wrong number of chemical classes")
     selected = {}
+    actual_holds = {}
     summaries = []
     for path in receipts:
         data = json.loads(path.read_bytes())
@@ -49,8 +50,22 @@ def readback(repo, review, receipts, phase, transforms):
         )
         summaries.append({"phase": data["phase"], "sha256": digest(path.read_bytes())})
         selected.update(data["members"])
+        actual_holds.update(data["writer_holds"])
+    held = profile.get("existing_holds", {})
     check(
-        selected.keys() == rows.keys()
+        set(held) == set(actual_holds)
+        and all(actual_holds[s] == {"action": "WRITER_HOLD", **r} for s, r in held.items()),
+        "actual and individually reviewed holds differ",
+    )
+    for sid, bound in held.items():
+        check(
+            rows[sid]["action"] == "EXISTING_AT_DECLARED_SCOPE"
+            and rows[sid]["owner_id"] == bound["owner_id"]
+            and rows[sid]["owner_record_sha256"] == bound["owner_record_sha256"],
+            "held record changed",
+        )
+    check(
+        selected.keys() == rows.keys() - held.keys()
         and [r["phase"] for r in summaries]
         == (["canary"] if phase == "canary" else ["canary", "full"]),
         "incomplete admitted classes",
@@ -220,6 +235,7 @@ def readback(repo, review, receipts, phase, transforms):
         "registry_sha256": digest(current),
         "new_owners": len(new),
         "existing_owners": len(result) - len(new),
+        "existing_holds": held,
         "owners": result,
         "kgm_terms": terms,
         "source_binding_edges_added": 0,

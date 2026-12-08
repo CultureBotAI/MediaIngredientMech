@@ -154,7 +154,7 @@ def class_record(row):
     return record
 
 
-def plans_for(args, selected, proofs, owners, when):
+def plans_for(args, selected, proofs, owners, when, holds):
     existing_keys = defaultdict(set)
     by_mid = {}
     for loc, rec in owners.items():
@@ -219,6 +219,16 @@ def plans_for(args, selected, proofs, owners, when):
                     and previous.get("ontology_mapping", {}).get("ontology_id") == sid,
                     "prior native class owner differs",
                 )
+                if sid in holds:
+                    evidence = holds[sid]
+                    native.require(
+                        evidence["owner_id"] == mid
+                        and evidence["owner_record_sha256"] == row["owner_record_sha256"]
+                        and previous.get("chemical_properties"),
+                        "held prior record changed",
+                    )
+                    decisions[sid] = {"action": "WRITER_HOLD", **evidence}
+                    continue
                 native.require(
                     not previous.get("chemical_properties")
                     and not previous.get("components")
@@ -271,7 +281,13 @@ def main():
     approved = json.loads(a.accept_dry_run.read_bytes()) if a.accept_dry_run else None
     when = approved["timestamp"] if approved else datetime.now(timezone.utc).isoformat()
     owners = native.read_owners()
-    plans, decisions = plans_for(a, rows, proofs, owners, when)
+    hold_bounds = profile.get("existing_holds", {})
+    native.require(set(hold_bounds) <= set(rows), "unrecognized held class")
+    plans, decisions = plans_for(a, rows, proofs, owners, when, hold_bounds)
+    native.require(
+        {s for s, v in decisions.items() if v["action"] == "WRITER_HOLD"} == set(hold_bounds),
+        "held class coverage differs",
+    )
     result = intake.persist_plans(
         a,
         rows,
