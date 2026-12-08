@@ -4,9 +4,20 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/adhoc"))
 from check_bacdive_existing_owner_links import catalogue_identity, source_identity
-from check_kgm_draft_registry import export_reader
+from check_kgm_draft_registry import export_reader, receipt_owners
+
+
+def test_native_writer_can_key_by_source_or_accession_without_hiding_an_owner():
+    owner = "MIM:0003442"
+    native = {"mim_id": owner, "record_mapping_status": "UNMAPPED", "kgm_id": "MIM.ingredient:0003442"}
+    assert receipt_owners({"owners": {"source:1": native}}) == {owner: native}
+    for records in ({owner: native, "source:1": native}, {"MIM:0003441": native}, {owner: {"mim_id": owner}}):
+        with pytest.raises(ValueError):
+            receipt_owners({"owners": records})
 
 
 def test_review_uses_original_bacdive_test_material_and_preserves_conflicts():

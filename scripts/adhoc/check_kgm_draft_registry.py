@@ -5,6 +5,7 @@ Output is an identity-only compatibility receipt for the proposed records.
 """
 
 import argparse
+import csv
 import hashlib
 import io
 import json
@@ -24,6 +25,44 @@ def git(repo, *args):
 
 def checksum(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def receipt_owners(document):
+    """Support accession-keyed and source-keyed native writer receipts."""
+    records = {}
+    for key, row in document["owners"].items():
+        owner = row.get("mim_id", key)
+        if not re.fullmatch(r"MIM:[0-9]{7}", owner) or owner in records:
+            raise ValueError("Invalid or repeated native accession in writer receipt")
+        if key.startswith("MIM:") and key != owner:
+            raise ValueError("Native writer receipt has conflicting accessions")
+        if "label" not in row and not {"record_mapping_status", "kgm_id"} <= row.keys():
+            raise ValueError("Native writer receipt has no label or typed graph identity")
+        records[owner] = row
+    return records
+
+
+def read_category_projection(owners, registry_sha256, expected):
+    """Roundtrip the normal KG-Microbe owner projector and canonical TSV reader on draft bytes."""
+    from kg_microbe.transform_utils.mim_registry.graph import INVENTORY_FIELD, registry_owner_node
+    from kg_microbe.utils.graph_schema import canonical_header, canonical_tsv_rows
+    from kg_microbe.utils.tsv_io import tsv_dict_writer
+
+    rows = [registry_owner_node(owner, record, registry_sha256) for owner, record in sorted(owners.items())]
+    stream = io.StringIO(newline="")
+    fields = canonical_header({field for row in rows for field in row}, is_node=True)
+    writer = tsv_dict_writer(stream, fields, quoting=csv.QUOTE_NONE, quotechar=None)
+    writer.writeheader()
+    writer.writerows(rows)
+    raw = stream.getvalue().encode()
+    stream.seek(0)
+    found = {}
+    for row in canonical_tsv_rows(stream, path="draft-registry-nodes.tsv", is_node=True):
+        if row.get(INVENTORY_FIELD):
+            found[row["id"]] = row[INVENTORY_FIELD].split("|")
+    if found != expected:
+        raise ValueError("KG-Microbe category projection differs from native writer receipts")
+    return {"nodes": len(rows), "categorized": len(found), "nodes_tsv_sha256": checksum(raw)}
 
 
 def export_reader(repo, revision, directory):
@@ -96,34 +135,58 @@ def inspect(args, kgm_commit, directory):
     receipts, proposed = {}, {}
     for path in args.native_readback:
         raw = path.read_bytes()
-        records = json.loads(raw)["owners"]
+        records = receipt_owners(json.loads(raw))
         if not records or not proposed.keys().isdisjoint(records):
             raise ValueError("An owner readback is empty or overlaps a previous readback")
         proposed.update(records)
         receipts[checksum(raw)] = len(records)
-    if added != proposed.keys():
+    if not added <= proposed.keys() or not proposed.keys() <= new.keys():
         raise ValueError("Native readbacks do not match the complete set of new registry records")
-    checked = {}
-    for owner in sorted(added):
+    amended = proposed.keys() - added
+    if any(not proposed[k].get("inventory_categories") or old[k]["sha256"] == new[k]["sha256"] for k in amended):
+        raise ValueError("Unexpected existing owner in native writer receipts")
+    checked, expected = {}, {}
+    for owner in sorted(proposed):
         native = proposed[owner]
-        fields = {"path": "owner_path", "sha256": "owner_sha256", "label": "label"}
+        fields = {"path": "owner_path", "sha256": "owner_sha256"}
+        if "label" in native:
+            fields["label"] = "label"
+        if "record_mapping_status" in native:
+            fields["mapping_status"] = "record_mapping_status"
         if any(new[owner][key] != native[field] for key, field in fields.items()):
             raise ValueError(f"KG-Microbe read a different native record for {owner}")
         graph_id = stable_ingredient_kgx.stable_graph_id(owner)
-        if graph_id != "MIM.ingredient:" + owner.removeprefix("MIM:"):
+        if graph_id != "MIM.ingredient:" + owner.removeprefix("MIM:") or native.get("kgm_id", graph_id) != graph_id:
             raise ValueError(f"Unexpected KG-Microbe identifier for {owner}")
         checked[owner] = {
             "kgm_id": graph_id,
             "native_mapping_status": new[owner]["mapping_status"],
             "record_sha256": new[owner]["sha256"],
         }
+        if native.get("inventory_categories"):
+            expected[graph_id] = native["inventory_categories"]
+            checked[owner]["inventory_categories"] = expected[graph_id]
+    projection = {}
+    if args.verify_categories:
+        if not expected:
+            raise ValueError("No native receipts containing inventory categories")
+        # The draft native registry digest identifies this material-only compatibility render.
+        # The production graph obtains its manifest digest from its separately selected release.
+        for owner, record in old.items():
+            if owner not in proposed and record.get("inventory_categories"):
+                expected[stable_ingredient_kgx.stable_graph_id(owner)] = record["inventory_categories"]
+        projection["category_projection"] = read_category_projection(new, checksum(mint[args.revision]), expected)
+    elif expected:
+        raise ValueError("Native writer used inventory categories; verify their graph projection")
     return {
         "kgm_revision": kgm_commit,
         "base_revision": args.base,
         "draft_revision": args.revision,
         "base_owner_count": len(old),
         "draft_owner_count": len(new),
-        "added": checked,
+        "added": {k: checked[k] for k in sorted(added)},
+        **({"updated": {k: checked[k] for k in sorted(amended)}} if amended else {}),
+        **projection,
         "registry_authority": authority,
         "native_readbacks": receipts,
         "scope": "Native registry reader and graph IDs. Release selection and source assertions require separate admission.",
@@ -137,6 +200,7 @@ if __name__ == "__main__":
     for name in ("revision", "base"):
         ap.add_argument("--" + name, required=True)
     ap.add_argument("--native-readback", required=True, nargs="+", type=Path)
+    ap.add_argument("--verify-categories", action="store_true")
     args = ap.parse_args()
     kgm_commit = git(args.kgm_repo, "rev-parse", "HEAD").decode().strip()
     with tempfile.TemporaryDirectory() as working:
