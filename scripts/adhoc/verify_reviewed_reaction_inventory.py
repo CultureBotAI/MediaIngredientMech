@@ -7,6 +7,7 @@ reviewed chemical roster against the actual KGM transform before any native writ
 
 import argparse
 import csv
+import hashlib
 import json
 import subprocess
 import sys
@@ -51,6 +52,22 @@ def validate_terms(directory, cases):
     }
 
 
+def verify_owner_files(previous, files, changed, added, algorithm):
+    """Compare exact owner membership and every unselected byte to the Git donor."""
+    check(
+        set(files) == set(previous) | added and not (added & previous.keys()),
+        "unexpected native owner paths",
+    )
+    for path, before_oid in previous.items():
+        if path not in changed:
+            raw = files[path].read_bytes()
+            encoded = b"blob " + str(len(raw)).encode() + b"\0" + raw
+            check(
+                hashlib.new(algorithm, encoded).hexdigest() == before_oid,
+                f"unselected owner bytes changed: {path}",
+            )
+
+
 def inspect(args, cases, manifest_digest):
     from export_individual_records import PER_RECORD_AUTHORED_FIELDS
 
@@ -62,9 +79,14 @@ def inspect(args, cases, manifest_digest):
 
     check(args.receipt, "at least one native receipt is required")
     receipts = [json.loads(path.read_bytes()) for path in args.receipt]
+    phases = [r["phase"] for r in receipts]
     check(
-        [r["phase"] for r in receipts]
-        == (["canary"] if manifest_digest == CANARY else ["canary", "full"]),
+        phases
+        in (
+            [["canary"]]
+            if manifest_digest == CANARY
+            else [["canary", "existing"], ["canary", "existing", "full"]]
+        ),
         "wrong phases",
     )
     selected = {}
@@ -80,7 +102,11 @@ def inspect(args, cases, manifest_digest):
         check(not (selected.keys() & r["members"].keys()), "duplicate source member")
         selected.update(r["members"])
         writer_holds.update(r["writer_holds"])
-    expected = {k for k, r in cases.items() if r["action"] in {"NEW_DISTINCT", "EXISTING_OWNER"}}
+    expected = (
+        {"CHEBI:52051", "CHEBI:6359"}
+        if phases == ["canary", "existing"]
+        else {k for k, r in cases.items() if r["action"] in {"NEW_DISTINCT", "EXISTING_OWNER"}}
+    )
     check(
         not (selected.keys() & writer_holds) and expected == selected.keys() | writer_holds,
         "selected cases and review disagree",
@@ -118,6 +144,38 @@ def inspect(args, cases, manifest_digest):
                 category_records[r["mim_id"]] = r
         for p in (args.repo / "data/ingredients" / group).glob("*.yaml"):
             all_records[p.relative_to(args.repo).as_posix()] = load(p.read_bytes())
+    inventory = subprocess.check_output(
+        [
+            "git",
+            "ls-tree",
+            "-r",
+            "-z",
+            DONOR,
+            "--",
+            "data/ingredients/mapped",
+            "data/ingredients/unmapped",
+        ],
+        cwd=args.repo,
+    )
+    previous = {}
+    for line in inventory.rstrip(b"\0").split(b"\0"):
+        meta, name = line.decode().split("\t", 1)
+        member = Path(name)
+        if (
+            member.parent.as_posix() in {"data/ingredients/mapped", "data/ingredients/unmapped"}
+            and member.suffix == ".yaml"
+        ):
+            previous[name] = meta.split()[2]
+    algorithm = subprocess.check_output(
+        ["git", "rev-parse", "--show-object-format"], cwd=args.repo, text=True
+    ).strip()
+    verify_owner_files(
+        previous,
+        {name: args.repo / name for name in all_records},
+        {m["owner_path"] for m in selected.values()},
+        {m["owner_path"] for m in selected.values() if m["new_owner"]},
+        algorithm,
+    )
     validate_records(load_registry(args.repo), all_records)
     owners = {}
     for sid, member in selected.items():

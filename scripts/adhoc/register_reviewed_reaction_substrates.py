@@ -28,9 +28,13 @@ MATERIALS = "30cc4aba1a99e3ca4f0cefcf554643271053afef9c6ddfc7b9da4e689693681e"
 REVIEWED_MANIFESTS = {
     "canary": "3ea9b071aa378eba00f7d30ce2cd5c14cf921ac224cc593cb8cb91e0e3236dfd",
     "full": "5fee79550f9de5539e8608fff8b7023535f517273ca5831513226258f53ab8be",
+    "existing": "5fee79550f9de5539e8608fff8b7023535f517273ca5831513226258f53ab8be",
 }
 CHEBI = native.CHEBI_SHA
 CANARY = "CHEBI:52051"
+EXISTING = "CHEBI:6359"
+CANARY_COMMIT = "69a395b3d0d07f9bb968c329d22b2110dd7f33e7"
+CANARY_RECEIPT = "73c7b0e6c6e9921f624d5fcd6c8a8a0114c9cf0e8335de277deef2cded4dad39"
 ACTIONS = {"NEW_DISTINCT", "EXISTING_OWNER", "ALREADY_CLASSED", "HOLD", "UNRESOLVED"}
 COLUMNS = (
     "source_id",
@@ -432,12 +436,20 @@ def apply_stage(a, rows, source, head, when, approved, prior):
     owners = native.read_owners()
     current = load_registry(native.ROOT)
     validate_records(current, owners)
-    skip = {CANARY} if prior else set()
-    plans, decisions = chemistry_plan(a, rows, source, owners, when, skip)
+    selected = {EXISTING: rows[EXISTING]} if a.phase == "existing" else rows
+    skip = {CANARY, EXISTING} if a.phase == "full" and prior else set()
+    plans, decisions = chemistry_plan(a, selected, source, owners, when, skip)
     if a.phase == "canary":
         native.require(
             len(plans) == 1 and next(iter(plans.values()))[1],
             "canary must create exactly one eligible owner",
+        )
+    if a.phase == "existing":
+        native.require(
+            len(plans) == 1
+            and not next(iter(plans.values()))[1]
+            and rows[EXISTING]["owner_id"] == "MIM:0001502",
+            "incorrect existing-owner canary",
         )
     native.require(plans, "no actionable material owners")
     claw = native.ReviewedClaw(str(a.claw.resolve()))
@@ -507,7 +519,7 @@ def apply_stage(a, rows, source, head, when, approved, prior):
         "manifest_sha256": a.manifest_sha256,
         "source_role": "biochemical_reaction_input",
         "category": CATEGORY,
-        "case_count": len(rows),
+        "case_count": len(selected),
         "outcomes": dict(Counter(v["action"] for v in decisions.values())),
         "canary_row_sha256": digest_json(rows[CANARY]),
         "new_owners": len(new),
@@ -567,11 +579,44 @@ def apply_stage(a, rows, source, head, when, approved, prior):
     return result
 
 
+def check_prior(path, head, row):
+    """Check the immutable one-owner write before skipping its already allocated source."""
+    native.require(
+        path and native.file_sha(path) == CANARY_RECEIPT, "original canary receipt required"
+    )
+    native.require(
+        native.git("merge-base", CANARY_COMMIT, head).decode().strip() == CANARY_COMMIT,
+        "verified canary is not an ancestor",
+    )
+    for name in ("data", "mappings"):
+        native.require(
+            native.git("rev-parse", f"{head}:{name}")
+            == native.git("rev-parse", f"{CANARY_COMMIT}:{name}"),
+            "native data changed since verified canary",
+        )
+    receipt = json.loads(path.read_bytes())
+    native.require(
+        receipt["canary_row_sha256"] == digest_json(row), "original canary scope changed"
+    )
+    member = receipt["members"][CANARY]
+    native.require(
+        member["mim_id"] == "MIM:0003444"
+        and member["owner_sha256"] == receipt["draft_sha256"][member["owner_path"]],
+        "original canary owner changed",
+    )
+    for name, expected in receipt["draft_sha256"].items():
+        native.require(
+            native.sha(native.git("show", f"{head}:{name}")) == expected,
+            "persisted canary bytes changed",
+        )
+    return receipt
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for n in ("materials", "manifest", "chebi", "claw", "receipt"):
         p.add_argument("--" + n, type=Path, required=True)
-    p.add_argument("--phase", choices=("canary", "full"), required=True)
+    p.add_argument("--phase", choices=("canary", "existing", "full"), required=True)
     p.add_argument("--manifest-sha256", required=True)
     p.add_argument("--prior-canary", type=Path)
     p.add_argument("--accept-dry-run", type=Path)
@@ -585,25 +630,10 @@ def main():
             head == START and not a.prior_canary,
             "canary requires the verified 3,443-owner schema baseline",
         )
+    elif a.phase == "existing":
+        prior = check_prior(a.prior_canary, head, rows[CANARY])
     else:
-        native.require(
-            a.prior_canary and native.git("rev-parse", "HEAD^").decode().strip() == START,
-            "full run requires true canary ancestor",
-        )
-        prior = json.loads(a.prior_canary.read_bytes())
-        native.require(
-            prior["state"] == "dependent_native_draft"
-            and prior["phase"] == "canary"
-            and prior["baseline"] == START
-            and prior["new_owners"] == 1
-            and prior["canary_row_sha256"] == digest_json(rows[CANARY]),
-            "original canary scope changed",
-        )
-        for path, digest in prior["draft_sha256"].items():
-            native.require(
-                native.sha(native.git("show", f"{head}:{path}")) == digest,
-                "persisted canary bytes changed",
-            )
+        raise ValueError("full stage requires the the persisted existing-owner canary")
     approved = json.loads(a.accept_dry_run.read_bytes()) if a.accept_dry_run else None
     when = approved["timestamp"] if approved else datetime.now(timezone.utc).isoformat()
     result = apply_stage(a, rows, source, head, when, approved, prior)

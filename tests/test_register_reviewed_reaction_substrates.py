@@ -1,6 +1,9 @@
 """Check the material-only native category write and preservation of previous records, 2026-12-08."""
 
+import hashlib
 import importlib
+import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -77,3 +80,66 @@ def test_long_multibyte_chemical_labels_have_portable_distinct_filenames(module)
     assert a != b and a.endswith("CHEBI_10") and b.endswith("CHEBI_11")
     assert len(("." + a + ".yaml.12345678.tmp").encode()) <= 255
     assert module.owner_filename("benzyl acetate", "CHEBI:52051") == "Benzyl_acetate"
+
+
+def test_full_intake_checks_genuine_independent_canary(module, tmp_path, monkeypatch):
+    def git(*args):
+        return subprocess.check_output(
+            ["git", "-c", "user.name=fixture", "-c", "user.email=fixture@invalid.example", *args],
+            cwd=tmp_path,
+        )
+
+    git("init", "-q")
+    git("commit", "-qm", "fixture base", "--allow-empty")
+    baseline = git("rev-parse", "HEAD").decode().strip()
+    member = "data/owner.yaml"
+    for name in (member, "mappings/table.tsv"):
+        path = tmp_path / name
+        path.parent.mkdir()
+        path.write_text("fixture\n")
+    git("add", "data", "mappings")
+    git("commit", "-qm", "original one-record fixture")
+    tip = git("rev-parse", "HEAD").decode().strip()
+    monkeypatch.setattr(module.native, "git", git)
+    monkeypatch.setattr(module, "CANARY_COMMIT", tip)
+    row = {"source_id": module.CANARY}
+    sha = module.native.file_sha(tmp_path / member)
+    receipt = tmp_path / "applied.json"
+    receipt.write_text(
+        json.dumps(
+            {
+                "members": {
+                    module.CANARY: {
+                        "mim_id": "MIM:0003444",
+                        "owner_sha256": sha,
+                        "owner_path": member,
+                    }
+                },
+                "draft_sha256": {member: sha},
+                "canary_row_sha256": module.digest_json(row),
+            }
+        )
+    )
+    monkeypatch.setattr(module, "CANARY_RECEIPT", module.native.file_sha(receipt))
+    assert (
+        module.check_prior(receipt, module.CANARY_COMMIT, row)["members"][module.CANARY]["mim_id"]
+        == "MIM:0003444"
+    )
+    partial = tmp_path / "canary.json"
+    partial.write_text('{"phase":"canary","draft_sha256":{}}')
+    with pytest.raises(ValueError, match="original canary receipt"):
+        module.check_prior(partial, module.CANARY_COMMIT, row)
+    with pytest.raises(ValueError, match="not an ancestor"):
+        module.check_prior(receipt, baseline, row)
+
+
+def test_unselected_physical_owner_must_match_original_git_object(module, tmp_path):
+    audit = importlib.import_module("verify_reviewed_reaction_inventory")
+    member = tmp_path / "old.yaml"
+    raw = b"mim_id: MIM:0000001\n"
+    member.write_bytes(raw)
+    oid = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+    audit.verify_owner_files({"old.yaml": oid}, {"old.yaml": member}, set(), set(), "sha1")
+    member.write_bytes(raw + b"preferred_term: changed\n")
+    with pytest.raises(ValueError, match="unselected owner bytes changed"):
+        audit.verify_owner_files({"old.yaml": oid}, {"old.yaml": member}, set(), set(), "sha1")
