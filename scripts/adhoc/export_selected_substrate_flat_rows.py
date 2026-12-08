@@ -301,6 +301,11 @@ def markdown(before, before_count):
 
 def assemble(args, lists, browser):
     owners = new_owners(args)
+    return assemble_records(args, owners, lists, browser)
+
+
+def assemble_records(args, owners, lists, browser):
+    """Render verified owner records while preserving existing flat rows and their order."""
     selected = {r["mim_id"] for r, _ in owners}
     groups = {
         group: [pair for pair in owners if pair[1].startswith(group + "/")]
