@@ -69,14 +69,6 @@ def verify_owner_files(previous, files, changed, added, algorithm):
 
 
 def inspect(args, cases, manifest_digest):
-    from export_individual_records import PER_RECORD_AUTHORED_FIELDS
-
-    from mediaingredientmech.stable_ids import load_registry, validate_records
-    from mediaingredientmech.validation.write_validated import validate_ingredient
-
-    def original(path):
-        return subprocess.check_output(["git", "show", f"{DONOR}:{path}"], cwd=args.repo)
-
     check(args.receipt, "at least one native receipt is required")
     receipts = [json.loads(path.read_bytes()) for path in args.receipt]
     phases = [r["phase"] for r in receipts]
@@ -111,6 +103,19 @@ def inspect(args, cases, manifest_digest):
         not (selected.keys() & writer_holds) and expected == selected.keys() | writer_holds,
         "selected cases and review disagree",
     )
+    return inspect_members(args, cases, selected, writer_holds, DONOR)
+
+
+def inspect_members(args, cases, selected, writer_holds, donor):
+    """Read native results against the caller's separately authenticated review and baseline."""
+    from export_individual_records import PER_RECORD_AUTHORED_FIELDS
+
+    from mediaingredientmech.stable_ids import load_registry, validate_records
+    from mediaingredientmech.validation.write_validated import validate_ingredient
+
+    def original(path):
+        return subprocess.check_output(["git", "show", f"{donor}:{path}"], cwd=args.repo)
+
     member_ids = {v["mim_id"] for v in selected.values()}
     check(len(member_ids) == len(selected), "multiple sources claim the same material owner")
     registry = Path("data/ids/mim_id_registry.tsv")
@@ -150,7 +155,7 @@ def inspect(args, cases, manifest_digest):
             "ls-tree",
             "-r",
             "-z",
-            DONOR,
+            donor,
             "--",
             "data/ingredients/mapped",
             "data/ingredients/unmapped",
