@@ -135,6 +135,50 @@ def reviewed_inputs(a, profile):
     return rows, source
 
 
+def existing_holds(profile, rows):
+    """Bind all incumbent dispositions to the independently checked original native fields."""
+    if "incumbent_field_review_sha256" not in profile:
+        check(not any(r["owner_id"] for r in rows.values()), "missing incumbent chemistry check")
+        return {}
+    raw = native.git("show", f"HEAD:{REPORT / 'existing-chemistry.json'}")
+    check(native.sha(raw) == profile["incumbent_field_review_sha256"], "incumbent review differs")
+    review = json.loads(raw)
+    check(
+        review["native_commit"] == DONOR
+        and review["molecular_package_sha256"] == profile["review_sha256"]
+        and review["frozen_ontology_sha256"] == intake.CHEBI,
+        "unrelated incumbent review",
+    )
+    checked = {r["source_id"]: r for r in review["cases"]}
+    check(
+        len(checked) == len(review["cases"])
+        and set(checked) == {s for s, r in rows.items() if r["owner_id"]},
+        "incomplete incumbent review",
+    )
+    holds = {}
+    for cid, case in checked.items():
+        row = rows[cid]
+        check(
+            case["mim_id"] == row["owner_id"]
+            and case["native_record_sha256"] == row["owner_record_sha256"],
+            "changed incumbent",
+        )
+        if case["disposition"] == "HOLD_EXISTING_UPDATE":
+            check(case["conflicts_or_unconfirmed_fields"], "unspecified incumbent field conflict")
+            holds[cid] = {
+                "owner_sha256": case["native_record_sha256"],
+                "owner_id": case["mim_id"],
+                "fields": case["conflicts_or_unconfirmed_fields"],
+            }
+        else:
+            check(
+                case["disposition"] == "EXISTING_CATEGORY_ONLY"
+                and not case["conflicts_or_unconfirmed_fields"],
+                "unqualified incumbent",
+            )
+    return holds
+
+
 def verify(a, rows, authorities):
     """Read every individual and collection, old mapping, registry entry and frozen ChEBI endpoint."""
     phases = ["canary"] if a.phase == "canary" else ["canary", "full"]
@@ -154,7 +198,11 @@ def verify(a, rows, authorities):
         held.update(proc["writer_holds"])
     check(
         set(admitted) == set(rows) - set(held)
-        and set(held) == set(authorities[a.phase].get("holds", {})),
+        and held
+        == {
+            s: {"action": "WRITER_HOLD", **r}
+            for s, r in existing_holds(authorities[a.phase], rows).items()
+        },
         "native scope differs",
     )
     args = SimpleNamespace(repo=native.ROOT, receipt=a.applied)
@@ -212,7 +260,7 @@ def main():
         approved = json.loads(a.accept_dry_run.read_bytes()) if a.accept_dry_run else None
         when = approved["timestamp"] if approved else datetime.now(timezone.utc).isoformat()
         owners = native.read_owners()
-        holds = profile.get("holds", {})
+        holds = existing_holds(profile, rows)
         plans, decisions = intake.chemistry_plan(a, rows, source, owners, when, skip | holds.keys())
         for cid, evidence in holds.items():
             check(
