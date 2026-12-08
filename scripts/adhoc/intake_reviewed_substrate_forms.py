@@ -1,10 +1,10 @@
+# ruff: noqa: E402 -- the canary selects the checked-out native modules.
 """Apply the reviewed scalar substrate forms after the one-owner canary, 2026-12-08.
 
 The native transaction and serializer operate only on the specified dependent
 Git baseline. Input archives remain read-only. Outputs are candidate records,
 the candidate aggregate/ledger/SSSOM, and a private reproduction receipt.
 """
-# ruff: noqa: E402 -- the canary selects the checked-out native modules.
 
 import argparse
 import csv
@@ -328,73 +328,24 @@ def case_record(case, when, catalog, madin):
     return record, source
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("catalog", "madin", "chebi", "release", "claw", "receipt"):
-        parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--accept-dry-run", type=Path)
-    args = parser.parse_args()
-    approved = json.loads(args.accept_dry_run.read_bytes()) if args.accept_dry_run else None
-    native.require(not args.receipt.exists(), "receipt exists")
-    native.require(
-        native.git("rev-parse", "HEAD").decode().strip() == CANARY
-        and not native.git("status", "--short", "--", "data", "mappings"),
-        "wrong/changed candidate baseline",
-    )
-    for path, digest in [
-        (args.catalog, native.SOURCE_SHA),
-        (args.chebi, native.CHEBI_SHA),
-        (args.madin, MADIN),
-        (args.release, DECEMBER),
-    ]:
-        native.require(native.file_sha(path) == digest, f"source pin changed for {path.name}")
-    catalog = json.loads(args.catalog.read_bytes())
-    madin = args.madin.read_bytes()
-    with zipfile.ZipFile(args.release) as archive:
-        decisions = list(
-            csv.DictReader(
-                io.StringIO(archive.read("registry/mapping-decisions.tsv").decode()), delimiter="\t"
-            )
-        )
-    owners = native.read_owners()
-    old_owners = published_owners()
-    native.require(len(old_owners) == 2956, "incomplete public owner inventory")
-    all_owners = {**{"public/" + k: v for k, v in old_owners.items()}, **owners}
-    current = load_registry(native.ROOT)
-    validate_records(current, owners)
-    when = approved["timestamp"] if approved else datetime.now(timezone.utc).isoformat()
+def publish(plans, owners, current, when, baseline, review, approved, claw_path):
+    """Allocate checked record plans under the native lease and verify staged and written bytes."""
     date = when[:10]
-    plans, review = {}, {}
-    with sqlite3.connect(args.chebi.resolve().as_uri() + "?mode=ro&immutable=1", uri=True) as db:
-        all_facts = {case[0]: authority(db, case[0]) for case in ALL_CASES}
-        keys = set().union(*(strong_ids(t, facts) for t, facts in all_facts.items()))
-        inventory = {ref: archive_hits(ref, keys) for ref in (native.PUBLIC, native.BASE)}
-        for case in ALL_CASES:
-            facts = identity_review(case, all_facts[case[0]], all_owners, decisions, inventory)
-            record, source = case_record(case, when, catalog, madin)
-            path = Path("data/ingredients/mapped") / (
-                native.sanitize_filename(record["preferred_term"]) + ".yaml"
-            )
-            native.require(
-                not (native.ROOT / path).exists() and path not in plans,
-                "occupied or ambiguous path",
-            )
-            plans[path] = (record, source)
-            review[case[0]] = facts
     original = {
         p: (native.ROOT / p).read_bytes()
         for p in [native.REGISTRY_PATH, native.LIFECYCLE_PATH, native.AGGREGATE, native.SSSOM]
     }
     for p, raw in original.items():
-        native.require(raw == native.git("show", f"{CANARY}:{p}"), f"changed input {p}")
-    claw = native.ReviewedClaw(str(args.claw.resolve()))
+        native.require(raw == native.git("show", f"{baseline}:{p}"), f"changed input {p}")
+    claw = native.ReviewedClaw(str(claw_path.resolve()))
     with (
         claw.modules["locks"]
         .LockManager()
         .lock("mediaingredientmech", "private reviewed substrate vocabulary", timeout=240)
     ):
         native.require(
-            load_registry(native.ROOT) == current
+            native.git("rev-parse", "HEAD").decode().strip() == baseline
+            and load_registry(native.ROOT) == current
             and not native.git("status", "--short", "--", "data", "mappings"),
             "input changed under native lease",
         )
@@ -462,6 +413,64 @@ def main():
                 "readback",
             )
             validate_history(native.ROOT, native.BASE)
+    return claw, digests, additions, len(plan.registry.entries)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("catalog", "madin", "chebi", "release", "claw", "receipt"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--accept-dry-run", type=Path)
+    args = parser.parse_args()
+    approved = json.loads(args.accept_dry_run.read_bytes()) if args.accept_dry_run else None
+    native.require(not args.receipt.exists(), "receipt exists")
+    native.require(
+        native.git("rev-parse", "HEAD").decode().strip() == CANARY
+        and not native.git("status", "--short", "--", "data", "mappings"),
+        "wrong/changed candidate baseline",
+    )
+    for path, digest in [
+        (args.catalog, native.SOURCE_SHA),
+        (args.chebi, native.CHEBI_SHA),
+        (args.madin, MADIN),
+        (args.release, DECEMBER),
+    ]:
+        native.require(native.file_sha(path) == digest, f"source pin changed for {path.name}")
+    catalog = json.loads(args.catalog.read_bytes())
+    madin = args.madin.read_bytes()
+    with zipfile.ZipFile(args.release) as archive:
+        decisions = list(
+            csv.DictReader(
+                io.StringIO(archive.read("registry/mapping-decisions.tsv").decode()), delimiter="\t"
+            )
+        )
+    owners = native.read_owners()
+    old_owners = published_owners()
+    native.require(len(old_owners) == 2956, "incomplete public owner inventory")
+    all_owners = {**{"public/" + k: v for k, v in old_owners.items()}, **owners}
+    current = load_registry(native.ROOT)
+    validate_records(current, owners)
+    when = approved["timestamp"] if approved else datetime.now(timezone.utc).isoformat()
+    plans, review = {}, {}
+    with sqlite3.connect(args.chebi.resolve().as_uri() + "?mode=ro&immutable=1", uri=True) as db:
+        all_facts = {case[0]: authority(db, case[0]) for case in ALL_CASES}
+        keys = set().union(*(strong_ids(t, facts) for t, facts in all_facts.items()))
+        inventory = {ref: archive_hits(ref, keys) for ref in (native.PUBLIC, native.BASE)}
+        for case in ALL_CASES:
+            facts = identity_review(case, all_facts[case[0]], all_owners, decisions, inventory)
+            record, source = case_record(case, when, catalog, madin)
+            path = Path("data/ingredients/mapped") / (
+                native.sanitize_filename(record["preferred_term"]) + ".yaml"
+            )
+            native.require(
+                not (native.ROOT / path).exists() and path not in plans,
+                "occupied or ambiguous path",
+            )
+            plans[path] = (record, source)
+            review[case[0]] = facts
+    claw, digests, additions, count = publish(
+        plans, owners, current, when, CANARY, review, approved, args.claw
+    )
     result = {
         "state": "dependent_native_draft" if approved else "dry_run_only",
         "timestamp": when,
@@ -476,7 +485,7 @@ def main():
         "screening": review,
         "draft_sha256": digests,
         "new_owners": {r["mim_id"]: r["identifier"] for r in additions},
-        "registry_count": len(plan.registry.entries),
+        "registry_count": count,
         "source_binding_edges": 0,
         "new_public_release_assertions": 0,
     }
