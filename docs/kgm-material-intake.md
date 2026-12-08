@@ -42,6 +42,24 @@ so a later review can identify the source observations used for that entry.
 [ChEBI review list](../reports/kgm_material_intake_20261207/chebi-review-ids.tsv) ·
 [Screening decisions](../reports/kgm_material_intake_20261207/chebi-review-summary.json)
 
+Follow-up review covered all 84 empirical candidates on the original docket.
+It supported 59 distinct BacDive materials, held 23 identities for further
+evidence and excluded two cases. Review of all 32 MediaDive ingredients in the
+possible-new-record queue found 16 leads to existing owners, 14 unresolved
+cases, one chemically defined material, and one source-defined salt suitable
+for an unmapped record. A native MIM accession can represent that salt while
+its exact external mapping is unresolved.
+[Decisions for all 116 cases](../reports/kgm_material_intake_20261207/administrative-review-ids.tsv)
+
+Two source checks identified 150 proposed links to existing MIM records. The
+BacDive proposals cover 131 original material spellings and 130 distinct
+owners. The DSMZ proposals cover 19 ingredients and 19 owners. Each row in
+the public table carries the SHA-256 of the original UTF-8 source key and the
+digest of its source proposal. The M5 handoff retains the original source keys.
+These proposals can enter native source review. The December build continues
+to admit the nine source links already verified.
+[Proposed source links](../reports/kgm_material_intake_20261207/existing-owner-proposals.tsv)
+
 The independent [DSMZ ingredient catalogue](https://mediadive.dsmz.de/ingredients/)
 contains all 1,214 IDs in this build and 30 additional IDs. A separate comparison
 keeps the provider's ChEBI, CAS and PubChem identifiers and records nonstandard
@@ -79,6 +97,23 @@ python scripts/adhoc/verify_material_inventory_coverage.py \
   --coverage "$RUN/coverage" --intake "$RUN/intake" --verified "$PRIOR/verified-links.tsv" \
   --prior "$PRIOR/priority-queue.tsv" --out "$RUN/readback.json"
 ```
+
+The source-link checks use frozen ChEBI 253 and RDKit 2026.03.2 to check
+complete chemical forms. `check_mediadive_existing_owner_bindings.py` reads
+the DSMZ ingredient catalogue. `check_bacdive_existing_owner_links.py` reads
+the original material-only BacDive catalogue and corroborates its additional
+PubChem identifier from the [CID 15541 property record](https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/15541/property/InChI,InChIKey,MolecularFormula/JSON).
+`project_kgm_source_proposals.py` takes the two checked output directories
+and writes the hashed proposal table. The administrative review table is
+reproduced by `project_reviewed_material_dockets.py`.
+
+To test proposed stable IDs before release, run `check_kgm_draft_registry.py`
+in the KGM environment with `--mim-repo`, `--kgm-repo`, `--base`,
+`--revision`, one or more `--native-readback` files and a fresh `--out`
+path. This invokes KGM's own registry reader from its Git commit, compares the
+actual native record bytes for every addition and checks the graph ID spelling.
+The production transform additionally authenticates the MIM release archive
+and its mapping manifest.
 
 ## Read and act on the results
 

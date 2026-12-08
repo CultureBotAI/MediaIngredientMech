@@ -1,0 +1,144 @@
+"""Check draft MIM accessions with KG-Microbe's native registry reader, MIM #1638, 2026-12-07.
+
+Inputs are two MIM Git commits, the KG-Microbe checkout, and native owner readbacks.
+Output is an identity-only compatibility receipt for the proposed records.
+"""
+
+import argparse
+import hashlib
+import io
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import types
+from pathlib import Path
+
+
+def git(repo, *args):
+    return subprocess.check_output(["git", "-C", str(repo), *args])
+
+
+def checksum(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def export_reader(repo, revision, directory):
+    """Materialize the reader packages from Git before importing any KG-Microbe modules."""
+    raw = git(repo, "archive", "--format=tar", revision, "--", "kg_microbe", "scripts")
+    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:") as archive:
+        for member in archive:
+            name = Path(member.name)
+            if (
+                name.is_absolute()
+                or ".." in name.parts
+                or name.parts[0] not in ("kg_microbe", "scripts")
+            ):
+                raise ValueError("Unexpected registry reader archive path")
+            target = directory / name
+            if member.isdir():
+                target.mkdir(parents=True, exist_ok=True)
+            elif member.isfile():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with archive.extractfile(member) as source, target.open("xb") as out:
+                    shutil.copyfileobj(source, out)
+            else:
+                raise ValueError("Expected an ordinary registry reader file")
+
+
+def inspect(args, kgm_commit, directory):
+    # KGM's scripts/ is a namespace package. Limit that namespace to the immutable tree.
+    scripts = types.ModuleType("scripts")
+    scripts.__path__ = [str(directory / "scripts")]
+    sys.modules["scripts"] = scripts
+    sys.path.insert(0, str(directory))
+    from kg_microbe.transform_utils.mim_registry import registry
+    from kg_microbe.utils import stable_ingredient_kgx
+
+    for name, module in sys.modules.items():
+        if (name.startswith(("kg_microbe.", "scripts.")) or name == "kg_microbe") and getattr(
+            module, "__file__", None
+        ):
+            Path(module.__file__).resolve().relative_to(directory.resolve())
+    with tempfile.TemporaryDirectory() as temporary:
+        owners, authority, mint = {}, {}, {}
+        for revision in (args.base, args.revision):
+            if not re.fullmatch("[0-9a-f]{40}", revision):
+                raise ValueError("Select the full native commit ID")
+            archive = Path(temporary) / (revision + ".tar.gz")
+            git(
+                args.mim_repo,
+                "archive",
+                "--format=tar.gz",
+                f"--output={archive}",
+                f"--prefix=MediaIngredientMech-{revision}/",
+                revision,
+                "--",
+                registry.REGISTRY,
+                registry.LIFECYCLE,
+                registry.NATIVE_VALIDATOR,
+                "data/ingredients",
+            )
+            owners[revision], authority[revision] = registry.registry_records(archive, revision)
+            mint[revision] = git(args.mim_repo, "show", f"{revision}:{registry.REGISTRY}")
+    old, new = owners[args.base], owners[args.revision]
+    if not mint[args.revision].startswith(mint[args.base]) or not old.keys() <= new.keys():
+        raise ValueError("A prior registry accession changed or disappeared")
+    for owner, previous in old.items():
+        if any(
+            new[owner][field] != previous[field] for field in ("path", "label", "mapping_status")
+        ):
+            raise ValueError(f"Existing owner identity changed at {owner}")
+    added = new.keys() - old.keys()
+    receipts, proposed = {}, {}
+    for path in args.native_readback:
+        raw = path.read_bytes()
+        records = json.loads(raw)["owners"]
+        if not records or not proposed.keys().isdisjoint(records):
+            raise ValueError("An owner readback is empty or overlaps a previous readback")
+        proposed.update(records)
+        receipts[checksum(raw)] = len(records)
+    if added != proposed.keys():
+        raise ValueError("Native readbacks do not match the complete set of new registry records")
+    checked = {}
+    for owner in sorted(added):
+        native = proposed[owner]
+        fields = {"path": "owner_path", "sha256": "owner_sha256", "label": "label"}
+        if any(new[owner][key] != native[field] for key, field in fields.items()):
+            raise ValueError(f"KG-Microbe read a different native record for {owner}")
+        graph_id = stable_ingredient_kgx.stable_graph_id(owner)
+        if graph_id != "MIM.ingredient:" + owner.removeprefix("MIM:"):
+            raise ValueError(f"Unexpected KG-Microbe identifier for {owner}")
+        checked[owner] = {"kgm_id": graph_id, "record_sha256": new[owner]["sha256"]}
+    return {
+        "kgm_revision": kgm_commit,
+        "base_revision": args.base,
+        "draft_revision": args.revision,
+        "base_owner_count": len(old),
+        "draft_owner_count": len(new),
+        "added": checked,
+        "registry_authority": authority,
+        "native_readbacks": receipts,
+        "scope": "Native registry reader and graph IDs. Release selection and source assertions require separate admission.",
+    }
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    for name in ("mim-repo", "kgm-repo", "out"):
+        ap.add_argument("--" + name, type=Path, required=True)
+    for name in ("revision", "base"):
+        ap.add_argument("--" + name, required=True)
+    ap.add_argument("--native-readback", required=True, nargs="+", type=Path)
+    args = ap.parse_args()
+    kgm_commit = git(args.kgm_repo, "rev-parse", "HEAD").decode().strip()
+    with tempfile.TemporaryDirectory() as working:
+        directory = Path(working)
+        export_reader(args.kgm_repo, kgm_commit, directory)
+        results = inspect(args, kgm_commit, directory)
+    with args.out.open("x", encoding="utf-8") as stream:
+        json.dump(results, stream, ensure_ascii=False, indent=2, sort_keys=True)
+        stream.write("\n")
