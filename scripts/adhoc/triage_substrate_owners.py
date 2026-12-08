@@ -9,11 +9,14 @@ import hashlib
 import io
 import json
 import re
+import shutil
 import sqlite3
 import subprocess
+import tempfile
 import unicodedata
 import zipfile
 from collections import Counter, defaultdict
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 import yaml
@@ -22,6 +25,8 @@ NATIVE = "9d1a9887f194741fc9301f118db70e8f5914fccb"
 REGISTRY = "ab5553b8796f39601d03d62f349f86e070f514fbd357981aa1a41728a4ffb06c"
 PROVIDER = "bcbbae81696b41691da740f78ec292204f6551675ba01e8d95217a62699e7205"
 CHEBI = "081d065c12487e567fac48ab8c5ee87cc533b2ac89e22f47c119be4ee37ff0b7"
+REGISTRY_ZIP = "91925ea2de16236bea1f48068cc593b3c2dfd907dc1f4618ee532815616573b0"
+DECISIONS_SHA = "2f2b1252c8b82871dcbdd3359b591d941d2633fed1bd89655d9e005d3f1ce556"
 PINS = {
     "intake/owner-intake.tsv": "752d4660bbc51ace1c6997c87b9e26701a0b3c27cd517022c4a0fa97d94f3aeb",
     "coverage/material-coverage.tsv": "2003f01cf322a82dbed1c4f14a7556056812925c02681cdae19984737bc38f78",
@@ -33,9 +38,34 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def digestfile(path):
-    with path.open("rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
+def frozen_bytes(path, expected):
+    """Authenticate the same bytes that downstream readers will parse."""
+    raw = path.read_bytes()
+    require(sha(raw) == expected, "Changed input: " + path.name)
+    return raw
+
+
+def reviewed_decisions(path):
+    raw = frozen_bytes(path, REGISTRY_ZIP)
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        data = archive.read("mapping-decisions.tsv")
+    require(sha(data) == DECISIONS_SHA, "Changed official decision table")
+    return data
+
+
+@contextmanager
+def verified_chemistry(path, expected):
+    """Open SQLite against a private verified copy throughout the material lookup."""
+    with tempfile.TemporaryDirectory() as directory:
+        snapshot = Path(directory) / "chebi.db"
+        shutil.copyfile(path, snapshot)
+        with snapshot.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        require(digest == expected, "Changed chemical authority")
+        with closing(
+            sqlite3.connect(snapshot.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
+        ) as db:
+            yield db
 
 
 def require(ok, msg):
@@ -139,38 +169,26 @@ def native(repo):
 
 
 def run(a):
-    require(
-        all(digestfile(a.run / k) == v for k, v in PINS.items())
-        and digestfile(a.catalog) == PROVIDER
-        and digestfile(a.chebi) == CHEBI,
-        "different native input",
-    )
-    with zipfile.ZipFile(a.registry_zip) as z:
-        d = z.read("mapping-decisions.tsv")
-    require(
-        digestfile(a.registry_zip)
-        == "91925ea2de16236bea1f48068cc593b3c2dfd907dc1f4618ee532815616573b0"
-        and sha(d) == "2f2b1252c8b82871dcbdd3359b591d941d2633fed1bd89655d9e005d3f1ce556",
-        "wrong official dispositions",
-    )
+    inputs = {name: frozen_bytes(a.run / name, digest) for name, digest in PINS.items()}
+    catalog = frozen_bytes(a.catalog, PROVIDER)
+    d = reviewed_decisions(a.registry_zip)
     released = defaultdict(list)
     for r in rows(d):
         released[r["object_id"]].append(r)
     intake = [
         r
-        for r in rows((a.run / "intake/owner-intake.tsv").read_bytes())
+        for r in rows(inputs["intake/owner-intake.tsv"])
         if r["source_scope"] == "source_typed_substrate"
         and r["intake_action"] == "assess_material_for_new_owner"
     ]
     require(len(intake) == 452, "different scope")
     coverage = {
-        (r["producer"], r["source_id"]): r
-        for r in rows((a.run / "coverage/material-coverage.tsv").read_bytes())
+        (r["producer"], r["source_id"]): r for r in rows(inputs["coverage/material-coverage.tsv"])
     }
     selection = [r for r in intake if not a.only or r["source_id"] == a.only]
     require(selection, "no selected source")
     original = defaultdict(list)
-    for pos, rec in enumerate(json.loads(a.catalog.read_bytes())["metabolites"]):
+    for pos, rec in enumerate(json.loads(catalog)["metabolites"]):
         original[rec["name"]].append(
             (
                 pos,
@@ -178,12 +196,12 @@ def run(a):
             )
         )
     source = defaultdict(list)
-    for i, r in enumerate(rows((a.run / "source-inputs/bacdive.tsv").read_bytes()), 2):
+    for i, r in enumerate(rows(inputs["source-inputs/bacdive.tsv"]), 2):
         source[r["source_id"]].append((i, r))
     owners, name_index, id_index, negative = native(a.repo)
     needed = {key(v) for r in selection for v in json.loads(r["source_labels"])}
     terms = defaultdict(set)
-    with sqlite3.connect(a.chebi.resolve().as_uri() + "?mode=ro&immutable=1", uri=True) as db:
+    with verified_chemistry(a.chebi, CHEBI) as db:
         for term, val in db.execute(
             "SELECT subject,value FROM statements WHERE predicate IN ('rdfs:label','oio:hasExactSynonym') AND value IS NOT NULL"
         ):

@@ -3,10 +3,8 @@
 import argparse
 import json
 import re
-import sqlite3
 import subprocess
 import unicodedata
-import zipfile
 from pathlib import Path
 from urllib.parse import quote
 
@@ -14,13 +12,15 @@ import yaml
 from triage_substrate_owners import (
     CHEBI,
     NATIVE,
-    digestfile,
+    frozen_bytes,
     key,
     names_and_ids,
     native,
     require,
+    reviewed_decisions,
     rows,
     sha,
+    verified_chemistry,
 )
 
 DONOR = "0e846179c5cb9d8e02388300ab6f68e13e2cffbc"
@@ -39,15 +39,9 @@ def structural_family(label, polymers):
 
 
 def adjudicate(a):
-    scope = json.loads(a.cases.read_bytes())
-    require(
-        digestfile(a.cases) == "736e6707873d5de9bb6f7572572b260b8c3a373c5d28cf9d5d7ae41c59e58197",
-        "Wrong whole-scope census",
-    )
-    require(digestfile(a.chebi) == CHEBI, "Changed chemical authority")
-    raw = a.selection.read_bytes()
-    require(sha(raw) == SELECTION, "Reviewed source selection changed")
-    selection = json.loads(raw)
+    census_sha = "736e6707873d5de9bb6f7572572b260b8c3a373c5d28cf9d5d7ae41c59e58197"
+    scope = json.loads(frozen_bytes(a.cases, census_sha))
+    selection = json.loads(frozen_bytes(a.selection, SELECTION))
     pairs = selection["pairs"]
     polymers = selection["polymer_variants"]
     selectors = {**pairs, **polymers}
@@ -97,7 +91,7 @@ def adjudicate(a):
                 grouped[p].append([mid, name])
     lookup = {p: [] for p in polymers}
     specifics = {}
-    with sqlite3.connect(a.chebi.resolve().as_uri() + "?mode=ro&immutable=1", uri=True) as db:
+    with verified_chemistry(a.chebi, CHEBI) as db:
         for sid, v in db.execute(
             "SELECT subject,value FROM statements WHERE predicate IN ('rdfs:label','oio:hasExactSynonym','oio:hasRelatedSynonym','oio:hasBroadSynonym','oio:hasNarrowSynonym') AND value LIKE '%carbonat%' AND subject LIKE 'CHEBI:%'"
         ):
@@ -123,14 +117,12 @@ def adjudicate(a):
                 if p in {"rdfs:label", "oio:hasExactSynonym"} and key(v) == key(label)
             ]
             require(exact, "Authority lacks exact label")
-            specifics[label] = {"authority_matching_names": exact, "native_id": mid, "chebi_id": sid}
-    require(
-        digestfile(a.registry_zip)
-        == "91925ea2de16236bea1f48068cc593b3c2dfd907dc1f4618ee532815616573b0",
-        "Changed official decision archive",
-    )
-    with zipfile.ZipFile(a.registry_zip) as pack:
-        official = rows(pack.read("mapping-decisions.tsv"))
+            specifics[label] = {
+                "authority_matching_names": exact,
+                "native_id": mid,
+                "chebi_id": sid,
+            }
+    official = rows(reviewed_decisions(a.registry_zip))
     sssom = blob(DONOR, "mappings/ingredient_mappings.sssom.tsv")
     table = rows(b"\n".join(line for line in sssom.splitlines() if not line.startswith(b"#")))
     packets = []
@@ -231,7 +223,7 @@ def adjudicate(a):
             )
         packets.append(item)
     return {
-        "source_census_sha256": digestfile(a.cases),
+        "source_census_sha256": census_sha,
         "native_original": NATIVE,
         "native_original_count": 9437,
         "native_repeat": DONOR,

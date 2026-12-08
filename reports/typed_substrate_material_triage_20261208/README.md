@@ -17,6 +17,8 @@ Six cases received a separate identity review against the 9,976-owner donor. Fou
 
 The preparatory scripts write private, per-case JSON. Only aggregate findings and source hashes are published here. The input table, original catalogue, ChEBI authority, official registry decision archive, native Git revisions and six-case selection each have a required content hash or Git revision. The original outputs can be reconstructed with Python 3.11 or later, PyYAML with LibYAML and copies of those inputs.
 
+Each invocation uses approximately 4 GiB of temporary disk for a private, SHA-256-verified copy of the pinned ChEBI database. All SQLite queries use that copy. The smaller inputs are verified and parsed from the same captured bytes.
+
 ```bash
 python scripts/adhoc/triage_substrate_owners.py \
   --run "$COVERAGE_DIRECTORY" --repo "$MIM_REPOSITORY" \
