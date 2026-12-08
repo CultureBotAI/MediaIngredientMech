@@ -60,6 +60,16 @@ These proposals can enter native source review. The December build continues
 to admit the nine source links already verified.
 [Proposed source links](../reports/kgm_material_intake_20261207/existing-owner-proposals.tsv)
 
+The November CultureMech review supported the identities of 623 of its 5,007
+material references and withheld 4,384. On M5, 459 of the 623 supported
+references reproduce both the original native record and its current permanent
+MIM owner through the exact before-and-after hashes of the ID migration. All
+459 also retain their supported exact external mapping in the December release.
+They identify 326 distinct permanent MIM records. The other 164 have additional
+record changes and need a current review. KG-Microbe has separately admitted
+two CultureMech source links. The M5 handoff retains the individual comparisons.
+[CultureMech continuity counts](../reports/kgm_material_intake_20261207/culturemech-material-continuity.json)
+
 The independent [DSMZ ingredient catalogue](https://mediadive.dsmz.de/ingredients/)
 contains all 1,214 IDs in this build and 30 additional IDs. A separate comparison
 keeps the provider's ChEBI, CAS and PubChem identifiers and records nonstandard
