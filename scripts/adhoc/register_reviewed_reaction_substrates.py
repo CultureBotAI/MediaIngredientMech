@@ -232,7 +232,11 @@ def canonical_rows(original, additions, when):
             record,
             when[:10],
             source="Rhea_chemical_vocabulary",
-            comment="Reviewed identity of a Rhea biochemical reaction input.",
+            comment=(
+                "Reviewed identity of the complete named Rhea chemical class."
+                if record.get("ingredient_type") == "CHEMICAL_CLASS"
+                else "Reviewed identity of a Rhea biochemical reaction input."
+            ),
         )
         native.require(encoded.startswith(header.encode()), "native row header changed")
         row = encoded[len(header.encode()) :]
@@ -241,7 +245,11 @@ def canonical_rows(original, additions, when):
         fields["source"] = (
             "MIM:Rhea_chemical_vocabulary|MIM:ChEBI|MIM:curator=codex_reviewed_chemical_inventory"
         )
-        fields["validation_method"] = "Reviewed Rhea chemical identity and frozen ChEBI structure"
+        fields["validation_method"] = (
+            "Reviewed Rhea class identity and frozen ChEBI definition"
+            if record.get("ingredient_type") == "CHEMICAL_CLASS"
+            else "Reviewed Rhea chemical identity and frozen ChEBI structure"
+        )
         stream = io.StringIO()
         writer = csv.DictWriter(
             stream, fieldnames=header.rstrip("\n").split("\t"), delimiter="\t", lineterminator="\n"
@@ -427,17 +435,7 @@ def chemistry_plan(a, rows, source, owners, when, skip):
 
 
 def apply_stage(a, rows, source, head, when, approved, prior):
-    from mediaingredientmech.stable_ids import (
-        allocate_ids,
-        dump_registry,
-        load_registry,
-        validate_history,
-        validate_records,
-    )
-
     owners = native.read_owners()
-    current = load_registry(native.ROOT)
-    validate_records(current, owners)
     selected = {EXISTING: rows[EXISTING]} if a.phase == "existing" else rows
     skip = {CANARY, EXISTING} if a.phase == "full" and prior else set()
     plans, decisions = chemistry_plan(a, selected, source, owners, when, skip)
@@ -453,6 +451,35 @@ def apply_stage(a, rows, source, head, when, approved, prior):
             and rows[EXISTING]["owner_id"] == "MIM:0001502",
             "incorrect existing-owner canary",
         )
+    return persist_plans(
+        a,
+        rows,
+        head,
+        when,
+        approved,
+        owners,
+        plans,
+        decisions,
+        case_count=len(selected),
+        canary_id=CANARY,
+        baseline=START,
+    )
+
+
+def persist_plans(
+    a, rows, head, when, approved, owners, plans, decisions, *, case_count, canary_id, baseline
+):
+    """Use the native locked allocator, schema writer and cross-file journal for an adjudicated cohort."""
+    from mediaingredientmech.stable_ids import (
+        allocate_ids,
+        dump_registry,
+        load_registry,
+        validate_history,
+        validate_records,
+    )
+
+    current = load_registry(native.ROOT)
+    validate_records(current, owners)
     native.require(plans, "no actionable material owners")
     claw = native.ReviewedClaw(str(a.claw.resolve()))
     repo = native.ROOT
@@ -499,6 +526,8 @@ def apply_stage(a, rows, source, head, when, approved, prior):
             "chebi_id": rows[source_id]["chebi_id"],
             "new_owner": is_new,
         }
+        if rec.get("ingredient_type") == "CHEMICAL_CLASS":
+            member_info[source_id]["ingredient_type"] = "CHEMICAL_CLASS"
     validate_records(plan.registry, owners | {str(p): r for p, (r, _, _) in plans.items()})
     outputs[native.REGISTRY_PATH] = dump_registry(plan.registry)
     native.require(
@@ -521,9 +550,9 @@ def apply_stage(a, rows, source, head, when, approved, prior):
         "manifest_sha256": a.manifest_sha256,
         "source_role": "biochemical_reaction_input",
         "category": CATEGORY,
-        "case_count": len(selected),
+        "case_count": case_count,
         "outcomes": dict(Counter(v["action"] for v in decisions.values())),
-        "canary_row_sha256": digest_json(rows[CANARY]),
+        "canary_row_sha256": digest_json(rows[canary_id]),
         "new_owners": len(new),
         "category_only_updates": len(plans) - len(new),
         "registry_count": len(plan.registry.entries),
@@ -577,7 +606,7 @@ def apply_stage(a, rows, source, head, when, approved, prior):
                 and (repo / native.LIFECYCLE_PATH).read_bytes() == originals[native.LIFECYCLE_PATH],
                 "physical native readback differs",
             )
-            validate_history(repo, START)
+            validate_history(repo, baseline)
     return result
 
 

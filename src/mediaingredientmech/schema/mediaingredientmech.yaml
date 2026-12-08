@@ -235,6 +235,8 @@ classes:
         description: >-
           Classification of entry type: single chemical ingredient vs whole named medium.
           SINGLE_INGREDIENT: Pure chemical (NaCl, agar, glucose).
+          CHEMICAL_CLASS: A defined chemical group with variable members, represented at
+          the class level of the source and authority.
           NAMED_MEDIUM: A complete, named medium formulation/recipe (R2A agar, LB
           broth) -- "defined" = record granularity (a whole named medium), NOT
           "chemically defined"; undefined components are expected.
@@ -1924,6 +1926,11 @@ enums:
         description: >-
           Pure chemical compound or single ingredient (e.g., NaCl, agar, glucose, water).
           Can be mapped to chemical ontologies like CHEBI.
+      CHEMICAL_CLASS:
+        description: >-
+          A named class of chemical entities that share a defining property and can
+          differ in molecular structure. The owner denotes the entire class identified
+          by the source and matched ontology concept.
       NAMED_MEDIUM:
         description: >-
           A complete, named medium formulation or recipe with multiple ingredients
