@@ -290,6 +290,7 @@ def build_graph(
         package / "sssom_grading.py",
         package / "stable_ids.py",
         package / "additional_mappings.py",
+        package / "inventory_categories.py",
         package / "validation/component_partonomy.py",
         package / "validation/write_validated.py",
     ]
