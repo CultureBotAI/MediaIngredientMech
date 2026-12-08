@@ -235,8 +235,8 @@ classes:
         description: >-
           Classification of entry type: single chemical ingredient vs whole named medium.
           SINGLE_INGREDIENT: Pure chemical (NaCl, agar, glucose).
-          CHEMICAL_CLASS: A defined chemical group with variable members, represented at
-          the class level of the source and authority.
+          CHEMICAL_CLASS: A defined chemical group with variable members. The owner
+          represents the whole source class. Any exact ontology mapping identifies that class.
           NAMED_MEDIUM: A complete, named medium formulation/recipe (R2A agar, LB
           broth) -- "defined" = record granularity (a whole named medium), NOT
           "chemically defined"; undefined components are expected.
@@ -772,8 +772,17 @@ classes:
       source_material_id:
         range: string
         required: true
-        pattern: '^CHEBI:[1-9][0-9]*$'
-        description: Material CURIE declared by the source.
+        pattern: '^(CHEBI:[1-9][0-9]*|rheav:Compound_[1-9][0-9]*)$'
+        description: Whole material CURIE declared by the source.
+      original_source_key:
+        pattern: '^KGMVOCABv1:[0-9a-f]{64}$'
+        description: Original KGM endpoint key for a source-defined Rhea polymer.
+      source_name_sha256:
+        pattern: '^[0-9a-f]{64}$'
+        description: Digest of the verbatim standalone name of the source-defined polymer.
+      polymer_index:
+        pattern: '^n$'
+        description: Literal variable degree of polymerization in the source.
       source_evidence_sha256:
         range: string
         required: true
@@ -1930,7 +1939,7 @@ enums:
         description: >-
           A named class of chemical entities that share a defining property and can
           differ in molecular structure. The owner denotes the entire class identified
-          by the source and matched ontology concept.
+          by the source. Any exact ontology mapping must identify the same class.
       NAMED_MEDIUM:
         description: >-
           A complete, named medium formulation or recipe with multiple ingredients
