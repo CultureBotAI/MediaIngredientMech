@@ -1,5 +1,20 @@
 # Rhea chemical input inventory
 
+The [typed material table](../../docs/data/material_inventory_categories.tsv) records all 5,529 reviewed biochemical inputs with their permanent owner ID, original chemical ID and role, and the source and identity-review digests. This lets users select the category independently of any medium-use evidence. The [flat readback](flat-readback.json) checks every included owner and recorded status.
+
+The general flat files gained 5,375 owners. The other 154 materials already had permanent IDs. Of those, 149 already appear in the historical flat files and five are available through the typed table and native registry. All earlier rows retain their payloads. The combined flat tables contain 8,406 of the 8,818 native owners. Each new flat row records unavailable occurrence counts as missing.
+
+The ordinary label check resolved 13,504 of 14,297 curated labels. The 793 outstanding labels are the same total recorded before this intake. The mapped-only and unmapped-only checks also retained their earlier 843 and 13 missing labels.
+
+Use fresh paths to reproduce the flat files and their independent checks.
+
+```sh
+python scripts/adhoc/export_reviewed_reaction_flat_rows.py --out flat-rhea
+python scripts/adhoc/verify_reviewed_reaction_flat_rows.py --repo . --tables flat-rhea --output flat-rhea-readback.json
+```
+
+Both commands accept `--only MIM:0003444` for the original new-owner canary or `--only MIM:0001502` for the original category-only update.
+
 This dependent draft records chemicals that Rhea identifies as biochemical reaction inputs. The native category is `BIOCHEMICAL_REACTION_SUBSTRATE`. A curation event ties the original chemical identifier to two digests, one for its source record and one for the chemical identity review. Culture-medium use requires separate evidence.
 
 The reviewed inventory contains 15,555 unique source-material keys. The review found 5,375 chemically distinct new materials and 154 existing owners eligible for the category. It retained 7,779 holds and 2,247 unresolved source keys. The original inventory SHA-256 is `30cc4aba1a99e3ca4f0cefcf554643271053afef9c6ddfc7b9da4e689693681e`. The reviewed manifest SHA-256 is `5fee79550f9de5539e8608fff8b7023535f517273ca5831513226258f53ab8be`.
