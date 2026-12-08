@@ -252,18 +252,23 @@ def new_sssom(
     return "".join(rewrite(lines, date)[0]).encode()
 
 
-def aggregate_with(original, records, timestamp):
+def aggregate_with(original, records, timestamp, *, status="MAPPED"):
     aggregate = document(original)
     require(aggregate["total_count"] == len(aggregate["ingredients"]), "aggregate baseline count")
+    require(
+        status in {"MAPPED", "UNMAPPED"} and all(r["mapping_status"] == status for r in records),
+        "aggregate status differs from the added records",
+    )
+    counter = status.lower() + "_count"
     expected = {
         **aggregate,
         "generation_date": timestamp,
         "total_count": aggregate["total_count"] + len(records),
-        "mapped_count": aggregate["mapped_count"] + len(records),
+        counter: aggregate[counter] + len(records),
         "ingredients": [*aggregate["ingredients"], *records],
     }
     text = original.decode()
-    for key in ("generation_date", "total_count", "mapped_count"):
+    for key in ("generation_date", "total_count", counter):
         value = repr(timestamp) if key == "generation_date" else str(expected[key])
         text, count = re.subn(
             r"^" + key + r": [^\n]+$", f"{key}: {value}", text, count=1, flags=re.MULTILINE

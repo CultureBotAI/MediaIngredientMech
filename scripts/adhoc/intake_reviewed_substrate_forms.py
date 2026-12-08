@@ -332,9 +332,20 @@ def case_record(case, when, catalog, madin):
 def publish(plans, owners, current, when, baseline, review, approved, claw_path):
     """Allocate checked record plans under the native lease and verify staged and written bytes."""
     date = when[:10]
+    statuses = {v[0]["mapping_status"] for v in plans.values()}
+    native.require(
+        len(statuses) == 1 and statuses <= {"MAPPED", "UNMAPPED"},
+        "single collection status required",
+    )
+    status = statuses.pop()
+    native.require(
+        all(p.parent == Path("data/ingredients") / status.lower() for p in plans),
+        "target directory disagrees with collection status",
+    )
+    collection = native.AGGREGATE.with_name(status.lower() + "_ingredients.yaml")
     original = {
         p: (native.ROOT / p).read_bytes()
-        for p in [native.REGISTRY_PATH, native.LIFECYCLE_PATH, native.AGGREGATE, native.SSSOM]
+        for p in [native.REGISTRY_PATH, native.LIFECYCLE_PATH, collection, native.SSSOM]
     }
     for p, raw in original.items():
         native.require(raw == native.git("show", f"{baseline}:{p}"), f"changed input {p}")
@@ -358,23 +369,29 @@ def publish(plans, owners, current, when, baseline, review, approved, claw_path)
             record["mim_id"] = plan.assignments[path.as_posix()]
             outputs[path] = native.serialized(record, native.SCHEMA, "IngredientRecord")
             additions.append(record)
-            sssom = native.new_sssom(
-                sssom,
-                record,
-                date,
-                source=source,
-                comment="The source chemical identifier and ChEBI structure agree with the specified material.",
-            )
+            if status == "MAPPED":
+                sssom = native.new_sssom(
+                    sssom,
+                    record,
+                    date,
+                    source=source,
+                    comment="The source chemical identifier and ChEBI structure agree with the specified material.",
+                )
+            else:
+                native.require(
+                    "ontology_mapping" not in record, "external assertion on an unmapped ingredient"
+                )
         validate_records(plan.registry, owners | by_name)
         outputs.update(
             {
-                native.AGGREGATE: native.aggregate_with(
-                    original[native.AGGREGATE], additions, when
+                collection: native.aggregate_with(
+                    original[collection], additions, when, status=status
                 ),
                 native.REGISTRY_PATH: dump_registry(plan.registry),
-                native.SSSOM: sssom,
             }
         )
+        if status == "MAPPED":
+            outputs[native.SSSOM] = sssom
         native.require(
             outputs[native.REGISTRY_PATH].startswith(original[native.REGISTRY_PATH]),
             "registry prefix changed",
@@ -410,7 +427,8 @@ def publish(plans, owners, current, when, baseline, review, approved, claw_path)
             native.require(
                 all((native.ROOT / fn).read_bytes() == raw for fn, raw in outputs.items())
                 and (native.ROOT / native.LIFECYCLE_PATH).read_bytes()
-                == original[native.LIFECYCLE_PATH],
+                == original[native.LIFECYCLE_PATH]
+                and (native.ROOT / native.SSSOM).read_bytes() == sssom,
                 "readback",
             )
             validate_history(native.ROOT, native.BASE)
