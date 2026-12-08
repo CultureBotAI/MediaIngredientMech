@@ -47,6 +47,21 @@ curation_history:
   changes: '#1265: assigned permanent MIM:0001528; retained mapping identifier and
     legacy aliases.'
   llm_assisted: true
+- timestamp: '2026-12-08T06:13:33.916216+00:00'
+  curator: codex_reviewed_chemical_inventory
+  action: RECORDED_REACTION_INPUT_CATEGORY
+  changes: Rhea biochemical reaction input material. Source SHA-256 c8ce339d248cc84aa164e78f91a52b0565092c2874c26c740e3a94a5562e628f.
+    Reviewed chemical identity SHA-256 0a1d4e4d59c1c68f60ab255c7f3471980114673d545cd7c629319aafe6c2bffc.
+  new_status: MAPPED
+  llm_assisted: true
+  llm_model: GPT-6
+  inventory_category_evidence:
+    category: BIOCHEMICAL_REACTION_SUBSTRATE
+    source: Rhea
+    source_role: reaction_input
+    source_material_id: CHEBI:16226
+    source_evidence_sha256: c8ce339d248cc84aa164e78f91a52b0565092c2874c26c740e3a94a5562e628f
+    identity_evidence_sha256: 0a1d4e4d59c1c68f60ab255c7f3471980114673d545cd7c629319aafe6c2bffc
 chemical_properties:
   cas_rn: 1180-71-8
   data_source: CultureBotHT compounds_to_cas.csv
@@ -59,3 +74,5 @@ mim_id: MIM:0001528
 legacy_identifiers:
 - MIM:Limonin
 - CHEBI:16226
+inventory_categories:
+- BIOCHEMICAL_REACTION_SUBSTRATE
