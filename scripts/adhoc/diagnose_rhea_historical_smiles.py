@@ -94,6 +94,17 @@ def run(a):
             timeout=40,
         )
         parsed = Chem.MolFromMolBlock(intermediate.stdout, strictParsing=True)
+        literal = Chem.MolFromSmiles(s, sanitize=False)
+        literal.UpdatePropertyCache(strict=False)
+        reference = Chem.MolFromInchi(form["original_inchi"])
+
+        def n_hydrogens(molecule):
+            return (
+                sum(a.GetAtomicNum() == 1 for a in Chem.AddHs(molecule).GetAtoms())
+                if molecule is not None
+                else None
+            )
+
         formal_charge = Chem.GetFormalCharge(parsed) if parsed is not None else None
         result.append(
             {
@@ -114,6 +125,10 @@ def run(a):
                     "1 molecule converted",
                 ],
                 "second_reader_message_classes": warnings,
+                "original_literal_hydrogens": n_hydrogens(literal),
+                "secondary_molfile_hydrogens": n_hydrogens(parsed),
+                "frozen_standard_inchi_hydrogens": n_hydrogens(reference),
+                "original_literal_charge": Chem.GetFormalCharge(literal),
                 "secondary_molfile_read_by_rdkit": parsed is not None,
                 "secondary_molfile_formal_charge_matches": formal_charge is not None
                 and str(formal_charge) == form["charge"],
