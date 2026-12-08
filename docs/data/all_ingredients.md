@@ -1,7 +1,7 @@
 # All Ingredients
 
-Generated: 2026-12-07T22:39:59-08:00
-Total: 9025 ingredients
+Generated: 2026-12-07T22:49:27-08:00
+Total: 9564 ingredients
 
 | Identifier | Ontology ID | Preferred Term | Status | Source | Quality | Occurrences |
 |---|---|---|---|---|---|---|
@@ -8753,6 +8753,545 @@ Total: 9025 ingredients
 | CHEBI:10036 | CHEBI:10036 | wax ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
 | CHEBI:183084 | CHEBI:183084 | (Z)-N-(sulfonatooxy)alkenimidothioate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
 | CHEBI:183059 | CHEBI:183059 | (Z)-alkanethial S-oxide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:10015 | CHEBI:10015 | vobasine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136445 | CHEBI:136445 | 1-aci-nitro-2-(1H-indol-3-yl)ethane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145675 | CHEBI:145675 | 1-hydroxy-3-{[2-(1,1-dimethylallyl)-indol-3-yl]methyl}-4H,6H,7H,8H-pyrrolo[1,2-a]pyrazin-2-ium | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16060 | CHEBI:16060 | 10-deoxysarpagine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:146238 | CHEBI:146238 | 10-hydroxycoronaridine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:141002 | CHEBI:141002 | 12-epi-fischerindole G | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140442 | CHEBI:140442 | 12-epi-fischerindole U | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140441 | CHEBI:140441 | 12-epi-hapalindole U | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:72764 | CHEBI:72764 | 12,13-dihydroxyfumitremorgin C | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:691622 | CHEBI:691622 | 1,3,7-trimethyluric acid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74362 | CHEBI:74362 | 15-oxo-beta-bilirubin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57899 | CHEBI:57899 | 15,16-dihydrobiliverdin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142674 | CHEBI:142674 | 15alpha-stemmadenine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:141050 | CHEBI:141050 | 1,6-didemethyltoxoflavin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16425 | CHEBI:16425 | 16-epivellosimine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142670 | CHEBI:142670 | (16R)-deshydroxymethyl-stemmadenine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:70508 | CHEBI:70508 | (16R,19E)-isositsirikine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142671 | CHEBI:142671 | (16S)-deshydroxymethyl-stemmadenine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:25858 | CHEBI:25858 | 1,7-dimethylxanthine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17037 | CHEBI:17037 | (19E)-geissoschizine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:15711 | CHEBI:15711 | 1D-1-O-(indol-3-yl)acetyl-myo-inositol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:19203 | CHEBI:19203 | 1H-pyrrole | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:233252 | CHEBI:233252 | 1H,3H,5H-pyrimido[1,2-alpha]purin-2,6,10-trione | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58866 | CHEBI:58866 | (1S,2R)-1-C-(indol-3-yl)glycerol 3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143093 | CHEBI:143093 | 2'-3'-cGAMP(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:19229 | CHEBI:19229 | 2'-O-methylguanosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:68467 | CHEBI:68467 | 2'-O-methylinosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:19227 | CHEBI:19227 | 2'-O-methyluridine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:232624 | CHEBI:232624 | 2-amino-4-oxo-6-pteridinecarboxylate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57258 | CHEBI:57258 | 2-amino-5-formylamino-6-(1-D-ribosylamino)pyrimidin-4(3H)-one 5'-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78685 | CHEBI:78685 | 2-amino-6-hydroxyaminopurine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:27822 | CHEBI:27822 | 2-aminobenzimidazole | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17172 | CHEBI:17172 | 2'-deoxyguanosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57673 | CHEBI:57673 | 2'-deoxyguanosine 5'-monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62286 | CHEBI:62286 | 2'-deoxyinosine 5'-diphosphate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61194 | CHEBI:61194 | 2'-deoxyinosine 5'-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:29472 | CHEBI:29472 | 2-heptyl-3-hydroxy-4-quinolone | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:137600 | CHEBI:137600 | 2-hydroxy-7,8-dihydropteroate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136436 | CHEBI:136436 | 2-hydroxy-(indol-3-yl)acetate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63212 | CHEBI:63212 | 2-hydroxy-dAMP(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77897 | CHEBI:77897 | 2-hydroxy-dATP(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145792 | CHEBI:145792 | 2-hydroxymelatonin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:59194 | CHEBI:59194 | 2-iminio-3-(7-chloroindol-3-yl)propionate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58878 | CHEBI:58878 | 2-oxo-1,2-dihydroquinoline-4-carboxylate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71363 | CHEBI:71363 | 2-oxo-dADP(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:233226 | CHEBI:233226 | 2-oxo-ethenoguanine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136834 | CHEBI:136834 | 2-sulfenohercynine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60837 | CHEBI:60837 | 2',3'-cyclic GMP(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60873 | CHEBI:60873 | 2',3'-cyclic UMP(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:228233 | CHEBI:228233 | 2'3'-cyclic di-UMP(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58890 | CHEBI:58890 | 2,5-diamino-6-(1-D-ribitylamino)pyrimidin-4(3H)-one 5'-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57437 | CHEBI:57437 | (2R,3Z)-phycocyanobilin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60784 | CHEBI:60784 | 3'-UMP(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:82916 | CHEBI:82916 | 3-(1H-indol-3-yl)propanoate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77893 | CHEBI:77893 | 3-(4-oxo-4,5-dihydro-1H-imidazol-5-yl)propanoate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140654 | CHEBI:140654 | 3-[(E)-2-isocyanovinyl]indole | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140434 | CHEBI:140434 | 3-[(Z)-2-isocyanovinyl]indole | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57766 | CHEBI:57766 | 3-(imidazol-4-yl)-2-oxopropyl phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58133 | CHEBI:58133 | 3-(imidazol-5-yl)pyruvate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17282 | CHEBI:17282 | 3-(indol-3-yl)lactate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17640 | CHEBI:17640 | 3-(indol-3-yl)pyruvate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136515 | CHEBI:136515 | 3-(methylaminomethyl)indole(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:191857 | CHEBI:191857 | 3'-deoxy-3',4'-didehydro-GTP(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:191858 | CHEBI:191858 | 3'-deoxy-3',4'-didehydro-UTP(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:229694 | CHEBI:229694 | 3'-deoxyinosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:177334 | CHEBI:177334 | 3',2'-cGAMP(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143809 | CHEBI:143809 | 3',3'-cUAMP(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143811 | CHEBI:143811 | 3','3-cyclic CMP-UMP(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57746 | CHEBI:57746 | 3',5'-cyclic GMP(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134197 | CHEBI:134197 | 3',5'-cyclic IMP(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:68531 | CHEBI:68531 | 3,7-dimethyluric acid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85275 | CHEBI:85275 | (3E)-phycocyanobilin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85276 | CHEBI:85276 | (3E)-phycoerythrobilin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57438 | CHEBI:57438 | (3Z)-phycoerythrobilin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57439 | CHEBI:57439 | (3Z)-phytochromobilin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58067 | CHEBI:58067 | (3Z,5S)-3-(1-oxidoethylidene)-5-{[4-(3-methylbut-2-en-1-yl)-1H-indol-3-yl]methyl}pyrrolidine-2,4-dione(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58193 | CHEBI:58193 | 3alpha(S)-strictosidinium(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145927 | CHEBI:145927 | 4-(indol-3-yl)butanoyl-beta-D-glucose | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16607 | CHEBI:16607 | 4-aminoimidazole | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142138 | CHEBI:142138 | 4-hydroxy-indole-3-carbonyl nitrile | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139069 | CHEBI:139069 | 4-hydroxytryptamine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:48986 | CHEBI:48986 | 4-methylquinolin-2(1H)-one | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:20480 | CHEBI:20480 | 4-thiouridine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149644 | CHEBI:149644 | 4-thiouridine 5'-monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17294 | CHEBI:17294 | 4,21-dehydrogeissoschizine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142753 | CHEBI:142753 | 5'-ApG-3'(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78397 | CHEBI:78397 | 5-(2-oxoethylideneamino)-6-D-ribitylaminouracil | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78398 | CHEBI:78398 | 5-(2-oxopropylideneamino)-6-D-ribitylaminouracil | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58453 | CHEBI:58453 | 5-amino-6-(5-phospho-D-ribosylamino)uracil(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58421 | CHEBI:58421 | 5-amino-6-(5-phosphoribitylamino)uracil(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:15934 | CHEBI:15934 | 5-amino-6-(D-ribitylamino)uracil | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:2030 | CHEBI:2030 | 5-aminoimidazole-4-carboxamide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:40154 | CHEBI:40154 | 5-fluorouridine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:147410 | CHEBI:147410 | 5-fluorouridine 5'-monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:80961 | CHEBI:80961 | 5-formyluracil | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:137404 | CHEBI:137404 | 5-hydroxybenzimidazole | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58565 | CHEBI:58565 | 5-hydroxyimidazole-4-acetate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:50157 | CHEBI:50157 | (5-hydroxyindol-3-yl)acetaldehyde | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62622 | CHEBI:62622 | (5-hydroxyindol-3-yl)acetate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16964 | CHEBI:16964 | 5-hydroxymethyluracil | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90409 | CHEBI:90409 | 5-hydroxymethyluridine-2'-deoxy-5'-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62210 | CHEBI:62210 | 5-hydroxypyrrole-2-carboxylate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149645 | CHEBI:149645 | 5-hydroxyuridine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149646 | CHEBI:149646 | 5-hydroxyuridine 5'-monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:166874 | CHEBI:166874 | 5-methoxytryptamine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58116 | CHEBI:58116 | 5-methyl-5,6,7,8-tetrahydromethanopterin(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58571 | CHEBI:58571 | 5-methylbarbituride | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:27551 | CHEBI:27551 | 5-methylcytosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64267 | CHEBI:64267 | 5-methyltetrahydrosarcinapterin(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74361 | CHEBI:74361 | 5-oxo-delta-bilirubin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142752 | CHEBI:142752 | 5'-pApG-3'(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57464 | CHEBI:57464 | 5'-xanthylate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58337 | CHEBI:58337 | 5,10-(methanylylidene)tetrahydromethanopterin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57818 | CHEBI:57818 | 5,10-methylenetetrahydromethanopterin(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:46252 | CHEBI:46252 | 5,6-diaminouracil | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:15890 | CHEBI:15890 | 5,6-dimethylbenzimidazole | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58103 | CHEBI:58103 | 5,6,7,8-tetrahydromethanopterin(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61032 | CHEBI:61032 | 5,6,7,8-tetrahydropterin-6-carboxylate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:59924 | CHEBI:59924 | 5,6,7,8-tetrahydrosarcinapterin(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:192559 | CHEBI:192559 | 6-(3-dimethylallyl)harmol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:27714 | CHEBI:27714 | 6-acetyl-2-amino-3,7,8,9-tetrahydropyrimido[4,5-b][1,4]diazepin-4-one | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:147401 | CHEBI:147401 | 6-azauridine 5'-monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:70981 | CHEBI:70981 | 6-formylpterin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:72762 | CHEBI:72762 | 6-hydroxytryprostatin B | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140528 | CHEBI:140528 | 6-methylthioguanine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:28279 | CHEBI:28279 | 6-methylthiopurine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:65034 | CHEBI:65034 | 6,8-dimethyl-6,7-didehydroergolin-6-ium | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136570 | CHEBI:136570 | (6R)-5,6,7,8-tetrahydrobiopterin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136565 | CHEBI:136565 | (6R)-6-lactoyl-5,6,7,8-tetrahydropterin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64241 | CHEBI:64241 | (6R)-L-threo-tetrahydrobiopterin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85414 | CHEBI:85414 | (6S)-5,6,7,8-tetrahydropteroate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:233228 | CHEBI:233228 | 7-(2'-oxo-heptyl)-2-oxo-ethenoguanine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:87133 | CHEBI:87133 | 7-methyl-GTP(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:20794 | CHEBI:20794 | 7-methylguanosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63714 | CHEBI:63714 | 7-methylguanosine 5'-diphosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58285 | CHEBI:58285 | 7-methylguanosine 5'-phosphate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:48991 | CHEBI:48991 | 7-methylxanthine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:52617 | CHEBI:52617 | 7,8-dihydro-8-oxoguanine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58854 | CHEBI:58854 | 7,8-dihydro-D-neopterin 2',3'-cyclic phosphate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:72788 | CHEBI:72788 | 7,8-dihydromethanopterin(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71175 | CHEBI:71175 | 7,8-dihydromonapterin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61186 | CHEBI:61186 | 7,8-dihydromonapterin 3-triphosphate(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17001 | CHEBI:17001 | 7,8-dihydroneopterin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:72777 | CHEBI:72777 | 7,8-dihydroneopterin 2'-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58762 | CHEBI:58762 | 7,8-dihydroneopterin 3'-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58462 | CHEBI:58462 | 7,8-dihydroneopterin 3'-triphosphate(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17839 | CHEBI:17839 | 7,8-dihydropteroate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:144462 | CHEBI:144462 | 8-nitroguanosine 3',5'-cyclic monophosphate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71362 | CHEBI:71362 | 8-oxo-dADP(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71361 | CHEBI:71361 | 8-oxo-dAMP(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:131766 | CHEBI:131766 | (8S)-3',8-cyclo-7,8-dihydroguanosine 5'-triphosphate(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58218 | CHEBI:58218 | 9-riburonosylhypoxanthine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:40235 | CHEBI:40235 | 9H-purine-2,6-diamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:2453 | CHEBI:2453 | acyclovir | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60487 | CHEBI:60487 | adenosylcobinamide guanosyl diphosphate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:193060 | CHEBI:193060 | aeruginascin(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:167886 | CHEBI:167886 | aetokthonotoxin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:65042 | CHEBI:65042 | agroclavine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142527 | CHEBI:142527 | ajmalicine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16664 | CHEBI:16664 | albendazole | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71609 | CHEBI:71609 | albonoursin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58256 | CHEBI:58256 | alpha-cyclopiazonate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142530 | CHEBI:142530 | alstonine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:229756 | CHEBI:229756 | ambiguine H(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85786 | CHEBI:85786 | aminopyrrolnitrin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:147396 | CHEBI:147396 | apelin-12(3+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:147395 | CHEBI:147395 | apelin-13(3+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90904 | CHEBI:90904 | asperlicin C | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:192557 | CHEBI:192557 | asterriquinone C1(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139071 | CHEBI:139071 | baeocystin(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77938 | CHEBI:77938 | barbiturate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:192794 | CHEBI:192794 | beta-alanyl-tryptaminium | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57977 | CHEBI:57977 | bilirubin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57991 | CHEBI:57991 | biliverdin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136509 | CHEBI:136509 | biliverdin beta(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136510 | CHEBI:136510 | biliverdin delta(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58471 | CHEBI:58471 | bis(beta-glucosyluronate)bilirubin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64530 | CHEBI:64530 | brevianamide F | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71501 | CHEBI:71501 | c-GMP-AMP(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58805 | CHEBI:58805 | c-di-GMP(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:22990 | CHEBI:22990 | camalexin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:3392 | CHEBI:3392 | carbendazim | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:192797 | CHEBI:192797 | carcininium | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142675 | CHEBI:142675 | catharanthine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:3472 | CHEBI:3472 | cathenamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:72949 | CHEBI:72949 | chanoclavine-I(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71487 | CHEBI:71487 | chanoclavine-I aldehyde(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:234456 | CHEBI:234456 | cholyl-L-tryptophan(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:133898 | CHEBI:133898 | chromopyrrolate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57309 | CHEBI:57309 | coproporphyrinogen III(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62631 | CHEBI:62631 | coproporphyrinogen I(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:146232 | CHEBI:146232 | (-)-coronaridine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143810 | CHEBI:143810 | cyclic AMP-AMP-GMP(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143807 | CHEBI:143807 | cyclic di-UMP(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90039 | CHEBI:90039 | cyclo(L-His-L-Pro) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:193002 | CHEBI:193002 | cyclo(L-tryptophyl-L-alanyl) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58006 | CHEBI:58006 | Cypridina luciferin(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58278 | CHEBI:58278 | D-erythro-1-(imidazol-4-yl)glycerol 3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:49771 | CHEBI:49771 | D-erythro-neopterin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58595 | CHEBI:58595 | dGDP(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61429 | CHEBI:61429 | dGTP(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61382 | CHEBI:61382 | dITP(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78302 | CHEBI:78302 | dTDP-2-deoxy-beta-L-fucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:88119 | CHEBI:88119 | dTDP-2,3-dehydro-2,6-dideoxy-4-keto-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77142 | CHEBI:77142 | dTDP-2,3,6-trideoxy-3-C-methyl-4-O-methyl-3-nitroso-beta-L-arabino-hexopyranose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63676 | CHEBI:63676 | dTDP-3-acetamido-3,6-dideoxy-alpha-D-galactopyranose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63305 | CHEBI:63305 | dTDP-3-amino-3,6-dideoxy-alpha-D-galactopyranose(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63262 | CHEBI:63262 | dTDP-3-azaniumyl-3,4,6-trideoxy-alpha-D-glucose(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63265 | CHEBI:63265 | dTDP-3-azaniumyl-3,6-dideoxy-alpha-D-glucose(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76280 | CHEBI:76280 | dTDP-3-dehydro-4,6-dideoxy-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63303 | CHEBI:63303 | dTDP-3-dehydro-6-deoxy-alpha-D-galactose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63269 | CHEBI:63269 | dTDP-3-dehydro-6-deoxy-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84540 | CHEBI:84540 | dTDP-3,4-didehydro-2,6-dideoxy-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90946 | CHEBI:90946 | dTDP-4-(methylammonio)-2,3,4,6-tetradeoxy-alpha-D-glucose(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:68493 | CHEBI:68493 | dTDP-4-acetamido-4,6-dideoxy-alpha-D-galactose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:68675 | CHEBI:68675 | dTDP-4-acetamido-4,6-dideoxy-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57582 | CHEBI:57582 | dTDP-4-amino-4,6-dideoxy-D-glucose(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:68492 | CHEBI:68492 | dTDP-4-amino-4,6-dideoxy-alpha-D-galactose(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:68501 | CHEBI:68501 | dTDP-4-amino-4,6-dideoxy-alpha-D-glucose(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90945 | CHEBI:90945 | dTDP-4-ammonio-2,3,4,6-tetradeoxy-alpha-D-glucose(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90944 | CHEBI:90944 | dTDP-4-dehydro-2,3,6-trideoxy-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84537 | CHEBI:84537 | dTDP-4-dehydro-2,6-dideoxy-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57649 | CHEBI:57649 | dTDP-4-dehydro-6-deoxy-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76253 | CHEBI:76253 | dTDP-4-dehydro-6-deoxy-alpha-D-gulose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62830 | CHEBI:62830 | dTDP-4-dehydro-beta-L-rhamnose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138034 | CHEBI:138034 | dTDP-4-formamido-4,6-dideoxy-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74153 | CHEBI:74153 | dTDP-5,5-di-C-methyl-beta-L-lyxose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74143 | CHEBI:74143 | dTDP-6-deoxy-alpha-D-allose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57510 | CHEBI:57510 | dTDP-6-deoxy-beta-L-mannose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:68576 | CHEBI:68576 | dTDP-6-deoxy-beta-L-talose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57275 | CHEBI:57275 | dTDP-D-galactose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58081 | CHEBI:58081 | dTDP-D-galacturonate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63304 | CHEBI:63304 | dTDP-D-ravidosamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57631 | CHEBI:57631 | dTDP-L-dihydrostreptose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77143 | CHEBI:77143 | dTDP-N-hydroxy-beta-L-evernosamine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63260 | CHEBI:63260 | dTDP-alpha-D-desosamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90947 | CHEBI:90947 | dTDP-alpha-D-forosamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76275 | CHEBI:76275 | dTDP-alpha-D-fucofuranose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73933 | CHEBI:73933 | dTDP-alpha-D-fucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57477 | CHEBI:57477 | dTDP-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63268 | CHEBI:63268 | dTDP-alpha-D-mycaminose(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75957 | CHEBI:75957 | dTDP-beta-L-4-epi-vancosamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85417 | CHEBI:85417 | dTDP-beta-L-daunosamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77141 | CHEBI:77141 | dTDP-beta-L-evernitrose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77144 | CHEBI:77144 | dTDP-beta-L-evernosamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76814 | CHEBI:76814 | dTDP-beta-L-mycarose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78301 | CHEBI:78301 | dTDP-beta-L-rhodosamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76839 | CHEBI:76839 | dTDP-beta-L-vancosamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58369 | CHEBI:58369 | dTDP(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:37568 | CHEBI:37568 | dTTP(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60471 | CHEBI:60471 | dUDP(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:246422 | CHEBI:246422 | dUMP(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61555 | CHEBI:61555 | dUTP(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145467 | CHEBI:145467 | ddTDP(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145468 | CHEBI:145468 | ddTMP(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57697 | CHEBI:57697 | deaminohydroxyblasticidin S(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:146237 | CHEBI:146237 | dehydrosecodine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:72767 | CHEBI:72767 | demethoxyfumitremorgin C | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:72948 | CHEBI:72948 | deoxybrevianamide E | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:131915 | CHEBI:131915 | deoxyviolacein | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90910 | CHEBI:90910 | deoxyviolaceinate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140629 | CHEBI:140629 | dialurate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:59198 | CHEBI:59198 | dichlorochromopyrrolate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:65036 | CHEBI:65036 | didehydroagroclavine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:192553 | CHEBI:192553 | didemethylasterriquinone D(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145796 | CHEBI:145796 | digitoxin(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145797 | CHEBI:145797 | digoxigenin(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145795 | CHEBI:145795 | digoxin(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:65032 | CHEBI:65032 | dihydrochanoclavine-I aldehyde(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:72991 | CHEBI:72991 | dihydrourocanate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17874 | CHEBI:17874 | dihydrozeatin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61796 | CHEBI:61796 | dinoflagellate luciferin(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136444 | CHEBI:136444 | (E)-1-(glutathion-S-yl)-2-(indol-3-yl)acetohydroximate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:131929 | CHEBI:131929 | (E)-3-(indol-3-yl)acrylate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:68193 | CHEBI:68193 | echinulin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:88233 | CHEBI:88233 | epoxypheophorbide a(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134344 | CHEBI:134344 | ergothioneine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58307 | CHEBI:58307 | FADH2(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57618 | CHEBI:57618 | FMNH2(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77092 | CHEBI:77092 | fenbendazole | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:65045 | CHEBI:65045 | festuclavine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:67145 | CHEBI:67145 | fumigaclavine A(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:67146 | CHEBI:67146 | fumigaclavine B(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:67147 | CHEBI:67147 | fumigaclavine C(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:72763 | CHEBI:72763 | fumitremorgin C | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58863 | CHEBI:58863 | futalosinate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:131636 | CHEBI:131636 | GDP-4-amino-3,4,6-trideoxy-alpha-D-threo-hex-3-enopyranose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73996 | CHEBI:73996 | GDP-4-amino-4,6-dideoxy-alpha-D-mannose(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73931 | CHEBI:73931 | GDP-4-dehydro-3,6-dideoxy-alpha-D-mannose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57964 | CHEBI:57964 | GDP-4-dehydro-6-deoxy-alpha-D-mannose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140433 | CHEBI:140433 | GDP-6-deoxy-alpha-D-altrose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58224 | CHEBI:58224 | GDP-6-deoxy-alpha-D-mannose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57638 | CHEBI:57638 | GDP-6-deoxy-alpha-D-talose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58127 | CHEBI:58127 | GDP-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:59971 | CHEBI:59971 | GDP-D-glycero-alpha-D-manno-heptose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73997 | CHEBI:73997 | GDP-N-acetyl-alpha-D-perosamine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:86016 | CHEBI:86016 | GDP-N,N'-diacetylbacillosamine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:131639 | CHEBI:131639 | GDP-(2S,3S,6R)-3-hydroxy-5-imino-6-methyloxane(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62230 | CHEBI:62230 | GDP-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57527 | CHEBI:57527 | GDP-alpha-D-mannose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84886 | CHEBI:84886 | GDP-alpha-D-mannuronate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73932 | CHEBI:73932 | GDP-beta-L-colitose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57273 | CHEBI:57273 | GDP-beta-L-fucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61454 | CHEBI:61454 | GDP-beta-L-galactose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:91253 | CHEBI:91253 | GDP-valienol(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:37565 | CHEBI:37565 | GTP(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64981 | CHEBI:64981 | gammaGluCys(IAN)Gly(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134347 | CHEBI:134347 | glandicoline B | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143098 | CHEBI:143098 | Gp[2'-5']Ap[3'](3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136516 | CHEBI:136516 | gramine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74604 | CHEBI:74604 | guanosine 2'-monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142410 | CHEBI:142410 | guanosine 3'-diphosphate 5'-triphosphate hexaanion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60732 | CHEBI:60732 | guanosine 3'-monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77828 | CHEBI:77828 | guanosine 3',5'-bis(diphosphate)(5-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58115 | CHEBI:58115 | guanosine 5'-monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:747355 | CHEBI:747355 | guanosine 5'-tetraphosphate(5-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:141614 | CHEBI:141614 | hapalindole G | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140440 | CHEBI:140440 | hapalindole H | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:141613 | CHEBI:141613 | hapalindole U | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58432 | CHEBI:58432 | histaminium | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140182 | CHEBI:140182 | hydroxyalbendazole | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140184 | CHEBI:140184 | hydroxyfenbendazole | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:5832 | CHEBI:5832 | hypaphorine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58053 | CHEBI:58053 | IMP(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61402 | CHEBI:61402 | ITP(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:146259 | CHEBI:146259 | ibogaine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:146257 | CHEBI:146257 | ibogamine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140801 | CHEBI:140801 | icas#10(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140800 | CHEBI:140800 | icas#1(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77772 | CHEBI:77772 | ilicicolin H | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57969 | CHEBI:57969 | imidazol-4-ylacetate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:18086 | CHEBI:18086 | indol-3-ylacetaldehyde | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57271 | CHEBI:57271 | indol-3-ylacetyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136514 | CHEBI:136514 | indol-3-ylmethylamine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16031 | CHEBI:16031 | indole-3-acetamide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17566 | CHEBI:17566 | indole-3-acetonitrile | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143274 | CHEBI:143274 | indole-3-butyrate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:28238 | CHEBI:28238 | indole-3-carbaldehyde | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142139 | CHEBI:142139 | indole-3-carbonyl nitrile | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62448 | CHEBI:62448 | indole-3-carboxylate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:177869 | CHEBI:177869 | indole-5,6-quinone-2-carboxylate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:131783 | CHEBI:131783 | indolmycenate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:91179 | CHEBI:91179 | indolmycin(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17840 | CHEBI:17840 | indoxyl | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:144643 | CHEBI:144643 | indoxyl sulfate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142668 | CHEBI:142668 | intermediate I | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76851 | CHEBI:76851 | isoxazolin-5-one | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:147365 | CHEBI:147365 | kinetensin (1-8)(2+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:147364 | CHEBI:147364 | kinetensin(2+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:43029 | CHEBI:43029 | L-erythro-7,8-dihydrobiopterin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63931 | CHEBI:63931 | L-erythro-biopterin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64802 | CHEBI:64802 | L-histidinal(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57699 | CHEBI:57699 | L-histidinol(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57980 | CHEBI:57980 | L-histidinol phosphate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:59435 | CHEBI:59435 | L-lactyl-2-diphospho-5'-guanosine(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:194527 | CHEBI:194527 | L-sepiapterin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64240 | CHEBI:64240 | L-threo-7,8-dihydrobiopterin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57803 | CHEBI:57803 | L-tryptophanamide(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16796 | CHEBI:16796 | melatonin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:70399 | CHEBI:70399 | meleagrine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142667 | CHEBI:142667 | methyl (1S,2S,16E)-16-ethylidene-2-formyl-4,14-diazatetracyclo[12.2.2.0(3,11).0(5,10)]octadeca-3(11),5(10),6,8-tetraene-2-carboxylate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:72782 | CHEBI:72782 | methyl (indol-3-yl)acetate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71308 | CHEBI:71308 | Mo(VI)-molybdopterin cytosine dinucleotide(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71310 | CHEBI:71310 | Mo(VI)-molybdopterin guanine dinucleotide(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71302 | CHEBI:71302 | Mo(VI)O2(OH)-molybdopterin cofactor(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:82685 | CHEBI:82685 | Mo(VI)(=O)(=S)(OH)-molybdopterin cofactor(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58698 | CHEBI:58698 | molybdopterin(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62727 | CHEBI:62727 | molybdopterin adenine dinucleotide(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57767 | CHEBI:57767 | mono(glucosyluronic acid)bilirubin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85785 | CHEBI:85785 | monodechloroaminopyrrolnitrin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136507 | CHEBI:136507 | mycobilin a(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136508 | CHEBI:136508 | mycobilin b(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143280 | CHEBI:143280 | N-[4-(indol-3-yl)butanoyl]-L-cysteinate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:72951 | CHEBI:72951 | N-[(7,8-dihydropterin-6-yl)methyl]-4-(beta-D-ribofuranosyl)aniline 5'-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57877 | CHEBI:57877 | N-acetyl-D-tryptophanate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57772 | CHEBI:57772 | N-acetyl-L-histidinate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143877 | CHEBI:143877 | N-acetyl-L-tryptophanate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:28483 | CHEBI:28483 | N-acetylhistamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17697 | CHEBI:17697 | N-acetylserotonin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:55515 | CHEBI:55515 | N-acetyltryptamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:132255 | CHEBI:132255 | N-arachidonoylserotonin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134070 | CHEBI:134070 | N-butanoylserotonin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:192534 | CHEBI:192534 | N-carbamoyl-L-tryptophanate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:91178 | CHEBI:91178 | N-demethylindolmycin(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58728 | CHEBI:58728 | N-hydroxy-L-tryptophanate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:196952 | CHEBI:196952 | N-hydroxyhistamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134064 | CHEBI:134064 | N-oleoylserotonin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134059 | CHEBI:134059 | N-palmitoylserotonin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134065 | CHEBI:134065 | N-stearoylserotonin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:144023 | CHEBI:144023 | (N(7)-methyl 5'-triphospho-guanosine)-adenosine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:144024 | CHEBI:144024 | (N(7)-methyl 5'-triphospho-guanosine)-guanosine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58729 | CHEBI:58729 | N,N-dihydroxy-L-tryptophanate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143275 | CHEBI:143275 | N(2)-[4-(indol-3-yl)butanoyl]-L-glutaminate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57549 | CHEBI:57549 | N(2)-(carboxylatoacetyl)-D-tryptophanate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134095 | CHEBI:134095 | N(2),3-ethenoguanine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74434 | CHEBI:74434 | N(2),N(2),N(7)-trimethylguanosine 5'-phosphate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:156463 | CHEBI:156463 | N(2),N(2),N(7)-trimethylguanosine diphosphate (2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:146134 | CHEBI:146134 | N(4)-acetylcytosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58018 | CHEBI:58018 | N(5)-formyl-5,6,7,8-tetrahydromethanopterin(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83912 | CHEBI:83912 | N(6)-(UDP-N-acetyl-alpha-D-muramoyl-L-alanyl-D-gamma-glutamyl)-D-lysine(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17660 | CHEBI:17660 | N(6)-dimethylallyladenine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78235 | CHEBI:78235 | N(6)-hydroxyadenine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:82703 | CHEBI:82703 | N(alpha)-(L-gamma-glutamyl)-hercynyl-L-cysteine sulfoxide(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64853 | CHEBI:64853 | N(epsilon)-(5'-guanylyl)-N(alpha)-acetyl-L-lysine methyl ester(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139070 | CHEBI:139070 | norbaeocystin(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:146258 | CHEBI:146258 | noribogaine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145684 | CHEBI:145684 | notoamide E | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145683 | CHEBI:145683 | notoamide S | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142673 | CHEBI:142673 | O-acetyl-15alpha-stemmadenine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:38266 | CHEBI:38266 | O-beta-D-glucosyl-trans-zeatin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:193028 | CHEBI:193028 | okaramine C | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:2311 | CHEBI:2311 | Oplophorus luciferin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57538 | CHEBI:57538 | orotidine 5'-phosphate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145799 | CHEBI:145799 | ouabagenin(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145798 | CHEBI:145798 | ouabain(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35812 | CHEBI:35812 | oxfendazole | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58059 | CHEBI:58059 | oxidized Cypridina luciferin(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61708 | CHEBI:61708 | oxidized dinoflagellate luciferin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58754 | CHEBI:58754 | pGpG(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:194556 | CHEBI:194556 | perivine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58126 | CHEBI:58126 | porphobilinogen(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:196949 | CHEBI:196949 | pre-pseudomonine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58893 | CHEBI:58893 | precorrin-1(8-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58827 | CHEBI:58827 | precorrin-2(7-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58561 | CHEBI:58561 | precorrin-3A(7-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77870 | CHEBI:77870 | precorrin-3B(6-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57769 | CHEBI:57769 | precorrin-4(8-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:59648 | CHEBI:59648 | precursor Z(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57845 | CHEBI:57845 | preuroporphyrinogen(8-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77670 | CHEBI:77670 | primary fluorescent chlorophyll catabolite(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90907 | CHEBI:90907 | protodeoxyviolaceinate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57307 | CHEBI:57307 | protoporphyrinogen(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90898 | CHEBI:90898 | protoviolaceinate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:131916 | CHEBI:131916 | proviolacein | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:196587 | CHEBI:196587 | pseudomonine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17802 | CHEBI:17802 | pseudouridine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58380 | CHEBI:58380 | pseudouridine 5'-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:193059 | CHEBI:193059 | psilocinium | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139072 | CHEBI:139072 | psilocybin(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:32079 | CHEBI:32079 | pyrrolnitrin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77660 | CHEBI:77660 | pyrroloquinoline quinol(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58442 | CHEBI:58442 | pyrroloquinoline quinone(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60193 | CHEBI:60193 | queuosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:91180 | CHEBI:91180 | (R)-3-(indol-3-yl)-2-oxobutyrate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136564 | CHEBI:136564 | (R)-dyspropterin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:55529 | CHEBI:55529 | (R)-indole-3-lactate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:86460 | CHEBI:86460 | (R)-lipoyl-GMP(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58716 | CHEBI:58716 | red chlorophyll catabolite(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:121196 | CHEBI:121196 | reumycin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145655 | CHEBI:145655 | (S)-3-{[2-(1,1-dimethylallyl)-indol-3-yl]methyl}-6,7,8,8a-tetrahydropyrrolo[1,2-a]pyrazin-1-one | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57752 | CHEBI:57752 | (S)-3-(imidazol-5-yl)lactate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145652 | CHEBI:145652 | (S)-3-(indol-3-ylmethyl)-6,7,8,8a-tetrahydropyrrolo[1,2-a]pyrazin-1-one | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:9036 | CHEBI:9036 | sarpagine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:350546 | CHEBI:350546 | serotonin(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142531 | CHEBI:142531 | serpentine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:9171 | CHEBI:9171 | skatole | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58012 | CHEBI:58012 | strictosidine aglycone(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:137931 | CHEBI:137931 | TDP-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61417 | CHEBI:61417 | TDP(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142797 | CHEBI:142797 | TMP(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63527 | CHEBI:63527 | TTP(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142526 | CHEBI:142526 | tetrahydroalstonine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71177 | CHEBI:71177 | tetrahydromonapterin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140605 | CHEBI:140605 | tetrahydrosulfopterin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77843 | CHEBI:77843 | thymidine 3'-monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17771 | CHEBI:17771 | trans-urocanate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:72761 | CHEBI:72761 | tryprostatin A | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:72760 | CHEBI:72760 | tryprostatin B | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57887 | CHEBI:57887 | tryptaminium | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17890 | CHEBI:17890 | tryptophol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78981 | CHEBI:78981 | UDP-2-acetamido-2-deoxy-3-dehydro-alpha-D-glucopyranose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62250 | CHEBI:62250 | UDP-2-acetamido-2-deoxy-alpha-D-ribo-hex-3-uluronate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62375 | CHEBI:62375 | UDP-2-acetamido-2,6-dideoxy-alpha-D-xylo-hex-4-ulose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60101 | CHEBI:60101 | UDP-2-acetamido-2,6-dideoxy-beta-L-arabino-hex-4-ulose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62377 | CHEBI:62377 | UDP-2-acetamido-2,6-dideoxy-beta-L-lyxo-hex-4-ulose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62372 | CHEBI:62372 | UDP-2-acetamido-2,6-dideoxy-beta-L-talose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63277 | CHEBI:63277 | UDP-2-acetamido-4-azaniumyl-2,4,6-trideoxy-alpha-D-glucose(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78847 | CHEBI:78847 | UDP-2,3-bis[(3R)-3-hydroxytetradecanoyl]-alpha-D-glucosamine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58746 | CHEBI:58746 | UDP-2,3-diacetamido-2,3-dideoxy-alpha-D-mannuronate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63417 | CHEBI:63417 | UDP-2,4-diacetamido-2,4,6-trideoxy-beta-L-altrose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61494 | CHEBI:61494 | UDP-3-O-[(3R)-3-hydroxytetradecanoyl]-N-acetylglucosamine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71573 | CHEBI:71573 | UDP-3-O-[(3R)-3-hydroxytetradecanoyl]-alpha-D-glucosamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71965 | CHEBI:71965 | UDP-3-keto-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58708 | CHEBI:58708 | UDP-4-amino-4-deoxy-beta-L-arabinopyranose(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63389 | CHEBI:63389 | UDP-4-amino-4,6-dideoxy-L-N-acetyl-beta-L-altrosamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85329 | CHEBI:85329 | UDP-4-dehydro-6-deoxy-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58709 | CHEBI:58709 | UDP-4-deoxy-4-formamido-beta-L-arabinopyranose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60009 | CHEBI:60009 | UDP-6-sulfoquinovose(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:232884 | CHEBI:232884 | UDP-D-glycero-beta-D-manno-heptose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:68483 | CHEBI:68483 | UDP-N-acetyl-3-O-(1-carboxylatovinyl)-alpha-D-glucosamine(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:68560 | CHEBI:68560 | UDP-N-acetyl-6-(alpha-D-galactose-1-phosphonato)-alpha-D-glucosamine(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:67138 | CHEBI:67138 | UDP-N-acetyl-alpha-D-galactosamine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:132114 | CHEBI:132114 | UDP-N-acetyl-alpha-D-galactosamine 4-sulfate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:132115 | CHEBI:132115 | UDP-N-acetyl-alpha-D-galactosamine 4,6-bissulfate(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57705 | CHEBI:57705 | UDP-N-acetyl-alpha-D-glucosamine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64353 | CHEBI:64353 | UDP-N-acetyl-alpha-D-glucosamine 3-phosphate(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:68623 | CHEBI:68623 | UDP-N-acetyl-alpha-D-mannosamine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:70731 | CHEBI:70731 | UDP-N-acetyl-alpha-D-mannosaminouronate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:70757 | CHEBI:70757 | UDP-N-acetyl-alpha-D-muramate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83898 | CHEBI:83898 | UDP-N-acetyl-alpha-D-muramoyl-L-alaninate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83903 | CHEBI:83903 | UDP-N-acetyl-alpha-D-muramoyl-L-alanyl-D-gamma-glutamyl-L-lysinate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83905 | CHEBI:83905 | UDP-N-acetyl-alpha-D-muramoyl-L-alanyl-D-gamma-glutamyl-meso-2,6-diaminoheptanedioate(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62241 | CHEBI:62241 | UDP-N-acetyl-beta-L-fucosamine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71358 | CHEBI:71358 | UDP-N-acetylmuramoyl-L-alanyl-gamma-D-glutamyl-N(6)-(L-alanyl)-L-lysyl-D-alanyl-D-alaninate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61386 | CHEBI:61386 | UDP-N-acetylmuramoyl-L-alanyl-gamma-D-glutamyl-meso-2,6-diaminopimeloyl-D-alanyl-D-alaninate(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:67134 | CHEBI:67134 | UDP-N,N'-diacetylbacillosamine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73883 | CHEBI:73883 | UDP-alpha-D-apiose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:66915 | CHEBI:66915 | UDP-alpha-D-galactofuranose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78717 | CHEBI:78717 | UDP-alpha-D-galactosamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:66914 | CHEBI:66914 | UDP-alpha-D-galactose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57635 | CHEBI:57635 | UDP-alpha-D-galacturonate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78718 | CHEBI:78718 | UDP-alpha-D-glucosamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58885 | CHEBI:58885 | UDP-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71964 | CHEBI:71964 | UDP-alpha-D-kanosamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57632 | CHEBI:57632 | UDP-alpha-D-xylose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61463 | CHEBI:61463 | UDP-beta-L-arabinofuranose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61457 | CHEBI:61457 | UDP-beta-L-arabinopyranose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83836 | CHEBI:83836 | UDP-beta-L-rhamnose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58710 | CHEBI:58710 | UDP-beta-L-threo-pentopyranos-4-ulose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58223 | CHEBI:58223 | UDP(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:46398 | CHEBI:46398 | UTP(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58159 | CHEBI:58159 | uracil-5-carboxylate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:86258 | CHEBI:86258 | uridine-5'-aldehyde | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77802 | CHEBI:77802 | uridine 2'-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57865 | CHEBI:57865 | uridine 5'-monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:27247 | CHEBI:27247 | urocanate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57308 | CHEBI:57308 | uroporphyrinogen III(8-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62626 | CHEBI:62626 | uroporphyrinogen I(8-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:18057 | CHEBI:18057 | vellosimine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143658 | CHEBI:143658 | vincristine(2+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:131914 | CHEBI:131914 | violacein | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90900 | CHEBI:90900 | violaceinate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:193553 | CHEBI:193553 | viridicatin(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:146230 | CHEBI:146230 | (-)-voacangine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71305 | CHEBI:71305 | W(VI)O2(OH)-molybdopterin cofactor(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58229 | CHEBI:58229 | Watasenia luciferin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:59884 | CHEBI:59884 | XDP(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61314 | CHEBI:61314 | XTP(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136527 | CHEBI:136527 | (Z)-indolylmethyl desulfoglucosinolate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
 | kgmicrobe.compound:24-diamino-67-di-iso-propylpteridine_phosphate |  | 0129 (2 | REJECTED |  |  | 0 |
 | UNMAPPED_0196 |  | 2-Carene-3-One | UNMAPPED |  |  | 0 |
 | UNMAPPED_0182 |  | 2-methyladeninyl cobamide | UNMAPPED |  |  | 0 |
