@@ -108,6 +108,10 @@ def inspect(args, kgm_commit, directory):
             if not re.fullmatch("[0-9a-f]{40}", revision):
                 raise ValueError("Select the full native commit ID")
             archive = Path(temporary) / (revision + ".tar.gz")
+            category_module = getattr(registry, "NATIVE_CATEGORY_VALIDATOR", None)
+            extra = []
+            if category_module and git(args.mim_repo, "ls-tree", revision, "--", category_module):
+                extra.append(category_module)
             git(
                 args.mim_repo,
                 "archive",
@@ -119,6 +123,7 @@ def inspect(args, kgm_commit, directory):
                 registry.REGISTRY,
                 registry.LIFECYCLE,
                 registry.NATIVE_VALIDATOR,
+                *extra,
                 "data/ingredients",
             )
             owners[revision], authority[revision] = registry.registry_records(archive, revision)
