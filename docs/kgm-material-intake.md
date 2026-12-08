@@ -31,6 +31,17 @@ prior source decision ledger contains nine supported links and one explicitly
 held link. Chemical identifier matches and candidate MIM owners are recorded
 alongside those decisions.
 
+The chemical identity screen considered all 25,271 source keys against ChEBI and
+both MIM registries. It reserved the 14 proposed records in [PR #1648](https://github.com/CultureBotAI/MediaIngredientMech/pull/1648)
+and identified 5,766 further ChEBI IDs for review. Of these, 75 have provider
+evidence for a tested material, six have a positive substrate endpoint in
+transformed data, and 5,685 have only a biochemical reaction-input role. The
+screen holds ambiguous chemical forms, including identical full structures
+assigned to distinct active ChEBI IDs. Each entry carries its evidence digest
+so a later review can identify the source observations used for that entry.
+[ChEBI review list](../reports/kgm_material_intake_20261207/chebi-review-ids.tsv) ·
+[Screening decisions](../reports/kgm_material_intake_20261207/chebi-review-summary.json)
+
 The independent [DSMZ ingredient catalogue](https://mediadive.dsmz.de/ingredients/)
 contains all 1,214 IDs in this build and 30 additional IDs. A separate comparison
 keeps the provider's ChEBI, CAS and PubChem identifiers and records nonstandard
