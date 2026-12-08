@@ -1,7 +1,7 @@
 # Mapped Ingredients
 
-Generated: 2026-11-08T22:05:52.942734+00:00
-Total: 2681 ingredients
+Generated: 2026-12-07T21:29:09-08:00
+Total: 2695 ingredients
 
 | Identifier | Ontology ID | Preferred Term | Status | Source | Quality | Occurrences |
 |---|---|---|---|---|---|---|
@@ -2686,3 +2686,17 @@ Total: 2681 ingredients
 | CHEBI:16610 | CHEBI:16610 | spermidine | MAPPED | CHEBI | CAS_RN_LOOKUP | 14 |
 | CHEBI:16494 | CHEBI:16494 | α-lipoic acid | REJECTED | CHEBI | EXACT_MATCH | 0 |
 | cas:66455-27-4 | cas:66455-27-4 | α1-Acid Glycoprotein from bovine plasma | MAPPED | CAS | FALLBACK_REGISTRY | 0 |
+| CHEBI:30860 | CHEBI:30860 | methylmalonic acid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16133 | CHEBI:16133 | cyclopentanol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17378 | CHEBI:17378 | D-glyceraldehyde | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:32941 | CHEBI:32941 | heptacosane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:32940 | CHEBI:32940 | hexacosane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:37656 | CHEBI:37656 | methyl beta-D-mannoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:86903 | CHEBI:86903 | methyl p-anisate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63153 | CHEBI:63153 | N-acetyl-D-mannosamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:32943 | CHEBI:32943 | octacosane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:32938 | CHEBI:32938 | pentacosane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16464 | CHEBI:16464 | salicyl alcohol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:32488 | CHEBI:32488 | sedoheptulosan | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:32936 | CHEBI:32936 | tetracosane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:32934 | CHEBI:32934 | tricosane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
