@@ -75,6 +75,22 @@ def git(*args, cwd=ROOT):
     return subprocess.check_output(["git", *args], cwd=cwd)
 
 
+class ReviewedClaw(Claw):
+    """Bind the captured native transaction and lock imports to their reviewed Git bytes."""
+
+    def load(self, name):
+        # Claw captures all files before its first import. Check those frozen
+        # bytes directly, before its native loader executes any of them.
+        if not self.modules:
+            require(self.head == CLAW_SHA, "wrong native Claw revision")
+            for path, frozen in self.files.items():
+                require(
+                    frozen.content == git("show", f"{CLAW_SHA}:{path}", cwd=self.root),
+                    f"captured Claw file differs from its reviewed Git blob: {path}",
+                )
+        return super().load(name)
+
+
 def document(raw):
     return yaml.load(raw, Loader=yaml.CSafeLoader)
 
@@ -200,7 +216,14 @@ def as_record(when):
     return record
 
 
-def new_sssom(original, record, date):
+def new_sssom(
+    original,
+    record,
+    date,
+    *,
+    source="BacDive_assay_catalog",
+    comment="Neutral acid confirmed by chemical structure and source identifier.",
+):
     lines = original.decode().splitlines(keepends=True)
     header = next(line for line in lines if not line.startswith("#"))
     stream = io.StringIO()
@@ -211,16 +234,16 @@ def new_sssom(original, record, date):
     writer.writerow(
         {
             "subject_id": record["mim_id"],
-            "subject_label": LABEL,
+            "subject_label": record["preferred_term"],
             "predicate_id": predicate_for(grade),
-            "object_id": CURIE,
-            "object_label": LABEL,
-            "object_source": object_source_for(CURIE),
+            "object_id": record["identifier"],
+            "object_label": record["ontology_mapping"]["ontology_label"],
+            "object_source": object_source_for(record["identifier"]),
             "mapping_justification": justification_for(grade),
             "mapping_date": date,
-            "source": "MIM:BacDive_assay_catalog|MIM:ChEBI|MIM:curator=codex_defined_substrate_intake",
+            "source": f"MIM:{source}|MIM:ChEBI|MIM:curator=codex_defined_substrate_intake",
             "confidence": confidence_for(grade),
-            "comment": "Neutral acid confirmed by chemical structure and source identifier.",
+            "comment": comment,
             "other": "",
             "validation_method": "Curated source ID, canonical label and ChEBI structure",
         }
@@ -229,15 +252,15 @@ def new_sssom(original, record, date):
     return "".join(rewrite(lines, date)[0]).encode()
 
 
-def aggregate_with(original, record, timestamp):
+def aggregate_with(original, records, timestamp):
     aggregate = document(original)
     require(aggregate["total_count"] == len(aggregate["ingredients"]), "aggregate baseline count")
     expected = {
         **aggregate,
         "generation_date": timestamp,
-        "total_count": aggregate["total_count"] + 1,
-        "mapped_count": aggregate["mapped_count"] + 1,
-        "ingredients": [*aggregate["ingredients"], record],
+        "total_count": aggregate["total_count"] + len(records),
+        "mapped_count": aggregate["mapped_count"] + len(records),
+        "ingredients": [*aggregate["ingredients"], *records],
     }
     text = original.decode()
     for key in ("generation_date", "total_count", "mapped_count"):
@@ -247,7 +270,7 @@ def aggregate_with(original, record, timestamp):
         )
         require(count == 1, "unexpected aggregate header")
     require(text.endswith("\n"), "unexpected aggregate terminator")
-    addition = yaml.safe_dump([record], sort_keys=False, allow_unicode=True)
+    addition = yaml.safe_dump(records, sort_keys=False, allow_unicode=True)
     result = (text + addition).encode()
     require(document(result) == expected, "aggregate append changed an earlier record")
     return result
@@ -282,7 +305,7 @@ def main():
     path = Path("data/ingredients/mapped") / (sanitize_filename(LABEL) + ".yaml")
     require(not (ROOT / path).exists(), "destination occupied")
     name = path.as_posix()
-    claw = Claw(str(args.claw.resolve()))
+    claw = ReviewedClaw(str(args.claw.resolve()))
     locks = claw.modules["locks"].LockManager()
     when = prior["timestamp"] if args.apply else datetime.now(timezone.utc).isoformat()
     date = when[:10]
@@ -311,7 +334,7 @@ def main():
         outputs = {
             path: record_bytes,
             REGISTRY_PATH: dump_registry(plan.registry),
-            AGGREGATE: aggregate_with(original[AGGREGATE], projected, when),
+            AGGREGATE: aggregate_with(original[AGGREGATE], [projected], when),
             SSSOM: new_sssom(original[SSSOM], record, date),
         }
         require(outputs[REGISTRY_PATH].startswith(original[REGISTRY_PATH]), "old mint rows differ")
@@ -350,6 +373,7 @@ def main():
         "public_mim_head": PUBLIC,
         "dependent_mim_head": BASE,
         "claw_head": CLAW_SHA,
+        "claw_sha256": {path: sha(item.content) for path, item in claw.files.items()},
         "mim_id": record["mim_id"],
         "label": LABEL,
         "timestamp": when,
