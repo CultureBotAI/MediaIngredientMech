@@ -16,6 +16,7 @@ import sys
 import tarfile
 import tempfile
 import types
+from collections import Counter
 from pathlib import Path
 
 
@@ -42,7 +43,7 @@ def receipt_owners(document):
     return records
 
 
-def read_category_projection(owners, generation, expected, package=None):
+def read_category_projection(owners, generation, expected, expected_classes, package=None):
     """Roundtrip the normal KG-Microbe owner projector and canonical TSV reader on draft bytes."""
     from kg_microbe.transform_utils.mim_registry.graph import INVENTORY_FIELD, registry_owner_node
     from kg_microbe.utils.graph_schema import canonical_header, canonical_tsv_rows
@@ -57,14 +58,26 @@ def read_category_projection(owners, generation, expected, package=None):
     writer.writerows(rows)
     raw = stream.getvalue().encode()
     stream.seek(0)
-    found = {}
+    found, classes = {}, set()
     for row in canonical_tsv_rows(stream, path="draft-registry-nodes.tsv", is_node=True):
         if row.get(INVENTORY_FIELD):
             found[row["id"]] = row[INVENTORY_FIELD].split("|")
+        if row.get("ingredient_material_type") == "CHEMICAL_CLASS":
+            classes.add(row["id"])
     if found != expected:
         raise ValueError("KG-Microbe category projection differs from native writer receipts")
-    result = {"nodes": len(rows), "categorized": len(found), "nodes_tsv_sha256": checksum(raw),
-              "native_input_manifest_sha256": checksum(manifest)}
+    if classes != expected_classes:
+        raise ValueError("KG-Microbe material classes differ from native writer receipts")
+    result = {
+        "nodes": len(rows),
+        "registration_by_mapping_status": dict(Counter(r["mapping_status"] for r in owners.values())),
+        "categorized": len(found),
+        "categorized_by_mapping_status": dict(Counter(r["mapping_status"] for r in owners.values() if r.get("inventory_categories"))),
+        "nodes_tsv_sha256": checksum(raw),
+        "native_input_manifest_sha256": checksum(manifest),
+    }
+    if classes:
+        result["chemical_classes"] = len(classes)
     if package is not None:
         if package.exists():
             raise FileExistsError(package)
@@ -73,6 +86,14 @@ def read_category_projection(owners, generation, expected, package=None):
             stage.mkdir()
             (stage / "native-input-manifest.json").write_bytes(manifest)
             (stage / "nodes.tsv").write_bytes(raw)
+            with (stage / "registered-materials.tsv").open("x", encoding="utf-8", newline="") as saved:
+                writer = csv.writer(saved, delimiter="\t", lineterminator="\n")
+                writer.writerow(("mim_id", "kgm_id", "preferred_term", "mapping_status", "inventory_categories",
+                                 "ingredient_material_type", "native_record_sha256"))
+                for (owner, record), node in zip(sorted(owners.items()), rows, strict=True):
+                    writer.writerow((owner, node["id"], record["label"], record["mapping_status"],
+                                     node.get(INVENTORY_FIELD, ""), node.get("ingredient_material_type", ""), record["sha256"]))
+            result["registered_materials_sha256"] = checksum((stage / "registered-materials.tsv").read_bytes())
             with (stage / "nodes.tsv").open(encoding="utf-8", newline="") as saved:
                 count = sum(1 for _ in canonical_tsv_rows(saved, path="nodes.tsv", is_node=True))
             if count != len(rows) or checksum((stage / "nodes.tsv").read_bytes()) != result["nodes_tsv_sha256"]:
@@ -125,10 +146,11 @@ def inspect(args, kgm_commit, directory):
             if not re.fullmatch("[0-9a-f]{40}", revision):
                 raise ValueError("Select the full native commit ID")
             archive = Path(temporary) / (revision + ".tar.gz")
-            category_module = getattr(registry, "NATIVE_CATEGORY_VALIDATOR", None)
             extra = []
-            if category_module and git(args.mim_repo, "ls-tree", revision, "--", category_module):
-                extra.append(category_module)
+            for field in ("NATIVE_CATEGORY_VALIDATOR", "NATIVE_SCHEMA"):
+                member = getattr(registry, field, None)
+                if member and git(args.mim_repo, "ls-tree", revision, "--", member):
+                    extra.append(member)
             git(
                 args.mim_repo,
                 "archive",
@@ -167,7 +189,7 @@ def inspect(args, kgm_commit, directory):
     amended = proposed.keys() - added
     if any(not proposed[k].get("inventory_categories") or old[k]["sha256"] == new[k]["sha256"] for k in amended):
         raise ValueError("Unexpected existing owner in native writer receipts")
-    checked, expected = {}, {}
+    checked, expected, expected_classes = {}, {}, set()
     for owner in sorted(proposed):
         native = proposed[owner]
         fields = {"path": "owner_path", "sha256": "owner_sha256"}
@@ -188,6 +210,9 @@ def inspect(args, kgm_commit, directory):
         if native.get("inventory_categories"):
             expected[graph_id] = native["inventory_categories"]
             checked[owner]["inventory_categories"] = expected[graph_id]
+        if native.get("ingredient_type") == "CHEMICAL_CLASS":
+            expected_classes.add(graph_id)
+            checked[owner]["ingredient_type"] = "CHEMICAL_CLASS"
     projection = {}
     if args.verify_categories:
         if not expected:
@@ -195,6 +220,8 @@ def inspect(args, kgm_commit, directory):
         for owner, record in old.items():
             if owner not in proposed and record.get("inventory_categories"):
                 expected[stable_ingredient_kgx.stable_graph_id(owner)] = record["inventory_categories"]
+            if owner not in proposed and record.get("ingredient_type") == "CHEMICAL_CLASS":
+                expected_classes.add(stable_ingredient_kgx.stable_graph_id(owner))
         generation = {
             "scope": "Draft permanent material nodes for build-input verification",
             "kgm_commit": kgm_commit,
@@ -203,7 +230,9 @@ def inspect(args, kgm_commit, directory):
             "production_authorized": False,
             "native_owner_sha256": {owner: record["sha256"] for owner, record in sorted(new.items())},
         }
-        projection["category_projection"] = read_category_projection(new, generation, expected, args.material_package)
+        projection["category_projection"] = read_category_projection(
+            new, generation, expected, expected_classes, args.material_package
+        )
     elif expected:
         raise ValueError("Native writer used inventory categories; verify their graph projection")
     return {
