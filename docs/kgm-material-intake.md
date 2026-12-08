@@ -147,6 +147,18 @@ A blank accession means this generation has no reviewed Rhea category
 event linking that key to a permanent MIM record. A source-defined material
 can have a populated accession and an `UNMAPPED` external mapping status.
 
+`scripts/adhoc/package_kgm_material_build_inputs.py` puts the published
+supported and withheld SSSOM tables, the December KG-Microbe registry graph,
+the draft material nodes and the source-to-MIM lookup in one ZIP. It takes
+the original release selection and verification receipt, the candidate
+material and source directories, and independent SHA-256 pins for both
+tables and their receipts. `status.json` compares the two generations by
+permanent accession. `comparison/released-mapping-owners.tsv` identifies
+which individual published decisions still have byte-identical owner records
+in the candidate. A changed record can reflect a new inventory category or a
+scientific correction. The published disposition and its source evidence stay
+available for that review.
+
 ## Read and act on the results
 
 * `material-coverage.tsv` has one row per producer and source key. The same material
