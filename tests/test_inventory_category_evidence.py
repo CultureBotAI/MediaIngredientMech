@@ -6,6 +6,7 @@ import pytest
 import yaml
 
 from mediaingredientmech.inventory_categories import REACTION_ACTION, REACTION_CATEGORY
+from mediaingredientmech.validation.schema_validator import validate_data
 from mediaingredientmech.validation.write_validated import (
     ValidationFailedError,
     write_validated_ingredient,
@@ -38,6 +39,21 @@ def owner():
     }
 
 
+def test_adoption_and_successor_capture_actual_category_validator():
+    from mediaingredientmech.curate import curation_successor, stable_id_adoption
+
+    member = "src/mediaingredientmech/inventory_categories.py"
+    for api in (stable_id_adoption, curation_successor):
+        capture = api._CAPTURE
+        raw = (capture.root / member).read_bytes()
+        assert capture.files[member][0] == raw
+        missing = owner()
+        del missing["curation_history"]
+        validator = capture.load("mediaingredientmech.validation.write_validated")
+        errors = validator.validate_ingredient(missing)
+        assert any(r.type == "inventory_category_evidence" for r in errors)
+
+
 @pytest.mark.parametrize("as_collection", [False, True])
 def test_old_and_evidence_backed_records_roundtrip(tmp_path: Path, as_collection):
     target = tmp_path / "owner.yaml"
@@ -50,6 +66,7 @@ def test_old_and_evidence_backed_records_roundtrip(tmp_path: Path, as_collection
             del record["curation_history"]
         value = {"ingredients": [record]} if as_collection else record
         write_validated_ingredient(value, target)
+        assert validate_data(value).is_valid
         assert yaml.safe_load(target.read_text()) == value
         assert not validate_one(target)
 
@@ -104,6 +121,7 @@ def test_all_native_entry_points_refuse_bad_source_evidence(tmp_path, problem):
     target = tmp_path / "refused.yaml"
     with pytest.raises(ValidationFailedError) as exc:
         write_validated_ingredient(record, target)
+    assert not validate_data(record).is_valid
     assert any(r.type == "inventory_category_evidence" for r in exc.value.errors)
     assert not target.exists()
     target.write_text(yaml.safe_dump({"ingredients": [record]}))

@@ -10,6 +10,7 @@ from typing import Any
 import yaml
 
 from mediaingredientmech.additional_mappings import assertions
+from mediaingredientmech.inventory_categories import validate_inventory_categories
 
 SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schema" / "mediaingredientmech.yaml"
 
@@ -267,6 +268,11 @@ def _validate_ingredient_record(rec: Any, path: str, msgs: list[ValidationMessag
         assertions(rec)
     except ValueError as exc:
         msgs.append(ValidationMessage("error", f"{path}.additional_ontology_mappings", str(exc)))
+
+    try:
+        validate_inventory_categories(rec)
+    except ValueError as exc:
+        msgs.append(ValidationMessage("error", f"{path}.inventory_categories", str(exc)))
 
     for i, syn in enumerate(rec.get("synonyms") or []):
         _validate_synonym(syn, f"{path}.synonyms[{i}]", msgs)
