@@ -54,79 +54,11 @@ def category_rows(data):
     return rows
 
 
-def verify(repo, directory, only=None):
-    def git(revision, path):
-        return subprocess.check_output(["git", "-C", str(repo), "show", revision + ":" + path])
-
-    source = git(NATIVE, DIRECTORY + "native-readback.json")
-    require(
-        sha(source) == "88ece92040e09a4422d64c67cdb0e08717601267e441f1adad379587340bb460",
-        "Changed native authority",
-    )
-    native = json.loads(source)
-    scoped = {i: r for i, r in native["owners"].items() if not only or i == only}
-    require(
-        scoped
-        and not native["writer_hold_source_ids"]
-        and native["source_binding_edges_added"] == 0,
-        "Invalid selected material readback",
-    )
-    raw = git(NATIVE, DIRECTORY + "reviewed-materials.tsv")
-    require(sha(raw) == native["manifest_sha256"], "Manifest and native readback disagree")
-    science = {r["source_id"]: r for r in read_rows(raw, "\t")}
-    table = "material_inventory_categories.tsv"
-    data = (directory / table).read_bytes()
-    cats = category_rows(data)
-    require(
-        cats and len(cats) == len(scoped) and [r["mim_id"] for r in cats] == sorted(scoped),
-        "Category table schema or membership differs",
-    )
-    for row in cats:
-        mid = row["mim_id"]
-        n = scoped[mid]
-        s = science[n["source_id"]]
-        require(
-            row["source_material_id"] == s["source_id"] == n["chebi_id"]
-            and row["source"] == "Rhea"
-            and row["source_role"] == s["role"] == "reaction_input"
-            and n["inventory_categories"]
-            == [row["inventory_category"]]
-            == ["BIOCHEMICAL_REACTION_SUBSTRATE"]
-            and n["record_mapping_status"] == row["record_mapping_status"] == "MAPPED"
-            and row["owner_sha256"] == n["owner_sha256"]
-            and row["source_evidence_sha256"] == s["source_evidence_sha256"]
-            and row["identity_evidence_sha256"] == s["identity_evidence_sha256"],
-            "Category row differs",
-        )
-        if n["new_owner"]:
-            require(
-                row["native_identifier"] == n["chebi_id"] and s["action"] == "NEW_DISTINCT",
-                "New material differs",
-            )
-        else:
-            require(
-                s["owner_id"] == mid and s["action"] == "EXISTING_OWNER", "Earlier owner differs"
-            )
-            # The pre-existing native identifier may differ from the exact ChEBI mapping.
-            from yaml import CSafeLoader, load
-
-            old = load(git(PRIOR, n["owner_path"]), Loader=CSafeLoader)
-            require(
-                old["identifier"] == row["native_identifier"],
-                "Changed historical ingredient identifier",
-            )
-    additions = {i: r for i, r in scoped.items() if r["new_owner"]}
-    expected = {table}
-    if additions:
-        expected.update(
-            x + "_ingredients." + e for x in ("all", "mapped") for e in ("csv", "json", "md")
-        )
-        expected.update({"ingredients.json", "label_index.csv"})
-    require({p.name for p in directory.iterdir()} == expected, "Unexpected or missing flat file")
-    prior_owners = {v["mim_id"] for v in json.loads(git(PRIOR, "docs/data/all_ingredients.json"))}
-    entries = {table: {"rows": len(cats), "sha256": sha(data)}}
-    for name in sorted(expected - {table}):
-        before, data = git(PRIOR, "docs/data/" + name), (directory / name).read_bytes()
+def flat_products(directory, members, additions, prior_data):
+    """Compare each added and historical ordinary flat row with its authority."""
+    entries = {}
+    for name in sorted(members):
+        before, data = prior_data(name), (directory / name).read_bytes()
         if name.endswith(".md"):
             old = before.decode().splitlines()[7:]
             ns = data.decode().splitlines()
@@ -207,6 +139,85 @@ def verify(repo, directory, only=None):
             "rows": len(new),
             "sha256": sha(data),
         }
+    return entries
+
+
+def verify(repo, directory, only=None):
+    def git(revision, path):
+        return subprocess.check_output(["git", "-C", str(repo), "show", revision + ":" + path])
+
+    source = git(NATIVE, DIRECTORY + "native-readback.json")
+    require(
+        sha(source) == "88ece92040e09a4422d64c67cdb0e08717601267e441f1adad379587340bb460",
+        "Changed native authority",
+    )
+    native = json.loads(source)
+    scoped = {i: r for i, r in native["owners"].items() if not only or i == only}
+    require(
+        scoped
+        and not native["writer_hold_source_ids"]
+        and native["source_binding_edges_added"] == 0,
+        "Invalid selected material readback",
+    )
+    raw = git(NATIVE, DIRECTORY + "reviewed-materials.tsv")
+    require(sha(raw) == native["manifest_sha256"], "Manifest and native readback disagree")
+    science = {r["source_id"]: r for r in read_rows(raw, "\t")}
+    table = "material_inventory_categories.tsv"
+    data = (directory / table).read_bytes()
+    cats = category_rows(data)
+    require(
+        cats and len(cats) == len(scoped) and [r["mim_id"] for r in cats] == sorted(scoped),
+        "Category table schema or membership differs",
+    )
+    for row in cats:
+        mid = row["mim_id"]
+        n = scoped[mid]
+        s = science[n["source_id"]]
+        require(
+            row["source_material_id"] == s["source_id"] == n["chebi_id"]
+            and row["source"] == "Rhea"
+            and row["source_role"] == s["role"] == "reaction_input"
+            and n["inventory_categories"]
+            == [row["inventory_category"]]
+            == ["BIOCHEMICAL_REACTION_SUBSTRATE"]
+            and n["record_mapping_status"] == row["record_mapping_status"] == "MAPPED"
+            and row["owner_sha256"] == n["owner_sha256"]
+            and row["source_evidence_sha256"] == s["source_evidence_sha256"]
+            and row["identity_evidence_sha256"] == s["identity_evidence_sha256"],
+            "Category row differs",
+        )
+        if n["new_owner"]:
+            require(
+                row["native_identifier"] == n["chebi_id"] and s["action"] == "NEW_DISTINCT",
+                "New material differs",
+            )
+        else:
+            require(
+                s["owner_id"] == mid and s["action"] == "EXISTING_OWNER", "Earlier owner differs"
+            )
+            # The pre-existing native identifier may differ from the exact ChEBI mapping.
+            from yaml import CSafeLoader, load
+
+            old = load(git(PRIOR, n["owner_path"]), Loader=CSafeLoader)
+            require(
+                old["identifier"] == row["native_identifier"],
+                "Changed historical ingredient identifier",
+            )
+    additions = {i: r for i, r in scoped.items() if r["new_owner"]}
+    expected = {table}
+    if additions:
+        expected.update(
+            x + "_ingredients." + e for x in ("all", "mapped") for e in ("csv", "json", "md")
+        )
+        expected.update({"ingredients.json", "label_index.csv"})
+    require({p.name for p in directory.iterdir()} == expected, "Unexpected or missing flat file")
+    prior_owners = {v["mim_id"] for v in json.loads(git(PRIOR, "docs/data/all_ingredients.json"))}
+    entries = {table: {"rows": len(cats), "sha256": sha(data)}}
+    entries.update(
+        flat_products(
+            directory, expected - {table}, additions, lambda name: git(PRIOR, "docs/data/" + name)
+        )
+    )
     prior = set(scoped) - set(additions)
     return {
         "native_revision": NATIVE,

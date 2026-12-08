@@ -37,7 +37,7 @@ COLUMNS = (
 )
 
 
-def records(members):
+def records(members, revision=REVISION):
     """Read only selected owner blobs, in bounded groups, without checking out other source data."""
     for start in range(0, len(members), 100):
         batch = members[start : start + 100]
@@ -48,7 +48,7 @@ def records(members):
                 re.fullmatch(r"data/ingredients/mapped/[^/\r\n\0]+\.yaml", path),
                 "Unexpected owner path",
             )
-            queries.append(f"{REVISION}:{path}\n".encode())
+            queries.append(f"{revision}:{path}\n".encode())
         data = subprocess.check_output(
             ["git", "-C", str(flat.REPO), "cat-file", "--batch"], input=b"".join(queries)
         )

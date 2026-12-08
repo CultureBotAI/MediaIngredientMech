@@ -1,7 +1,7 @@
 # Mapped Ingredients
 
-Generated: 2026-12-07T22:17:18-08:00
-Total: 8130 ingredients
+Generated: 2026-12-07T22:31:54-08:00
+Total: 8748 ingredients
 
 | Identifier | Ontology ID | Preferred Term | Status | Source | Quality | Occurrences |
 |---|---|---|---|---|---|---|
@@ -8135,3 +8135,621 @@ Total: 8130 ingredients
 | CHEBI:149528 | CHEBI:149528 | zolarsartan-2-N-beta-D-glucuronide(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
 | CHEBI:18252 | CHEBI:18252 | zymosterol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
 | CHEBI:52386 | CHEBI:52386 | zymosterone | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:4986 | CHEBI:4986 | fatty acid methyl ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84483 | CHEBI:84483 | 1-O-acyl-N-acetylsphingosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76222 | CHEBI:76222 | 1-O-acyl-N-acylsphingosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58168 | CHEBI:58168 | 1-O-acyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:28894 | CHEBI:28894 | 1-O-alkyl-2-O-arachidonoyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:15850 | CHEBI:15850 | 1-O-alkyl-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78355 | CHEBI:78355 | 1-(1Z-alkenyl)-2-acyl-sn-glycero-3-phospho-L-serine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:82953 | CHEBI:82953 | 1-(3-O-sulfonato-beta-D-galactosyl)ceramide(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60110 | CHEBI:60110 | 1-(3-sn-phosphatidyl)-sn-glycerol 3-phosphate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77284 | CHEBI:77284 | 1-(Z)-alk-1-enyl-2-acyl-sn-glycero-3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77286 | CHEBI:77286 | 1-(Z)-alk-1-enyl-2-acyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77290 | CHEBI:77290 | 1-(Z)-alk-1-enyl-2-acyl-sn-glycero-3-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77294 | CHEBI:77294 | 1-(Z)-alk-1-enyl-2-oleoyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77291 | CHEBI:77291 | 1-(Z)-alk-1-enyl-2-oleoyl-sn-glycero-3-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77283 | CHEBI:77283 | 1-(Z)-alk-1-enyl-sn-glycero-3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77287 | CHEBI:77287 | 1-(Z)-alk-1-enyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77288 | CHEBI:77288 | 1-(Z)-alk-1-enyl-sn-glycero-3-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73325 | CHEBI:73325 | 1-(alk-1-enyl)-sn-glycero-3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73322 | CHEBI:73322 | 1-(alk-1-enyl)-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:167146 | CHEBI:167146 | 1-acyl-2-alpha-linolenoyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74922 | CHEBI:74922 | 1-acyl-2-arachidonoyl-sn-glycero-3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75243 | CHEBI:75243 | 1-acyl-2-arachidonoyl-sn-glycero-3-phospho-1D-myo-inositol(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75063 | CHEBI:75063 | 1-acyl-2-arachidonoyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75067 | CHEBI:75067 | 1-acyl-2-arachidonoyl-sn-glycero-3-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75065 | CHEBI:75065 | 1-acyl-2-arachidonoyl-sn-glycero-3-phosphoserine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64865 | CHEBI:64865 | 1-acyl-2-dodecanoyl-sn-glycero-3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64862 | CHEBI:64862 | 1-acyl-2-hexadecanoyl-sn-glycero-3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75279 | CHEBI:75279 | 1-acyl-2-hexadecanoyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:157758 | CHEBI:157758 | 1-acyl-2-hydroxy-sn-glycero-3-phospho-(N-acyl)-serine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74920 | CHEBI:74920 | 1-acyl-2-linoleoyl-sn-glycero-3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60000 | CHEBI:60000 | 1-acyl-2-linoleoyl-sn-glycero-3-phosphocholine betaine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75069 | CHEBI:75069 | 1-acyl-2-linoleoyl-sn-glycero-3-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75066 | CHEBI:75066 | 1-acyl-2-linoleoyl-sn-glycero-3-phosphoserine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64861 | CHEBI:64861 | 1-acyl-2-octadecanoyl-sn-glycero-3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74917 | CHEBI:74917 | 1-acyl-2-oleoyl-sn-glycero-3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75116 | CHEBI:75116 | 1-acyl-2-oleoyl-sn-glycero-3-phospho-1D-myo-inositol(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58293 | CHEBI:58293 | 1-acyl-2-oleoyl-sn-glycero-3-phosphocholine betaine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75238 | CHEBI:75238 | 1-acyl-2-oleoyl-sn-glycero-3-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75240 | CHEBI:75240 | 1-acyl-2-palmitoleoyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75280 | CHEBI:75280 | 1-acyl-2-palmitoyl-sn-glycero-3-phospho-(1'-sn-glycerol)(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75265 | CHEBI:75265 | 1-acyl-2-palmitoyl-sn-glycero-3-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64863 | CHEBI:64863 | 1-acyl-2-tetradecanoyl-sn-glycero-3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64771 | CHEBI:64771 | 1-acyl-sn-glycero-3-phospho-1D-myo-inositol(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64840 | CHEBI:64840 | 1-acyl-sn-glycero-3-phospho-(1'-sn-glycerol)(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64381 | CHEBI:64381 | 1-acyl-sn-glycero-3-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64379 | CHEBI:64379 | 1-acyl-sn-glycero-3-phosphoserine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64683 | CHEBI:64683 | 1-acyl-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57970 | CHEBI:57970 | 1-acyl-sn-glycerol 3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57534 | CHEBI:57534 | 1-acylglycerone 3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17473 | CHEBI:17473 | 1-alkyl-2-acetyl-3-acyl-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16291 | CHEBI:16291 | 1-alkyl-2-acetyl-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75882 | CHEBI:75882 | 1-alkyl-2-acetylglycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73332 | CHEBI:73332 | 1-alkyl-2-acyl-sn-glycero-3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:65218 | CHEBI:65218 | 1-alkyl-2-acyl-sn-glycero-3-phospho-1D-myo-inositol(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60520 | CHEBI:60520 | 1-alkyl-2-acyl-sn-glycero-3-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:52595 | CHEBI:52595 | 1-alkyl-2-acyl-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76585 | CHEBI:76585 | 1-alkyl-2,3-diacyl-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:36727 | CHEBI:36727 | 1-alkyl-2,3-diacylglycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77274 | CHEBI:77274 | 1-alkyl-3-acyl-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76225 | CHEBI:76225 | 1-alkyl-3-acylglycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:30909 | CHEBI:30909 | 1-alkyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76168 | CHEBI:76168 | 1-alkyl-sn-glycero-3-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58014 | CHEBI:58014 | 1-alkyl-sn-glycerol 3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73315 | CHEBI:73315 | 1-alkylglycerone 3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:167147 | CHEBI:167147 | 1-alpha-linolenoyl-2-acyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:18060 | CHEBI:18060 | 1-haloalkane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:137403 | CHEBI:137403 | 1-hexanoyl-2-acyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:167148 | CHEBI:167148 | 1-linoleoyl-2-acyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35759 | CHEBI:35759 | 1-monoglyceride | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:65092 | CHEBI:65092 | 1-monolysocardiolipin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78421 | CHEBI:78421 | 1-oleoyl-2-acyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77369 | CHEBI:77369 | 1-palmitoyl-2-acyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77370 | CHEBI:77370 | 1-palmitoyl-2-acyl-sn-glycero-3-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57880 | CHEBI:57880 | 1-phosphatidyl-1D-myo-inositol(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58088 | CHEBI:58088 | 1-phosphatidyl-1D-myo-inositol 3-phosphate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57658 | CHEBI:57658 | 1-phosphatidyl-1D-myo-inositol 3,4-bisphosphate(5-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57836 | CHEBI:57836 | 1-phosphatidyl-1D-myo-inositol 3,4,5-trisphosphate(7-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57923 | CHEBI:57923 | 1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate(5-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58178 | CHEBI:58178 | 1-phosphatidyl-1D-myo-inositol 4-phosphate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58456 | CHEBI:58456 | 1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate(5-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57795 | CHEBI:57795 | 1-phosphatidyl-1D-myo-inositol 5-phosphate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:144315 | CHEBI:144315 | 1-radyl-2-acyl-sn-glycerolipid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:189703 | CHEBI:189703 | 1-stearoyl-2-acyl-sn-glycero-3-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:47787 | CHEBI:47787 | 11-oxo steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84948 | CHEBI:84948 | 11,12-saturated fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84949 | CHEBI:84949 | (11E)-Delta(11)-fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84947 | CHEBI:84947 | (11Z)-Delta(11)-fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35346 | CHEBI:35346 | 11beta-hydroxy steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17615 | CHEBI:17615 | 1,2-diacyl-3-beta-D-galactosyl-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:228231 | CHEBI:228231 | 1,2-diacyl-3-linoleoylglycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75792 | CHEBI:75792 | 1,2-diacyl-sn-glycero-3-phospho-1'-(3'-O-L-lysyl)-sn-glycerol(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64573 | CHEBI:64573 | 1,2-diacyl-sn-glycero-3-phospho-N-methylethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64572 | CHEBI:64572 | 1,2-diacyl-sn-glycero-3-phospho-N,N-dimethylethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64716 | CHEBI:64716 | 1,2-diacyl-sn-glycero-3-phospho-(1'-sn-glycerol)(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:157757 | CHEBI:157757 | 1,2-diacyl-sn-glycero-3-phospho-(N-acyl)-serine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64612 | CHEBI:64612 | 1,2-diacyl-sn-glycero-3-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136912 | CHEBI:136912 | 1,2-diacyl-sn-glycero-3-phospholipid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:59996 | CHEBI:59996 | 1,2-diacyl-sn-glycerol 3-diphosphate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58608 | CHEBI:58608 | 1,2-diacyl-sn-glycerol 3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:144368 | CHEBI:144368 | 1,2-diacyl-sn-glycerolipid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:228232 | CHEBI:228232 | 1,3-diacyl-2-linoleoylglycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77272 | CHEBI:77272 | 1,3-diacyl-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:132124 | CHEBI:132124 | 1,4-benzoquinones | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134225 | CHEBI:134225 | 1,4-benzosemiquinones | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:176902 | CHEBI:176902 | 14alpha-formyl steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:176901 | CHEBI:176901 | 14alpha-hydroxymethyl steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138029 | CHEBI:138029 | 14alpha-methyl steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62787 | CHEBI:62787 | 1,5-dihydroflavin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83147 | CHEBI:83147 | 15alpha-hydroxy steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:47786 | CHEBI:47786 | 16-oxo steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16799 | CHEBI:16799 | 16alpha-hydroxy steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17354 | CHEBI:17354 | 16beta-hydroxy steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:19168 | CHEBI:19168 | 17-oxo steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35343 | CHEBI:35343 | 17beta-hydroxy steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77997 | CHEBI:77997 | 1(3)-O-alkylglycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:18063 | CHEBI:18063 | 2-O-acyl-3-O-beta-D-galactosyl-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16456 | CHEBI:16456 | 2-(2-hydroxyacyl)sphingosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:36707 | CHEBI:36707 | 2-acetyl-1-alkyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134371 | CHEBI:134371 | 2-acyl-4-prenylphloroglucinol(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143817 | CHEBI:143817 | 2-acyl-6-alpha-D-glucosaminyl-1-(1-radyl,2-acyl-sn-glycero-3-phospho)-1D-myo-inositol zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64982 | CHEBI:64982 | 2-acyl-sn-glycero-3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64872 | CHEBI:64872 | 2-acyl-sn-glycero-3-phospho-1D-myo-inositol(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76528 | CHEBI:76528 | 2-acyl-sn-glycero-3-phospho-(1'-sn-glycerol)(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57875 | CHEBI:57875 | 2-acyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:65213 | CHEBI:65213 | 2-acyl-sn-glycero-3-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145393 | CHEBI:145393 | 2-acyl-sn-glycero-3-phosphoglycerol(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:65214 | CHEBI:65214 | 2-acyl-sn-glycero-3-phosphoserine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73184 | CHEBI:73184 | 2-amino-4-hydroxypteridine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:37449 | CHEBI:37449 | 2-deoxy-alpha-D-glucoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:131705 | CHEBI:131705 | 2'-deoxynucleoside 3'-monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:65317 | CHEBI:65317 | 2'-deoxynucleoside 5'-monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73316 | CHEBI:73316 | 2'-deoxyribonucleoside 5'-diphosphate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61560 | CHEBI:61560 | 2'-deoxyribonucleoside 5'-triphosphate(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77452 | CHEBI:77452 | 2-deoxystreptamine cation | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:70856 | CHEBI:70856 | 2-halobenzoate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58783 | CHEBI:58783 | 2-hydroxy-3-methylacyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:157766 | CHEBI:157766 | 2-hydroxy-fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58896 | CHEBI:58896 | 2-hydroxy carboxylate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76176 | CHEBI:76176 | 2-hydroxy fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:141992 | CHEBI:141992 | 2-hydroxyflavanones | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:28206 | CHEBI:28206 | 2'-hydroxyisoflavones | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83976 | CHEBI:83976 | 2-methyl fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17389 | CHEBI:17389 | 2-monoglyceride | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64743 | CHEBI:64743 | 2-monolysocardiolipin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:27659 | CHEBI:27659 | 2-oxo aldehyde | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83955 | CHEBI:83955 | 2-saturated fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57689 | CHEBI:57689 | 2,2-dialkylglycine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75137 | CHEBI:75137 | 2,2'-dilysocardiolipin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77717 | CHEBI:77717 | 2,2'-lysobisphosphatidate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138140 | CHEBI:138140 | 2,3-bis-O-(geranylgeranyl)-sn-glycerol 1-phospholipid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138139 | CHEBI:138139 | 2,3-bis-O-phytanyl-sn-glycerol 1-phospholipid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:66954 | CHEBI:66954 | 2',3'-cyclic nucleotide(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60015 | CHEBI:60015 | 2,3-dehydroacyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:137180 | CHEBI:137180 | 2,3-diacyl-alpha-D-glucosaminyl 1-phosphate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75524 | CHEBI:75524 | 2,3-diacyl-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76928 | CHEBI:76928 | 2,3-saturated fatty acid(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84587 | CHEBI:84587 | 2,3-saturated fatty aldehyde | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58856 | CHEBI:58856 | 2,3-trans-enoyl CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73186 | CHEBI:73186 | 2,4-dihydroxypteridine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:82869 | CHEBI:82869 | (24S)-24-hydroxycholesterol ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85099 | CHEBI:85099 | (2E,4Z)-dienoyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:147340 | CHEBI:147340 | (2R)-2-hydroperoxy fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76177 | CHEBI:76177 | (2R)-2-hydroxy fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58314 | CHEBI:58314 | (2R)-2-hydroxy monocarboxylic acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57313 | CHEBI:57313 | (2R)-2-methylacyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138176 | CHEBI:138176 | (2R,3S,4S)-leucoanthocyanidin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58123 | CHEBI:58123 | (2S)-2-hydroxy monocarboxylic acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57314 | CHEBI:57314 | (2S)-2-methylacyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140377 | CHEBI:140377 | (2S)-flavan-4-one | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:157693 | CHEBI:157693 | 3-(3,4-substituted-phenyl)-1,1-dimethylurea | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90769 | CHEBI:90769 | 3-(beta-D-galactosyl)monooctanoyl-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64760 | CHEBI:64760 | 3-acyl-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84196 | CHEBI:84196 | 3-hydroxy fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:65102 | CHEBI:65102 | 3-hydroxy fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134087 | CHEBI:134087 | 3-hydroxyanthocyanidin betaine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:27741 | CHEBI:27741 | 3'-hydroxyflavonoid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138730 | CHEBI:138730 | 3'-methoxyflavones | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83972 | CHEBI:83972 | 3-methyl fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83968 | CHEBI:83968 | 3-methyl fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:13601 | CHEBI:13601 | 3-oxo-5alpha-steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:1624 | CHEBI:1624 | 3-oxo-5beta-steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77166 | CHEBI:77166 | 3-oxo-Delta(1),Delta(4)-steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:20156 | CHEBI:20156 | 3-oxo-Delta(1) steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:47909 | CHEBI:47909 | 3-oxo-Delta(4) steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:47907 | CHEBI:47907 | 3-oxo-Delta(5)-steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57347 | CHEBI:57347 | 3-oxo-fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138843 | CHEBI:138843 | 3-oxo bile acid CoA thioester(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35973 | CHEBI:35973 | 3-oxo monocarboxylic acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:47788 | CHEBI:47788 | 3-oxo steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90726 | CHEBI:90726 | 3-oxoacyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57262 | CHEBI:57262 | 3-sn-phosphatidyl-L-serine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:65111 | CHEBI:65111 | 3-substituted propionyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:48025 | CHEBI:48025 | 3',5'-dihydroxyflavanone | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138732 | CHEBI:138732 | 3',5'-dimethoxyflavone | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85110 | CHEBI:85110 | (3E,5Z)-dienoyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140183 | CHEBI:140183 | (3R)-2'-hydroxyisoflavanones | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138441 | CHEBI:138441 | (3R,4R)-3-acyl-4-(hydroxymethyl)oxolan-2-one | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140181 | CHEBI:140181 | (3R,4R)-4,2'-dihydroxyisoflavans | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138621 | CHEBI:138621 | [(3S,4R)-4-alkanoyl-5-oxooxolan-3-yl]methyl phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138842 | CHEBI:138842 | 3alpha-hydroxy bile acid CoA thioester(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:36835 | CHEBI:36835 | 3alpha-hydroxy steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143563 | CHEBI:143563 | 3beta-hydroxy-4,4-dimethylsteroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143569 | CHEBI:143569 | 3beta-hydroxy-4alpha-methylsteroid-4beta-carboxylate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143568 | CHEBI:143568 | 3beta-hydroxy-4beta-formyl-4alpha-methylsteroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143566 | CHEBI:143566 | 3beta-hydroxy-4beta-hydroxymethyl-4alpha-methylsteroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:1722 | CHEBI:1722 | 3beta-hydroxy-Delta(5)-steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:36836 | CHEBI:36836 | 3beta-hydroxy steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136966 | CHEBI:136966 | 3beta-hydroxysteroid-4alpha-carboxylate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138603 | CHEBI:138603 | (4-alkanoyl-5-oxo-2,5-dihydrofuran-3-yl)methyl phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136596 | CHEBI:136596 | 4-hydroxy monocarboxylic acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140331 | CHEBI:140331 | 4'-hydroxyflavanones | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63328 | CHEBI:63328 | 4'-hydroxyisoflavones | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142606 | CHEBI:142606 | 4-hydroxynonenol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140332 | CHEBI:140332 | 4'-methoxyflavanones | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:133959 | CHEBI:133959 | 4'-methoxyisoflavones | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85493 | CHEBI:85493 | 4-saturated-trans-3-enoyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85097 | CHEBI:85097 | 4-saturated trans-2-enoyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138177 | CHEBI:138177 | 4-unsubstituted 3-hydroxyanthocyanidin betaine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85100 | CHEBI:85100 | 4,5-saturated-trans-2-enoyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149502 | CHEBI:149502 | (4Z,7Z,10Z,13Z,16Z)-docosapentaenoyl derivative | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149500 | CHEBI:149500 | (4Z,7Z,10Z,13Z,16Z,19Z)-docosahexaenoyl derivative | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143570 | CHEBI:143570 | 4alpha-methyl-3-oxosteroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138731 | CHEBI:138731 | 5'-hydroxy-3'-methoxyflavone | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140277 | CHEBI:140277 | 5-hydroxyanthocyanidin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140278 | CHEBI:140278 | 5-hydroxyanthocyanin O-beta-D-glucoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:52058 | CHEBI:52058 | 5-hydroxyfurocoumarin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:52061 | CHEBI:52061 | 5-methoxyfurocoumarin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:2220 | CHEBI:2220 | 6-O-(beta-D-xylopyranosyl)-beta-D-glucopyranoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57265 | CHEBI:57265 | 6-(N-acetyl-alpha-D-glucosaminyl)-1-phosphatidyl-1D-myo-inositol(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57997 | CHEBI:57997 | 6-(alpha-D-glucosaminyl)-1-phosphatidyl-1D-myo-inositol zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:15704 | CHEBI:15704 | 6-alkylamino-7-beta-D-glucosylpurine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17524 | CHEBI:17524 | 6-alkylaminopurine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85111 | CHEBI:85111 | 6-saturated-trans,trans-2,4-dienoyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:52267 | CHEBI:52267 | 7-hydroxyflavonol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:55465 | CHEBI:55465 | 7-hydroxyisoflavones | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140301 | CHEBI:140301 | 7-hydroxyisoflavones 7-O-beta-D-glucoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140356 | CHEBI:140356 | 7-methoxyisoflavones | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:47789 | CHEBI:47789 | 7-oxo steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149498 | CHEBI:149498 | (7Z,10Z,13Z,16Z)-docosatetraenoyl derivative | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149499 | CHEBI:149499 | (7Z,10Z,13Z,16Z,19Z)-docosapentaenoyl derivative | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:36843 | CHEBI:36843 | 7alpha-hydroxy steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35349 | CHEBI:35349 | 7beta-hydroxy steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:52025 | CHEBI:52025 | 8-hydroxyfurocoumarin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:228230 | CHEBI:228230 | 9-(acyloxy)-stearate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140432 | CHEBI:140432 | [(9Z)-hexadecenoyl]-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:176428 | CHEBI:176428 | a Kdo-lipid IVA(5-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:176430 | CHEBI:176430 | a (Kdo)2-(acyl)-lipid IVA(6-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:176429 | CHEBI:176429 | a (Kdo)2-lipid IVA(6-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:176425 | CHEBI:176425 | a lipid IVA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62432 | CHEBI:62432 | abscisates | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:231692 | CHEBI:231692 | Ac-O-9-sialylglycoconjugate anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:141131 | CHEBI:141131 | acyl-AMP(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58342 | CHEBI:58342 | acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84465 | CHEBI:84465 | acyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:59918 | CHEBI:59918 | acyl monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35287 | CHEBI:35287 | acylcholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:30879 | CHEBI:30879 | alcohol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17478 | CHEBI:17478 | aldehyde | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:2571 | CHEBI:2571 | aliphatic alcohol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:82744 | CHEBI:82744 | aliphatic aldoxime | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:80291 | CHEBI:80291 | aliphatic nitrile | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:18310 | CHEBI:18310 | alkane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134249 | CHEBI:134249 | alkanesulfonate oxoanion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:47908 | CHEBI:47908 | alkanethiol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17958 | CHEBI:17958 | alkyl cinnamate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17664 | CHEBI:17664 | alkylaminium | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:63410 | CHEBI:63410 | all-trans-retinyl ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73359 | CHEBI:73359 | alpha-CH2-containing aldehyde | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:27535 | CHEBI:27535 | alpha-D-mannoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78608 | CHEBI:78608 | alpha-amino-acid zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:51848 | CHEBI:51848 | alpha-ketoester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90078 | CHEBI:90078 | alpha-linolenoyl-containing glycerolipid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140445 | CHEBI:140445 | alpha-linolenoyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140380 | CHEBI:140380 | an aldono-1,5-lactone | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140379 | CHEBI:140379 | an aldopyranose | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:13248 | CHEBI:13248 | anilide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16307 | CHEBI:16307 | anthocyanidin 3-O-beta-D-glucoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143576 | CHEBI:143576 | anthocyanidin betaine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:88332 | CHEBI:88332 | aralkylammonium | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:33855 | CHEBI:33855 | arenecarbaldehyde | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84824 | CHEBI:84824 | aromatic L-alpha-amino acid zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:91007 | CHEBI:91007 | aromatic carboxylate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:33857 | CHEBI:33857 | aromatic primary alcohol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:231865 | CHEBI:231865 | beta-D-galactofuranosides | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75956 | CHEBI:75956 | beta-D-galactosylceramide sulfate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83411 | CHEBI:83411 | beta-D-glucosiduronate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:22801 | CHEBI:22801 | beta-D-glucosyl-N-acylsphingosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83264 | CHEBI:83264 | beta-D-glucosylceramide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:132367 | CHEBI:132367 | beta-D-glucuronoside(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58714 | CHEBI:58714 | beta-L-Ara4N-lipid A(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134348 | CHEBI:134348 | beta-bitter acid(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35627 | CHEBI:35627 | beta-lactam | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:50477 | CHEBI:50477 | butyrate ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71984 | CHEBI:71984 | C20 dihydroceramide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71985 | CHEBI:71985 | C20 phytoceramide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74146 | CHEBI:74146 | C24:1-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74160 | CHEBI:74160 | C24:1-sphinganine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74161 | CHEBI:74161 | C26:1-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74162 | CHEBI:74162 | C26:1-sphinganine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58332 | CHEBI:58332 | CDP-diacylglycerol(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:29067 | CHEBI:29067 | carboxylic acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:33308 | CHEBI:33308 | carboxylic ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62237 | CHEBI:62237 | cardiolipin(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:231790 | CHEBI:231790 | cardiolipin ketone(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139120 | CHEBI:139120 | carotenoid beta-end derivative | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139115 | CHEBI:139115 | carotenoid  epsilon-end derivative | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:33566 | CHEBI:33566 | catechols | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17761 | CHEBI:17761 | ceramide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84404 | CHEBI:84404 | ceramide 1-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73202 | CHEBI:73202 | ceramide phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139291 | CHEBI:139291 | chlorophyll(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139292 | CHEBI:139292 | chlorophyllide(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17002 | CHEBI:17002 | cholesteryl ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85489 | CHEBI:85489 | cis-3-enoyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64292 | CHEBI:64292 | coniferyl ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:86339 | CHEBI:86339 | D-5-monosubstituted hydantoin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:59871 | CHEBI:59871 | D-alpha-amino acid zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35436 | CHEBI:35436 | D-glucoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:87658 | CHEBI:87658 | decanoate ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138031 | CHEBI:138031 | Delta(14) steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138131 | CHEBI:138131 | Delta(5),Delta(7)-sterol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138130 | CHEBI:138130 | Delta(7)-sterol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76478 | CHEBI:76478 | dibutyrin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:28965 | CHEBI:28965 | dicarboxylic acid dianion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77450 | CHEBI:77450 | dicarboxylic acid monoamide(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:18035 | CHEBI:18035 | diglyceride | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142940 | CHEBI:142940 | dihexadecanoylglycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139048 | CHEBI:139048 | dihydroceramide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138658 | CHEBI:138658 | dilinoleoylglycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:88066 | CHEBI:88066 | dioctanoylglycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75945 | CHEBI:75945 | dioleoylglycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90799 | CHEBI:90799 | dipeptide zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140624 | CHEBI:140624 | disialosyl Gb5(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:87659 | CHEBI:87659 | dodecanoate ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:32955 | CHEBI:32955 | epoxide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:52320 | CHEBI:52320 | ergosteryl ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140594 | CHEBI:140594 | ethanediol derivative | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:132040 | CHEBI:132040 | fatty acid-taurine conjugate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:28868 | CHEBI:28868 | fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78206 | CHEBI:78206 | fatty acid ethyl ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:177021 | CHEBI:177021 | fatty acid phytyl ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83622 | CHEBI:83622 | fatty acyl-AMP(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77636 | CHEBI:77636 | fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:176910 | CHEBI:176910 | fatty acyl-L-carnitine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:24026 | CHEBI:24026 | fatty alcohol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35746 | CHEBI:35746 | fatty aldehyde | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:28863 | CHEBI:28863 | flavanones | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60531 | CHEBI:60531 | flavin(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:24043 | CHEBI:24043 | flavones | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58034 | CHEBI:58034 | flavonol 3-O-(6-O-malonyl-beta-D-glucoside)(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16816 | CHEBI:16816 | flavonol 3-O-beta-D-glucoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:28802 | CHEBI:28802 | flavonols | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:36498 | CHEBI:36498 | galactosylceramide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:37581 | CHEBI:37581 | gamma-lactone | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90081 | CHEBI:90081 | gamma-linolenoyl-containing glycerolipid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78436 | CHEBI:78436 | ganglioside GD3(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75616 | CHEBI:75616 | gentamicin C(5+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134251 | CHEBI:134251 | guaiacols | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16042 | CHEBI:16042 | halide anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85638 | CHEBI:85638 | haloacetate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:25835 | CHEBI:25835 | hexadecanoate ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:87656 | CHEBI:87656 | hexanoate ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:13193 | CHEBI:13193 | hydrogen acceptor | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17499 | CHEBI:17499 | hydrogen donor | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134019 | CHEBI:134019 | hydroperoxy polyunsaturated fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:24646 | CHEBI:24646 | hydroquinones | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:131871 | CHEBI:131871 | hydroxy polyunsaturated fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:144720 | CHEBI:144720 | inositol-1-phospho-N-(2-hydroxy-very-long-chain fatty acyl)-4R-hydroxysphingoid base(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139052 | CHEBI:139052 | inositol-1-phosphodihydroceramide(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139053 | CHEBI:139053 | inositol-1-phosphophytoceramide(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64916 | CHEBI:64916 | inositol phosphoceramide(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64941 | CHEBI:64941 | inositol phosphodihydroceramide(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139090 | CHEBI:139090 | inositol phosphomannosylinositol-1-phospho-N-acylphytosphingosine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75023 | CHEBI:75023 | Ins-1-P-6-Man-1-6-Ins-1-P-Cer C(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74596 | CHEBI:74596 | Ins-1-P-Cer-C(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:52221 | CHEBI:52221 | isothiocyanate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136184 | CHEBI:136184 | jasmonic acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17087 | CHEBI:17087 | ketone | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:86340 | CHEBI:86340 | L-5-monosubstituted hydantoin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:59869 | CHEBI:59869 | L-alpha-amino acid zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77460 | CHEBI:77460 | L-aminoacyl-L-amino acid zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84315 | CHEBI:84315 | L-arginyl-L-alpha-amino acid(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:52394 | CHEBI:52394 | lanosteryl ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140444 | CHEBI:140444 | linoleoyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:144774 | CHEBI:144774 | linoleoyl containing 1,2,3-triacyl-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134351 | CHEBI:134351 | lipid A 1-(2-aminoethyl diphosphate) oxoanion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:134350 | CHEBI:134350 | lipid A 4'-(2-aminoethyl diphosphate) oxoanion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58712 | CHEBI:58712 | lipid A(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83727 | CHEBI:83727 | long-chain 2,3-trans-enoyl CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136758 | CHEBI:136758 | long-chain 3-oxo-fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83721 | CHEBI:83721 | long-chain 3-substituted propanoyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136757 | CHEBI:136757 | long-chain (3S)-hydroxy fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83563 | CHEBI:83563 | long-chain alkane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57560 | CHEBI:57560 | long-chain fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:13209 | CHEBI:13209 | long-chain fatty acid ethyl ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136562 | CHEBI:136562 | long-chain fatty acyl-AMP(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83139 | CHEBI:83139 | long-chain fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17135 | CHEBI:17135 | long-chain fatty alcohol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17176 | CHEBI:17176 | long-chain fatty aldehyde | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77396 | CHEBI:77396 | long-chain primary fatty alcohol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64563 | CHEBI:64563 | lysophosphatidylcholine 16:0 | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:67274 | CHEBI:67274 | lysophosphatidylethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74463 | CHEBI:74463 | lysophosphatidylinositol 16:0(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:72582 | CHEBI:72582 | Man-1-6-Ins-1-P-Cer(t18:0)(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74997 | CHEBI:74997 | mannosyl diphosphorylinositol ceramide(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139065 | CHEBI:139065 | mannosylinositol-1-phosphodihydroceramide(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139066 | CHEBI:139066 | mannosylinositol-1-phosphophytoceramide(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:86315 | CHEBI:86315 | methyl sulfide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:131823 | CHEBI:131823 | methylated primary amine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:137984 | CHEBI:137984 | methylated secondary ammonium ion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:137983 | CHEBI:137983 | methylated tertiary amine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:141434 | CHEBI:141434 | monoacyl-3-O-(beta-D-galactosyl)-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136913 | CHEBI:136913 | monoacyl-sn-glycero-3-phospholipid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77589 | CHEBI:77589 | monoacyl-sn-glycerol 3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17408 | CHEBI:17408 | monoacylglycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90605 | CHEBI:90605 | monodecanoylglycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140358 | CHEBI:140358 | monosaccharide 1-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:59633 | CHEBI:59633 | mycothiol S-conjugate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:86265 | CHEBI:86265 | N-(1,2-saturated acyl)sphinganine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:192473 | CHEBI:192473 | N-(2-hydroxy-fatty acyl)-dihydroceramide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83249 | CHEBI:83249 | N-(2-hydroxyacyl)-beta-D-galactosylsphinganine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83245 | CHEBI:83245 | N-(2-hydroxyacyl)-beta-D-galactosylsphingosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83247 | CHEBI:83247 | N-(2-hydroxyacyl)sphinganine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136716 | CHEBI:136716 | N-(fatty acyl)-L-alpha-amino acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149735 | CHEBI:149735 | N-(fatty acyl)-L-asparagine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149743 | CHEBI:149743 | N-(fatty acyl)-L-glutamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149741 | CHEBI:149741 | N-(fatty acyl)-L-isoleucine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149740 | CHEBI:149740 | N-(fatty acyl)-L-leucine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149736 | CHEBI:149736 | N-(fatty acyl)-L-lysine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149737 | CHEBI:149737 | N-(fatty acyl)-L-methionine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149690 | CHEBI:149690 | N-(fatty acyl)-L-phenylalanine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149698 | CHEBI:149698 | N-(fatty acyl)-L-serine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149738 | CHEBI:149738 | N-(fatty acyl)-L-tryptophan(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149739 | CHEBI:149739 | N-(fatty acyl)-L-tyrosine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:157740 | CHEBI:157740 | N-(fatty acyl)-dopamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:149742 | CHEBI:149742 | N-(fatty acyl)-glycine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:15897 | CHEBI:15897 | N-(long-chain-acyl)ethanolamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:157663 | CHEBI:157663 | N-(omega-hydroxy-ultra-long chain fatty acyl)sphingosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:157662 | CHEBI:157662 | N-(omega-linoleoyloxy-ultra-long chain fatty acyl)sphingosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:144713 | CHEBI:144713 | N-(ultra-long-chain-acyl)-sphingoid base | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:144712 | CHEBI:144712 | N-(very-long-chain fatty acyl)-sphingoid base | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:21494 | CHEBI:21494 | N-acetoxyarylamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:55469 | CHEBI:55469 | N-acetyl-2-arylethylamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58496 | CHEBI:58496 | N-acetyl-D-amino acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:27425 | CHEBI:27425 | N-acetyl-alpha-D-glucosaminide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61631 | CHEBI:61631 | N-acetyl-beta-D-glucosaminide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:13790 | CHEBI:13790 | N-acetylarylamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:70815 | CHEBI:70815 | N-acyl-1-O-beta-D-glucosyl-15-methylhexadecasphing-4-enine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140451 | CHEBI:140451 | N-acyl-1-[(1Z)-alkenyl]-2-acyl-sn-glycero-3-phosphoethanolamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140403 | CHEBI:140403 | N-acyl-1-[(1Z)-alkenyl]-sn-glycero-3-phosphoethanolamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:71234 | CHEBI:71234 | N-acyl-15-methylhexadecaphytosphingosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:70775 | CHEBI:70775 | N-acyl-15-methylhexadecasphing-4-enine-1-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:70846 | CHEBI:70846 | N-acyl-15-methylhexadecasphing-4-enine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:70845 | CHEBI:70845 | N-acyl-15-methylhexadecasphinganine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:70776 | CHEBI:70776 | N-acyl-4-hydroxy-15-methylhexadecasphinganine-1-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:59876 | CHEBI:59876 | N-acyl-D-alpha-amino acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83866 | CHEBI:83866 | N-acyl-D-galactosylsphingosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57666 | CHEBI:57666 | N-acyl-D-mannosamine 6-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:59874 | CHEBI:59874 | N-acyl-L-alpha-amino acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:55474 | CHEBI:55474 | N-acyl-L-homoserine lactone | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142687 | CHEBI:142687 | N-acyl-(2S)-hydroxyglycinate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139573 | CHEBI:139573 | N-acyl-(4E,14Z)-sphingadienine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:18390 | CHEBI:18390 | N-acyl-beta-D-galactosylsphingosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85225 | CHEBI:85225 | N-acyl-sn-glycero-3-phosphoethanolamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83628 | CHEBI:83628 | N-acylammonia | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:52640 | CHEBI:52640 | N-acylethanolamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145497 | CHEBI:145497 | N-acylethanolamine phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57670 | CHEBI:57670 | N-acylglycinate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84445 | CHEBI:84445 | N-acylheptadecasphingosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:82881 | CHEBI:82881 | N-acylhexadecasphinganine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85216 | CHEBI:85216 | N-acyllysophosphatidylethanolamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57537 | CHEBI:57537 | N-acylneuraminate 9-phosphate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62537 | CHEBI:62537 | N-acylphosphatidylethanolamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78651 | CHEBI:78651 | N-acylphytosphingosine-1-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78657 | CHEBI:78657 | N-acylphytosphingosine-1-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:31998 | CHEBI:31998 | N-acylphytosphingosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:133525 | CHEBI:133525 | N-acylphytosphingosine 1-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:67090 | CHEBI:67090 | N-acylsphinganine-1-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78655 | CHEBI:78655 | N-acylsphinganine-1-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:31488 | CHEBI:31488 | N-acylsphinganine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83273 | CHEBI:83273 | N-acylsphingoid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:52639 | CHEBI:52639 | N-acylsphingosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57674 | CHEBI:57674 | N-acylsphingosine 1-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73203 | CHEBI:73203 | N-acylsphingosine 1-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:13757 | CHEBI:13757 | n-alk-2-enal | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:12834 | CHEBI:12834 | n-alkanal | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:66884 | CHEBI:66884 | N-alkylglycine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140532 | CHEBI:140532 | N-arachidonoyl-1,2-diacyl-sn-glycero-3-phosphoethanolamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85602 | CHEBI:85602 | N-carbamoyl-D-alpha-amino acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58865 | CHEBI:58865 | N-carbamoyl-L-alpha-amino acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:229709 | CHEBI:229709 | N-choloyl-L-alpha-amino acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78085 | CHEBI:78085 | N-hexadecanoylphosphatidylethanolamine(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136183 | CHEBI:136183 | N-jasmonyl-L-alpha-amino acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:86139 | CHEBI:86139 | N-methyl-L-alpha-amino acid zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77888 | CHEBI:77888 | N-[omega-(linoleoyloxy)]acylsphin-4-enine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:144703 | CHEBI:144703 | N-palmitoyl-sphingoid base | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74457 | CHEBI:74457 | N-tetracosenoylsphingosine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76533 | CHEBI:76533 | NDP-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84481 | CHEBI:84481 | N,O-diacylethanolamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140663 | CHEBI:140663 | N(2)-[(3R)-3-(acyloxy)acyl]-L-ornithine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:87584 | CHEBI:87584 | N(2)-acyl-L-glutaminate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57691 | CHEBI:57691 | N(6)-acyl-L-lysine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:18379 | CHEBI:18379 | nitrile | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:33838 | CHEBI:33838 | nucleoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:66949 | CHEBI:66949 | nucleoside 3'-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57930 | CHEBI:57930 | nucleoside 5'-diphosphate(3-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58043 | CHEBI:58043 | nucleoside 5'-monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:61557 | CHEBI:61557 | nucleoside 5'-triphoshate(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138087 | CHEBI:138087 | O-acyl-ADP-D-ribose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75659 | CHEBI:75659 | O-acyl-L-carnitine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:52656 | CHEBI:52656 | O-acyltropine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75925 | CHEBI:75925 | octadecanoate ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:87657 | CHEBI:87657 | octanoate ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84973 | CHEBI:84973 | oleoyl-sn-glycero-3-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76083 | CHEBI:76083 | oleoyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:145434 | CHEBI:145434 | oleoyl-sn-glycero-3-phosphoethanolamine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:144045 | CHEBI:144045 | (omega-1)-hydroxy-long-chain fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84497 | CHEBI:84497 | (omega-1)-hydroxy fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:183086 | CHEBI:183086 | (omega-1)-methyl-3-oxo-fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:133241 | CHEBI:133241 | omega-carboxyacyl-CoA(5-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140992 | CHEBI:140992 | omega-hydroxy-long-chain fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:147288 | CHEBI:147288 | omega-hydroxy-ultra-long-chain fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:144784 | CHEBI:144784 | omega-hydroxy-ultra-long chain fatty acylceramide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:176542 | CHEBI:176542 | omega-hydroxy-very-long-chain fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76307 | CHEBI:76307 | omega-hydroxy fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:144785 | CHEBI:144785 | omega-linoleoyloxy-O-ultra-long chain acylceramide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76619 | CHEBI:76619 | omega-methyl fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76309 | CHEBI:76309 | omega-oxo fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35489 | CHEBI:35489 | organic disulfide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17792 | CHEBI:17792 | organohalogen compound | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:131859 | CHEBI:131859 | oxo-ETE anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:51356 | CHEBI:51356 | penicillinate anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35924 | CHEBI:35924 | peroxol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139520 | CHEBI:139520 | phenolic donor | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:33853 | CHEBI:33853 | phenols | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140310 | CHEBI:140310 | phenyl acetates | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140317 | CHEBI:140317 | phenyl sulfate oxoanion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:67140 | CHEBI:67140 | phosphate monoester dianion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64482 | CHEBI:64482 | phosphatidylcholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84672 | CHEBI:84672 | phosphatidylethanol(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60523 | CHEBI:60523 | phosphatidylglycerol(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139051 | CHEBI:139051 | phytoceramide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62031 | CHEBI:62031 | polar amino acid zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:15734 | CHEBI:15734 | primary alcohol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58001 | CHEBI:58001 | primary aliphatic ammonium ion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83725 | CHEBI:83725 | primary alkymercury(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:65296 | CHEBI:65296 | primary ammonium ion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:50471 | CHEBI:50471 | primary arylamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140324 | CHEBI:140324 | primary carboxamide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142622 | CHEBI:142622 | primary fatty alcohol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143129 | CHEBI:143129 | primary fatty amide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:133972 | CHEBI:133972 | primary nitroalkane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:36243 | CHEBI:36243 | propanoate ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142198 | CHEBI:142198 | purine 2'-deoxyribonucleoside 5'-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142361 | CHEBI:142361 | purines 2'-deoxy-D-ribonucleoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142355 | CHEBI:142355 | purines D-ribonucleoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:142209 | CHEBI:142209 | pyrimidine 2'-deoxyribonucleoside 5'-phosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:26432 | CHEBI:26432 | pyrimidine nucleobase | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138238 | CHEBI:138238 | pyrimidine ribonucleoside 5'-monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35267 | CHEBI:35267 | quaternary ammonium ion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57319 | CHEBI:57319 | (R)-3-hydroxyacyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:232393 | CHEBI:232393 | (R,S)-glycero-3-phospho-(3'-acyl-1'-glycerol)(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:18254 | CHEBI:18254 | ribonucleoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:78552 | CHEBI:78552 | ribonucleoside 2'-monophosphate(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138068 | CHEBI:138068 | ribonucleoside 5'-diphosphate-alpha-D-glucose(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140446 | CHEBI:140446 | ricinoleoyl-sn-glycero-3-phosphocholine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:57318 | CHEBI:57318 | (S)-3-hydroxyacyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:132023 | CHEBI:132023 | S-acyl-4'-phosphopantetheine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:60058 | CHEBI:60058 | S-acylglutathionate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:82710 | CHEBI:82710 | S-alkyl-L-cysteine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58619 | CHEBI:58619 | S-alkyl thiosulfate anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:22326 | CHEBI:22326 | S-alkylsulfenic acid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58717 | CHEBI:58717 | S-substituted L-cysteine zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58718 | CHEBI:58718 | S-substituted N-acetyl-L-cysteinate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90779 | CHEBI:90779 | S-substituted glutathione(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35681 | CHEBI:35681 | secondary alcohol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58855 | CHEBI:58855 | secondary aliphatic ammonium ion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:137419 | CHEBI:137419 | secondary ammonium ion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:139218 | CHEBI:139218 | secondary nitroalkane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:136760 | CHEBI:136760 | short-chain (3S)-hydroxy fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138609 | CHEBI:138609 | short-chain (R)-3-hydroxy fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58951 | CHEBI:58951 | short-chain fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:137040 | CHEBI:137040 | short chain fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83408 | CHEBI:83408 | sn-glycerophosphodiester(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85171 | CHEBI:85171 | sphingoid-1-phosphocholine(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:76941 | CHEBI:76941 | sphingoid 1-phosphate(1-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84410 | CHEBI:84410 | sphingoid base(1+) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64583 | CHEBI:64583 | sphingomyelin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17636 | CHEBI:17636 | sphingomyelin d18:1 | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35341 | CHEBI:35341 | steroid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:37424 | CHEBI:37424 | sterol 3-beta-D-glucoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35915 | CHEBI:35915 | sterol ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:137982 | CHEBI:137982 | tertiary ammonium ion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:87691 | CHEBI:87691 | tetradecanoate ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:51277 | CHEBI:51277 | thioester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:84588 | CHEBI:84588 | trans-2,3-unsaturated fatty aldehyde | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58521 | CHEBI:58521 | trans-3-enoyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85101 | CHEBI:85101 | trans,trans-2,4-dienoyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:64615 | CHEBI:64615 | triacyl-sn-glycerol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:17855 | CHEBI:17855 | triglyceride | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:155837 | CHEBI:155837 | tripeptide zwitterion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:193112 | CHEBI:193112 | two-alkyl ammonium ion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:137179 | CHEBI:137179 | UDP-2,3-diacyl-alpha-D-glucosamine(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:140359 | CHEBI:140359 | UDP-monosaccharide(2-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143018 | CHEBI:143018 | ultra-long-chain fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:143016 | CHEBI:143016 | ultra-long-chain primary fatty alcohol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:50871 | CHEBI:50871 | valerate ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:83728 | CHEBI:83728 | very long-chain 2,3-trans-enoyl CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90725 | CHEBI:90725 | very long-chain 3-oxoacyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85440 | CHEBI:85440 | very long-chain (R)-3-hydroxyacyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90736 | CHEBI:90736 | very long-chain acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:58950 | CHEBI:58950 | very long-chain fatty acid anion | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138261 | CHEBI:138261 | very long-chain fatty acyl-CoA(4-) | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:197504 | CHEBI:197504 | very long-chain fatty alcohol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:138741 | CHEBI:138741 | very long-chain primary fatty alcohol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:10036 | CHEBI:10036 | wax ester | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:183084 | CHEBI:183084 | (Z)-N-(sulfonatooxy)alkenimidothioate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:183059 | CHEBI:183059 | (Z)-alkanethial S-oxide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
