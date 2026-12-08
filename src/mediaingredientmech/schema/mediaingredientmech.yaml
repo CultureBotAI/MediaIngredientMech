@@ -733,6 +733,10 @@ classes:
           new labels (live data has 110+ distinct values).
       changes:
         description: Description of what changed
+      inventory_category_evidence:
+        range: MaterialInventoryCategoryEvidence
+        inlined: true
+        description: Reviewed source and chemical identity for RECORDED_REACTION_INPUT_CATEGORY.
       previous_status:
         range: MappingStatusEnum
         description: Status before this action
@@ -746,6 +750,38 @@ classes:
         description: LLM model identifier (if llm_assisted=true)
       notes:
         description: Additional context for this action
+
+  MaterialInventoryCategoryEvidence:
+    description: >-
+      Evidence for an ingredient's source inventory category. The original
+      material identifier and two evidence digests support independent review.
+    attributes:
+      category:
+        range: MaterialInventoryCategoryEnum
+        required: true
+      source:
+        range: string
+        required: true
+        description: Authority that supplied the typed material (currently Rhea).
+      source_role:
+        range: string
+        required: true
+        pattern: '^reaction_input$'
+      source_material_id:
+        range: string
+        required: true
+        pattern: '^CHEBI:[1-9][0-9]*$'
+        description: Material CURIE declared by the source.
+      source_evidence_sha256:
+        range: string
+        required: true
+        pattern: '^[0-9a-f]{64}$'
+        description: Digest of the scoped source-material evidence.
+      identity_evidence_sha256:
+        range: string
+        required: true
+        pattern: '^[0-9a-f]{64}$'
+        description: Digest of the adjudication linking this material to the permanent owner.
 
   RoleCitation:
     description: Citation supporting a role assignment (DOI, publication, database reference)
