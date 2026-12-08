@@ -106,6 +106,19 @@ def test_complete_graph_preserves_scope_and_annotations(corpus, tmp_path):
     assert json.loads(nodes["MIM:0000001"]["record_json"]) == original
 
 
+def test_material_inventory_category_reaches_mapped_and_unmapped_owner_nodes(corpus, tmp_path):
+    category = "BIOCHEMICAL_REACTION_SUBSTRATE"
+    for group, name in (("mapped", "Water_B"), ("unmapped", "Unknown")):
+        change_record(corpus, group, name, lambda rec: rec.update(inventory_categories=[category]))
+    output = tmp_path / "category-export"
+    kgx.export_graph(corpus, output)
+    nodes = {row["id"]: row for row in read_rows(output / "mim_nodes.tsv")}
+    for owner in ("MIM:0000002", "MIM:0000005"):
+        assert json.loads(nodes[owner]["record_json"])["inventory_categories"] == [category]
+    assert "inventory_categories" not in json.loads(nodes["MIM:0000001"]["record_json"])
+    assert all(category not in row["object"] for row in read_rows(output / "mim_edges.tsv"))
+
+
 def test_deterministic_archive_and_all_manifest_members(corpus, tmp_path):
     first, second = tmp_path / "first", tmp_path / "second"
     kgx.export_graph(corpus, first)
