@@ -215,8 +215,6 @@ def inspect(args, kgm_commit, directory):
             checked[owner]["ingredient_type"] = "CHEMICAL_CLASS"
     projection = {}
     if args.verify_categories:
-        if not expected:
-            raise ValueError("No native receipts containing inventory categories")
         for owner, record in old.items():
             if owner not in proposed and record.get("inventory_categories"):
                 expected[stable_ingredient_kgx.stable_graph_id(owner)] = record["inventory_categories"]
