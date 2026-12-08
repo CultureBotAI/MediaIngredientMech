@@ -42,13 +42,14 @@ def receipt_owners(document):
     return records
 
 
-def read_category_projection(owners, registry_sha256, expected):
+def read_category_projection(owners, generation, expected, package=None):
     """Roundtrip the normal KG-Microbe owner projector and canonical TSV reader on draft bytes."""
     from kg_microbe.transform_utils.mim_registry.graph import INVENTORY_FIELD, registry_owner_node
     from kg_microbe.utils.graph_schema import canonical_header, canonical_tsv_rows
     from kg_microbe.utils.tsv_io import tsv_dict_writer
 
-    rows = [registry_owner_node(owner, record, registry_sha256) for owner, record in sorted(owners.items())]
+    manifest = (json.dumps(generation, indent=2, sort_keys=True) + "\n").encode()
+    rows = [registry_owner_node(owner, record, checksum(manifest)) for owner, record in sorted(owners.items())]
     stream = io.StringIO(newline="")
     fields = canonical_header({field for row in rows for field in row}, is_node=True)
     writer = tsv_dict_writer(stream, fields, quoting=csv.QUOTE_NONE, quotechar=None)
@@ -62,7 +63,23 @@ def read_category_projection(owners, registry_sha256, expected):
             found[row["id"]] = row[INVENTORY_FIELD].split("|")
     if found != expected:
         raise ValueError("KG-Microbe category projection differs from native writer receipts")
-    return {"nodes": len(rows), "categorized": len(found), "nodes_tsv_sha256": checksum(raw)}
+    result = {"nodes": len(rows), "categorized": len(found), "nodes_tsv_sha256": checksum(raw),
+              "native_input_manifest_sha256": checksum(manifest)}
+    if package is not None:
+        if package.exists():
+            raise FileExistsError(package)
+        with tempfile.TemporaryDirectory(dir=package.parent) as working:
+            stage = Path(working) / "materials"
+            stage.mkdir()
+            (stage / "native-input-manifest.json").write_bytes(manifest)
+            (stage / "nodes.tsv").write_bytes(raw)
+            with (stage / "nodes.tsv").open(encoding="utf-8", newline="") as saved:
+                count = sum(1 for _ in canonical_tsv_rows(saved, path="nodes.tsv", is_node=True))
+            if count != len(rows) or checksum((stage / "nodes.tsv").read_bytes()) != result["nodes_tsv_sha256"]:
+                raise ValueError("Persisted KGX material rows differ from their verified projection")
+            (stage / "readback.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+            stage.rename(package)
+    return result
 
 
 def export_reader(repo, revision, directory):
@@ -175,12 +192,18 @@ def inspect(args, kgm_commit, directory):
     if args.verify_categories:
         if not expected:
             raise ValueError("No native receipts containing inventory categories")
-        # The draft native registry digest identifies this material-only compatibility render.
-        # The production graph obtains its manifest digest from its separately selected release.
         for owner, record in old.items():
             if owner not in proposed and record.get("inventory_categories"):
                 expected[stable_ingredient_kgx.stable_graph_id(owner)] = record["inventory_categories"]
-        projection["category_projection"] = read_category_projection(new, checksum(mint[args.revision]), expected)
+        generation = {
+            "scope": "Draft permanent material nodes for build-input verification",
+            "kgm_commit": kgm_commit,
+            "mim_commit": args.revision,
+            "registry_authority": authority[args.revision],
+            "production_authorized": False,
+            "native_owner_sha256": {owner: record["sha256"] for owner, record in sorted(new.items())},
+        }
+        projection["category_projection"] = read_category_projection(new, generation, expected, args.material_package)
     elif expected:
         raise ValueError("Native writer used inventory categories; verify their graph projection")
     return {
@@ -206,7 +229,10 @@ if __name__ == "__main__":
         ap.add_argument("--" + name, required=True)
     ap.add_argument("--native-readback", required=True, nargs="+", type=Path)
     ap.add_argument("--verify-categories", action="store_true")
+    ap.add_argument("--material-package", type=Path, help="Save the verified draft nodes and native input manifest")
     args = ap.parse_args()
+    if args.material_package is not None and not args.verify_categories:
+        ap.error("--material-package requires --verify-categories")
     kgm_commit = git(args.kgm_repo, "rev-parse", "HEAD").decode().strip()
     with tempfile.TemporaryDirectory() as working:
         directory = Path(working)
