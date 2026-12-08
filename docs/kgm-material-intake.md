@@ -53,18 +53,21 @@ use and empirical testing require their own evidence.
 
 On the [completed Rhea intake](https://github.com/CultureBotAI/MediaIngredientMech/pull/1685)
 at `957dd442950317fad86a142110fff12b18915fb8`, the M5 registry had 9,979
-permanent IDs. Of 15,555 original Rhea material keys, 6,698 had a reviewed
+permanent IDs. The [BacDive intake](https://github.com/CultureBotAI/MediaIngredientMech/pull/1690)
+then added poly(tetramethylene carbonate) as `MIM:0009980`, an unmapped
+tested material. KG-Microbe verified its graph ID as `MIM.ingredient:0009980`.
+Of 15,555 original Rhea material keys, 6,698 had a reviewed
 link to a permanent material in the native category evidence. The other
 8,857 remained open or held. The 6,698 include four unmapped, source-defined
 polymers. KG-Microbe retained all four IDs and their class granularity.
 
-| Native mapping status | Published December registry | Rhea intake candidate |
+| Native mapping status | Published December registry | Candidate including BacDive |
 | --- | ---: | ---: |
 | Mapped | 2,611 | 9,691 |
-| Unmapped | 262 | 202 |
+| Unmapped | 262 | 203 |
 | Rejected | 82 | 84 |
 | Ambiguous | 1 | 2 |
-| **Permanent IDs** | **2,956** | **9,979** |
+| **Permanent IDs** | **2,956** | **9,980** |
 
 Of the 262 originally unmapped owners, 64 are mapped on this candidate,
 two are rejected and 196 retain unmapped status. Each retains its permanent
