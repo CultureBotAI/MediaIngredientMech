@@ -40,6 +40,21 @@ curation_history:
   changes: '#1265: assigned permanent MIM:0000860; retained mapping identifier and
     legacy aliases.'
   llm_assisted: true
+- timestamp: '2026-12-08T06:13:33.916216+00:00'
+  curator: codex_reviewed_chemical_inventory
+  action: RECORDED_REACTION_INPUT_CATEGORY
+  changes: Rhea biochemical reaction input material. Source SHA-256 eb7ea7766c6ab27f07b5e7ab4f56f83dd1373db35bc59017373167ec04ea069d.
+    Reviewed chemical identity SHA-256 4cd27e6e62ec10d4c98939139e0a2816865964d39670a500d05abbfe72e9e0dc.
+  new_status: MAPPED
+  llm_assisted: true
+  llm_model: GPT-6
+  inventory_category_evidence:
+    category: BIOCHEMICAL_REACTION_SUBSTRATE
+    source: Rhea
+    source_role: reaction_input
+    source_material_id: CHEBI:16659
+    source_evidence_sha256: eb7ea7766c6ab27f07b5e7ab4f56f83dd1373db35bc59017373167ec04ea069d
+    identity_evidence_sha256: 4cd27e6e62ec10d4c98939139e0a2816865964d39670a500d05abbfe72e9e0dc
 notes: Imported from microbedecoder (source_id=kgmicrobe.trait:d_glycerate); no CAS-RN
   or CHEBI/NCIT match. Curator review needed.
 ontology_mapping:
@@ -65,3 +80,5 @@ mim_id: MIM:0000860
 legacy_identifiers:
 - MIM:D-glycerate
 - CHEBI:16659
+inventory_categories:
+- BIOCHEMICAL_REACTION_SUBSTRATE

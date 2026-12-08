@@ -40,6 +40,7 @@ from linkml.validator.plugins import JsonschemaValidationPlugin
 from linkml.validator.report import Severity, ValidationResult
 
 from mediaingredientmech.additional_mappings import assertions
+from mediaingredientmech.inventory_categories import validate_inventory_categories
 
 DEFAULT_SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schema" / "mediaingredientmech.yaml"
 
@@ -117,6 +118,14 @@ def validate_ingredient(
                 errors.append(
                     ValidationResult(
                         type="additional_mapping", severity=Severity.ERROR, message=str(exc)
+                    )
+                )
+            try:
+                validate_inventory_categories(item)
+            except ValueError as exc:
+                errors.append(
+                    ValidationResult(
+                        type="inventory_category_evidence", severity=Severity.ERROR, message=str(exc)
                     )
                 )
     return errors
