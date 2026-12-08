@@ -28,3 +28,22 @@ The Madin entry uses the native `METPO:2000006` predicate and `CHEBI:16133` endp
 The selected ChEBI snapshot has SHA-256 `081d065c12487e567fac48ab8c5ee87cc533b2ac89e22f47c119be4ee37ff0b7`. The checks compare each source label and identifier with the canonical name, charge, formula and InChIKey. They also check existing names, synonyms, secondary chemical identifiers and archived assertions. The pure cyclopentanol owner is distinct from the composite MIM:0000794, whose existing evidence identifies a component. The D-glyceraldehyde source specifies the D enantiomer. Its two CAS cross-references remain unassigned. The N-acetyl-D-mannosamine source specifies the parent concept with its anomer unspecified, consistent with [mapping semantics](../../MAPPING_SEMANTICS.md). MIM:0001747 continues to own the beta anomer.
 
 The canary and follow-on receipts record the exact bytes prepared, then read back after the native lock-protected transaction. Their SHA-256 values are `6b324cb4b3ae52da40e1c38d8bef6a46d803ef7115473b7df823fc1884a95c23` and `69159b4e73a0bdf3334c70e8df71a940cc0c28c5b51c5d6aab256f5d9694f211`. The two dated helpers are under `scripts/adhoc`. Reproduction starts with a clean worktree at each helper's stated input commit and a copy of the helper. The first dry run gives the reviewed timestamp and file hashes for `--apply --accept-dry-run`. The follow-on writes only when it receives `--accept-dry-run`. Separate source binding, released SSSOM selection and downstream graph admission retain their own review requirements.
+
+## Flat identifier tables
+
+The 14 new owners appear in the mapped and combined CSV, JSON and Markdown files, the label index and the browser JSON. The projection preserves the earlier 2,956 browser rows and their order. It adds 14 unique labels. Unavailable occurrence counts are blank in the historical CSV and explicitly marked missing in JSON and Markdown. The December mapping release still requires its own admission.
+
+Reproduce the eight files in a fresh directory with the native owner readback from this report.
+
+```sh
+python scripts/adhoc/export_selected_substrate_flat_rows.py \
+  --base 68bba8a68c79049e7602e4b10a12b1baf700d840 \
+  --revision 104eccc1518277a005736b16909e078937cb1872 \
+  --flat-base 104eccc1518277a005736b16909e078937cb1872 \
+  --native-readback reports/defined_substrate_intake_20261208/native-readback.json \
+  --out flat-substrate-14
+```
+
+Add `--only MIM:0003369` with a separate output directory to reproduce the methylmalonic acid canary. Subsequent batches can use the preceding registry revision, the revision containing their own new mints, and a flat base that already contains all prior flat additions. The script reads the reviewed row serializers and their Python dependencies directly from the pinned MIM release-branch commit.
+
+The ordinary label-coverage check now reports 793 uncovered labels in the combined CSV and label index, 843 in the mapped CSV and 13 in the unmapped CSV. These are the same deficits recorded before the 14 source records were added. The independent row check verified every pre-existing flat row and all eight data products.
