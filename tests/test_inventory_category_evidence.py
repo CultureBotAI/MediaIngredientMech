@@ -86,6 +86,12 @@ def test_old_and_evidence_backed_records_roundtrip(tmp_path: Path, as_collection
         "upper_hash",
         "mapped_exact_conflict",
         "unexpected_field",
+        "missing_curator",
+        "missing_timestamp",
+        "empty_curator",
+        "invalid_date",
+        "date_without_time",
+        "invalid_offset",
     ],
 )
 def test_all_native_entry_points_refuse_bad_source_evidence(tmp_path, problem):
@@ -100,6 +106,18 @@ def test_all_native_entry_points_refuse_bad_source_evidence(tmp_path, problem):
         record["inventory_categories"].append(REACTION_CATEGORY)
     elif problem == "missing_sha":
         evidence.pop("identity_evidence_sha256")
+    elif problem == "missing_curator":
+        del event["curator"]
+    elif problem == "missing_timestamp":
+        del event["timestamp"]
+    elif problem == "empty_curator":
+        event["curator"] = "   "
+    elif problem == "invalid_date":
+        event["timestamp"] = "2026-02-29T00:00:00Z"
+    elif problem == "date_without_time":
+        event["timestamp"] = "2026-12-08"
+    elif problem == "invalid_offset":
+        event["timestamp"] = "2026-12-08T00:00:00+03:99"
     elif problem == "mapped_exact_conflict":
         record["ontology_mapping"] = {
             "ontology_id": "CHEBI:9999",

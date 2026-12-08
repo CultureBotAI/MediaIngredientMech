@@ -1,6 +1,7 @@
 """Check the source-specific evidence for declared material inventory categories."""
 
 import re
+from datetime import datetime
 
 REACTION_CATEGORY = "BIOCHEMICAL_REACTION_SUBSTRATE"
 REACTION_ACTION = "RECORDED_REACTION_INPUT_CATEGORY"
@@ -27,6 +28,20 @@ def validate_inventory_categories(record: dict) -> None:
             if EVIDENCE_FIELD in event:
                 raise ValueError(f"{EVIDENCE_FIELD} requires action {REACTION_ACTION}")
             continue
+        curator = event.get("curator")
+        if not isinstance(curator, str) or not curator.strip():
+            raise ValueError(f"{REACTION_ACTION} requires a named curator")
+        timestamp = event.get("timestamp")
+        if not isinstance(timestamp, str) or not re.fullmatch(
+            r"20[0-9]{2}-[0-9]{2}-[0-9]{2}[Tt][0-9]{2}:[0-9]{2}:[0-9]{2}"
+            r"(?:\.[0-9]+)?(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])?",
+            timestamp,
+        ):
+            raise ValueError(f"{REACTION_ACTION} requires an ISO date-time in timestamp")
+        try:
+            datetime.fromisoformat(re.sub(r"[Zz]$", "+00:00", timestamp))
+        except ValueError as exc:
+            raise ValueError(f"{REACTION_ACTION} has an invalid timestamp") from exc
         evidence = event.get(EVIDENCE_FIELD)
         if not isinstance(evidence, dict) or set(evidence) != {
             "category",
