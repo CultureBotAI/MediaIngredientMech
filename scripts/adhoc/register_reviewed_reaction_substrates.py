@@ -467,7 +467,21 @@ def apply_stage(a, rows, source, head, when, approved, prior):
 
 
 def persist_plans(
-    a, rows, head, when, approved, owners, plans, decisions, *, case_count, canary_id, baseline
+    a,
+    rows,
+    head,
+    when,
+    approved,
+    owners,
+    plans,
+    decisions,
+    *,
+    case_count,
+    canary_id,
+    baseline,
+    source_role="biochemical_reaction_input",
+    source_sha256=MATERIALS,
+    category=CATEGORY,
 ):
     """Use the native locked allocator, schema writer and cross-file journal for an adjudicated cohort."""
     from mediaingredientmech.stable_ids import (
@@ -522,7 +536,7 @@ def persist_plans(
             "owner_sha256": native.sha(raw),
             "label": rec["preferred_term"],
             "record_mapping_status": rec["mapping_status"],
-            "inventory_categories": rec["inventory_categories"],
+            "inventory_categories": rec.get("inventory_categories", []),
             "chebi_id": rows[source_id]["chebi_id"],
             "new_owner": is_new,
         }
@@ -557,10 +571,10 @@ def persist_plans(
         "phase": a.phase,
         "timestamp": when,
         "baseline": head,
-        "source_sha256": MATERIALS,
+        "source_sha256": source_sha256,
         "manifest_sha256": a.manifest_sha256,
-        "source_role": "biochemical_reaction_input",
-        "category": CATEGORY,
+        "source_role": source_role,
+        "category": category,
         "case_count": case_count,
         "outcomes": dict(Counter(v["action"] for v in decisions.values())),
         "canary_row_sha256": digest_json(rows[canary_id]),
@@ -587,7 +601,7 @@ def persist_plans(
     with (
         claw.modules["locks"]
         .LockManager()
-        .lock("mediaingredientmech", "reviewed Rhea chemical role vocabulary")
+        .lock("mediaingredientmech", "reviewed material vocabulary: " + source_role)
     ):
         native.require(
             native.git("rev-parse", "HEAD").decode().strip() == head
