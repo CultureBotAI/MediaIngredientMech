@@ -106,6 +106,28 @@ def compare_released_mapping_owners(dispositions, native_digests):
     return stream.getvalue().encode(), counts
 
 
+def all_source_members(directory, receipt_sha256, revision, required_pins):
+    receipt = verified(directory / "aggregate.json", receipt_sha256)
+    census = json.loads(receipt)
+    if census["native_revision"] != revision or any(
+        census["input_sha256"][name] != pin for name, pin in required_pins.items()
+    ):
+        raise ValueError("All-source inventory belongs to a different build input selection")
+    raw = verified(directory / "material-source-status.tsv", census["source_table_sha256"])
+    keys = set()
+    for row in csv.DictReader(io.StringIO(raw.decode(), newline=""), delimiter="\t"):
+        key = row["producer"], row["source_id"]
+        if not all(key) or key in keys:
+            raise ValueError("Incomplete or repeated producer/source key")
+        keys.add(key)
+    if len(keys) != census["source_keys"]:
+        raise ValueError("All-source census differs from its verified membership")
+    return {
+        "candidate/material-source-status.tsv": raw,
+        "candidate/all-source-readback.json": receipt,
+    }, len(keys)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in (
@@ -125,7 +147,13 @@ def main():
         "crosswalk-readback-sha256",
     ):
         parser.add_argument("--" + name, required=True)
+    parser.add_argument("--all-source-inventory", type=Path)
+    parser.add_argument("--all-source-readback-sha256")
     args = parser.parse_args()
+    if bool(args.all_source_inventory) != bool(args.all_source_readback_sha256):
+        parser.error(
+            "Supply both the all-source inventory directory and its independently recorded aggregate SHA-256"
+        )
     if args.out.exists():
         raise FileExistsError(args.out)
     legacy_receipt = verified(args.legacy_readback, args.legacy_readback_sha256)
@@ -218,6 +246,20 @@ def main():
         "scope": "Published release mappings and graph; draft material lookup for the next build",
         "production_selected": False,
     }
+    if args.all_source_inventory:
+        additional, count = all_source_members(
+            args.all_source_inventory,
+            args.all_source_readback_sha256,
+            manifest["mim_commit"],
+            {
+                "registered_materials": args.materials_sha256,
+                "material_readback": args.materials_readback_sha256,
+                "rhea_crosswalk": args.crosswalk_sha256,
+                "rhea_readback": args.crosswalk_readback_sha256,
+            },
+        )
+        members.update(additional)
+        report["all_source_producer_keys"] = count
     with tempfile.TemporaryDirectory(dir=args.out.parent) as working:
         temp = Path(working) / "candidate.zip"
         with zipfile.ZipFile(temp, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as out:

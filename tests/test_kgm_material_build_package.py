@@ -2,6 +2,7 @@
 
 import hashlib
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -22,6 +23,37 @@ def test_authenticated_bytes_survive_path_replacement(tmp_path):
     assert frozen == original
     with pytest.raises(ValueError, match="Verification receipt differs"):
         package.verified(path, pin)
+
+
+def test_all_source_inventory_requires_the_same_registry_and_unique_producer_keys(tmp_path):
+    census = {
+        "native_revision": "a" * 40,
+        "input_sha256": {"registered_materials": "b" * 64},
+        "source_keys": 2,
+    }
+    raw = b"producer\tsource_id\nBacDive\tmaterial:1\nRhea\tmaterial:1\n"
+    target = tmp_path / "material-source-status.tsv"
+    target.write_bytes(raw)
+    census["source_table_sha256"] = hashlib.sha256(raw).hexdigest()
+    receipt = tmp_path / "aggregate.json"
+    receipt.write_text(json.dumps(census))
+    checksum = hashlib.sha256(receipt.read_bytes()).hexdigest()
+    files, count = package.all_source_members(
+        tmp_path, checksum, census["native_revision"], census["input_sha256"]
+    )
+    assert count == 2 and files["candidate/material-source-status.tsv"] == raw
+    with pytest.raises(ValueError, match="different build input"):
+        package.all_source_members(tmp_path, checksum, "c" * 40, census["input_sha256"])
+    target.write_bytes(raw.replace(b"Rhea", b"BacDive"))
+    census["source_table_sha256"] = hashlib.sha256(target.read_bytes()).hexdigest()
+    receipt.write_text(json.dumps(census))
+    with pytest.raises(ValueError, match="repeated producer/source key"):
+        package.all_source_members(
+            tmp_path,
+            hashlib.sha256(receipt.read_bytes()).hexdigest(),
+            census["native_revision"],
+            census["input_sha256"],
+        )
 
 
 def test_comparison_joins_permanent_id_and_keeps_published_decisions():
