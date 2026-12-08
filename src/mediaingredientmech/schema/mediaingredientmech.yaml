@@ -162,6 +162,14 @@ classes:
       occurrence_statistics:
         range: OccurrenceStats
         description: Usage statistics across media recipes
+      inventory_categories:
+        range: MaterialInventoryCategoryEnum
+        multivalued: true
+        description: >-
+          Evidence-backed categories under which this material appears in an
+          inventory. Record the source in its curation history. These categories
+          may coexist with independently documented medium uses and apply to
+          both mapped and unmapped permanent records.
       curation_history:
         range: CurationEvent
         multivalued: true
@@ -1863,6 +1871,16 @@ enums:
           absence would otherwise conflate a record nobody has looked at with one
           whose candidate was rejected. Never written by an automated matcher
           into an accepted link.
+  MaterialInventoryCategoryEnum:
+    description: Categories of material evidence used for inclusion in the registry.
+    permissible_values:
+      BIOCHEMICAL_REACTION_SUBSTRATE:
+        description: >-
+          The source identifies the material as an input to a biochemical
+          reaction. This evidence is sufficient for inclusion in the material
+          registry. Culture-medium use and empirical substrate testing require
+          their own evidence.
+
   IngredientTypeEnum:
     description: Classification of ingredient entry type
     permissible_values:
