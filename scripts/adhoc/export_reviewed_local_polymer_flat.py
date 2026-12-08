@@ -62,10 +62,16 @@ def owner():
         and not any(line.startswith((MID + "\t").encode()) for line in sssom.splitlines()),
         "Unmapped polymer received an external assertion",
     )
+    ev = validate_owner_fields(rec, src, MID, SID, "UNMAPPED_0854")
+    return rec, src, ev, proof
+
+
+def validate_owner_fields(rec, src, mid, sid, identifier):
+    """Read the full native source-local polymer identity and prohibit external or individual fields."""
     flat.require(
-        rec["mim_id"] == src["mim_id"] == MID
+        rec["mim_id"] == src["mim_id"] == mid
         and rec["preferred_term"] == src["label"]
-        and rec["identifier"] == src["native_identifier"] == "UNMAPPED_0854"
+        and rec["identifier"] == src["native_identifier"] == identifier
         and rec["ingredient_type"] == src["ingredient_type"] == "CHEMICAL_CLASS"
         and rec["mapping_status"] == src["record_mapping_status"] == "UNMAPPED",
         "Changed local owner or scope",
@@ -89,10 +95,10 @@ def owner():
     flat.require(
         ev["original_source_key"]
         == src["source_id"]
-        == "KGMVOCABv1:" + flat.sha(("rhea_mappings\0endpoint\0" + SID).encode())
+        == "KGMVOCABv1:" + flat.sha(("rhea_mappings\0endpoint\0" + sid).encode())
         and ev["source_name_sha256"] == flat.sha(rec["preferred_term"].encode())
         and ev["polymer_index"] == "n"
-        and ev["source_material_id"] == src["source_material_id"] == SID,
+        and ev["source_material_id"] == src["source_material_id"] == sid,
         "Original whole material differs",
     )
     flat.require(
@@ -106,7 +112,7 @@ def owner():
         and ev["identity_evidence_sha256"] == src["identity_evidence_sha256"],
         "Invalid material role or adjudicated identity",
     )
-    return rec, src, ev, proof
+    return ev
 
 
 def materials():

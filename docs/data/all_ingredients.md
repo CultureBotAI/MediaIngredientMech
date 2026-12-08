@@ -1,7 +1,7 @@
 # All Ingredients
 
-Generated: 2026-12-07T22:49:27-08:00
-Total: 9564 ingredients
+Generated: 2026-12-07T22:55:39-08:00
+Total: 9567 ingredients
 
 | Identifier | Ontology ID | Preferred Term | Status | Source | Quality | Occurrences |
 |---|---|---|---|---|---|---|
@@ -9569,3 +9569,6 @@ Total: 9564 ingredients
 | UNMAPPED_0587 |  | α-D-Glucose monohydrate | UNMAPPED |  |  | 0 |
 | UNMAPPED_0853 |  | NaHSeO3 | UNMAPPED |  |  | Unknown (MISSING) |
 | UNMAPPED_0854 |  | linear maltodextrin | UNMAPPED |  |  | Unknown (MISSING) |
+| UNMAPPED_0855 |  | chondroitin 6'-sulfate | UNMAPPED |  |  | Unknown (MISSING) |
+| UNMAPPED_0856 |  | [(1->4)-N-acetyl-beta-D-glucosaminyl](n)-N-acetyl-alpha-D-glucosamine | UNMAPPED |  |  | Unknown (MISSING) |
+| UNMAPPED_0857 |  | dermatan | UNMAPPED |  |  | Unknown (MISSING) |
