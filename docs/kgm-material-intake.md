@@ -134,6 +134,19 @@ actual native record bytes for every addition and checks the graph ID spelling.
 The production transform additionally authenticates the MIM release archive
 and its mapping manifest.
 
+To resolve the original Rhea material keys, run
+`scripts/adhoc/link_rhea_material_accessions.py` with the frozen `other.tsv`
+as `--vocabulary` and the candidate's `registered-materials.tsv` as
+`--materials`. Supply the independently recorded SHA-256 for each table,
+the MIM Git repository, its full revision and a fresh output directory.
+The neighboring `native-input-manifest.json` identifies the same generation.
+The resulting `rhea-material-ids.tsv` retains every frozen input key. A
+populated row contains the source's material ID, the permanent MIM accession,
+its KG-Microbe graph ID, its native mapping status and the evidence digests.
+A blank accession means this generation has no reviewed Rhea category
+event linking that key to a permanent MIM record. A source-defined material
+can have a populated accession and an `UNMAPPED` external mapping status.
+
 ## Read and act on the results
 
 * `material-coverage.tsv` has one row per producer and source key. The same material

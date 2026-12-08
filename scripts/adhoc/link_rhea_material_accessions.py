@@ -45,32 +45,66 @@ def table(path, expected):
 
 
 def source_keys(path, expected):
-    return {
-        row["source_id"]
-        for row in table(path, expected)
-        if (row["producer"], row["role"]) == ("Rhea", "reaction_input")
-    }
+    sources = {}
+    for row in table(path, expected):
+        if (row["producer"], row["role"]) != ("Rhea", "reaction_input"):
+            continue
+        key = row["source_id"]
+        if key in sources:
+            raise ValueError("Repeated Rhea material key in frozen source vocabulary")
+        evidence = [[row[field] for field in ("role", "source_id", "label", "target_id")]]
+        sources[key] = sha(json.dumps(evidence, ensure_ascii=False, separators=(",", ":")).encode())
+    return sources
+
+
+def original_key(event, sources):
+    """Rebuild the original KGM material key and validate the evidence from the frozen row."""
+    identifier = event["source_material_id"]
+    if re.fullmatch(r"CHEBI:[1-9][0-9]*", identifier) and "original_source_key" not in event:
+        key = identifier
+    elif re.fullmatch(r"rheav:Compound_[1-9][0-9]*", identifier):
+        key = "KGMVOCABv1:" + sha(b"rhea_mappings\0endpoint\0" + identifier.encode())
+        if event.get("original_source_key") != key:
+            raise ValueError("Source-local material and original KGM key disagree")
+    else:
+        raise ValueError("Invalid native Rhea material identifier")
+    if key not in sources or sources[key] != event["source_evidence_sha256"]:
+        raise ValueError("Native source evidence differs from the frozen material row")
+    return key
+
+
+def matches_native_category(row, record):
+    """Read a material's category from its native record, checking its KG representation."""
+    accession = record["mim_id"]
+    if (
+        not re.fullmatch(r"MIM:[0-9]{7}", accession)
+        or row["kgm_id"] != "MIM.ingredient:" + accession[4:]
+        or any(record[key] != row[key] for key in ("mim_id", "preferred_term", "mapping_status"))
+    ):
+        raise ValueError("Registry lookup and native owner disagree")
+    native = CATEGORY in (record.get("inventory_categories") or [])
+    if native != (CATEGORY in row["inventory_categories"].split("|")):
+        raise ValueError("Material lookup differs from the native reaction-input category")
+    return native
 
 
 def collect(args):
-    keys = source_keys(args.vocabulary, args.vocabulary_sha256)
-    selected = {args.only} if args.only else keys
-    if not selected or not selected <= keys:
+    sources = source_keys(args.vocabulary, args.vocabulary_sha256)
+    selected = {args.only} if args.only else set(sources)
+    if not selected or not selected <= sources.keys():
         raise ValueError("Expected the selected Rhea material keys in the frozen vocabulary")
     if not re.fullmatch(r"[0-9a-f]{40}", args.revision):
         raise ValueError("Select an immutable full MIM commit")
-    owners, all_materials = {}, set()
+    owners = {}
     for row in table(args.materials, args.materials_sha256):
         digest = row["native_record_sha256"]
-        if digest in all_materials:
+        if digest in owners:
             raise ValueError("Repeated native record in material lookup")
-        all_materials.add(digest)
-        if CATEGORY in row["inventory_categories"].split("|"):
-            owners[digest] = row
+        owners[digest] = row
     manifest = json.loads(args.materials.with_name("native-input-manifest.json").read_bytes())
-    if args.revision != manifest["mim_commit"] or all_materials != set(
-        manifest["native_owner_sha256"].values()
-    ):
+    if args.revision != manifest["mim_commit"] or manifest["native_owner_sha256"] != {
+        row["mim_id"]: digest for digest, row in owners.items()
+    }:
         raise ValueError("Verified material lookup belongs to a different native generation")
     links, observed = {}, set()
     with tempfile.TemporaryDirectory() as work:
@@ -101,18 +135,16 @@ def collect(args):
                     raise ValueError("Same source record at multiple native paths")
                 observed.add(digest)
                 if digest not in owners:
-                    continue
+                    raise ValueError("Unexpected record in the native generation")
                 row = owners[digest]
                 record = yaml.load(raw, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
-                if any(
-                    record[key] != row[key]
-                    for key in ("mim_id", "preferred_term", "mapping_status")
-                ):
-                    raise ValueError("Registry lookup and native owner disagree")
+                if not matches_native_category(row, record):
+                    continue
                 events = [
                     event["inventory_category_evidence"]
                     for event in record.get("curation_history", [])
-                    if event.get("action") == "RECORDED_REACTION_INPUT_CATEGORY"
+                    if isinstance(event, dict)
+                    and event.get("action") == "RECORDED_REACTION_INPUT_CATEGORY"
                 ]
                 if not events:
                     raise ValueError("Selected owner has no native category evidence")
@@ -124,11 +156,7 @@ def collect(args):
                     ):
                         raise ValueError("Unexpected native category event")
                     identifier = event["source_material_id"]
-                    key = event.get("original_source_key", identifier)
-                    if key not in keys:
-                        raise ValueError(
-                            "Native category evidence references a material outside the frozen source"
-                        )
+                    key = original_key(event, sources)
                     if key not in selected:
                         continue
                     link = {field: row[field] for field in FIELDS[2:7]}
@@ -141,7 +169,7 @@ def collect(args):
                     if key in links and links[key] != link:
                         raise ValueError(f"Multiple native material decisions for {key}")
                     links[key] = link
-    if observed != all_materials:
+    if observed != owners.keys():
         raise ValueError("Native material membership differs from the complete lookup")
     return selected, links
 
