@@ -1,7 +1,7 @@
 # All Ingredients
 
-Generated: 2026-12-07T21:29:09-08:00
-Total: 2970 ingredients
+Generated: 2026-12-07T21:51:41-08:00
+Total: 3029 ingredients
 
 | Identifier | Ontology ID | Preferred Term | Status | Source | Quality | Occurrences |
 |---|---|---|---|---|---|---|
@@ -2700,6 +2700,65 @@ Total: 2970 ingredients
 | CHEBI:32488 | CHEBI:32488 | sedoheptulosan | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
 | CHEBI:32936 | CHEBI:32936 | tetracosane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
 | CHEBI:32934 | CHEBI:32934 | tricosane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:4640 | CHEBI:4640 | diphenylamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90133 | CHEBI:90133 | 4-nitrophenyl alpha-L-arabinoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90253 | CHEBI:90253 | 4-nitrophenyl alpha-L-fucoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90255 | CHEBI:90255 | 4-nitrophenyl beta-L-fucoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90260 | CHEBI:90260 | 4-nitrophenyl beta-lactoside | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:46987 | CHEBI:46987 | alpha-L-arabinopyranose | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:42548 | CHEBI:42548 | alpha-L-fucose | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:28179 | CHEBI:28179 | benzamide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:40538 | CHEBI:40538 | benzylamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:40656 | CHEBI:40656 | beta-D-allose | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:50724 | CHEBI:50724 | butanamide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:23012 | CHEBI:23012 | carbon disulfide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74168 | CHEBI:74168 | D-ribono-1,4-lactone | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85259 | CHEBI:85259 | diethylamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:86228 | CHEBI:86228 | dithionitrobenzoic acid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:15862 | CHEBI:15862 | ethylamine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16101 | CHEBI:16101 | ethylbenzene | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90347 | CHEBI:90347 | glycine 2-naphthylamide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:5659 | CHEBI:5659 | hentriacontane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:43098 | CHEBI:43098 | heptane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:72688 | CHEBI:72688 | hexatriacontane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16028 | CHEBI:16028 | L-2,4-diaminobutyrate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90611 | CHEBI:90611 | L-alanyl-L-alanine 2-naphthylamide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90426 | CHEBI:90426 | L-cysteine 2-naphthylamide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90727 | CHEBI:90727 | L-glutamyl-L-glutamic acid 2-naphthylamide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90476 | CHEBI:90476 | L-leucine 2-naphthylamide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90478 | CHEBI:90478 | L-lysine 2-naphthylamide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:38030 | CHEBI:38030 | L-mannitol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90599 | CHEBI:90599 | L-phenylalanine 2-naphthylamide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90608 | CHEBI:90608 | L-valine 2-naphthylamide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75299 | CHEBI:75299 | melibionic acid | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:90730 | CHEBI:90730 | N-glutaryl-L-phenylalanine 2-naphthylamide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:7613 | CHEBI:7613 | nonacosane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:32927 | CHEBI:32927 | nonadecane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:32892 | CHEBI:32892 | nonane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:32926 | CHEBI:32926 | octadecane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:85645 | CHEBI:85645 | p-nitrophenyl palmitate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:27417 | CHEBI:27417 | p-xylene | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:28897 | CHEBI:28897 | pentadecane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:74848 | CHEBI:74848 | pentan-1-amine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:37830 | CHEBI:37830 | pentane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:73617 | CHEBI:73617 | Phe-Ala-Pro | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:38184 | CHEBI:38184 | picolinate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:16227 | CHEBI:16227 | pyridine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:15746 | CHEBI:15746 | spermine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:9307 | CHEBI:9307 | succinimide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:132111 | CHEBI:132111 | syringate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:41253 | CHEBI:41253 | tetradecane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:87443 | CHEBI:87443 | tetratriacontane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:32497 | CHEBI:32497 | thioacetamide | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:18022 | CHEBI:18022 | thiocyanate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:75184 | CHEBI:75184 | thiodiglycol | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:31006 | CHEBI:31006 | triacontane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:62517 | CHEBI:62517 | tricarballylate | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:35998 | CHEBI:35998 | tridecane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:77393 | CHEBI:77393 | tripalmitin | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:9751 | CHEBI:9751 | tritriacontane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:15760 | CHEBI:15760 | tyramine | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
+| CHEBI:46342 | CHEBI:46342 | undecane | MAPPED | CHEBI | EXACT_MATCH | Unknown (MISSING) |
 | kgmicrobe.compound:24-diamino-67-di-iso-propylpteridine_phosphate |  | 0129 (2 | REJECTED |  |  | 0 |
 | UNMAPPED_0196 |  | 2-Carene-3-One | UNMAPPED |  |  | 0 |
 | UNMAPPED_0182 |  | 2-methyladeninyl cobamide | UNMAPPED |  |  | 0 |
