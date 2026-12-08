@@ -94,8 +94,6 @@ def source(args):
 
 
 def owner(row, originals, when):
-    from demote_alphabet_letter_mapping import next_unmapped_id
-
     others = {r["mim_id"]: (Path(name), r) for name, r in originals.items()}
     path, broad = others[BROAD]
     native.require(
@@ -103,11 +101,35 @@ def owner(row, originals, when):
         and broad["ontology_mapping"]["ontology_id"] == row["broader_ontology_id"],
         "broader owner changed",
     )
-    claimed_labels = {intake.base.normalized(LABEL)}
+    return new_unmapped_owner(
+        originals,
+        when,
+        LABEL,
+        MATERIAL,
+        KEY,
+        row["role_sha256"],
+        intake.digest_json(row),
+        row["source_name_sha256"],
+        DONOR,
+    )
+
+
+def new_unmapped_owner(
+    originals, when, label, accession, key, role_digest, identity_digest, name_digest, donor
+):
+    """Serialize one authenticated whole variable polymer without an external identifier."""
+    from demote_alphabet_letter_mapping import next_unmapped_id
+
+    claimed_labels = {intake.base.normalized(label)}
     for rec in originals.values():
         native.require(
             not (intake.names(rec) & claimed_labels)
-            and MATERIAL
+            and not any(
+                (event.get("inventory_category_evidence") or {}).get("source_material_id")
+                == accession
+                for event in (rec.get("curation_history") or [])
+            )
+            and accession
             not in {
                 rec["identifier"],
                 *(rec.get("legacy_identifiers") or []),
@@ -116,7 +138,7 @@ def owner(row, originals, when):
             "exact source/owner question remains",
         )
     current = next_unmapped_id(list(originals.values()))
-    for ref in (native.PUBLIC, native.BASE, "2d542a71e0fd34309c1345ac48e134a20f0b177e", DONOR):
+    for ref in (native.PUBLIC, native.BASE, "2d542a71e0fd34309c1345ac48e134a20f0b177e", donor):
         found = subprocess.run(
             [
                 "git",
@@ -141,22 +163,20 @@ def owner(row, originals, when):
         )
     rec = {
         "identifier": current,
-        "preferred_term": LABEL,
+        "preferred_term": label,
         "mapping_status": "UNMAPPED",
         "ingredient_type": "CHEMICAL_CLASS",
         "notes": "Rhea identifies this source-defined polymer class by its whole material accession, name and variable degree of polymerization.",
     }
     evidence = {
-        "source_id": MATERIAL,
-        "source_evidence_sha256": row["role_sha256"],
-        "identity_evidence_sha256": intake.digest_json(row),
+        "source_id": accession,
+        "source_evidence_sha256": role_digest,
+        "identity_evidence_sha256": identity_digest,
     }
     intake.append_category(rec, evidence, when)
     proof = rec["curation_history"][-1]["inventory_category_evidence"]
-    proof.update(
-        original_source_key=KEY, source_name_sha256=row["source_name_sha256"], polymer_index="n"
-    )
-    dest = Path("data/ingredients/unmapped") / (intake.owner_filename(LABEL, MATERIAL) + ".yaml")
+    proof.update(original_source_key=key, source_name_sha256=name_digest, polymer_index="n")
+    dest = Path("data/ingredients/unmapped") / (intake.owner_filename(label, accession) + ".yaml")
     native.require(not (native.ROOT / dest).exists(), "native class filename already owned")
     return dest, rec
 
