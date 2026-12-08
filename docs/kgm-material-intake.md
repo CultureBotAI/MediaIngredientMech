@@ -185,9 +185,11 @@ which individual published decisions still have byte-identical owner records
 in the candidate. A changed record can reflect a new inventory category or a
 scientific correction. The published disposition and its source evidence stay
 available for that review.
-Supply `--all-source-inventory` and its independent
-`--all-source-readback-sha256` to include the producer-by-source-key
-status table in the same download. The table distinguishes native material
+Supply `--all-source-inventory`, its independent
+`--all-source-readback-sha256` and the original `--source-coverage` table
+to include the complete producer-by-source-key status in the same download.
+The packager checks every producer and source key against the frozen December
+coverage table. The status table distinguishes native material
 registrations, proposed identities and previously admitted build links for
 every selected source.
 

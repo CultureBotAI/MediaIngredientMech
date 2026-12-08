@@ -39,11 +39,19 @@ def test_all_source_inventory_requires_the_same_registry_and_unique_producer_key
     receipt.write_text(json.dumps(census))
     checksum = hashlib.sha256(receipt.read_bytes()).hexdigest()
     files, count = package.all_source_members(
-        tmp_path, checksum, census["native_revision"], census["input_sha256"]
+        tmp_path, checksum, census["native_revision"], census["input_sha256"], raw
     )
     assert count == 2 and files["candidate/material-source-status.tsv"] == raw
     with pytest.raises(ValueError, match="different build input"):
-        package.all_source_members(tmp_path, checksum, "c" * 40, census["input_sha256"])
+        package.all_source_members(tmp_path, checksum, "c" * 40, census["input_sha256"], raw)
+    with pytest.raises(ValueError, match="verified membership"):
+        package.all_source_members(
+            tmp_path,
+            checksum,
+            census["native_revision"],
+            census["input_sha256"],
+            raw + b"Madin\tmaterial:3\n",
+        )
     target.write_bytes(raw.replace(b"Rhea", b"BacDive"))
     census["source_table_sha256"] = hashlib.sha256(target.read_bytes()).hexdigest()
     receipt.write_text(json.dumps(census))
@@ -53,6 +61,7 @@ def test_all_source_inventory_requires_the_same_registry_and_unique_producer_key
             hashlib.sha256(receipt.read_bytes()).hexdigest(),
             census["native_revision"],
             census["input_sha256"],
+            raw,
         )
 
 

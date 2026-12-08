@@ -20,6 +20,8 @@ from pathlib import Path
 
 import yaml
 
+DECEMBER_COVERAGE_SHA256 = "2003f01cf322a82dbed1c4f14a7556056812925c02681cdae19984737bc38f78"
+
 
 def digest(stream):
     h = hashlib.sha256()
@@ -106,7 +108,17 @@ def compare_released_mapping_owners(dispositions, native_digests):
     return stream.getvalue().encode(), counts
 
 
-def all_source_members(directory, receipt_sha256, revision, required_pins):
+def source_membership(raw):
+    keys = set()
+    for row in csv.DictReader(io.StringIO(raw.decode(), newline=""), delimiter="\t"):
+        key = row["producer"], row["source_id"]
+        if not all(key) or key in keys:
+            raise ValueError("Incomplete or repeated producer/source key")
+        keys.add(key)
+    return keys
+
+
+def all_source_members(directory, receipt_sha256, revision, required_pins, coverage):
     receipt = verified(directory / "aggregate.json", receipt_sha256)
     census = json.loads(receipt)
     if census["native_revision"] != revision or any(
@@ -114,13 +126,8 @@ def all_source_members(directory, receipt_sha256, revision, required_pins):
     ):
         raise ValueError("All-source inventory belongs to a different build input selection")
     raw = verified(directory / "material-source-status.tsv", census["source_table_sha256"])
-    keys = set()
-    for row in csv.DictReader(io.StringIO(raw.decode(), newline=""), delimiter="\t"):
-        key = row["producer"], row["source_id"]
-        if not all(key) or key in keys:
-            raise ValueError("Incomplete or repeated producer/source key")
-        keys.add(key)
-    if len(keys) != census["source_keys"]:
+    keys = source_membership(raw)
+    if len(keys) != census["source_keys"] or keys != source_membership(coverage):
         raise ValueError("All-source census differs from its verified membership")
     return {
         "candidate/material-source-status.tsv": raw,
@@ -149,10 +156,12 @@ def main():
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--all-source-inventory", type=Path)
     parser.add_argument("--all-source-readback-sha256")
+    parser.add_argument("--source-coverage", type=Path)
     args = parser.parse_args()
-    if bool(args.all_source_inventory) != bool(args.all_source_readback_sha256):
+    all_source = (args.all_source_inventory, args.all_source_readback_sha256, args.source_coverage)
+    if any(all_source) and not all(all_source):
         parser.error(
-            "Supply both the all-source inventory directory and its independently recorded aggregate SHA-256"
+            "Supply the all-source directory, its independent aggregate SHA-256 and the frozen source coverage"
         )
     if args.out.exists():
         raise FileExistsError(args.out)
@@ -252,11 +261,13 @@ def main():
             args.all_source_readback_sha256,
             manifest["mim_commit"],
             {
+                "coverage": DECEMBER_COVERAGE_SHA256,
                 "registered_materials": args.materials_sha256,
                 "material_readback": args.materials_readback_sha256,
                 "rhea_crosswalk": args.crosswalk_sha256,
                 "rhea_readback": args.crosswalk_readback_sha256,
             },
+            verified(args.source_coverage, DECEMBER_COVERAGE_SHA256),
         )
         members.update(additional)
         report["all_source_producer_keys"] = count
