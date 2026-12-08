@@ -52,6 +52,21 @@ curation_history:
   changes: '#1265: assigned permanent MIM:0000159; retained mapping identifier and
     legacy aliases.'
   llm_assisted: true
+- timestamp: '2026-12-08T06:13:33.916216+00:00'
+  curator: codex_reviewed_chemical_inventory
+  action: RECORDED_REACTION_INPUT_CATEGORY
+  changes: Rhea biochemical reaction input material. Source SHA-256 5cec3a0e73a4172f07557d3a723bc26a2dcc3751651fab886578994bc08273ff.
+    Reviewed chemical identity SHA-256 8693ec0baa4b8b91795e81b07a629f62cc4fe0f16d5ddb99f46e159608122d89.
+  new_status: MAPPED
+  llm_assisted: true
+  llm_model: GPT-6
+  inventory_category_evidence:
+    category: BIOCHEMICAL_REACTION_SUBSTRATE
+    source: Rhea
+    source_role: reaction_input
+    source_material_id: CHEBI:17597
+    source_evidence_sha256: 5cec3a0e73a4172f07557d3a723bc26a2dcc3751651fab886578994bc08273ff
+    identity_evidence_sha256: 8693ec0baa4b8b91795e81b07a629f62cc4fe0f16d5ddb99f46e159608122d89
 chemical_properties:
   cas_rn: 123-08-0
   data_source: CultureBotHT compounds_to_cas.csv
@@ -64,3 +79,5 @@ mim_id: MIM:0000159
 legacy_identifiers:
 - MIM:4-Hydroxybenzaldehyde
 - CHEBI:17597
+inventory_categories:
+- BIOCHEMICAL_REACTION_SUBSTRATE

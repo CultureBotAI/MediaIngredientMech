@@ -33,6 +33,8 @@ REVIEWED_MANIFESTS = {
 CHEBI = native.CHEBI_SHA
 CANARY = "CHEBI:52051"
 EXISTING = "CHEBI:6359"
+EXISTING_COMMIT = "7a47f722d7c12008bf79ed41bc738ccf2a1f50a1"
+EXISTING_RECEIPT = "5bd8f0aec85dd671f587572b9ea183aa314904aadb8f2bcc5612b0276fd38e5f"
 CANARY_COMMIT = "69a395b3d0d07f9bb968c329d22b2110dd7f33e7"
 CANARY_RECEIPT = "73c7b0e6c6e9921f624d5fcd6c8a8a0114c9cf0e8335de277deef2cded4dad39"
 ACTIONS = {"NEW_DISTINCT", "EXISTING_OWNER", "ALREADY_CLASSED", "HOLD", "UNRESOLVED"}
@@ -579,21 +581,25 @@ def apply_stage(a, rows, source, head, when, approved, prior):
     return result
 
 
-def check_prior(path, head, row):
-    """Check the immutable one-owner write before skipping its already allocated source."""
+def check_snapshot(head, commit):
     native.require(
-        path and native.file_sha(path) == CANARY_RECEIPT, "original canary receipt required"
-    )
-    native.require(
-        native.git("merge-base", CANARY_COMMIT, head).decode().strip() == CANARY_COMMIT,
+        native.git("merge-base", commit, head).decode().strip() == commit,
         "verified canary is not an ancestor",
     )
     for name in ("data", "mappings"):
         native.require(
             native.git("rev-parse", f"{head}:{name}")
-            == native.git("rev-parse", f"{CANARY_COMMIT}:{name}"),
+            == native.git("rev-parse", f"{commit}:{name}"),
             "native data changed since verified canary",
         )
+
+
+def check_prior(path, head, row):
+    """Check the immutable one-owner write before skipping its already allocated source."""
+    native.require(
+        path and native.file_sha(path) == CANARY_RECEIPT, "original canary receipt required"
+    )
+    check_snapshot(head, CANARY_COMMIT)
     receipt = json.loads(path.read_bytes())
     native.require(
         receipt["canary_row_sha256"] == digest_json(row), "original canary scope changed"
@@ -612,6 +618,40 @@ def check_prior(path, head, row):
     return receipt
 
 
+def check_existing(path, head, initial):
+    """Verify the independently checked second native transaction and original owner coordinates."""
+    native.require(
+        path and native.file_sha(path) == EXISTING_RECEIPT,
+        "original existing-owner receipt required",
+    )
+    check_snapshot(head, EXISTING_COMMIT)
+    receipt = json.loads(path.read_bytes())
+    member = receipt["members"][EXISTING]
+    native.require(
+        set(receipt["members"]) == {EXISTING}
+        and member["mim_id"] == "MIM:0001502"
+        and not member["new_owner"],
+        "unexpected existing-owner canary",
+    )
+    for name, expected in receipt["draft_sha256"].items():
+        native.require(
+            native.sha(native.git("show", f"{head}:{name}")) == expected,
+            "existing canary bytes changed",
+        )
+    original = initial["members"][CANARY]
+    native.require(
+        native.sha(native.git("show", f"{head}:{original['owner_path']}"))
+        == original["owner_sha256"],
+        "first native owner changed during existing selection",
+    )
+    for name in (str(native.SSSOM), str(native.REGISTRY_PATH)):
+        native.require(
+            receipt["draft_sha256"][name] == initial["draft_sha256"][name],
+            "existing owner reminted or remapped",
+        )
+    return receipt
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for n in ("materials", "manifest", "chebi", "claw", "receipt"):
@@ -619,6 +659,7 @@ def main():
     p.add_argument("--phase", choices=("canary", "existing", "full"), required=True)
     p.add_argument("--manifest-sha256", required=True)
     p.add_argument("--prior-canary", type=Path)
+    p.add_argument("--existing-canary", type=Path)
     p.add_argument("--accept-dry-run", type=Path)
     a = p.parse_args()
     native.require(not a.receipt.exists(), "use a fresh receipt")
@@ -633,7 +674,8 @@ def main():
     elif a.phase == "existing":
         prior = check_prior(a.prior_canary, head, rows[CANARY])
     else:
-        raise ValueError("full stage requires the the persisted existing-owner canary")
+        prior = check_prior(a.prior_canary, CANARY_COMMIT, rows[CANARY])
+        check_existing(a.existing_canary, head, prior)
     approved = json.loads(a.accept_dry_run.read_bytes()) if a.accept_dry_run else None
     when = approved["timestamp"] if approved else datetime.now(timezone.utc).isoformat()
     result = apply_stage(a, rows, source, head, when, approved, prior)
