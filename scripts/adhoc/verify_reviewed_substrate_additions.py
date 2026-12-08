@@ -114,6 +114,11 @@ def main():
     check(set(items) == set(selected), "new aggregate and registry disagree")
     check(not args.out.exists(), "new output directory required")
     args.out.mkdir(parents=True)
+    canon = (args.repo / sssom).read_bytes().splitlines(keepends=True)
+    first_data = next(i for i, line in enumerate(canon) if not line.startswith(b"#")) + 1
+    (args.out / "new-owners.sssom.tsv").write_bytes(
+        b"".join([*canon[:first_data], *canon[first_data + len(before) :]])
+    )
     projected = args.out / "selected-collection.yaml"
     projected.write_text(yaml.safe_dump({"ingredients": list(items.values())}, sort_keys=False))
     names = {}
@@ -169,6 +174,29 @@ def main():
         "applied_receipt_sha256": [digest(p.read_bytes()) for p in args.receipt],
     }
     (args.out / "readback.json").write_text(json.dumps(evidence, indent=2) + "\n")
+    roster = {
+        r["chebi_id"]: r["preferred_name"]
+        for r in csv.DictReader((reports / "roster.tsv").read_text().splitlines(), delimiter="\t")
+    }
+    reverse = {term: owner for owner, term in selected.items()}
+    with (args.out / "dispositions.tsv").open("x") as table:
+        writer = csv.writer(table, delimiter="\t", lineterminator="\n")
+        writer.writerow(
+            ("ordinal", "chebi_id", "label", "review_decision", "mim_id", "source_role", "reason")
+        )
+        for row in active:
+            term = row["chebi_id"]
+            writer.writerow(
+                (
+                    row["ordinal"],
+                    term,
+                    roster[term],
+                    row["decision"],
+                    reverse.get(term, ""),
+                    row.get("source", {}).get("role", ""),
+                    row["reason"],
+                )
+            )
     print(
         "All new owners, earlier canonical rows, original aggregates and the real ChEBI transform passed."
     )

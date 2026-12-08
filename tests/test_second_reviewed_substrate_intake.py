@@ -27,6 +27,11 @@ def test_reviewed_scope_refuses_missing_positions_and_positive_fields_on_holds(i
         intake.decisions(rows, rows[:42], rows[42:])
 
 
+def test_archive_identity_screen_checks_terms_and_structure_without_optional_crossrefs(intake):
+    facts = {"oio:hasAlternativeId": {"CHEBI:2"}, "chemrof:inchi_key_string": {"STRUCTURE"}}
+    assert intake.predecessor.strong_ids("CHEBI:1", facts) == {"CHEBI:1", "CHEBI:2", "STRUCTURE"}
+
+
 def test_original_shape_requires_qualified_substrate_and_matching_secondary_id(intake):
     term = "CHEBI:15377"
     review = {

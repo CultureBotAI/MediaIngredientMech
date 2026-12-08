@@ -178,10 +178,11 @@ def authority(db, term):
 
 
 def strong_ids(term, facts):
-    cas = {v for v in facts["oio:hasDbXref"] if v.startswith("cas:")}
+    xrefs = facts.get("oio:hasDbXref", set())
+    cas = {v for v in xrefs if v.startswith("cas:")}
     return {
         term,
-        *(v for v in facts["oio:hasDbXref"] if not v.startswith(("pubmed:", "wikipedia."))),
+        *(v for v in xrefs if not v.startswith(("pubmed:", "wikipedia."))),
         *facts.get("oio:hasAlternativeId", []),
         *cas,
         *(v[4:] for v in cas),
