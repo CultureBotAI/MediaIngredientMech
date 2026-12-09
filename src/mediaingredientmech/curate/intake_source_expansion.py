@@ -10,15 +10,15 @@ import os
 from pathlib import Path
 from types import SimpleNamespace
 
+from mediaingredientmech.curate import immutable_source_evidence
 from mediaingredientmech.curate import prospective_component_scope as scope
-from mediaingredientmech.curate.apply_receipt import reserve_receipt_outputs
-from mediaingredientmech.curate.publication_guard import FrozenFile, finish_receipt
+from mediaingredientmech.curate.publication_guard import FrozenFile
 from mediaingredientmech.validation import intake_source_transition as transition
 
 successor, api, rr = scope.successor, scope.api, scope.rr
 CAPABILITY = "reviewed-source-inventory-for-generation-v1"
 DIRECTORY = "reports/native_expanded_intake_20261209"
-MANIFEST = DIRECTORY + "/prepared.json"
+MANIFEST = DIRECTORY + "/prepared-guarded.json"
 APPLICATION = DIRECTORY + "/application.json"
 SELECTOR = DIRECTORY + "/original-applications.json"
 SELECTOR_SHA = "335b93d30ad7b6cfae64044aa1ca81bcc8a03b3db339698856e775b53976236a"
@@ -149,6 +149,7 @@ class Acquisition:
             self.scientists.add(review["reviewer"]["identity"])
         self.implementation = [
             FrozenFile.capture(Path(__file__)),
+            FrozenFile.capture(Path(immutable_source_evidence.__file__)),
             FrozenFile.capture(Path(scope.__file__)),
             FrozenFile.capture(Path(transition.__file__)),
         ]
@@ -362,25 +363,20 @@ class Acquisition:
 
 def store(a, relative, value):
     require(relative in {MANIFEST, APPLICATION}, "unknown output")
-    with rr._directory(a.root, DIRECTORY, create=True) as directory:
-        fcntl.flock(directory, fcntl.LOCK_EX)
-        path = a.root / relative
+    immutable_source_evidence.store(a.root, DIRECTORY, relative, api.encoded(value), a.check, rr)
+
+
+def reopen(a, expected):
+    """Hold the same physical directory from the first receipt read through terminal verification."""
+    with rr._directory(a.root, DIRECTORY) as directory:
+        fcntl.flock(directory, fcntl.LOCK_SH)
+        record = api.document(a.inputs.read(APPLICATION, expected))
+        value = a.complete(record["acceptance"]["path"])
+        require(
+            api.encoded(value) == a.inputs.read(APPLICATION), "completed source endpoint differs"
+        )
         a.check()
-        if os.path.lexists(path):
-            require(a.inputs.read(relative) == api.encoded(value), "conflicting existing evidence")
-            a.check()
-        else:
-            with reserve_receipt_outputs(path, backup_paths=()) as (handle,):
-
-                def recheck():
-                    a.check()
-                    if handle.tell():
-                        require(
-                            FrozenFile.capture(path).content == api.encoded(value),
-                            "written evidence differs",
-                        )
-
-                finish_receipt(handle, path, value, recheck)
+    return value
 
 
 def main():
@@ -399,12 +395,7 @@ def main():
         product, path = a.complete(args.acceptance), APPLICATION
     else:
         require(args.sha256, "select the exact completed endpoint digest")
-        record = api.document(a.inputs.read(APPLICATION, args.sha256))
-        product = a.complete(record["acceptance"]["path"])
-        require(
-            api.encoded(product) == a.inputs.read(APPLICATION), "completed source endpoint differs"
-        )
-        a.check()
+        product = reopen(a, args.sha256)
         print(product["state"], args.sha256)
         return
     store(a, path, product)
