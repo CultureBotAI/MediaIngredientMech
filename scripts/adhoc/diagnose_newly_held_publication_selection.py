@@ -13,7 +13,9 @@ import json
 import re
 import subprocess
 import tarfile
+import tempfile
 import types
+from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -75,21 +77,74 @@ class Originals(dict):
         return self[name]
 
 
-def selector(revision):
-    raw = from_base(LOADER, revision=revision)
-    # These are the two bootstrap sources that execute before capture is returned.
+@contextmanager
+def private_operator(revision, parent):
+    """Give the native loaders a private worktree for all pre-capture reads."""
+    with tempfile.TemporaryDirectory(prefix="mim-comment-operator-", dir=parent) as temporary:
+        root = Path(temporary).resolve() / "source"
+        git = ["git", "--no-replace-objects", "-c", "core.hooksPath=/dev/null"]
+        subprocess.run(
+            [
+                *git,
+                "clone",
+                "--quiet",
+                "--local",
+                "--shared",
+                "--no-checkout",
+                str(ROOT),
+                str(root),
+            ],
+            check=True,
+        )
+        run = [*git, "-C", str(root)]
+        subprocess.run(
+            [
+                *run,
+                "sparse-checkout",
+                "set",
+                "--no-cone",
+                "/src/",
+                "/scripts/",
+                "/schema/",
+                "/docs/*.md",
+                "/*.md",
+                "/.python-version",
+                "/pyproject.toml",
+                "/uv.lock",
+            ],
+            check=True,
+        )
+        subprocess.run([*run, "checkout", "--quiet", "--detach", revision], check=True)
+        require(
+            subprocess.check_output([*run, "rev-parse", "HEAD"]).decode().strip() == revision,
+            "Private operator revision differs",
+        )
+        yield root
+
+
+def selector(revision, root):
+    # The loader and both dependencies it reopens belong to this private checkout.
+    # The shared checkout remains an input check and is never used for nested compilation.
     for path in (
+        LOADER,
         "src/mediaingredientmech/curate/adoption_producer.py",
         "src/mediaingredientmech/export/source_producer.py",
     ):
-        from_base(path, revision=revision)
+        require(
+            (root / path).read_bytes() == from_base(path, revision=revision),
+            f"Private operator bootstrap differs: {path}",
+        )
+    raw = blob(revision, LOADER)
     module = types.ModuleType("_checked_newly_held_selector")
-    module.__file__ = str(ROOT / LOADER)
+    module.__file__ = str(root / LOADER)
     exec(compile(raw, module.__file__, "exec"), module.__dict__)
-    capture, op = module.load(ROOT, raw)
+    capture, op = module.load(root, raw)
     require(capture.git["state"] == "git_commit", "Uncommitted native selector")
     for path, (raw, _) in capture.files.items():
-        require(raw == blob(revision, path), f"Operator differs from selected revision: {path}")
+        require(
+            raw == from_base(path, revision=revision),
+            f"Operator differs from selected revision: {path}",
+        )
     return capture, op
 
 
@@ -260,10 +315,23 @@ def check_comments(op, loaded, selected, entries, only):
     return sorted(results, key=lambda item: item["canonical_position"])
 
 
-def inspect(products, release, only, operator_revision=None):
+def inspect(products, release, only, operator_revision=None, *, scratch_parent=None):
     revision = operator_revision or BASE
     require(re.fullmatch("[a-f0-9]{40}", revision), "Provide an immutable operator commit")
-    capture, op = selector(revision)
+    if scratch_parent is None:
+        scratch_parent = ROOT / ".temp"
+        scratch_parent.mkdir(exist_ok=True)
+    with private_operator(revision, scratch_parent) as root:
+        capture, op = selector(revision, root)
+        result = inspect_rows(products, release, only, operator_revision, revision, capture, op)
+        for path, (raw, _) in capture.files.items():
+            require(
+                (ROOT / path).read_bytes() == raw, f"Shared operator changed during read: {path}"
+            )
+        return result
+
+
+def inspect_rows(products, release, only, operator_revision, revision, capture, op):
     man, cand, new_side, inputs, owners, records = generation(products, op)
     old_raw = from_base(op.CANONICAL, CANONICAL)
     prior_raw = from_base(op.SUPPRESSIONS, PRIOR_SUPPRESSION)
@@ -517,7 +585,13 @@ if __name__ == "__main__":
         help="Test the selected generated comments with this exact operator commit",
     )
     args = parser.parse_args()
-    report = inspect(args.products, args.release, args.only_position, args.comment_operator)
+    report = inspect(
+        args.products,
+        args.release,
+        args.only_position,
+        args.comment_operator,
+        scratch_parent=args.output.parent,
+    )
     encoded = (json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
     with args.output.open("xb") as stream:
         stream.write(encoded)
