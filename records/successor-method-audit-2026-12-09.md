@@ -31,6 +31,8 @@ Three supported assertions carry the credit `claude_culturemech_residual_groundi
 
 ## Reproduction
 
+The historical reader disables local Git replacement objects when opening the two pinned revisions. A regression overlays a different blob at the credited revision and verifies that the audit still reads the original. The independent reviewer reproduced the complete counts. Both hosts repeated the historical canary and full census after this correction and obtained the same bytes. [Historical reader finding](https://github.com/CultureBotAI/MediaIngredientMech/issues/1962)
+
 Use the reviewed successor release archive, its frozen MIM owner root, and a MIM Git clone containing the credited commit and its parent. The audit checks the exact archive, equality of the table and ledger row counts for each disposition and semantic row hash, original source positions, mapping triples, and the physical bytes and permanent ID of every manual-labelled owner it reads. It compares both historical Git blobs for each of the three traced credits.
 
 ```sh

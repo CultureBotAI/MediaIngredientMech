@@ -96,7 +96,9 @@ def direct_agent_credits(source):
 def trace_credit(repo, path, row, position):
     """Check the credited commit's actual change to this original MIM owner."""
     blobs = [
-        subprocess.check_output(["git", "-C", str(repo), "show", f"{rev}:{path}"])
+        subprocess.check_output(
+            ["git", "--no-replace-objects", "-C", str(repo), "show", f"{rev}:{path}"]
+        )
         for rev in (GROUNDING_PARENT, GROUNDING_COMMIT)
     ]
     before, after = [yaml.safe_load(raw) for raw in blobs]
