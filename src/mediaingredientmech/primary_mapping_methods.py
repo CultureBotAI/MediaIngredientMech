@@ -31,7 +31,12 @@ ROLES = {
 class ReviewedPrimary(NamedTuple):
     owner_path: str
     generated_sha256: str
-    reviewed_row: dict[str, str]
+    reviewed_items: tuple[tuple[str, str], ...]
+
+    @property
+    def reviewed_row(self):
+        """Return an independent row for the generator without exposing the approved payload."""
+        return dict(self.reviewed_items)
 
 
 def _require(condition, message):
@@ -191,6 +196,10 @@ def _load_entry(item, captured, parse_review_bundle, schema):
     )
     row_hash = _row_digest(row)
     _require(
+        item["generated_row_sha256"] == proposal.get("historical_replacement_sha256"),
+        "generated preimage differs from the reviewed proposal",
+    )
+    _require(
         row_hash == proposal["proposed_row_sha256"]
         and row["subject_id"] == item["subject_id"] == owner["mim_id"]
         and owner["mapping_status"] == "MAPPED"
@@ -219,7 +228,7 @@ def _load_entry(item, captured, parse_review_bundle, schema):
         )
         identities.append(_reviewer(report, role, item, row_hash))
     _require(identities[0] != identities[1], "both scientific assessments have the same reviewer")
-    return ReviewedPrimary(owner_ref["path"], item["generated_row_sha256"], row)
+    return ReviewedPrimary(owner_ref["path"], item["generated_row_sha256"], tuple(row.items()))
 
 
 def load_reviewed(index_bytes, captured, *, parse_review_bundle):
@@ -247,7 +256,8 @@ def apply_reviewed(entry, generated_primary_row, owner_relative_path):
         "generated primary row differs",
     )
     result = dict(generated_primary_row)
+    reviewed = entry.reviewed_row
     for field in ("mapping_justification", "confidence"):
-        result[field] = entry.reviewed_row[field]
-    _require(result == entry.reviewed_row, "review would change another field")
+        result[field] = reviewed[field]
+    _require(result == reviewed, "review would change another field")
     return result

@@ -93,3 +93,26 @@ def test_empty_and_unsafe_inputs():
     data["entries"][0]["proposal"]["path"] = "reports/../outside.json"
     with pytest.raises(ValueError, match="unsafe proposal path"):
         methods.required_inputs(json.dumps(data).encode())
+
+
+def test_index_cannot_select_another_generated_preimage(captured):
+    index = json.loads(INDEX)
+    index["entries"][0]["generated_row_sha256"] = "1" * 64
+    with pytest.raises(ValueError, match="preimage differs from the reviewed proposal"):
+        load(json.dumps(index).encode(), captured)
+
+
+def test_generator_cannot_modify_approved_scientific_row(captured):
+    entry = load(INDEX, captured)["MIM:0002144"]
+    generated = dict(
+        entry.reviewed_row, confidence="0.99", mapping_justification="semapv:ManualMappingCuration"
+    )
+    exposed = entry.reviewed_row
+    exposed["confidence"] = "0.25"
+    revised = methods.apply_reviewed(entry, generated, entry.owner_path)
+    revised["other"] = "Putrescine"
+    assert entry.reviewed_row["confidence"] == ""
+    assert (
+        payload_sha256(entry.reviewed_row)
+        == "196848688d7a16bcf53dbfccbf45d39e55769891639f1628a2908096ad136a84"
+    )
