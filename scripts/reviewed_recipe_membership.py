@@ -1,6 +1,5 @@
 """Apply the frozen five-group source review to exact CultureMech occurrences (#1245)."""
 
-import csv
 import hashlib
 import json
 from collections import defaultdict
@@ -9,6 +8,7 @@ import yaml
 
 from mediaingredientmech.stable_ids import load_registry
 from mediaingredientmech.utils.culturemech_occurrences import mim_identifier_for_occurrence
+from mediaingredientmech.utils.wide_tsv import wide_tsv_reader
 from scripts.check_unified_freshness import inputs_digest
 
 RECEIPT = "reports/successor_unified_20261208/reviewed-unified-source-owners.json"
@@ -108,7 +108,8 @@ def occurrences(path, scope=None):
             yield line.decode("utf-8")
 
     with path.open("rb") as stream:
-        rows = csv.DictReader(decoded(stream), delimiter="\t")
+        # A serialized component can exceed the ordinary CSV field limit.
+        rows = wide_tsv_reader(decoded(stream), 1 << 30)
         for field in ("resolved_identifier", "recipe_id"):
             if field not in (rows.fieldnames or ()):
                 raise SystemExit(
