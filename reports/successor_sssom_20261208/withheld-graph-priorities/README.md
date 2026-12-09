@@ -1,6 +1,6 @@
 # Priorities from the actual MediaDive graph
 
-Of the 25,712 MediaDive ingredient occurrences emitted with external identifiers, **22,860 point to targets that occur exclusively in the withheld MIM table**. These are 421 provider IDs and 321 target IDs. The source census for this rehearsal credits zero verified external occurrences. This [ranked table](endpoints.tsv) joins the emitted target to both MIM release partitions. A positive join identifies owner candidates for a separate source decision. [Ordinary KG-Microbe graph](https://github.com/Knowledge-Graph-Hub/kg-microbe/pull/2003) · [MIM successor release](https://github.com/CultureBotAI/MediaIngredientMech/pull/1815)
+Of the 25,712 MediaDive ingredient occurrences emitted with external identifiers, **22,860 point to targets that occur exclusively in the withheld MIM table**. These are 421 provider IDs and 321 target IDs. The source census for this rehearsal credits zero verified external occurrences. This [ranked table](endpoints.tsv) joins the emitted target to both MIM release partitions. A positive join identifies owner candidates for a separate source decision. [Ordinary KG-Microbe graph](https://github.com/Knowledge-Graph-Hub/kg-microbe/pull/2011) · [MIM successor release](https://github.com/CultureBotAI/MediaIngredientMech/pull/1815)
 
 | Emitted external target in the MIM release | MediaDive IDs | Ingredient occurrences |
 |---|---:|---:|
@@ -28,7 +28,7 @@ For a positive external-ID trial, prioritize source 12, iron(II) sulfate heptahy
 
 ## Reproduce
 
-The script requires the December 8 release, the original MediaDive solutions and the water-aware source census at `4a632db9ca812303a6d30cb0442d3405603092ba`. It verifies all three file digests and reconciles the original per-source counts before classifying the emitted targets. The M5 and local one-source checks matched on source 43. The complete tables also matched (SHA-256 `fae147c6b7df4475107fd6ad63c9e4cf0bd578acb2be098a3b76c294b9d13025`).
+The script requires the December 8 release, the original MediaDive solutions and the composed water source census at `9b630e88abdfeb6d722d38ef8905ec010a5957f8`. It verifies all three file digests and reconciles the original per-source counts before classifying the emitted targets. The M5 and local one-source checks matched on source 43. The complete tables also matched (SHA-256 `fae147c6b7df4475107fd6ad63c9e4cf0bd578acb2be098a3b76c294b9d13025`). All 749 external source rows also match the preceding 129-reviewed-occurrence build. The new ordinary census accepts 134 permanent-MIM positions and leaves 34,999 without current source identity evidence.
 
 ```sh
 python scripts/adhoc/prioritize_withheld_mediadive_endpoints.py --release "$MIM_ARCHIVE" --census "$KG_CENSUS" --solutions "$ORIGINAL_SOLUTIONS" --source-id mediadive.ingredient:43
