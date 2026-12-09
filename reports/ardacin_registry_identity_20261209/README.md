@@ -8,6 +8,16 @@ The December 9 proposal retains the prior subject, object, labels and predicate.
 
 ## Reproduction
 
+The primary and skeptical reviews both support the corrected 13-field row. The MIM native review reader checked each committed YAML/Markdown pair, the complete proposal digest, the frozen owner as an explicit input, and the reviewers' distinct identities. M1 and M5 produced the same paired receipt, SHA-256 `cf01e09afc21a5b7b9e4ec18149a7a3c4c34ac8c575b21cf4ff8f504f15a988d`. A review of the earlier proposal and a duplicate reviewer each produced zero receipt bytes. The canonical registry and parent rows are still withheld pending native publication. [Paired receipt](paired-review-readback.json) · [Primary](https://github.com/CultureBotAI/MediaIngredientMech/pull/1957) · [Skeptic](https://github.com/CultureBotAI/MediaIngredientMech/pull/1951) · [Native publication requirement](https://github.com/CultureBotAI/MediaIngredientMech/issues/1955)
+
+After fetching the two review commits, verify the pair from the MIM checkout.
+
+```sh
+PYTHONPATH=.:src python scripts/adhoc/check_ardacin_registry_reviews.py . \
+  --primary 9fa6a31fe00a21543d1588804fb2d541db0c9ecb 20261209T223538Z-ardacin-mapping-review-primary-owner \
+  --skeptic 9923f0f845945ebebbec176af551844172cc0839 20261209T222942Z-ardacin-mapping-review-skeptic
+```
+
 The structured assessment target contains the complete row, its full-row digest, the frozen owner, and distinct digests for the original November generated row and December withheld row. The verifier parses the TSV and JSON independently and checks that all 13 fields agree. The JSON file SHA-256 is `efae492e35e2338fd9d21836224bcbf7c947fe8a60ad89fbce0799f61842fd2d`. [Structured assessment target](proposal.json)
 
 Use checkouts containing the pinned MIM and KG commits, the November native candidate and the December successor withheld table. From the review branch, run the preparation and then repeat the command with `--check` to verify all retained outputs. The script checks the original file bytes before extracting the material identifiers. M1 and M5 produced identical TSV and JSON bytes. The November generation was copied to the M5 replay directory. M5 used its own retained December withheld table and its own two Git histories.
