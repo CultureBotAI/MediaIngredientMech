@@ -57,11 +57,6 @@ from scripts import reviewed_recipe_membership as reviewed
 DATA = Path("data/curated/mapped_ingredients.yaml")
 REPORT = Path("reports/occurrence_statistics_refresh.tsv")
 
-# `ingredient_json` carries a whole serialized component, so rows blow past the
-# default 128 KiB field cap.
-csv.field_size_limit(1 << 30)
-
-
 def source_provenance(path: Path, rows: int, recipes: int) -> str:
     """Where these numbers came from, in one line (#486).
 

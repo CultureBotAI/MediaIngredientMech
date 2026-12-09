@@ -57,10 +57,6 @@ OUTPUT = REPO_ROOT / "mappings" / "culturemech_recipe_membership.tsv"
 # CultureMech grounded that MIM has no record for exists nowhere else (#498).
 UNKNOWN_REPORT = REPO_ROOT / "reports" / "culturemech_membership_unknown_ids.tsv"
 
-# `ingredient_json` carries a whole serialized component.
-csv.field_size_limit(1 << 30)
-
-
 def provenance(occurrences: Path, edges: int, recipes: int, records: int) -> str:
     """Which CultureMech tree these edges came from (#486).
 

@@ -13,7 +13,7 @@ from scripts import refresh_occurrence_statistics as refresh
 from scripts.reviewed_recipe_membership import check_aggregate, load_scope, occurrences
 
 
-def terms(tmp_path):
+def terms(tmp_path, *, component_padding=0):
     fields = (
         "preferred_term",
         "resolved_identifier",
@@ -32,6 +32,8 @@ def terms(tmp_path):
             (("Bound", "MIM:0001680"), ("Abstained", ""), ("Ordinary", None))
         ):
             component = {"preferred_term": label, "term": {"id": "CHEBI:1"}}
+            if component_padding:
+                component["source_note"] = "x" * component_padding
             row = [
                 label,
                 "CHEBI:1",
@@ -63,6 +65,17 @@ def terms(tmp_path):
         "occurrences_sha256": hashlib.sha256(data.read_bytes()).hexdigest(),
     }
     return data, scope
+
+
+def test_wide_component_keeps_caller_limit_and_reviewed_scope(tmp_path):
+    previous = csv.field_size_limit(1024)
+    try:
+        data, scope = terms(tmp_path, component_padding=2048)
+        selected = list(occurrences(data, scope))
+        assert [endpoint for _, endpoint, _ in selected] == ["MIM:0001680", "", "CHEBI:1"]
+        assert csv.field_size_limit() == 1024
+    finally:
+        csv.field_size_limit(previous)
 
 
 def test_ordinary_catalog_lookup_and_count_views_respect_scoped_permanent_route(tmp_path):
