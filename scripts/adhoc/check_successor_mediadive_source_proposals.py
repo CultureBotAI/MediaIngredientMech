@@ -42,18 +42,23 @@ def positions(solution):
 
 
 def graph_occurrences(args, sources):
-    original, counts = {}, Counter()
+    original, steps, counts = {}, {}, Counter()
     for outer, solution in json.loads(read_input(args.solutions, "solutions")).items():
         require(str(solution["id"]) == outer, "Mismatched original solution identifier")
         for key, row in positions(solution):
             if row.get("compound_id") in sources:
                 require(key not in original, "Duplicate original position")
                 original[key] = row
+                steps[key] = solution.get("steps")
     for medium in json.loads(read_input(args.detail, "detail")).values():
         for solution in medium.get("solutions", []):
             for key, row in positions(solution):
                 if key in original or row.get("compound_id") in sources:
                     require(original.get(key) == row, "Extra or changed medium-detail position")
+                    require(
+                        steps[key] == solution.get("steps"),
+                        "Changed source instructions in repeated medium detail",
+                    )
                     counts[key] += 1
     require(counts.keys() == original.keys(), "Missing original position in medium details")
     previous = read_endpoints(read_input(args.edges, "edges"), sources, original)
@@ -64,7 +69,7 @@ def graph_occurrences(args, sources):
     totals = defaultdict(Counter)
     for key, endpoint in selected.items():
         totals[original[key]["compound_id"]][endpoint] += 1
-    return original, counts, totals
+    return original, steps, counts, totals
 
 
 def read_endpoints(raw_edges, sources, original):
@@ -125,7 +130,7 @@ def check(args):
     selected = [all_proposals[args.only_source]] if args.only_source else all_proposals.values()
     catalogue = indexed(json.loads(read_input(args.catalogue, "catalogue"))["data"], "id")
     by_id = {int(p["source_id"].removeprefix("mediadive.ingredient:")): p for p in selected}
-    original, copies, endpoints = graph_occurrences(args, by_id)
+    original, steps, copies, endpoints = graph_occurrences(args, by_id)
     exact, record_inputs = target_assertions(args.repo)
     results = []
     for number, proposal in sorted(by_id.items()):
@@ -183,6 +188,18 @@ def check(args):
                     {o for o, d in exact[target] if d["disposition"] == "SUPPORTED"}
                 ),
                 "occurrences": len(coords),
+                "positions_with_parent_steps_and_no_row_qualifier": sum(
+                    bool(steps[k])
+                    and not (r.get("attribute") or "").strip()
+                    and not (r.get("condition") or "").strip()
+                    for k, r in coords.items()
+                ),
+                "positions_without_parent_steps_or_row_qualifier": sum(
+                    not steps[k]
+                    and not (r.get("attribute") or "").strip()
+                    and not (r.get("condition") or "").strip()
+                    for k, r in coords.items()
+                ),
                 "detail_copies": sum(copies[k] for k in coords),
                 "emitted_endpoints": dict(sorted(endpoints[number].items())),
                 "occurrences_with_attribute": sum(
@@ -205,6 +222,7 @@ def check(args):
         "selected_kg_microbe_revision": "d21ac8155d52adbcaa11d0309e0a01b75ceb843f",
         "inputs": PINS,
         "proposals": results,
+        "distinct_solutions": len({k.split("#")[0] for k in original}),
         "source_admissions_added": 0,
     }
 
