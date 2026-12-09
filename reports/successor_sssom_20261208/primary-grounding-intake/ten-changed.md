@@ -18,6 +18,26 @@ inventory, paired scientific assessments, independent technical acceptance,
 physical beforeimages, proposed files and completed application. The current
 four-owner work is tracked in [issue 1766](https://github.com/CultureBotAI/MediaIngredientMech/issues/1766).
 
+The ten-owner ledger stores the top-level lengths of `inherited_holds` and
+`residual_holds`. Those lengths count nine statements for Levorin and three
+named sections for each stock. Within the stock sections, the original JCM 167,
+340 and 933 assessments contain four, seven and seven `other_holds` statements,
+respectively. Each has an empty `identity_holds` list, a separate statement of
+preserved limits and a separate publication obligation. The full inherited
+and residual values match for each owner. The December review independently
+withholds Levorin’s descriptor at position 1704 and contains no rows for the
+three stocks. [Typed restriction report](four-owner-hold-structure.json) ·
+[Counting correction](https://github.com/CultureBotAI/MediaIngredientMech/issues/1781)
+
+The typed report records the SHA-256 of each complete value using native MIM
+JSON serialization. A source application must compare the original typed
+values in the checksum-pinned assessed request. On M1 and M5, the one-stock
+canary and the full comparison produced matching reports. To reproduce them,
+run `scripts/adhoc/summarize_native_four_owner_holds.py` with `--historical`
+pointing to the original four-owner source root, `--current` to the December
+candidate and `--evidence` to `ten-changed-owners.json`. Add `--only-owner
+MIM:0003275` for the canary.
+
 The original six Rhea keys refer to reaction inputs. This review admits zero
 KG-Microbe media ingredients and casts zero new canonical mapping votes.
 The M5 ledger SHA-256 is
