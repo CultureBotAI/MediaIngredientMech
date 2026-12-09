@@ -93,3 +93,13 @@ No batch followed the successful canary. These checks establish Git transfer
 integrity and the complete native operator capture on M1. They do not exercise
 M5 disk availability, its CPython 3.13.2 environment, its native witness or
 production source qualification.
+
+Engineering provenance was committed as
+`534a8a9b1b4bd150acee8c0c1b3ecffcfc5c27d9` in
+[draft PR 1929](https://github.com/CultureBotAI/MediaIngredientMech/pull/1929).
+A separate read-only review of the four-file committed diff, published file
+list and private receipt hashes found no further defect. The receipt copy is
+byte-identical, `git diff --check` passed, and the native implementation, data,
+mappings, schemas and scientific reviews are unchanged. After the private
+README and PR body were added, the transfer directory occupied 9,564 KiB.
+No merge occurred.
