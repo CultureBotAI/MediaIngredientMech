@@ -12,14 +12,6 @@ QUALIFICATION = "src/mediaingredientmech/curate/expanded_source_qualification.py
 CLI = "src/mediaingredientmech/curate/qualified_correction.py"
 GUIDE = "docs/EXPANDED_SOURCE_CORRECTION.md"
 CAPABILITY = "reviewed-four-owner-correction-after-qualified-intake-v1"
-ORIGINAL_REVISION = "e16099f31eeea8d902698e677a66a8ace5deb7ff"
-ORIGINAL_PUBLISHER_FILES = "dff82878d109262f17b5f2b23598114f1f94d3c4e1dce7aaec6ec013196a6f0c"
-ORIGINAL_CORRECTION_FILES = {
-    QUALIFICATION: "cc17d8521bd94aa84b2f92bd7fd144238150c313f1a2d8bb3a2e4c6db0b12d4e",
-    LOADER: "f5af2e618925e9f8b3af41ef96759021147ec95d8ed2f94f6a65d8acd00f4448",
-    CLI: "f3910b000c8edce10706e65569eb95ba2755a498dedcbca87170d44c47f5bbbf",
-    GUIDE: "366d73e14121302c1ca02e0995713768f18f1d0c4680ba23cbf5923d01dcebd2",
-}
 
 
 def _loader(root, path):
@@ -31,32 +23,19 @@ def _loader(root, path):
     return module, raw
 
 
-def recorded_operator_inputs(publisher, reference):
+def recorded_operator_inputs(publisher, reference, qualification):
     """Authenticate the original qualification compiler, source revision and runtime before execution."""
     api, native = publisher.native(), publisher.successor_native()
-    api.keys(
-        reference,
-        {"identity", "module_sha256", "captured_original_runtime", "captured_original_files"},
-    )
-    identity, pins = reference["identity"], reference["captured_original_files"]
-    publisher.require(
-        identity["head"] == ORIGINAL_REVISION
-        and reference["captured_original_runtime"] == publisher._CAPTURE.runtime
-        and reference["module_sha256"] == ORIGINAL_CORRECTION_FILES[QUALIFICATION]
-        and api.digest(pins) == ORIGINAL_PUBLISHER_FILES,
-        "unsupported historical qualification operator, file map or runtime",
-    )
-    api.git(publisher._CAPTURE.root, "merge-base", "--is-ancestor", ORIGINAL_REVISION, "HEAD")
+    pins = qualification.historical_operator_members(api, reference, publisher._CAPTURE.runtime)
+    identity = reference["identity"]
     root = api.root_path(identity["root"], "recorded qualification operator")
     publisher.require(
         native._identity(root) == identity, "recorded qualification Git identity differs"
     )
     inputs = api.Inputs(root)
-    for path, digest in {**pins, **ORIGINAL_CORRECTION_FILES}.items():
-        publisher.require(
-            inputs.read(path, digest) == api.git(root, "show", ORIGINAL_REVISION + ":" + path),
-            "qualification input differs from the recorded Git source: " + path,
-        )
+    qualification.verify_operator_members(
+        api, publisher._CAPTURE.root, identity["head"], inputs, pins
+    )
     return inputs
 
 
@@ -138,7 +117,9 @@ def load(root: Path, loader_bytes: bytes):
     module.__dict__["_EXECUTED_MODULE"] = capture.files[QUALIFICATION][0]
     ordinary_loaded = correction.Loaded
 
-    class SelectedPredecessor(module.Predecessor):
+    ordinary_predecessor = module.Predecessor
+
+    class SelectedPredecessor(ordinary_predecessor):  # type: ignore[misc, valid-type]
         def _qualification(self):
             selected = self.manifest["qualification_producer"]
             api = publisher.native()
@@ -147,7 +128,7 @@ def load(root: Path, loader_bytes: bytes):
                 "module_sha256"
             ] == api.sha(capture.files[QUALIFICATION][0]):
                 return super()._qualification()
-            inputs = recorded_operator_inputs(publisher, selected)
+            inputs = recorded_operator_inputs(publisher, selected, module)
             # The native intake authenticates the acquisition, its producer and all older
             # producer roots. Its guard is also the parent of any recorded subprocess.
             predecessor = publisher._intake_implementation(self.root).source.successor
@@ -163,7 +144,7 @@ def load(root: Path, loader_bytes: bytes):
             )
             # The prospective transaction must continue to protect its historical loader,
             # CLI and guide as well as the original qualification's 46 publisher inputs.
-            for path, digest in ORIGINAL_CORRECTION_FILES.items():
+            for path, digest in module.ORIGINAL_CORRECTION_FILES.items():
                 item.operator.inputs.read(path, digest)
             original_check = item.check
 

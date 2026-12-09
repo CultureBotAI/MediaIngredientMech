@@ -12,6 +12,45 @@ KIND = "qualified-december-intake"
 CORRECTION = "reviewed-four-owner-correction-after-qualified-intake-v1"
 
 
+def original_operator(consumer_root, read, reference):
+    """Reopen either the same-program evidence or the complete recorded historical compiler as portable bytes."""
+    source = qualification.QUALIFICATION_MODULE
+    current_source = history.publication.FrozenFile.capture(Path(qualification.__file__)).content
+    current = history.publication._CAPTURE
+    current_pins = {path: api.sha(value[0]) for path, value in current.files.items()}
+    operator = history.OriginalInputs(reference["identity"]["root"], read)
+    if (
+        reference["module_sha256"] == api.sha(current_source)
+        and reference["captured_original_files"] == current_pins
+    ):
+        api.keys(
+            reference,
+            {"identity", "module_sha256", "captured_original_runtime", "captured_original_files"},
+        )
+        intake.require(
+            reference["captured_original_runtime"] == current.runtime,
+            "qualification runtime differs",
+        )
+        # Preserve the same-program historical packet's original 47-member contract.
+        revision = reference["identity"]["head"]
+        intake.require(
+            operator.read(source, reference["module_sha256"])
+            == api.git(
+                consumer_root, "--no-replace-objects", "cat-file", "blob", revision + ":" + source
+            )
+            == current_source,
+            "original qualification module differs",
+        )
+        for name, pin in current_pins.items():
+            operator.read(name, pin)
+    else:
+        pins = qualification.historical_operator_members(api, reference, current.runtime)
+        qualification.verify_operator_members(
+            api, consumer_root, reference["identity"]["head"], operator, pins
+        )
+    return operator
+
+
 def section(consumer_root, read, reference):
     """Collect the same original references in the freezer and the independent reader."""
     qmanifest, prepared = history.original_qualification(consumer_root, read, reference)
@@ -96,25 +135,7 @@ def section(consumer_root, read, reference):
         and intake.transition.inventory_digest(source_pins) == intake.scope.CATALOG,
         "qualified owner, canonical obligations or publication snapshots differ",
     )
-    original_operator = qmanifest["qualification_producer"]
-    source_name = "src/mediaingredientmech/curate/expanded_source_qualification.py"
-    source_bytes = history.publication.FrozenFile.capture(Path(qualification.__file__)).content
-    operator = history.OriginalInputs(original_operator["identity"]["root"], read)
-    intake.require(
-        operator.read(source_name, original_operator["module_sha256"]) == source_bytes
-        and intake.scope._tracked(consumer_root, original_operator["identity"]["head"], source_name)
-        == source_bytes,
-        "original qualification operator differs from the reviewed current implementation",
-    )
-    expected_pins = {
-        k: api.sha(value[0]) for k, value in history.publication._CAPTURE.files.items()
-    }
-    intake.require(
-        original_operator["captured_original_files"] == expected_pins,
-        "original qualification dependency set differs",
-    )
-    for name, pin in expected_pins.items():
-        operator.read(name, pin)
+    operator = original_operator(consumer_root, read, qmanifest["qualification_producer"])
     selector = files.ref(prepared["selector"])
     original_drafts = {
         ref["path"]: ref["sha256"]

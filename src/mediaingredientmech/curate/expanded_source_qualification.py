@@ -128,6 +128,45 @@ def review_target(manifest_hash):
     }
 
 
+QUALIFICATION_MODULE = "src/mediaingredientmech/curate/expanded_source_qualification.py"
+ORIGINAL_REVISION = "e16099f31eeea8d902698e677a66a8ace5deb7ff"
+ORIGINAL_PUBLISHER_FILES = "dff82878d109262f17b5f2b23598114f1f94d3c4e1dce7aaec6ec013196a6f0c"
+ORIGINAL_CORRECTION_FILES = {
+    QUALIFICATION_MODULE: "cc17d8521bd94aa84b2f92bd7fd144238150c313f1a2d8bb3a2e4c6db0b12d4e",
+    "src/mediaingredientmech/curate/qualified_correction_producer.py": "f5af2e618925e9f8b3af41ef96759021147ec95d8ed2f94f6a65d8acd00f4448",
+    "src/mediaingredientmech/curate/qualified_correction.py": "f3910b000c8edce10706e65569eb95ba2755a498dedcbca87170d44c47f5bbbf",
+    "docs/EXPANDED_SOURCE_CORRECTION.md": "366d73e14121302c1ca02e0995713768f18f1d0c4680ba23cbf5923d01dcebd2",
+}
+
+
+def historical_operator_members(api, reference, runtime):
+    """Authorize this original qualification executable and the entire captured runtime."""
+    api.keys(
+        reference,
+        {"identity", "module_sha256", "captured_original_runtime", "captured_original_files"},
+    )
+    pins = reference["captured_original_files"]
+    require(
+        reference["identity"]["head"] == ORIGINAL_REVISION
+        and reference["captured_original_runtime"] == runtime
+        and reference["module_sha256"] == ORIGINAL_CORRECTION_FILES[QUALIFICATION_MODULE]
+        and api.digest(pins) == ORIGINAL_PUBLISHER_FILES,
+        "unsupported historical qualification operator, file map or runtime",
+    )
+    return {**pins, **ORIGINAL_CORRECTION_FILES}
+
+
+def verify_operator_members(api, root, revision, inputs, pins):
+    """Cross-check every selected member with the original Git objects in an actual source or portable checkout."""
+    api.git(root, "--no-replace-objects", "merge-base", "--is-ancestor", revision, "HEAD")
+    for path, digest in pins.items():
+        require(
+            inputs.read(path, digest)
+            == api.git(root, "--no-replace-objects", "cat-file", "blob", revision + ":" + path),
+            "qualification input differs from the recorded Git source: " + path,
+        )
+
+
 class OriginalOperator:
     """Refreeze the original code as data; only the trusted local capture executes."""
 
