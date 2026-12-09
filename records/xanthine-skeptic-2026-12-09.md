@@ -62,5 +62,13 @@ The native inspection JSON is committed beside the trace and contains targets
 and all source input hashes. The assembly helper produces staged YAML only.
 Native `validate` and `save` passed, including exact historical Git input checks.
 The strict validator scanned one owner with zero ERROR rows. The whole retained
-review append-only check was started separately. No scientific corpus, mapping,
+review append-only check passed against source commit 8f5732360: 1,022 valid
+retained reviews, declared scopes only. No scientific corpus, mapping,
 original review, source-binding or release state was edited.
+
+The original observation was committed as `3295f1939431f8642576dc046d8b9c769040e9b7`
+in [draft PR 1923](https://github.com/CultureBotAI/MediaIngredientMech/pull/1923).
+A separate read-only review of that committed diff and native target found no
+additional defects. It confirmed that all seven added files are review,
+provenance or reproduction artifacts and that data, mappings, schema and native
+source code are unchanged. `git diff --check` passed. The PR remains unmerged.
