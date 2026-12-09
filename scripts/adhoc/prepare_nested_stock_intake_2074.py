@@ -39,6 +39,8 @@ class Stock:
     embedded_references: int | None = None
     reference_parents: int | None = None
     review_source_revisions: dict[str, str] | None = None
+    external_mapping_commitments: tuple[dict, ...] = ()
+    source_id_only: bool = False
 
     @property
     def source_id(self):
@@ -182,7 +184,133 @@ MODIFIED_WOLIN = Stock(
         },
     },
 )
-STOCKS = {stock.number: stock for stock in (WOLIN, SELENITE_TUNGSTATE, MODIFIED_WOLIN)}
+TRACE_SL10_OWNER_SHA = "f027dd33ff5f061453b3bd0557d456a32a239eb11c23aba4732c66684e8ccc62"
+TRACE_SL10 = Stock(
+    number=4178,
+    owner="MIM:0002523",
+    owner_sha=TRACE_SL10_OWNER_SHA,
+    positions=21,
+    definition_copies=21,
+    embedded_references=21,
+    reference_parents=21,
+    homonyms=(595, 2243, 2996, 3527, 4178),
+    source_id_only=True,
+    external_mapping_commitments=(
+        {
+            "source_position": 2826,
+            "row_sha256": "017b1b545de5f9520de357d2d0a51138395a95d2bf874b41c58fc4744c136a42",
+            "predicate_id": "skos:closeMatch",
+            "object_id": "NCIT:C896",
+            "disposition": "WITHHOLD",
+        },
+        {
+            "source_position": 2827,
+            "row_sha256": "472f18436b319321c8d0e73ccf4a294e7610d86725e19cf8f5d41b3566784fac",
+            "predicate_id": "skos:exactMatch",
+            "object_id": "kgmicrobe.ingredient:trace_element_solution_sl-10",
+            "disposition": "SUPPORTED",
+        },
+    ),
+    reviews={
+        "primary": (
+            "c572f83c96e11dae2c18f7e1715bb6aac9b85393",
+            "20261209T233742Z-mediadive-stock-4178-primary",
+            "f1b23c6b08bea3346e1f04949e0ad7ab13ef6fcd37abe5b6d0bc014b1e532718",
+            "0c80228f31f6390d0b50ed43826a996c0d67133fb514e65c48af1b9736633978",
+        ),
+        "skeptic": (
+            "91aefb606525ae986631f37c5c353f89448ddbb6",
+            "20261209T233342Z-mediadive-stock-4178-skeptic",
+            "5d76f302e1f009f1ab188f7368e4f8506d88a050dfe6091a7664dc9926f9944a",
+            "9e577385b28d5b55747b1277cb129bf4dd408c9af3d8e6be383731f67c79da6b",
+        ),
+    },
+    review_source_revisions={
+        "primary": "9fc69b60765625d756cf90be8e7c7f19b2fea9ff",
+        "skeptic": "ec393267cef930967e707d81b0b9c9bf11498bd6",
+    },
+    review_evidence={
+        "primary": {
+            "original": PINS["solutions"],
+            "owner": TRACE_SL10_OWNER_SHA,
+            "paired": PINS["companion"],
+            "inventory": "347b03eddd486c3fa35f3ea5163cad03336f2f528b113f10908c10aeca80e573",
+            "v6": "1d876a4398c531a08a0bcc28422c13efbcf8096cd787da4dcb7ae417da71ed5b",
+            "receipt": "1855a99c00bbc394510617943bb6ad8e8633f356b9e838c58a20cbd322cd233b",
+            "answer": "7ff39e9aa85e22458aa064cf247d12fc214877cf42530e0fa2cc79bc366584bf",
+        },
+        "skeptic": {
+            "source": PINS["solutions"],
+            "embedded": PINS["media_detailed"],
+            "audit": PINS["audit"],
+            "v6": "1d876a4398c531a08a0bcc28422c13efbcf8096cd787da4dcb7ae417da71ed5b",
+            "owner": TRACE_SL10_OWNER_SHA,
+            "curation": "c440675ed940726240b94ea04e0563e6496bbff33da7023fd620b3e623276d9a",
+            "companion": PINS["companion"],
+            "release": PINS["sssom"],
+            "closure": "1855a99c00bbc394510617943bb6ad8e8633f356b9e838c58a20cbd322cd233b",
+        },
+    },
+)
+STOCKS = {stock.number: stock for stock in (WOLIN, SELENITE_TUNGSTATE, MODIFIED_WOLIN, TRACE_SL10)}
+
+
+def committed_external_rows(archive, stock):
+    """Bind the pre-existing decisions and recompute both physical full-row hashes."""
+    expected = list(stock.external_mapping_commitments)
+    ledger = [
+        r
+        for r in mapping_rows(archive, "mapping-dispositions.tsv")
+        if r["subject_id"] == stock.owner
+    ]
+    commitments = [
+        {
+            "source_position": int(r["source_position"]),
+            **{key: r[key] for key in ("row_sha256", "predicate_id", "object_id", "disposition")},
+        }
+        for r in ledger
+    ]
+    require(commitments == expected, "Existing external mapping commitments differ")
+    for member, disposition in (
+        ("ingredient_mappings.sssom.tsv", "SUPPORTED"),
+        ("withheld_mappings.sssom.tsv", "WITHHOLD"),
+    ):
+        rows = [r for r in mapping_rows(archive, member) if r["subject_id"] == stock.owner]
+        selected = [r for r in expected if r["disposition"] == disposition]
+        require(
+            len(rows) == len(selected)
+            and sorted((sha(encoded(r)), r["predicate_id"], r["object_id"]) for r in rows)
+            == sorted((r["row_sha256"], r["predicate_id"], r["object_id"]) for r in selected),
+            "Physical external mapping partition differs",
+        )
+    return commitments
+
+
+def complete_pdf_source(record, stock, source_name):
+    """4178 uses an explicit whole-stock PDF citation, with no rejected preferred title."""
+    require(
+        stock.number == 4178
+        and stock.owner == "MIM:0002523"
+        and stock.owner_sha == TRACE_SL10_OWNER_SHA
+        and record["preferred_term"] == source_name,
+        "Different source-only stock selection",
+    )
+    assertion = record["component_assertion"]
+    require(
+        assertion["method"] == "RECIPE_TRANSCRIPTION"
+        and assertion["completeness"] == "COMPLETE"
+        and len(
+            [
+                e
+                for e in assertion["evidence"]
+                if e.get("evidence_type") == "RECIPE_SOURCE"
+                and e.get("source") == "https://mediadive.dsmz.de/download/solution/4178/pdf"
+                and e.get("source_record") == "DSMZ solution 4178 Trace element solution SL-10"
+            ]
+        )
+        == 1,
+        "Missing exact complete whole-stock provider PDF citation",
+    )
 
 
 def original_positions(directory, stock=WOLIN):
@@ -305,15 +433,19 @@ def stock_owner(companion, external, stock=WOLIN, source_name=None):
         )
         (node,) = (r for r in mapping_rows(ar, "mim_nodes.tsv") if r["id"] == stock.owner)
     with tarfile.open(fileobj=io.BytesIO(sssom), mode="r:gz") as ar:
-        for member in (
-            "mapping-dispositions.tsv",
-            "ingredient_mappings.sssom.tsv",
-            "withheld_mappings.sssom.tsv",
-        ):
-            require(
-                all(r["subject_id"] != stock.owner for r in mapping_rows(ar, member)),
-                "New external assertion",
-            )
+        if stock.external_mapping_commitments:
+            commitments = committed_external_rows(ar, stock)
+        else:
+            commitments = []
+            for member in (
+                "mapping-dispositions.tsv",
+                "ingredient_mappings.sssom.tsv",
+                "withheld_mappings.sssom.tsv",
+            ):
+                require(
+                    all(r["subject_id"] != stock.owner for r in mapping_rows(ar, member)),
+                    "New external assertion",
+                )
     path = owner["source_record"]
     registry, lifecycle = str(REGISTRY_PATH), str(LIFECYCLE_PATH)
     inputs = [path, registry, lifecycle]
@@ -333,7 +465,10 @@ def stock_owner(companion, external, stock=WOLIN, source_name=None):
         and owner["ingredient_node"] == "true"
         and owner["registry_status"] == "active"
         and not owner["replaced_by"]
-        and owner["supported_sssom_rows"] == owner["withheld_sssom_rows"] == "0"
+        and owner["supported_sssom_rows"]
+        == str(sum(r["disposition"] == "SUPPORTED" for r in commitments))
+        and owner["withheld_sssom_rows"]
+        == str(sum(r["disposition"] == "WITHHOLD" for r in commitments))
         and sha(blobs[path]) == owner["owner_sha256"] == stock.owner_sha,
         "Frozen owner differs",
     )
@@ -349,14 +484,18 @@ def stock_owner(companion, external, stock=WOLIN, source_name=None):
         == "STOCK_SOLUTION",
         "Native whole-stock identity differs",
     )
-    for field in ("component_assertion", "ontology_mapping"):
-        require(
-            any(
-                provider_uri(e.get("source")) == stock.source_id for e in record[field]["evidence"]
-            ),
-            f"Missing explicit {field} supplier link",
-        )
-    if stock.homonyms:
+    if stock.source_id_only:
+        complete_pdf_source(record, stock, source_name)
+    else:
+        for field in ("component_assertion", "ontology_mapping"):
+            require(
+                any(
+                    provider_uri(e.get("source")) == stock.source_id
+                    for e in record[field]["evidence"]
+                ),
+                f"Missing explicit {field} supplier link",
+            )
+    if stock.homonyms and not stock.source_id_only:
         require(
             any(
                 s.get("synonym_text") == source_name and s.get("synonym_type") == "REJECTED_LABEL"
@@ -369,7 +508,7 @@ def stock_owner(companion, external, stock=WOLIN, source_name=None):
             ),
             "Missing rejected generic label or specific recipe-source evidence",
         )
-    return {
+    result = {
         "mim_id": stock.owner,
         "path": path,
         "owner_sha256": stock.owner_sha,
@@ -380,8 +519,11 @@ def stock_owner(companion, external, stock=WOLIN, source_name=None):
         "reviewed_source_revision": REVISION,
         "companion_source_revision": COMPANION_REVISION,
         "ingredient_type": "STOCK_SOLUTION",
-        "external_assertions": 0,
+        "external_assertions": len(commitments),
     }
+    if commitments:
+        result["external_mapping_commitments"] = commitments
+    return result
 
 
 def scientific_reviews(owner, stock=WOLIN):
@@ -483,7 +625,22 @@ def prepare(args):
 
     if stock.homonyms:
         packet["same_name_source_ids"] = [f"mediadive.solution:{n}" for n in stock.homonyms]
-        packet["generic_label_disposition"] = "REJECTED_LABEL"
+        packet["generic_label_disposition"] = (
+            "SOURCE_ID_ONLY" if stock.source_id_only else "REJECTED_LABEL"
+        )
+    if stock.source_id_only and not args.canary:
+        prior_path = getattr(args, "canary_receipt", None)
+        require(prior_path is not None, "Reopen the persisted one-position stock canary first")
+        first = sorted(entries)[0]
+        one = [bind_coordinate(first, positions[first], entries[first], definition["name"], stock)]
+        expected = {
+            **packet,
+            "selection": "canary",
+            "packet_positions": 1,
+            "coordinates": one,
+            "coordinates_sha256": sha(encoded(one)),
+        }
+        require(json.loads(prior_path.read_bytes()) == expected, "Persisted stock canary differs")
     return packet
 
 
@@ -493,6 +650,11 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument(
         "--canary", action="store_true", help="Bind one original position through the same intake"
+    )
+    parser.add_argument(
+        "--canary-receipt",
+        type=Path,
+        help="Persisted one-position receipt required before the 4178 full readback",
     )
     parser.add_argument(
         "--stock",
