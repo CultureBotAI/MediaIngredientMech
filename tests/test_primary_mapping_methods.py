@@ -1,0 +1,95 @@
+"""Coverage for scientific evidence, row scope and replay of MIM #1856."""
+
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+
+from mediaingredientmech import primary_mapping_methods as methods
+from mediaingredientmech.review_claims import payload_sha256
+from scripts import record_review as native
+
+ROOT = Path(__file__).resolve().parents[1]
+INDEX = (ROOT / "mappings/reviewed_primary_mapping_methods.json").read_bytes()
+
+
+@pytest.fixture
+def captured():
+    return {name: (ROOT / name).read_bytes() for name in methods.required_inputs(INDEX)}
+
+
+def load(index, inputs):
+    return methods.load_reviewed(index, inputs, parse_review_bundle=native.parse_review_bundle)
+
+
+def test_reviewed_salt_changes_only_two_fields(captured):
+    entry = load(INDEX, captured)["MIM:0002144"]
+    generated = dict(
+        entry.reviewed_row, confidence="0.99", mapping_justification="semapv:ManualMappingCuration"
+    )
+    assert payload_sha256(generated) == entry.generated_sha256
+    revised = methods.apply_reviewed(entry, generated, entry.owner_path)
+    assert revised == entry.reviewed_row
+    assert revised is not generated
+    assert {k for k in generated if generated[k] != revised[k]} == {
+        "confidence",
+        "mapping_justification",
+    }
+    assert (
+        payload_sha256(revised)
+        == "196848688d7a16bcf53dbfccbf45d39e55769891639f1628a2908096ad136a84"
+    )
+    with pytest.raises(ValueError, match="another owner"):
+        methods.apply_reviewed(entry, generated, "data/ingredients/mapped/Putrescine.yaml")
+    changed = dict(generated, other="Putrescine")
+    with pytest.raises(ValueError, match="primary row differs"):
+        methods.apply_reviewed(entry, changed, entry.owner_path)
+    with pytest.raises(ValueError, match="another field"):
+        methods.apply_reviewed(
+            entry._replace(generated_sha256=payload_sha256(changed)), changed, entry.owner_path
+        )
+
+
+@pytest.mark.parametrize("role", ["owner", "proposal", "primary", "skeptic"])
+def test_stale_scientific_artifact_refused(captured, role):
+    path = json.loads(INDEX)["entries"][0][role]["path"]
+    captured[path] += b"\n"
+    with pytest.raises(ValueError, match="missing or changed input"):
+        load(INDEX, captured)
+
+
+@pytest.mark.parametrize("mutation", ["wrong_target", "same_reviewer", "changed_owner"])
+def test_rehashed_native_review_cannot_change_scope(captured, mutation):
+    index = json.loads(INDEX)
+    item = index["entries"][0]
+    skeptic = item["skeptic"]
+    path = skeptic["path"]
+    doc = native.load_document(captured[path])
+    if mutation == "wrong_target":
+        doc["targets"][0]["semantic_digest"]["sha256"] = "0" * 64
+    elif mutation == "same_reviewer":
+        primary = native.load_document(captured[item["primary"]["path"]])
+        doc["reviewer"]["identity"] = primary["reviewer"]["identity"]
+    else:
+        (owner,) = (ref for ref in doc["source"]["inputs"] if ref["path"] == item["owner"]["path"])
+        owner["sha256"] = "1" * 64
+    # Both files remain a valid, signed-to-this-test native pair.
+    captured[path] = yaml.safe_dump(doc, sort_keys=False, allow_unicode=True).encode()
+    md = str(Path(path).with_name("review.md"))
+    captured[md] = native.render_markdown(doc, ROOT / methods.SCHEMA).encode()
+    skeptic["sha256"] = hashlib.sha256(captured[path]).hexdigest()
+    skeptic["markdown_sha256"] = hashlib.sha256(captured[md]).hexdigest()
+    with pytest.raises(ValueError, match="full-row target|same reviewer|different input bytes"):
+        load(json.dumps(index).encode(), captured)
+
+
+def test_empty_and_unsafe_inputs():
+    empty = b'{"schema_version":1,"entries":[]}'
+    assert methods.required_inputs(empty) == set()
+    assert load(empty, {}) == {}
+    data = json.loads(INDEX)
+    data["entries"][0]["proposal"]["path"] = "reports/../outside.json"
+    with pytest.raises(ValueError, match="unsafe proposal path"):
+        methods.required_inputs(json.dumps(data).encode())
