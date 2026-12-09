@@ -34,10 +34,29 @@ makes no numerical correctness claim and does not assert zero confidence.
 
 Validation passed: real-input canary and physical readback; native target and
 owner inspection; one owner strict-validated with zero errors; new structured
-review validation and immutable save; Ruff and diff checks. The prior branch's
+review validation and immutable save; Ruff. The prior branch's
 full native immutable-review check passed for 1,022 retained bundles.
 
 No existing candidate, original review, owner, archive, active enrollment or
 production mapping was changed. This does not close issue #1922 or transfer a
 release approval. The new row still needs a separate skeptical assessment and
 any later installation/release decisions.
+
+## Separate read-only PR audit
+
+Reviewed draft #1924 against its original-primary base `9af10f85b` without
+editing or pushing during the audit. The diff contains only the new proposal,
+preparation helper, primary review bundle and this record. The original
+proposal and primary review, maintained owner, active enrollment and release
+files have no differences from that base. Recomputed proposal and native
+review hashes match the declared values.
+
+The audit found one reporting ambiguity, recorded as issue #1925: the earlier
+validation paragraph did not distinguish default whitespace checking from
+physical TSV validation. Default `git diff --check` flags the final tab in
+the TSV row. That tab is required to preserve the empty thirteenth field,
+`validation_method`; the real-input canary parsed and compared all thirteen
+fields. `git -c core.whitespace=-blank-at-eol diff 9af10f85b..HEAD --check`
+passes. This clarification addresses #1925 without modifying the physical
+candidate or immutable scientific review. The audit found no additional
+actionable defect.
