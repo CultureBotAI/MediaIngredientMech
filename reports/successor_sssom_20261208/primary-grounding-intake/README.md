@@ -1,0 +1,31 @@
+# Recovering prior primary assertions for the December owner gaps
+
+The December full-graph preflight identifies 523 MIM records with incomplete canonical grounding. A completed native November publication supplies exact primary assertions for 513 of those materials. Each of these 513 historical owner files still matches its December owner byte for byte. The 10 remaining owners have changed. Restore source evidence for review before generating the current canonical SSSOM. [Original gap inventory](https://github.com/CultureBotAI/MediaIngredientMech/pull/1730) · [Native publication replay](https://github.com/CultureBotAI/MediaIngredientMech/pull/1743)
+
+| December canonical coverage | Historical installation supported | Historical installation held | Changed owner | Total |
+|---|---:|---:|---:|---:|
+| No canonical row | 461 | 6 | 9 | 476 |
+| Existing assertions all withheld | 30 | 16 | 1 | 47 |
+| Total | 491 | 22 | 10 | 523 |
+
+The [owner ledger](owners.tsv) records each current target, owner digest, original requirements, historical decision and generated and applied row digests. The [summary](summary.json) records the input and output digests. Historical installation support applies to that publication. December review and recipe-source acceptance are separate decisions.
+
+## Review priorities
+
+1. Review the 57 historically supported rows with external targets against the current complete material, scientific evidence, identifiers and aliases. Check the 19 historically held external rows against their scientific objections. The recovered external targets include 26 ChEBI, 26 CAS and 24 other ontology or vocabulary targets.
+2. For 437 rows with KG-local targets, seek a reviewed provider-to-permanent-MIM link for use in KG-Microbe. The historical local correspondence can inform the review. Of these rows, 434 were supported for the old canonical installation and three were held. A local stock or mixture name on its own does not identify a source preparation.
+3. Review all ten changed owners against the current native record and original source. For the 47 owners with existing held rows, inspect the reason for each December hold before considering any replacement.
+4. Inspect both the generated and installed columns for the 24 recovered rows whose field values differ between those stages. The table retains both digests. Current curation must address any retained comments, source tokens and display aliases.
+
+The 17β-estradiol canary (MIM:0002957) recovered the historical ChEBI:16469 exact row from original candidate and applied position 43. M5 and the second checkout produced byte-identical 523-owner ledgers, summaries and complete 513-row review inputs. The extraction adds zero current release approvals or recipe bindings.
+
+## Reproduce on the frozen sources
+
+Use the `owner-requirements.tsv` emitted by the [December owner preflight](https://github.com/CultureBotAI/MediaIngredientMech/pull/1730) and the original November integration checkout's `.temp` directory. The commands check the completed application, generated and installed rows, December source and decisions, and each selected physical owner. The output directory must be new.
+
+```sh
+PYTHONPATH=src python scripts/adhoc/recover_successor_primary_grounding_rows.py --evidence-dir "$ARCHIVE" --requirements "$REQUIREMENTS" --only-owner MIM:0002957 --output .temp/grounding-canary
+PYTHONPATH=src python scripts/adhoc/recover_successor_primary_grounding_rows.py --evidence-dir "$ARCHIVE" --requirements "$REQUIREMENTS" --output .temp/grounding-all
+cmp .temp/grounding-all/owners.tsv reports/successor_sssom_20261208/primary-grounding-intake/owners.tsv
+cmp .temp/grounding-all/summary.json reports/successor_sssom_20261208/primary-grounding-intake/summary.json
+```
