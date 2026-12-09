@@ -1,6 +1,7 @@
 """Check scientific scope and native source/row binding for the #2074 stock intake."""
 
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -55,3 +56,45 @@ def test_changed_role_location_or_native_row_is_refused(changed_source, changed_
         intake.bind_coordinate(
             SOURCE_COORDINATE, intake.encoded(row), entry_for(row) | changed_audit, "example"
         )
+
+
+def test_same_name_under_another_source_id_does_not_receive_stock_777():
+    stock = intake.SELENITE_TUNGSTATE
+    row = {"solution_id": 777, "compound_id": None, "solution": "same stock name"}
+    entry = entry_for(row) | {"retained_identifier": stock.source_id}
+    assert intake.bind_coordinate(
+        SOURCE_COORDINATE, intake.encoded(row), entry, row["solution"], stock
+    )
+    other = row | {"solution_id": 1725}
+    other_entry = entry_for(other) | {"retained_identifier": "mediadive.solution:1725"}
+    with pytest.raises(ValueError, match="Original nested material role"):
+        intake.bind_coordinate(
+            SOURCE_COORDINATE, intake.encoded(other), other_entry, row["solution"], stock
+        )
+
+
+def test_two_embedded_copies_are_one_coordinate_and_the_full_homonym_set_is_bound(
+    monkeypatch, tmp_path
+):
+    stock = replace(
+        intake.SELENITE_TUNGSTATE, positions=1, definition_copies=2, embedded_references=2
+    )
+    solutions = {str(n): {"id": n, "name": "identical", "recipe": []} for n in stock.homonyms}
+    row = {"solution_id": 777, "compound_id": None, "solution": "identical"}
+    solutions["1"] = {"id": 1, "name": "parent", "recipe": [row]}
+    inputs = {
+        "solutions": solutions,
+        "media_detailed": {
+            str(n): {"solutions": [solutions["1"], solutions["777"]]} for n in (1, 2)
+        },
+        "catalogue": {"data": [{"id": 1}, {"id": 2}]},
+    }
+    monkeypatch.setattr(intake, "capture", lambda path, *_: intake.encoded(inputs[path.stem]))
+    definition, positions = intake.original_positions(tmp_path, stock)
+    assert definition["id"] == 777
+    assert positions == {"mediadive.solution:1#recipe/1": intake.encoded(row)}
+    with pytest.raises(ValueError, match="Different embedded reference count"):
+        intake.original_positions(tmp_path, replace(stock, embedded_references=1))
+    del solutions["1725"]
+    with pytest.raises(ValueError, match="Different same-name stock definitions"):
+        intake.original_positions(tmp_path, stock)
