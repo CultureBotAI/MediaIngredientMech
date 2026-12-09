@@ -1,5 +1,8 @@
 """Owner coverage diagnostics preserve the full graph's separate scientific decisions."""
 
+import pytest
+
+from scripts.adhoc import check_successor_semantic_owner_coverage as census
 from scripts.adhoc.check_successor_semantic_owner_coverage import nonmapping_intake, requirements
 
 
@@ -47,3 +50,36 @@ def test_intake_preserves_repeated_claim_coordinates_without_any_decision():
     assert len({row["assertion_sha256"] for row in rows}) == 1
     assert {row["source_record_sha256"] for row in rows} == {hashes["current.yaml"]}
     assert {row["intake_status"] for row in rows} == {"PENDING_CURRENT_REVIEW"}
+
+
+def test_empty_canary_fails_before_creating_output(tmp_path):
+    destination = tmp_path / "census"
+    with pytest.raises(ValueError, match="seven-digit MIM identifier"):
+        census.inspect(tmp_path, destination, tmp_path / "review.json", "")
+    assert not destination.exists()
+
+
+def test_incomplete_writes_do_not_block_retry_or_replace_existing_results(tmp_path, monkeypatch):
+    destination = tmp_path / "census"
+    review = tmp_path / "review.json"
+
+    def interrupted(root, staging, review_path, owner):
+        staging.mkdir()
+        (staging / "owner-requirements.tsv").write_text("partial")
+        raise OSError("interrupted test write")
+
+    monkeypatch.setattr(census, "_inspect", interrupted)
+    with pytest.raises(OSError, match="interrupted test write"):
+        census.inspect(tmp_path, destination, review)
+    assert not destination.exists()
+
+    def complete(root, staging, review_path, owner):
+        staging.mkdir()
+        (staging / "summary.json").write_text("{}")
+        return {}
+
+    monkeypatch.setattr(census, "_inspect", complete)
+    assert census.inspect(tmp_path, destination, review) == {}
+    with pytest.raises(FileExistsError):
+        census.inspect(tmp_path, destination, review)
+    assert (destination / "summary.json").read_text() == "{}"

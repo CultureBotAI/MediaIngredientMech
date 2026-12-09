@@ -9,13 +9,14 @@ import argparse
 import csv
 import hashlib
 import json
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
 from mediaingredientmech.additional_mappings import assertions, row_assertion
 from mediaingredientmech.export import kgx, reviewed_sssom
 from mediaingredientmech.sssom_grading import predicate_for
-from mediaingredientmech.stable_ids import load_registry, validate_records
+from mediaingredientmech.stable_ids import load_registry, validate_id, validate_records
 from mediaingredientmech.validation.semantic_release import current_assertions
 
 
@@ -62,6 +63,22 @@ def nonmapping_intake(records, native_hashes, canonical_sha):
 
 
 def inspect(root, output, review_path, selected_owner=None):
+    """Expose the complete diagnostic only after every file is written."""
+    if selected_owner is not None:
+        validate_id(selected_owner)
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".semantic-intake-", dir=output.parent) as directory:
+        staging = Path(directory) / "inventory"
+        summary = _inspect(root, staging, review_path, selected_owner)
+        if output.exists() or output.is_symlink():
+            raise FileExistsError(output)
+        staging.rename(output)
+    return summary
+
+
+def _inspect(root, output, review_path, selected_owner):
     """Reconcile complete native owner inputs and registered permanent IDs before filtering the canary."""
     records, native_hashes = kgx._load_inputs(root)
     validate_records(load_registry(root), dict(records))
@@ -79,7 +96,7 @@ def inspect(root, output, review_path, selected_owner=None):
         by_label[row["subject_label"]].add(row["subject_id"])
         dispositions[row["subject_id"]].add(decision["disposition"])
     known = {record["mim_id"] for _, record in records}
-    if set(by_owner) - known or (selected_owner and selected_owner not in known):
+    if set(by_owner) - known or (selected_owner is not None and selected_owner not in known):
         raise ValueError("Canonical subjects or selected owner are outside the registered corpus")
     statuses = Counter()
     affected = set()
