@@ -56,3 +56,13 @@ To repeat a local readback, use the maintained Python executable with
 `plan`, then `canary` with a fresh receipt; `all` requires that exact canary via
 `--canary-receipt` and a separate fresh `--receipt`. The helper does not apply
 source corrections, import review votes, or run publication commands.
+
+## Separate read-only PR audit
+
+Reviewed draft #1928 at `89732020f` against base `865c13d8e` without edits or
+pushes during the review. The two-file diff contains only the helper and this
+provenance summary. The audit checked exact reference selection, deduplication,
+canary binding, shell quoting, read-only remote commands, exclusive local writes,
+terminal digest and membership checks, and absence of private evidence in the
+PR. Recomputed private receipt hashes match the table. No actionable finding
+was identified; no issue was manufactured. The draft remains unmerged.
