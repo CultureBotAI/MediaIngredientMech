@@ -1,6 +1,6 @@
 # December four-owner source qualification
 
-The December source contains 9,980 permanent owners. The earlier four-owner correction starts at a 3,368-owner predecessor. Use these commands to qualify the expanded source and request precisely the four reviewed proposals for MIM:0001521, MIM:0003275, MIM:0003279 and MIM:0003288. Run them with the installed MIM environment and `PYTHONPATH` pointing to `src` in the same committed operator checkout throughout.
+The December source contains 9,980 permanent owners. The earlier four-owner correction starts at a 3,368-owner predecessor. Use these commands to qualify the expanded source and request precisely the four reviewed proposals for MIM:0001521, MIM:0003275, MIM:0003279 and MIM:0003288. Run them with the installed MIM environment and `PYTHONPATH` pointing to `src` in a committed operator checkout. Keep the original operator checkout present at its recorded revision. A second matching checkout can replay the qualification. The command reopens and verifies the original code as data and executes the trusted local capture after comparing its module, dependencies and runtime with the recorded source.
 
 ## Qualify the starting source
 
