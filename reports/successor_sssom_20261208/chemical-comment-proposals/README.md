@@ -21,3 +21,15 @@ PYTHONPATH=src python scripts/adhoc/prepare_chemical_comment_proposal.py rifamyc
 ```
 
 The maintained source index still selects only its previously reviewed method correction. A future index can explicitly choose `chemical_scope_comment` for an empty original comment. That requires a hash of the original generated row, a matching owner, a complete proposal and two distinct complete-row science reviews. The separate publication procedure then checks the full generation and its installation reviewers. [Claw generator support](https://github.com/CultureBotAI/culturebotai-claw/pull/1395) · [Publication comment selector](https://github.com/CultureBotAI/MediaIngredientMech/pull/1887)
+
+## Rifamycin family row with empty confidence
+
+The primary and independent scientific reviewers support a revised historical row with the family qualification and an empty optional confidence field. Its full-row SHA-256 is `cb170bb7f7d8a05961315039a968188f0cc66ffb89338dc0d5e6a5beaddf81fb`. The two reviews authenticate the same proposal, maintained owner and complete row. The original archived decision at position 2459 is WITHHOLD. [Primary review](https://github.com/CultureBotAI/MediaIngredientMech/pull/1913) · [Independent review](https://github.com/CultureBotAI/MediaIngredientMech/pull/1919)
+
+The [historical v3 index](reviewed-historical-index-v3.json) combines this row with the previously reviewed putrescine dihydrochloride row. The [replay receipt](rifamycin-two-review-receipt.json) verifies the original release archive, all thirteen resulting fields and the complete physical one-row TSV. The next production generation requires its own review.
+
+```sh
+PYTHONPATH=src:. python scripts/adhoc/check_rifamycin_scoped_replay.py \
+  "$GENERATED_TSV" "$REVIEWED_ARCHIVE" "$NEW_RECEIPT" \
+  --index reports/successor_sssom_20261208/chemical-comment-proposals/reviewed-historical-index-v3.json
+```

@@ -171,6 +171,18 @@ def test_comment_scope_applies_only_to_the_exact_empty_comment():
 PROPOSALS = ROOT / "reports/successor_sssom_20261208/chemical-comment-proposals"
 
 
+def test_mixed_historical_roster_authenticates_each_native_review_pair(captured):
+    index = (PROPOSALS / "reviewed-historical-index-v3.json").read_bytes()
+    inputs = {name: (ROOT / name).read_bytes() for name in methods.required_inputs(index)}
+    selected = load(index, inputs)
+    assert selected.keys() == {"MIM:0002144", "MIM:0002202"}
+    assert selected["MIM:0002144"] == load(INDEX, captured)["MIM:0002144"]
+    entry = selected["MIM:0002202"]
+    original = json.loads((PROPOSALS / "rifamycin.json").read_bytes())["historical_generated_row"]
+    proposal = json.loads((PROPOSALS / "rifamycin-no-confidence.json").read_bytes())
+    assert methods.apply_reviewed(entry, original, entry.owner_path) == proposal["proposed_row"]
+
+
 def test_rifamycin_unscored_comment_replays_only_the_signed_changes():
     source = json.loads((PROPOSALS / "rifamycin.json").read_bytes())["historical_generated_row"]
     proposal = json.loads((PROPOSALS / "rifamycin-no-confidence.json").read_bytes())
