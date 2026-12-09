@@ -149,6 +149,30 @@ def test_versioned_profile_captures_its_extension_and_preserves_legacy():
         current.Predecessor(ROOT, {"kind": "reviewed-source-inventory-for-generation-v1"})
 
 
+def test_public_qualification_cli_uses_the_immutable_implementation(monkeypatch):
+    import runpy
+
+    capture, native = qualified_correction.implementation()
+    private = native.qualification_main.__globals__
+    expected = capture.files["src/mediaingredientmech/curate/expanded_source_qualification.py"][0]
+    source = SimpleNamespace(FrozenFile=original.successor_native().FrozenFile)
+    assert private["executing_module"](source).content == expected
+    monkeypatch.setitem(private, "_EXECUTED_MODULE", b"different executing implementation")
+    with pytest.raises(ValueError, match="captured implementation"):
+        private["executing_module"](source)
+    invoked = []
+    monkeypatch.setattr(
+        qualified_correction,
+        "implementation",
+        lambda: (capture, SimpleNamespace(qualification_main=lambda: invoked.append(True))),
+    )
+    runpy.run_path(
+        str(ROOT / "src/mediaingredientmech/curate/expanded_source_qualification.py"),
+        run_name="__main__",
+    )
+    assert invoked == [True]
+
+
 @pytest.mark.parametrize(
     "change",
     [

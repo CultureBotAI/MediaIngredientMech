@@ -52,9 +52,11 @@ def load(root: Path, loader_bytes: bytes):
 
     module.__dict__["__builtins__"] = {**vars(builtins), "__import__": imported}
     exec(compile(capture.files[QUALIFICATION][0], module.__file__, "exec"), module.__dict__)
+    module.__dict__["_EXECUTED_MODULE"] = capture.files[QUALIFICATION][0]
     ordinary_loaded = correction.Loaded
 
-    class QualifiedLoaded(ordinary_loaded):
+    # The base is the Loaded class in this fresh private native capture.
+    class QualifiedLoaded(ordinary_loaded):  # type: ignore[misc, valid-type]
         def __init__(self, *args, **kwargs):
             super().__init__(*args, **kwargs)
             self.predecessor.bind_operations(self.request["operations"])
@@ -68,6 +70,7 @@ def load(root: Path, loader_bytes: bytes):
     # Earlier source and publication receipts continue through their original loaders.
     correction.CAPABILITY = CAPABILITY
     correction.Predecessor = module.Predecessor
+    correction.qualification_main = module.main
     correction.Loaded = QualifiedLoaded
     capture.verify()
     original.verify()
