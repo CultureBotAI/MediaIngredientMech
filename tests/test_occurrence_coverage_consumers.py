@@ -160,6 +160,43 @@ def test_actual_visualization_producer_matches_coverage_currency(tmp_path):
     assert not any(currency.audit_entries(nodes, currency.live_records(root)).values())
 
 
+def test_visualization_producer_and_gate_use_same_recipe_membership_as_index(tmp_path):
+    import pandas as pd
+
+    root, (_, zero, missing), _ = fixture(tmp_path)
+    observed = dict(zero, mim_id="MIM:0000004", identifier="CHEBI:1234")
+    for record in (zero, missing, observed):
+        (root / "mapped" / f"{record['mim_id']}.yaml").write_text(json.dumps(record))
+    membership = tmp_path / "mappings" / "culturemech_recipe_membership.tsv"
+    membership.parent.mkdir(exist_ok=True)
+    membership.write_text(
+        "mim_identifier\trecipe_id\toccurrences\n"
+        "CHEBI:1234\trecipe-a\t2\nCHEBI:1234\trecipe-b\t1\n"
+        "cas:3-00-0\trecipe-a\t1\n"
+    )
+    df = pd.DataFrame(
+        [
+            {"ingredient_id": r["mim_id"], "umap_x": 0.0, "umap_y": 1.0}
+            for r in (zero, missing, observed)
+        ]
+    )
+    nodes = module("generate_ingredient_umap").build_visualization_data(df, root)
+    assert [
+        (n["occurrence_statistics_state"], n["media_count"], n["total_occurrences"]) for n in nodes
+    ] == [
+        ("RECORDED", 0, 0),
+        ("MISSING", None, None),
+        ("MEMBERSHIP", 2, 3),
+    ]
+    currency = module("check_visualization_currency")
+    live = currency.live_records(root)
+    assert not any(currency.audit_entries(nodes, live).values())
+    stale = dict(
+        nodes[-1], media_count=0, total_occurrences=0, occurrence_statistics_state="RECORDED"
+    )
+    assert currency.audit_entries([stale], live)["metadata_mismatches"]
+
+
 def test_invalid_counts_do_not_silently_drop_visualization_owner(tmp_path):
     import pandas as pd
     import yaml
