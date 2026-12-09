@@ -39,6 +39,13 @@ def inventory_digest(pins):
     return sha(raw)
 
 
+def check_live_owner_inventory(files, expected):
+    require(
+        publication.native().hashes(files) == expected,
+        "live owner paths or bytes differ from the complete acquisition",
+    )
+
+
 def validate_registry_and_aggregates(records, ledger, lifecycle, collections, excluded):
     registry = parse_registry(ledger, lifecycle)
     validate_records(registry, records)

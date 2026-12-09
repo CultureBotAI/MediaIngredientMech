@@ -55,9 +55,15 @@ def metadata(root, rev, paths):
 def original_cas(archive, candidate):
     ep_ref = {"path": audit.ENDPOINT, "sha256": audit.EP_SHA}
     endpoint = json.loads(pinned(archive, audit.ENDPOINT, audit.EP_SHA))
-    manifest = audit.verified(archive, endpoint["manifest"])
-    receipt = audit.verified(archive, endpoint["receipt"])
-    request = audit.verified(archive, manifest["request"])
+    manifest = json.loads(
+        pinned(archive, endpoint["manifest"]["path"], endpoint["manifest"]["sha256"])
+    )
+    receipt = json.loads(
+        pinned(archive, endpoint["receipt"]["path"], endpoint["receipt"]["sha256"])
+    )
+    request = json.loads(
+        pinned(archive, manifest["request"]["path"], manifest["request"]["sha256"])
+    )
     claims = json.loads(pinned(archive, CLAIMS, CLAIMS_SHA))
     native.require(claims["head"] == audit.BASE, "CAS evidence acquisition changed")
     native.verify_cas_withdrawals(
@@ -112,10 +118,7 @@ def protected_publication(root, blob, revisions):
 
 def live_snapshot(root, expected_owners, other):
     frozen = publication.native().inventory(root)
-    native.require(
-        publication.native().hashes(frozen) == expected_owners,
-        "live owner corpus differs from the complete acquisition",
-    )
+    native.check_live_owner_inventory(frozen, expected_owners)
     absent = []
     maintained = []
     for name, pin in other.items():
@@ -250,10 +253,7 @@ def verify(root, archive, readbacks, canary):
         )
         for f in (*files.values(), *maintained):
             f.verify()
-        native.require(
-            set(publication.native().inventory(root)) == set(pins),
-            "live owner membership changed during verification",
-        )
+        native.check_live_owner_inventory(publication.native().inventory(root), pins)
         native.require(
             audit.git(root, "rev-parse", "HEAD").decode().strip() == audit.FINAL,
             "acquisition HEAD changed during verification",

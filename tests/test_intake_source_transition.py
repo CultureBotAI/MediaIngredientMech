@@ -119,3 +119,15 @@ def test_withdrawal_requires_original_beforeimage_and_native_rejected_alias():
     op["rejected_identifiers"] = []
     with pytest.raises(ValueError, match="lacks actual reviewed corrective owner/rejection"):
         native.verify_cas_withdrawals(claims, endpoint, manifest, request, receipt, lambda p: raw)
+
+
+def test_terminal_inventory_detects_changed_bytes_at_same_path(tmp_path):
+    from mediaingredientmech.curate.publication_guard import FrozenFile
+
+    owner = tmp_path / "owner.yaml"
+    owner.write_bytes(b"before")
+    expected = {"owner.yaml": native.sha(b"before")}
+    native.check_live_owner_inventory({"owner.yaml": FrozenFile.capture(owner)}, expected)
+    owner.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="paths or bytes differ"):
+        native.check_live_owner_inventory({"owner.yaml": FrozenFile.capture(owner)}, expected)
