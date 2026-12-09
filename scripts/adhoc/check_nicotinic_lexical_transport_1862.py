@@ -1,8 +1,10 @@
-"""Read three row 2108 proposals through KG-Microbe's native lookup emitter.
+"""Read row 2108 proposals through KG-Microbe's native lookup emitter.
 
 MIM #1862, 2026-12-09. Inputs are the original MIM table, the #1729 trial,
 the frozen proposal and KG #2057. Write hypothetical TSVs and their readback
 to a fresh directory. A single --case uses the same path as the full check.
+For brand-selected, pass the native source-corrected publication selector
+report in place of the historical trial.
 """
 
 import argparse
@@ -28,6 +30,9 @@ ROW_SHA = {
     "corrected": "121056e8ec13b0e957128a86e89af84fc6915b25bc4e64dc646dd4f4c62c3aa1",
     "minimal": "dbaa9a6ea11af263d160482e6bf87626c0184061fc547ab2df4d2371eefee384",
 }
+BRAND_SELECTED = "brand-selected"
+BRAND_SELECTION = "983cc12ab89d5f79b0e8571da512a7ac2b1e41dcd771b383ced4a4c6db7b20de"
+BRAND_ROW = "712e5022b365e3f97441ff0553d5da00e0b299ece6b6f07858da55b6f4e6317a"
 LEXICAL_LABELS = {
     "Niacor",
     "Niaspan",
@@ -79,13 +84,14 @@ def gather(trial):
 
 
 def project(refresh, name, row, output):
-    require(refresh.row_sha256(row) == ROW_SHA[name], f"Wrong complete {name} row")
+    row_sha = BRAND_ROW if name == BRAND_SELECTED else ROW_SHA[name]
+    require(refresh.row_sha256(row) == row_sha, f"Wrong complete {name} row")
     require(
         (row["subject_id"], row["predicate_id"], row["object_id"])
         == (SUBJECT, "skos:exactMatch", OBJECT),
         "Unexpected input assertion",
     )
-    token = "hypothetical_mim_row_sha256:" + ROW_SHA[name]
+    token = "hypothetical_mim_row_sha256:" + row_sha
     evidence = refresh._Evidence({"CHEBI", "MIM", "CAS", "cas"})
     evidence.add_reviewed_exact(row, token)
     require(set(evidence.records) == {OBJECT}, "Unexpected target in native accumulator")
@@ -135,7 +141,7 @@ def project(refresh, name, row, output):
         "A checked synonym acquired a different lookup predicate or method",
     )
     return {
-        "source_row_sha256": ROW_SHA[name],
+        "source_row_sha256": row_sha,
         "tsv_sha256": digest(raw),
         "rows": len(actual),
         "lexical_rows": len(lexical),
@@ -155,7 +161,19 @@ def project(refresh, name, row, output):
 
 
 def run(repo, trial, output, selection):
-    inputs = gather(trial)
+    if selection == [BRAND_SELECTED]:
+        source = json.loads(pinned(trial, BRAND_SELECTION))
+        require(
+            source["original_withheld_row"]["disposition"] == "WITHHOLD"
+            and source["selection_disposition"] is None
+            and source["additional_release_decisions"] == source["additional_source_bindings"] == 0,
+            "Native unassessed selector or original hold differs",
+        )
+        inputs = {BRAND_SELECTED: source["selected_row"]}
+        input_sha = BRAND_SELECTION
+    else:
+        inputs = gather(trial)
+        input_sha = INPUT_SHA
     # Read code from Git objects. A migrated worktree or dirty module cannot alter the inlet.
     archive = subprocess.check_output(
         [
@@ -193,12 +211,34 @@ def run(repo, trial, output, selection):
     receipt = {
         "scope": "Hypothetical single-row lexical and identifier projection; each case has an independent accumulator.",
         "kg_microbe_revision": KG,
-        "review_input_sha256": INPUT_SHA,
+        "review_input_sha256": input_sha,
         "source_position": 2108,
         "source_bindings_added": 0,
         "release_admissions_added": 0,
         "cases": actual,
     }
+    if selection == [BRAND_SELECTED]:
+        with (output / (BRAND_SELECTED + ".tsv")).open(newline="") as handle:
+            emitted = list(csv.DictReader(handle, delimiter="\t", strict=True))
+        names = [r for r in emitted if r["subject_id"].startswith("kgm.name:")]
+        checked_names = {r["subject_label"]: r["predicate_id"] for r in names}
+        require(
+            not {"Niacor", "Niaspan", "Nicotinate"}.intersection(checked_names),
+            "Excluded alias returned",
+        )
+        require(
+            all(
+                checked_names.get(name) == "skos:closeMatch"
+                for name in ("Niacin", "Niacin (B3)", "CAS:59-67-6", "pyridine-3-carboxylic acid")
+            ),
+            "Retained aliases or their lexical predicates differ",
+        )
+        receipt.update(
+            scope="Hypothetical downstream lookup if the one-owner native brand-corrected selection were supplied as reviewed input. The original canonical assertion is withheld.",
+            original_disposition="WITHHOLD",
+            upstream_release_decisions_added=0,
+            lexical_labels_and_predicates=checked_names,
+        )
     with (output / "receipt.json").open("x", encoding="utf-8") as stream:
         json.dump(receipt, stream, ensure_ascii=False, indent=2, sort_keys=True)
         stream.write("\n")
@@ -212,6 +252,6 @@ if __name__ == "__main__":
     parser.add_argument("kg_repository", type=Path)
     parser.add_argument("trial", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--case", choices=tuple(ROW_SHA))
+    parser.add_argument("--case", choices=(*ROW_SHA, BRAND_SELECTED))
     args = parser.parse_args()
     run(args.kg_repository, args.trial, args.output, [args.case] if args.case else list(ROW_SHA))
