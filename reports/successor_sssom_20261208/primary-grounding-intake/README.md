@@ -23,6 +23,14 @@ All 76 individual outcomes also reproduced against [the separately finalized M5 
 
 The 17β-estradiol canary (MIM:0002957) recovered the historical ChEBI:16469 exact row from original candidate and applied position 43. M5 and the second checkout produced byte-identical 523-owner ledgers, summaries and complete 513-row review inputs. The extraction adds zero current release approvals or recipe bindings.
 
+## Raw ontology records
+
+The M5 raw-authority check recovered the proposed object label for all 19 targets outside both KG-Microbe subsets. Seventeen resolve directly in the frozen upstream data. MeSH 2026 declares nine concepts, the topical descriptor for Peptones and a chemical supplementary concept record for cinerubine A. The other six direct targets are four MicrO classes and two NCIt classes. Each MeSH concept's lexical term has a separate UI. The report retains the exact RDF class and the linked identifiers. [Raw authority observations](m5-raw-ontology-targets.json)
+
+For Oxoid Blood Agar Base No. 2 and water-lysed sheep blood, MicrO declares classes under `http://purl.obolibrary.org/obo/MicrO.owl/MICRO_0002390` and `http://purl.obolibrary.org/obo/MicrO.owl/MICRO_0002399`. The ordinary OBO expansions of the proposed CURIEs have zero RDF subject or object mentions in this snapshot. The alternative-ID check found no class declaring either CURIE. These two endpoints need explicit identifier reconciliation. Use of any of the 19 in KG-Microbe still requires a reviewed material binding and verification of the emitted endpoint in the staged graph. The historical holds for soy peptone and apple pectin carry forward. [Per-owner results](m5-raw-ontology-targets.json)
+
+Material scope needs separate review even when an authority label matches. MIM:0002830 names lanthanum(III) nitrate hexahydrate. Its proposed MeSH concept M0313204 names lanthanide nitrate hexahydrate and belongs to the chemical supplementary record C016534 for lanthanide nitrate. The upstream identifier and labels alone cannot settle this exact mapping. The report records the status predicates present in each frozen resource. An empty status object means the queried status predicates had no values in that record. [Raw authority observations](m5-raw-ontology-targets.json)
+
 ## Reproduce on the frozen sources
 
 Use the `owner-requirements.tsv` emitted by the [December owner preflight](https://github.com/CultureBotAI/MediaIngredientMech/pull/1730) and the original November integration checkout's `.temp` directory. The commands check the completed application, generated and installed rows, December source and decisions, and each selected physical owner. The output directory must be new.
@@ -36,4 +44,7 @@ PYTHONPATH=src python scripts/adhoc/check_recovered_external_targets.py --intake
 cmp .temp/grounding-all/external-target-checks.json reports/successor_sssom_20261208/primary-grounding-intake/external-target-checks.json
 PYTHONPATH=src python scripts/adhoc/check_recovered_external_targets.py --intake .temp/grounding-all/historical-intake.tsv --requirements "$REQUIREMENTS" --transforms "$M5_KGM_TRANSFORMED" --m5-finalized --output .temp/grounding-all/m5-finalized.json
 cmp .temp/grounding-all/m5-finalized.json reports/successor_sssom_20261208/primary-grounding-intake/m5-finalized-target-checks.json
+python scripts/adhoc/check_omitted_ontology_targets.py --intake .temp/grounding-all/historical-intake.tsv --kg-root "$M5_KGM_ROOT" --only-owner MIM:0000359 --output .temp/grounding-all/apidaecin-authority.json
+python scripts/adhoc/check_omitted_ontology_targets.py --intake .temp/grounding-all/historical-intake.tsv --kg-root "$M5_KGM_ROOT" --output .temp/grounding-all/raw-ontology-targets.json
+cmp .temp/grounding-all/raw-ontology-targets.json reports/successor_sssom_20261208/primary-grounding-intake/m5-raw-ontology-targets.json
 ```
