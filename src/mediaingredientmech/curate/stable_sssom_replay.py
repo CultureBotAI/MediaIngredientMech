@@ -99,10 +99,12 @@ def replay(request):
         raise ValueError("complete native generation input membership differs")
     primary_methods = None
     if primary_selection is not None:
-        primary_methods = primary_selection.load(
-            snapshot,
-            parse_review_bundle=native._load_producer("claw_record_review").parse_review_bundle,
+        parser = (
+            native._load_producer("claw_record_review").parse_review_bundle
+            if primary_selection.module is not None
+            else None
         )
+        primary_methods = primary_selection.load(snapshot, parse_review_bundle=parser)
     row_options = {}
     if has_additional_contract:
         row_options["additional_contract"] = native._STABLE_PRODUCER.additional_mapping_contract(
