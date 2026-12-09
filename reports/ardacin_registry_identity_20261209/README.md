@@ -6,7 +6,9 @@ The December 9 proposal retains the prior subject, object, labels and predicate.
 
 ## Reproduction
 
-Use checkouts containing the pinned MIM and KG commits, the November native candidate and the December successor withheld table. From the review branch, run the preparation and then repeat the command with `--check` to verify both outputs. The script checks the original file bytes before extracting the material identifiers. M1 and M5 produced identical TSV and JSON bytes. The November generation was copied to the M5 replay directory. M5 used its own retained December withheld table and its own two Git histories.
+The structured assessment target contains the complete row, its full-row digest, the frozen owner, and distinct digests for the original November generated row and December withheld row. The verifier parses the TSV and JSON independently and checks that all 13 fields agree. The JSON file SHA-256 is `efae492e35e2338fd9d21836224bcbf7c947fe8a60ad89fbce0799f61842fd2d`. [Structured assessment target](proposal.json)
+
+Use checkouts containing the pinned MIM and KG commits, the November native candidate and the December successor withheld table. From the review branch, run the preparation and then repeat the command with `--check` to verify all three outputs. The script checks the original file bytes before extracting the material identifiers. M1 and M5 produced identical TSV and JSON bytes. The November generation was copied to the M5 replay directory. M5 used its own retained December withheld table and its own two Git histories.
 
 ```sh
 PYTHONPATH=src python scripts/adhoc/prepare_ardacin_registry_row.py \

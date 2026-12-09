@@ -1,11 +1,13 @@
 """Prepare a review-only identifier mapping for Ardacin B (#1883, 2026-12-09).
 
 Inputs are two Git histories, the native November generation and the December
-withheld table. Outputs are one 13-column TSV row and its provenance receipt.
+withheld table. Outputs are a TSV row, its JSON review input and provenance.
 """
 
 import argparse
+import csv
 import hashlib
+import io
 import json
 import subprocess
 from pathlib import Path
@@ -46,9 +48,6 @@ def git_file(repo, revision, path, sha):
 
 
 def declaration_line(raw):
-    import csv
-    import io
-
     rows = csv.DictReader(io.StringIO(raw.decode()), delimiter="\t", strict=True)
     matches = [(rows.line_num, row) for row in rows if row["ontology_id"] == HANDLE]
     if len(matches) != 1:
@@ -123,6 +122,18 @@ def prepare(mim, kg, generation, withheld):
         confidence="",
     )
     table = _tsv(fields, [candidate])
+    review_input = {
+        "proposed_row": candidate,
+        "proposed_row_sha256": payload_sha256(candidate),
+        "historical_replacement_sha256": payload_sha256(generated[447]),
+        "owner_path": RECORD,
+        "owner_sha256": digest(current),
+        "historical_held_registry_sha256": HISTORICAL,
+    }
+    review_json = (json.dumps(review_input, indent=2, sort_keys=True) + "\n").encode()
+    decoded = list(csv.DictReader(io.StringIO(table.decode()), delimiter="\t", strict=True))
+    if decoded != [json.loads(review_json)["proposed_row"]]:
+        raise ValueError("TSV and structured review input describe different rows")
     receipt = {
         "status": "PROPOSED_FOR_REVIEW",
         "kg_declaration": {
@@ -148,6 +159,7 @@ def prepare(mim, kg, generation, withheld):
     }
     return {
         "candidate-row.tsv": table,
+        "proposal.json": review_json,
         "provenance.json": (json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode(),
     }
 
@@ -157,7 +169,7 @@ def main():
     for name in ("mim_repo", "kg_repo", "native_generation", "withheld_table", "output_dir"):
         parser.add_argument(name, type=Path)
     parser.add_argument(
-        "--check", action="store_true", help="Verify both retained files byte for byte"
+        "--check", action="store_true", help="Verify the retained files byte for byte"
     )
     args = parser.parse_args()
     products = prepare(args.mim_repo, args.kg_repo, args.native_generation, args.withheld_table)
