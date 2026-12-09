@@ -28,6 +28,16 @@ REV = "bca2d50df926ba95be2161402dea5434dcc3c6dd"
 TARGET = "reports/ristocetin_registry_identity_20261209/proposal.json"
 TARGET_SHA = "ffa5989517b3754ab9227db9af30838c3590978e8cfcb1e92b453e01c83e5fee"
 ROW_SHA = "ecea10c11e8d6f68b37d028379690f1ae50844c1a080977c4a246abf248ba0e0"
+DESIGNATED_REVIEWS = {
+    "primary": (
+        "17a5c40a94e913b9d4ddb65a2c872cf84a50543b",
+        "20261209T231145Z-ristocetin-b-registry-primary",
+    ),
+    "skeptic": (
+        "daf4fe9a4b504160a955af78aa3ed562342c5383",
+        "20261209T230428Z-ristocetin-b-registry-skeptic",
+    ),
+}
 
 
 def blob(repo, commit, name):
@@ -38,8 +48,22 @@ def blob(repo, commit, name):
 
 def verified_review_inputs(repo, source, review_commit, evidence):
     revision = source["git_revision"]
-    if not re.fullmatch(r"[a-f0-9]{40}", revision):
-        raise ValueError("Review source must name its full Git revision")
+    if revision != REV:
+        raise ValueError("Review source differs from the assessed proposal revision")
+    parent = subprocess.check_output(
+        [
+            "git",
+            "--no-replace-objects",
+            "-C",
+            str(repo),
+            "rev-parse",
+            "--verify",
+            f"{review_commit}^",
+        ],
+        text=True,
+    ).strip()
+    if parent != revision:
+        raise ValueError("The assessed source must be the original parent of the saved review")
     inputs = {}
     for ref in source["inputs"]:
         name, pin = ref["path"], ref["sha256"]
@@ -61,6 +85,12 @@ def verified_review_inputs(repo, source, review_commit, evidence):
 
 
 def replay(repo, generation, reviews, evidence):
+    if set(reviews) not in ({"skeptic"}, {"primary", "skeptic"}) or any(
+        tuple(ref) != DESIGNATED_REVIEWS[role] for role, ref in reviews.items()
+    ):
+        raise ValueError(
+            "Expected each designated original review commit and folder in its own role"
+        )
     captured = {p: blob(repo, REV, p) for p in (RECORD, TARGET, native.SCHEMA)}
     for name, path in {
         "scripts/record_review.py": Path(record_review.__file__),
@@ -91,8 +121,6 @@ def replay(repo, generation, reviews, evidence):
     }
     reports = {}
     for role, (commit, folder) in reviews.items():
-        if not re.fullmatch(r"[0-9a-f]{40}", commit) or not re.fullmatch(r"[A-Za-z0-9_-]+", folder):
-            raise ValueError("Expected an immutable review commit and a single folder name")
         stem = f"reviews/structured/{folder}/review"
         path, markdown = stem + ".yaml", stem + ".md"
         for name in (path, markdown):
