@@ -78,3 +78,14 @@ added. No cache, witness, user file or large dataset was deleted. The earlier
 M1-only receipt remains an M1 transfer proof; this is the distinct actual M5
 capture and preflight. The real source qualification and correction endpoint
 remain owned by the separate running workflow.
+
+Draft [PR 1934](https://github.com/CultureBotAI/MediaIngredientMech/pull/1934)
+preserves the implementation and raw evidence at
+`5cd661a52ac4aa60aa84ef826a255bfbb083a8b7`, stacked on the unchanged
+`17c338f1860a68670288bd88344bb026408f9c9e` base from PR 1880. A separate
+read-only adversarial pass inspected the full committed diff, witness-selection
+checks, transport and run helpers, comparison logic, tests and provenance.
+It reproduced the comparison output byte for byte, rechecked the three raw
+receipt hashes and confirmed no diff in `src`, `data`, `mappings` or `schema`.
+The historical witness files are absent from the changed-file list and the
+working tree was clean. No further finding required an issue; no merge occurred.
