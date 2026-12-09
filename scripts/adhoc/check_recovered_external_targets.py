@@ -21,6 +21,10 @@ from mediaingredientmech.ingredient_bundle_contract import valid_cas
 INTAKE_SHA = "046db5c7161707033fe62c9ad52ee47c6df0a757f3374c5a526dca6e882a1b78"
 LEDGER_SHA = "eeeef3175c9f913c6f58ba31193dcf4682bf06bb352e22c307617b4176471e06"
 LEDGER = ROOT / "reports/successor_sssom_20261208/primary-grounding-intake/owners.tsv"
+M5_FINALIZATIONS = {
+    "ontologies": "5ea2eb7148841865bf07f29f1aa64bd3ae4bd73adf56fc00f4529763b512224a",
+    "ontologies_stubs": "61afcb972fe7c822ac41ba416ab7e7722e8bf46c1cfe04e67c03f33e30d702d2",
+}
 
 
 def records(raw):
@@ -45,6 +49,13 @@ def check(args):
     labels = {}
     results = []
     transforms = {}
+    finalized = {}
+    if args.m5_finalized:
+        for group, digest in M5_FINALIZATIONS.items():
+            path = args.transforms / group / "source_finalization.json"
+            receipt = json.loads(checked_bytes(path, digest))
+            require(receipt["source"] == group, "Finalization belongs to another source")
+            finalized[group] = receipt["members"]
     for row in selected:
         subject, target, name = row["subject_id"], row["object_id"], row["object_label"]
         prefix, _, accession = target.partition(":")
@@ -66,6 +77,9 @@ def check(args):
         else:
             if prefix not in labels:
                 rel, digest = TRANSFORMS[prefix]
+                if args.m5_finalized:
+                    group, name_in_group = rel.split("/")
+                    digest = finalized[group][name_in_group]["sha256"]
                 labels[prefix] = ontology_labels(checked_bytes(args.transforms / rel, digest))
                 transforms[rel] = digest
             term = labels[prefix].get(target)
@@ -85,7 +99,7 @@ def check(args):
                 "check": status,
             }
         )
-    return {
+    evidence = {
         "scope": "Frozen external-target checks. Current release and source binding decisions require separate review.",
         "intake_sha256": INTAKE_SHA,
         "requirements_sha256": GAPS_SHA,
@@ -94,6 +108,9 @@ def check(args):
         "counts": dict(sorted(Counter(r["check"] for r in results).items())),
         "rows": results,
     }
+    if args.m5_finalized:
+        evidence["m5_source_finalization_sha256"] = M5_FINALIZATIONS
+    return evidence
 
 
 if __name__ == "__main__":
@@ -102,6 +119,11 @@ if __name__ == "__main__":
     parser.add_argument("--requirements", required=True, type=Path)
     parser.add_argument("--transforms", required=True, type=Path)
     parser.add_argument("--only-owner")
+    parser.add_argument(
+        "--m5-finalized",
+        action="store_true",
+        help="Use the separate M5 finalized ontology snapshots",
+    )
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     evidence = check(args)
