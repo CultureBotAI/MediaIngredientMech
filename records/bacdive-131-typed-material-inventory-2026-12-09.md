@@ -149,3 +149,14 @@ Primary receipt hashes:
 - Selection: `3f84bbfe7d38f2570d26b85340e6bce0f5e78d6889b0ff73730983bbe50b1d9c`
 - Canary: `756e0454a91d91d34568b25c5317687cd40913b41419bbb76122a902ddaf4c6c`
 - Cohort: `bf515ff8ba64791723f6683b4eed5798682f29a21527d1a9f3bcd36690203c78`
+
+## Separate PR review
+
+[Draft PR 1946](https://github.com/CultureBotAI/MediaIngredientMech/pull/1946)
+was reviewed read-only at `c24a6899bd75708476030a1a54552fb14b501d13`.
+The actual GitHub diff contains the 11 new inventory, provenance and helper
+files only. The review checked source pins, exact native imports, the canary
+guard before cohort traversal, per-key versus union counting, the explicit
+zero categories, shared-ID behavior, output field restrictions, and the
+distinction between proposal membership and accepted bindings. No new finding
+was identified. No files or outputs were changed during that pass.
