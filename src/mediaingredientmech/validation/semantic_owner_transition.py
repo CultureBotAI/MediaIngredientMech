@@ -62,24 +62,29 @@ def _records(owners, ledgers):
     return records, registry
 
 
+def check_aggregate_members(collection, records, category, excluded):
+    """Compare the complete native collection projection, membership and counts."""
+    expected = [
+        {k: v for k, v in record.items() if k not in excluded}
+        for path, record in records.items()
+        if path.split("/")[2] == category
+    ]
+    require(
+        sorted(collection["ingredients"], key=lambda x: x["mim_id"])
+        == sorted(expected, key=lambda x: x["mim_id"])
+        and collection["total_count"] == len(expected)
+        and collection["mapped_count"] == sum(r["mapping_status"] == "MAPPED" for r in expected)
+        and collection["unmapped_count"]
+        == sum(r["mapping_status"] == "UNMAPPED" for r in expected),
+        "aggregate lost or changed owner semantics",
+    )
+
+
 def _aggregate_check(outputs, records, schema_root):
     excluded = adoption._CAPTURE.script("scripts/aggregate_records.py").PER_RECORD_ONLY_FIELDS
     for category, name in zip(("mapped", "unmapped"), adoption.AGGREGATES, strict=True):
         collection = adoption.load_yaml(outputs[name])
-        expected = [
-            {k: v for k, v in record.items() if k not in excluded}
-            for path, record in records.items()
-            if path.split("/")[2] == category
-        ]
-        require(
-            sorted(collection["ingredients"], key=lambda x: x["mim_id"])
-            == sorted(expected, key=lambda x: x["mim_id"])
-            and collection["total_count"] == len(expected)
-            and collection["mapped_count"] == sum(r["mapping_status"] == "MAPPED" for r in expected)
-            and collection["unmapped_count"]
-            == sum(r["mapping_status"] == "UNMAPPED" for r in expected),
-            "aggregate lost or changed owner semantics",
-        )
+        check_aggregate_members(collection, records, category, excluded)
         require(
             not validate_ingredient(
                 collection,
