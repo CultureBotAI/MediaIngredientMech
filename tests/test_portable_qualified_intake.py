@@ -3,6 +3,7 @@
 import copy
 import subprocess
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -127,3 +128,38 @@ def test_portable_predecessor_requires_named_absences_and_exact_original_draft_g
         groups["/originals"]["unselected.json"] = "x"
     with pytest.raises(ValueError, match="group"):
         steps.check_groups(groups, required, "/originals")
+
+
+def test_reader_execution_uses_both_frozen_sources_despite_an_earlier_public_import(
+    tmp_path, monkeypatch
+):
+    package = "src/mediaingredientmech/validation/"
+    originals = {}
+    for name in ("qualified_intake_history", "qualified_source_steps"):
+        rel = package + name + ".py"
+        path = tmp_path / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        originals[rel] = (ROOT / rel).read_bytes() + b"\nPORTABLE_TEST_VERSION='current-frozen-B'\n"
+        path.write_bytes(originals[rel])
+    monkeypatch.setattr(steps, "PORTABLE_TEST_VERSION", "cached-A", raising=False)
+    monkeypatch.setattr(history, "PORTABLE_TEST_VERSION", "cached-A", raising=False)
+    reader = transition._QualifiedReaders(tmp_path, SimpleNamespace(read=originals.__getitem__))
+    assert (
+        reader.steps.PORTABLE_TEST_VERSION
+        == reader.steps.history.PORTABLE_TEST_VERSION
+        == "current-frozen-B"
+    )
+    assert reader.steps.history is not history and reader.steps is not steps
+    assert (
+        reader.steps.history.qualification._EXECUTED_MODULE
+        == reader.source_capture.files[
+            "src/mediaingredientmech/curate/expanded_source_qualification.py"
+        ][0]
+    )
+    (tmp_path / (package + "qualified_intake_history.py")).write_bytes(
+        originals[package + "qualified_intake_history.py"] + b"# changed\n"
+    )
+    with pytest.raises(ValueError, match="Captured input changed"):
+        reader.check()
+    with pytest.raises(ValueError, match="qualified semantic implementation differs"):
+        transition._QualifiedReaders(tmp_path, SimpleNamespace(read=originals.__getitem__))

@@ -8,6 +8,7 @@ The original-root application verifier remains a separate required workflow gate
 
 from __future__ import annotations
 
+import builtins
 import json
 import os
 import types
@@ -64,6 +65,58 @@ class Evidence(AcquisitionEvidence):
 
     def __init__(self, inputs, packet_ref):
         super().__init__(inputs, packet_ref, read_json)
+
+
+class _QualifiedReaders:
+    """Compile both semantic readers from guarded bytes outside the public Python module cache."""
+
+    def __init__(self, checkout, inputs=None):
+        from mediaingredientmech.curate import qualified_correction
+
+        self.source_capture, correction = qualified_correction.implementation()
+        # These are the privately compiled modules that actually verified the qualification.
+        scope = SimpleNamespace(**correction.Predecessor.__init__.__globals__)
+        original = scope.publication
+        modules = {
+            ("mediaingredientmech.curate", "expanded_source_qualification"): scope,
+            (
+                "mediaingredientmech.curate",
+                "intake_source_expansion",
+            ): original._intake_implementation().source,
+            ("mediaingredientmech.curate", "stable_sssom_publication"): original,
+        }
+
+        def imported(package, globals=None, locals=None, fromlist=(), level=0):
+            if level == 0 and len(fromlist or ()) == 1:
+                key = (package, fromlist[0])
+                if key in modules:
+                    return SimpleNamespace(**{fromlist[0]: modules[key]})
+            return original._CAPTURE.imported(package, globals, locals, fromlist, level)
+
+        self.guards = {}
+        for short in ("qualified_intake_history", "qualified_source_steps"):
+            name = f"src/mediaingredientmech/validation/{short}.py"
+            frozen = FrozenFile.capture(checkout / name)
+            self.guards[name] = frozen
+            if inputs is not None:
+                require(
+                    inputs.read(name) == frozen.content,
+                    "qualified semantic implementation differs: " + name,
+                )
+            module = types.ModuleType("_portable_" + short)
+            module.__file__ = str(frozen.path)
+            module.__dict__["__builtins__"] = {**vars(builtins), "__import__": imported}
+            exec(
+                compile(frozen.content, module.__file__, "exec", dont_inherit=True), module.__dict__
+            )
+            modules[("mediaingredientmech.validation", short)] = module
+        self.steps = modules[("mediaingredientmech.validation", "qualified_source_steps")]
+        self.check()
+
+    def check(self):
+        for frozen in self.guards.values():
+            frozen.verify()
+        self.source_capture.verify()
 
 
 class SelectionInputs:
@@ -494,15 +547,9 @@ def verify(inputs, packet_ref, history, owners, ledgers):
     )
     if qualified:
         from mediaingredientmech.curate import qualified_publication
-        from mediaingredientmech.validation import qualified_intake_history, qualified_source_steps
 
-        for module in (qualified_intake_history, qualified_source_steps):
-            name = "src/mediaingredientmech/validation/" + module.__name__.rsplit(".", 1)[1] + ".py"
-            require(
-                module.__file__ is not None
-                and inputs.read(name) == FrozenFile.capture(Path(module.__file__)).content,
-                "qualified semantic implementation differs",
-            )
+        readers = _QualifiedReaders(Path(__file__).absolute().parents[3], inputs)
+        qualified_source_steps = readers.steps
         capture, _ = qualified_publication.implementation()
         for name, (raw, _) in capture.files.items():
             require(
@@ -568,11 +615,8 @@ def verify(inputs, packet_ref, history, owners, ledgers):
             "source endpoint reference differs",
         )
         if qualified:
-            from mediaingredientmech.curate import qualified_correction
-
-            source_capture, _ = qualified_correction.implementation()
             producer = source_manifest["producer"]
-            files = {name: identity.sha(f[0]) for name, f in source_capture.files.items()}
+            files = {name: identity.sha(f[0]) for name, f in readers.source_capture.files.items()}
             require(
                 endpoint["capability"] == qualified_source_steps.CORRECTION
                 and producer["files"] == files
@@ -732,6 +776,8 @@ def verify(inputs, packet_ref, history, owners, ledgers):
         )
     # Acceptance is original transaction context, not a new approval certificate.
     evidence.read(root, receipt["acceptance"])
+    if qualified:
+        readers.check()
     inputs.recheck()
     return {
         "provenance": provenance,
@@ -770,9 +816,10 @@ def capture(root, stage, receipt_path, output):
         from mediaingredientmech.curate import qualified_publication
 
         _, native_publication = qualified_publication.implementation()
+        readers = _QualifiedReaders(Path(__file__).absolute().parents[3])
     native_publication.verify_completed(root, stage, receipt_path)
     captured = {}
-    frozen = {}
+    frozen = {str(f.path): f for f in readers.guards.values()} if qualified else {}
 
     def add(original_root, name, raw, origin):
         original_root = str(original_root)
@@ -917,8 +964,8 @@ def capture(root, stage, receipt_path, output):
                 break
             predecessor = req["predecessor"]
             if predecessor["kind"] == qualified_profile.QUALIFICATION:
-                from mediaingredientmech.validation import qualified_source_steps
-
+                require(qualified, "original producer cannot select the qualified intake")
+                qualified_source_steps = readers.steps
                 require(
                     qualified
                     and len(sources) == 1
@@ -1034,4 +1081,6 @@ def capture(root, stage, receipt_path, output):
         stream.write(raw)
     for value in frozen.values():
         value.verify()
+    if qualified:
+        readers.check()
     return {"path": str(path.relative_to(root)), "sha256": identity.sha(raw)}

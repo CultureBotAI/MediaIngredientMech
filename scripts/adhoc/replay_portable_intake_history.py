@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 from mediaingredientmech.curate.publication_guard import FrozenFile
-from mediaingredientmech.validation import qualified_intake_history as history
+from mediaingredientmech.validation.semantic_transition import _QualifiedReaders
 
 
 def main():
@@ -19,6 +19,8 @@ def main():
     parser.add_argument("--canary", action="store_true")
     args = parser.parse_args()
     root = args.root.resolve()
+    readers = _QualifiedReaders(Path(__file__).resolve().parents[2])
+    history = readers.steps.history
     intake = history.intake
     api = intake.api
     frozen = {}
@@ -62,6 +64,7 @@ def main():
         )
     for f in frozen.values():
         f.verify()
+    readers.check()
     print(json.dumps(result, sort_keys=True, indent=2))
 
 
