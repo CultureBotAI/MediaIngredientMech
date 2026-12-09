@@ -105,6 +105,7 @@ def bind(claims, capture, publication, operator_head, root, head, ref, *, write=
             inputs.read(name, pin) == api.git(root, "show", f"{head}:{name}"),
             "original CAS evidence differs in corrected target: " + name,
         )
+    seven.check_claim_rows(publication, inputs, claims)
     endpoint = publication._successor(root, ref, inputs, generation=True)
     claims = copy.deepcopy(claims)
     claims["author"] = (
@@ -180,13 +181,17 @@ def main():
         operator_root, args.operator_witness or operator_root / OPERATOR_RECORD
     )
     positions = [args.position] if args.mode == "preflight" and args.position else seven.POSITIONS
+    acquisition = args.acquisition.resolve(strict=True)
     claims = seven.select(
-        args.acquisition.resolve(strict=True),
+        acquisition,
         args.claw.resolve(strict=True),
         args.historical,
         positions,
     )
     if args.mode == "preflight":
+        inputs = pub.native().Inputs(acquisition)
+        seven.check_claim_rows(pub, inputs, claims)
+        inputs.verify()
         capture.check_context(operator_root, revision)
         print(json.dumps(preflight(claims, revision), ensure_ascii=False, indent=2))
         return

@@ -17,6 +17,8 @@ CHECK=(python scripts/adhoc/prepare_qualified_seven_cas.py
 "${CHECK[@]}" preflight
 ```
 
+Each retained claim must match the complete original row across both acquisition reads. The qualified preflight and both source-binding routes compare every claim again with the corresponding row in the captured canonical file. A change to a single annotation fails the check. [Complete CAS row readback](https://github.com/CultureBotAI/MediaIngredientMech/issues/1882)
+
 The source-bound operation requires the actual completed four-owner correction. Use the original corrected target, its actual Git HEAD, and the target-relative path and SHA-256 of its native endpoint reference. The reference identifies the stage manifest and completed application. The selector reopens them, checks both original withdrawals through the native predecessor sequence and records both files in the evidence for every selected row.
 
 ```sh

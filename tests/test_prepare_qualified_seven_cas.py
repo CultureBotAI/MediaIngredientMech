@@ -20,11 +20,30 @@ def test_changed_original_operator_record_fails_before_loading_any_program(tmp_p
         selected.operator(tmp_path, witness)
 
 
+def test_first_source_read_and_separate_original_row_must_agree_in_every_cell():
+    prior = {
+        "row_position": 1841,
+        "row": {"other": "held", "comment": "original"},
+        "owner": {"mim_id": "MIM:0001639"},
+        "action": "RETAIN_INVALID_CAS_WITHHOLD",
+        "invalid_tokens": [{"field": "other", "token": "CAS:89471-28-0"}],
+    }
+    selected.seven.require_retained_claim(copy.deepcopy(prior), prior, prior["row"])
+    first_read = copy.deepcopy(prior)
+    first_read["row"]["comment"] = "changed between reads"
+    with pytest.raises(ValueError, match="retained diagnostic differs at 1841"):
+        selected.seven.require_retained_claim(first_read, prior, prior["row"])
+
+
 def request_fixture(tmp_path):
     """Model the binder interface only. Native scientific authority is tested on real inputs separately."""
     head = "b" * 40
+    rows = [
+        {"subject": str(i), "comment": "original"}
+        for i in range(1, max(selected.seven.POSITIONS) + 1)
+    ]
     payloads = {
-        "canonical.tsv": b"old rows",
+        "canonical.tsv": json.dumps(rows).encode(),
         "final-holds.json": b"original holds",
         "stage/manifest.json": b"selected stage",
         "receipts/application.json": b"selected receipt",
@@ -39,6 +58,7 @@ def request_fixture(tmp_path):
         "entries": [
             {
                 "row_position": pos,
+                "row": rows[pos - 1].copy(),
                 "action": (
                     "RETIRE_INVALID_CAS"
                     if pos in selected.seven.RETIRE
@@ -53,12 +73,24 @@ def request_fixture(tmp_path):
 
 
 @pytest.mark.parametrize(
-    "defect", [None, "write", "partial", "target_head", "changed_input", "incomplete", "ancestry"]
+    "defect",
+    [
+        None,
+        "write",
+        "partial",
+        "target_head",
+        "changed_input",
+        "row_comment",
+        "incomplete",
+        "ancestry",
+    ],
 )
 def test_claims_are_bound_only_after_native_current_selection_and_final_checks(tmp_path, defect):
     head, payloads, pin, claims = request_fixture(tmp_path)
     if defect == "partial":
         claims["entries"].pop()
+    if defect == "row_comment":
+        claims["entries"][0]["row"]["comment"] = "unreviewed"
     original = copy.deepcopy(claims)
     called = []
     ref = {"path": "endpoint.json", "sha256": "a" * 64}
@@ -111,7 +143,13 @@ def test_claims_are_bound_only_after_native_current_selection_and_final_checks(t
             raise ValueError("native ancestry rejected")
         called.append("cas")
 
-    pub = SimpleNamespace(native=lambda: api, _successor=successor, _cas_source_correction=check)
+    pub = SimpleNamespace(
+        native=lambda: api,
+        _successor=successor,
+        _cas_source_correction=check,
+        require=selected.five.expect,
+        read_sssom=lambda path, *, content: ({}, [], json.loads(content)),
+    )
     files = object()
     persisted = []
 
@@ -140,6 +178,7 @@ def test_claims_are_bound_only_after_native_current_selection_and_final_checks(t
             "partial": "all seven",
             "target_head": "wrong corrected target",
             "changed_input": "original CAS evidence differs",
+            "row_comment": "CAS claim payload differs from captured canonical row",
             "incomplete": "native endpoint incomplete",
             "ancestry": "native ancestry rejected",
         }[defect]
