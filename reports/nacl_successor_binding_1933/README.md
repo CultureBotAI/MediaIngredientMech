@@ -17,4 +17,12 @@ python -m mediaingredientmech.export.source_bindings --root . --review reports/n
 
 The reviewer subsequently appended a compatible bundle at `80f4c243a0a59bda358b60115b965962e3fce07f`. Its immutable YAML has SHA-256 `cf968289674b43511eea4cde9d5b5c59a50814e068f9c07cbabcec5c859bbe5e`. The corrected acquisition verified 45 distinct files and preserved the original diagnostic artifacts. [Reviewed request](reviewed-request.json) selects the primary and corrected skeptical bundles against the same target.
 
-Use a fresh checkout for reproduction; existing outputs are refused. Run the acquisition helper's `plan`, `canary`, `all` and `bind` modes with `--pair corrected` to select the appended report. Positive ordinary export, native validation, per-coordinate consumer readback and an actual KG source canary remain required before wider replay. The original external exact row remains withheld.
+Use a fresh checkout for reproduction; existing outputs are refused. Run the acquisition helper's `plan`, `canary`, `all` and `bind` modes with `--pair corrected` to select the appended report. A separate KG source canary is required before wider replay. The original external exact row remains withheld.
+
+The positive native export, separate validation and all-coordinate consumer readback passed at producer commit `3d2e0eee270ba88173f015fc0e619e44ee460c97`. The [consumer receipt](consumer-readback.json) verifies 1,582 supported coordinates, 72 open entries and the unchanged external hold. The [native validation receipt](native-validation.json) records `production_authorized: false`. Reproduction must retain that producer commit and the original relative evidence paths.
+
+```sh
+python -m mediaingredientmech.export.source_bindings --root . --review reports/nacl_successor_binding_1933/reviewed-request.json --output .temp/nacl-corrected-pair-acquisition/native-package
+python -m mediaingredientmech.export.source_bindings --root . --review reports/nacl_successor_binding_1933/reviewed-request.json --output .temp/nacl-corrected-pair-acquisition/native-package --validate-only
+python scripts/adhoc/read_mediadive_coordinate_claims.py --review reports/nacl_successor_binding_1933/reviewed-request.json --candidate .temp/nacl-corrected-pair-acquisition/native-package
+```
