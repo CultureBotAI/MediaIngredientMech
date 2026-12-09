@@ -26,7 +26,13 @@ Each assertion occurs once in this table. Grouping follows the leading reason in
 | Evidence for an exact match rests on lexical or close matching | 34 | Seek identity evidence or an appropriately scoped predicate. |
 | Other individually recorded reasons | 104 | Start from the row's evidence pointer and apply its specific requirement. |
 
-The candidate has 1,065 withheld exact, 187 withheld broad and 56 withheld close assertions. The two supported broader mappings elsewhere in the candidate also remain broader relationships. Neither group grants ingredient substitution by itself. [Release selection](release-selection.json)
+The candidate has 1,065 withheld exact, 187 withheld broad and 56 withheld close assertions. Its two supported broader mappings describe relationships and carry no ingredient-substitution authority. [Release selection](release-selection.json)
+
+## Which source bindings lead to these owners
+
+In the frozen KG-Microbe source inventory, three of seven admitted MediaDive source bindings and one of two admitted CultureMech references name an owner with a withheld assertion. Those four source-to-owner decisions and the withheld assertions answer different identity questions. Fifteen of the 459 historically continuous CultureMech references lead to 14 such owners. These historical cases still require current build selection.
+
+Among 131 proposed BacDive source bindings, 19 proposed MediaDive bindings and 6,698 registered Rhea material correspondences, none names an owner with a withheld row in this candidate. The BacDive and MediaDive proposals still require source-level admission. Rhea retains its reviewed material crosswalk and native participant identifiers. Each row in the [overlap table](withheld-source-overlap.tsv) applies to one producer and one type of evidence, and different evidence types may overlap. [Frozen source inventory](https://github.com/CultureBotAI/MediaIngredientMech/pull/1696)
 
 ## Reproduction
 
@@ -35,6 +41,13 @@ From the candidate checkout, run the commands below against the archive produced
 ```sh
 python scripts/adhoc/successor_withheld_priorities.py /path/to/mim-reviewed-sssom.tar.gz --only-position 1082
 python scripts/adhoc/successor_withheld_priorities.py /path/to/mim-reviewed-sssom.tar.gz | diff reports/successor_sssom_20261208/withheld-priorities.tsv -
+```
+
+The source-overlap check uses the `material-source-status.tsv` from `all-source-status-1aadd0e6-with-empirical` on M5. The producer/key field identifies the original source. Only named owner columns for the listed evidence types enter the comparison. MediaDive 1977 reproduced as an admitted binding with a withheld owner assertion before the full run. The M5 and local aggregate outputs have SHA-256 `88d5fece336a7dff5c29f20b7d1b2f388d071ac7c077a9471b57d4f6b3b91530`.
+
+```sh
+python scripts/adhoc/summarize_withheld_source_overlap.py /path/to/material-source-status.tsv --only-source MediaDive mediadive.ingredient:1977
+python scripts/adhoc/summarize_withheld_source_overlap.py /path/to/material-source-status.tsv | diff reports/successor_sssom_20261208/withheld-source-overlap.tsv -
 ```
 
 For production coverage, count original ingredient IDs and recipe occurrences with a verified external endpoint or a reviewed source-to-MIM fallback. The native registry counts and the SSSOM decision counts answer different questions. [KG-Microbe endpoint requirement](https://github.com/Knowledge-Graph-Hub/kg-microbe/issues/1985)
