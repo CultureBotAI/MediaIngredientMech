@@ -7,7 +7,10 @@ The native coverage and the previous review ledger pin the exact original source
 import argparse
 import hashlib
 import json
+import os
+import tempfile
 from collections import Counter
+from contextlib import ExitStack
 from pathlib import Path
 
 from mediaingredientmech.export import source_coordinates as native
@@ -304,6 +307,7 @@ def collect(args):
             "individually assessed constituent context changed",
         )
         item["interpretation_for_incoming_material"] = interpretation
+    request = None
     if args.request:
         require(bool(candidates), "selected position is outside the proposed inspection cohort")
         request = {
@@ -317,9 +321,34 @@ def collect(args):
             "primary": None,
             "skeptic": None,
         }
-        args.request.parent.mkdir(exist_ok=True, parents=True)
-        args.request.write_text(json.dumps(request, indent=2, sort_keys=True) + "\n")
-    return report
+    return report, request
+
+
+def save_new_documents(documents):
+    """Install complete staged documents at distinct, new paths without replacing old artifacts."""
+    destinations = [path.resolve() for path, _ in documents]
+    require(len(destinations) == len(set(destinations)), "output paths must be distinct")
+    installed = []
+    with ExitStack() as temps:
+        staged = []
+        for path, record in documents:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            stage = temps.enter_context(tempfile.NamedTemporaryFile(dir=path.parent))
+            stage.write((json.dumps(record, indent=2, sort_keys=True) + "\n").encode())
+            stage.flush()
+            staged.append((Path(stage.name), path))
+        try:
+            for stage, path in staged:
+                os.link(stage, path)
+                installed.append((stage, path))
+        except BaseException:
+            for stage, path in installed:
+                try:
+                    if os.path.samestat(stage.stat(), path.lstat()):
+                        path.unlink()
+                except FileNotFoundError:
+                    pass
+            raise
 
 
 if __name__ == "__main__":
@@ -333,6 +362,8 @@ if __name__ == "__main__":
         help="Write a separate unvoted native inspection request for the selected candidate cohort.",
     )
     args = parser.parse_args()
-    result = collect(args)
-    args.output.parent.mkdir(exist_ok=True, parents=True)
-    args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    report, request = collect(args)
+    documents = [(args.output, report)]
+    if request is not None:
+        documents.append((args.request, request))
+    save_new_documents(documents)

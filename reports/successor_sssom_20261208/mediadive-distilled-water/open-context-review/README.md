@@ -1,6 +1,6 @@
 # Five additional distilled-water ingredient proposals
 
-Five of the 3,840 open MediaDive water positions have original source evidence for the incoming material recorded as `MIM:0000963` (Distilled water). Each direct ingredient identifies catalogue compound 4, and the enclosing medium contains a byte-equivalent JSON representation of its complete parent solution. Each parent's other constituents have distinct source identities. The five positions remain open pending primary and independent skeptical assessments of the new native target. [Original reviewed cohort](../coordinate-export.md) · [Source review issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/1820)
+Five of the 3,840 open MediaDive water positions have original source evidence for the incoming material recorded as `MIM:0000963` (Distilled water). Each direct ingredient identifies catalogue compound 4. The enclosing medium contains the complete parent solution with identical field values. Each parent contains at least one other constituent. The five positions remain open pending primary and independent skeptical assessments of the new native target. [Original reviewed cohort](../coordinate-export.md) · [Source review issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/1820)
 
 | Original ingredient coordinate | Enclosing medium | Source interpretation |
 |---|---|---|
