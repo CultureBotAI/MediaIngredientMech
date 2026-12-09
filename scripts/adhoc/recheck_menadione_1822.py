@@ -6,11 +6,17 @@ retained ChEBI SQLite. Output: a JSON evidence receipt on stdout. No decisions a
 
 import argparse
 import csv
+import errno
 import hashlib
 import io
 import json
+import os
+import shutil
 import sqlite3
+import stat
+import sys
 import tarfile
+import tempfile
 from contextlib import closing
 from pathlib import Path
 
@@ -42,27 +48,93 @@ def checked(path, expected):
     return raw
 
 
-def chemical_statements(path):
-    # Open the same immutable physical SQLite used for the KG build.
-    before = path.stat()
-    with path.open("rb") as source:
-        require(
-            hashlib.file_digest(source, "sha256").hexdigest() == DB_SHA,
-            "Wrong ChEBI edition",
-        )
-    with closing(
-        sqlite3.connect(path.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
-    ) as db:
-        rows = db.execute(
-            "SELECT predicate, value FROM statements WHERE subject = ? AND value IS NOT NULL",
-            (TARGET,),
-        ).fetchall()
-    after = path.stat()
-    require(
-        (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
-        == (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns),
-        "ChEBI snapshot changed",
+def _clone_from_open_file(source, private):
+    """Clone the selected descriptor on Darwin without copying the multi-GB authority."""
+    if sys.platform != "darwin":
+        return False
+    import ctypes
+
+    clone = getattr(ctypes.CDLL(None, use_errno=True), "fclonefileat", None)
+    if clone is None:
+        return False
+    clone.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint32]
+    clone.restype = ctypes.c_int
+    parent = os.open(private.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        if clone(source.fileno(), parent, os.fsencode(private.name), 0x0002) == 0:
+            return True
+        code = ctypes.get_errno()
+        if code in {
+            errno.ENOSYS,
+            errno.EXDEV,
+            errno.ENOTSUP,
+            errno.EOPNOTSUPP,
+            errno.ENOTTY,
+        }:
+            return False
+        raise OSError(code, os.strerror(code), private.name)
+    finally:
+        os.close(parent)
+
+
+def _state(info):
+    return (
+        info.st_dev,
+        info.st_ino,
+        info.st_mode,
+        info.st_size,
+        info.st_mtime_ns,
+        info.st_ctime_ns,
     )
+
+
+def chemical_statements(path):
+    """Only allow SQLite to open the private regular file whose bytes passed the edition check."""
+    selected = path.resolve(strict=True)
+    with selected.open("rb") as source, tempfile.TemporaryDirectory() as directory:
+        original = os.fstat(source.fileno())
+        require(stat.S_ISREG(original.st_mode), "ChEBI source must be a regular file")
+        private = Path(directory) / "authority.db"
+        if not _clone_from_open_file(source, private):
+            require(
+                shutil.disk_usage(directory).free > original.st_size,
+                "Insufficient space for private ChEBI copy",
+            )
+            with private.open("xb") as destination:
+                shutil.copyfileobj(source, destination)
+        private.chmod(0o400)
+        with private.open("rb") as captured:
+            snapshot = os.fstat(captured.fileno())
+            parent = _state(private.parent.stat())
+            require(
+                stat.S_ISREG(snapshot.st_mode)
+                and snapshot.st_nlink == 1
+                and not os.path.samestat(original, snapshot)
+                and snapshot.st_size == original.st_size,
+                "Unexpected private ChEBI file",
+            )
+            require(
+                hashlib.file_digest(captured, "sha256").hexdigest() == DB_SHA,
+                "Wrong ChEBI edition",
+            )
+            with closing(
+                sqlite3.connect(private.as_uri() + "?mode=ro&immutable=1", uri=True)
+            ) as db:
+                rows = db.execute(
+                    "SELECT predicate, value FROM statements WHERE subject = ? AND value IS NOT NULL",
+                    (TARGET,),
+                ).fetchall()
+            require(
+                _state(snapshot)
+                == _state(os.fstat(captured.fileno()))
+                == _state(private.lstat())
+                and _state(private.parent.stat()) == parent
+                and _state(original)
+                == _state(os.fstat(source.fileno()))
+                == _state(selected.stat())
+                and path.resolve(strict=True) == selected,
+                "ChEBI source or private snapshot changed",
+            )
     return set(rows)
 
 
