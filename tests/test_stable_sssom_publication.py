@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import gzip
 import json
 import os
@@ -191,6 +192,7 @@ class PublicationFixture:
         assessed=True,
         policy=None,
         omit_review_inputs=(),
+        generated_comments=None,
     ):
         self.counter += 1
         prefix = f"publication-{self.counter:03d}"
@@ -211,6 +213,8 @@ class PublicationFixture:
             "operational_policy": ref(self.root, policy_path),
             "historical_reviews": getattr(self, "histories", [self.history]),
         }
+        if generated_comments is not None:
+            request["generated_comments"] = generated_comments
         write(request_path, request)
         selection = pub.inspect(self.root, request_path)
         if not assessed:
@@ -462,6 +466,62 @@ def test_1335_real_generation_and_unassessed_inspection(publication):
         "historical blocked alias",
     }
     assert current_outputs(f.root) == before
+
+
+def comment_choice(fixture):
+    selection = fixture.request(assessed=False).selection
+    row = next(r for r in selection["rows"] if r["before_rows"] and r["candidate_row"])
+    return row, {
+        row["entry_id"]: {
+            "input_sha256": pub.comment_input_sha256(row),
+            "reason": "The current owner supersedes the historical parent statement.",
+        }
+    }
+
+
+def test_reviewed_generated_comment_preserves_original_and_full_source_history(publication):
+    original, choices = comment_choice(publication)
+    request = publication.request(generated_comments=choices, assessed=False)
+    current = next(r for r in request.selection["rows"] if r["entry_id"] in choices)
+    assert current["before_rows"] == original["before_rows"]
+    assert current["candidate_row"] == original["candidate_row"]
+    expected = dict(original["proposed_row"], comment=original["candidate_row"]["comment"])
+    assert current["proposed_row"] == expected != original["proposed_row"]
+    assert current["generated_comment_selection"] == {
+        **choices[current["entry_id"]],
+        "prior_proposed_row_sha256": api.digest(original["proposed_row"]),
+    }
+    assert current["disposition"] is None and current["reason"] is None
+    assert pub.comment_input_sha256(original) != pub.comment_input_sha256(
+        dict(original, owner_sha256="0" * 64)
+    )
+
+
+def test_comment_selection_rejects_stale_unmatched_and_free_text(publication):
+    row, choices = comment_choice(publication)
+    key, choice = next(iter(choices.items()))
+    for invalid, message in (
+        ({}, "nonempty"),
+        ({"unknown-entry": choice}, "unknown generated"),
+        ({key: dict(choice, reason=" ")}, "rationale"),
+        ({key: dict(choice, input_sha256="0" * 64)}, "input differs"),
+        ({key: dict(choice, comment="arbitrary text")}, "contract fields"),
+    ):
+        with pytest.raises(ValueError, match=message):
+            pub._select_generated_comments({"generated_comments": invalid}, [copy.deepcopy(row)])
+    for altered in (dict(row, before_rows=[]), dict(row, candidate_row=None)):
+        with pytest.raises(ValueError, match="matched row"):
+            pub._select_generated_comments({"generated_comments": choices}, [altered])
+    unchanged = dict(row, proposed_row=row["candidate_row"].copy())
+    with pytest.raises(ValueError, match="change nothing"):
+        pub._select_generated_comments(
+            {
+                "generated_comments": {
+                    key: dict(choice, input_sha256=pub.comment_input_sha256(unchanged))
+                }
+            },
+            [unchanged],
+        )
 
 
 def test_1336_generation_terminal_boundary_rejects_late_artifact_drift(publication, monkeypatch):
