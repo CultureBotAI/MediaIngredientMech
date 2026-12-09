@@ -40,7 +40,7 @@ The [one-row canary](comment-canary-429.json) reopened the Ardacin B proposal an
 | 1570 | The previous CAS row describes the hydrated NCI identity as a parent. Its generated comment preserves the CAS object as history. | The formal withdrawal remains active. A new external identity claim needs its own evidence and full-row reviews. |
 | 1571 | The local-handle row likewise misstates the role of the hydrated NCI identity. | Assess the removed broad mapping and the new exact mapping individually. |
 
-The [independent asparagine assessment](../../../reviews/structured/20261209T164115Z-asparagine-comment-provenance/review.md) covers the identity and comment history of both rows. The remaining Rifamycin and Xanthine comments need separate review of their source-observation and chemical-form claims. The release candidate still requires both full-row review bundles on the actual production inputs.
+The [independent asparagine assessment](../../../reviews/structured/20261209T164115Z-asparagine-comment-provenance/review.md) covers the identity and comment history of both rows. Rifamycin and Xanthine both have empty comments in the historical generation. The [independent chemical-scope assessment](../../../reviews/structured/20261209T165043Z-rifamycin-xanthine-comment-scope/review.md) proposes a family-level statement for Rifamycin and records the distinction between the Xanthine ingredient representation and the tautomer actually supplied. Keep both rows withheld while these scopes are reconciled in the generated row. The release candidate still requires both full-row review bundles on the actual production inputs.
 
 To reproduce these results at this revision, use the same input directory and reviewed archive as above. Both output paths must be new.
 
