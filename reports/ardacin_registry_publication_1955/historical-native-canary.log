@@ -1,0 +1,75 @@
+E                                                                        [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_1335_native_prepare_apply_verify_preserves_provenance[INSTALL_WITHHOLD] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1111a3820>, _basetemp=PosixPath...lders/7w/ksxs106s7_sg14v6cb2y70vr0000gn/T/pytest-of-marcin/pytest-11696'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def publication(tmp_path_factory):
+        selected = os.environ.get("STABLE_SSSOM_CLAW_ROOT")
+        monkeypatch = pytest.MonkeyPatch()
+        try:
+>           yield PublicationFixture(
+                tmp_path_factory.mktemp("native-stable-publication"),
+                monkeypatch,
+                Path(selected) if selected else None,
+            )
+
+tests/test_stable_sssom_publication.py:415: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_stable_sssom_publication.py:87: in __init__
+    self.adoption = completed_adoption(tmp / "adoption", monkeypatch, additional_sources=extra)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/stable_publication_fixture.py:155: in completed_adoption
+    fixture = NativeReviewAdoptionFixture(
+tests/test_stable_id_adoption.py:72: in __init__
+    shutil.copyfile(CLAW / name, path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/marcin/agent-work/culturebotai-claw/src/kg_microbe_fleet/__init__.py')
+dst = PosixPath('/private/var/folders/7w/ksxs106s7_sg14v6cb2y70vr0000gn/T/pytest-of-marcin/pytest-11696/native-stable-publication0/adoption/claw/src/kg_microbe_fleet/__init__.py')
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/marcin/agent-work/culturebotai-claw/src/kg_microbe_fleet/__init__.py'
+
+/opt/homebrew/Caskroom/miniforge/base/lib/python3.13/shutil.py:260: FileNotFoundError
+=============================== warnings summary ===============================
+../../../../MediaIngredientMech/.venv/lib/python3.13/site-packages/linkml/generators/pydanticgen/template.py:553: 12 warnings
+  /Users/marcin/Documents/VIMSS/ontology/Mechs/MediaIngredientMech/.venv/lib/python3.13/site-packages/linkml/generators/pydanticgen/template.py:553: PydanticDeprecatedSince211: Accessing the 'model_fields' attribute on the instance is deprecated. Instead, you should access this attribute from the model class. Deprecated in Pydantic V2.11 to be removed in V3.0.
+    imports=imports, **{k: getattr(self, k, None) for k in self.model_fields if k != "imports"}
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_stable_sssom_publication.py::test_1335_native_prepare_apply_verify_preserves_provenance[INSTALL_WITHHOLD]
+12 warnings, 1 error in 1.70s
