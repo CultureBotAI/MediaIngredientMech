@@ -158,6 +158,29 @@ def test_the_committed_snapshot_is_within_budget():
     """Asserted against the real committed artifact."""
     assert gate.check(gate.ARTIFACT, gate.PROVENANCE, gate.INPUTS) == []
 
+
+def test_active_source_policy_is_a_zero_drift_input(tmp_path):
+    inputs = tmp_path / "data/ingredients"
+    _write(inputs / "mapped/a.yaml", "identifier: CHEBI:1\n")
+    artifact, provenance = tmp_path / "u.tsv", tmp_path / "p.json"
+    _write(artifact, "ingredient_name\nsource\n")
+    ledger = tmp_path / "mappings/unified_mapping_rejections.tsv"
+    decisions = ledger.with_name("unified_source_owner_decisions.json")
+    _write(ledger, "original rejection\n")
+    gate.stamp(artifact, provenance, inputs)
+    assert not gate.check(artifact, provenance, inputs)
+    _write(decisions, '{"version":1}')
+    assert gate.check(artifact, provenance, inputs)
+    gate.stamp(artifact, provenance, inputs)
+    assert not gate.check(artifact, provenance, inputs)
+    _write(ledger, "different original rejection\n")
+    assert gate.check(artifact, provenance, inputs)
+    _write(ledger, "original rejection\n")
+    _write(decisions, '{"version":2}')
+    assert gate.check(artifact, provenance, inputs)
+    decisions.unlink()
+    assert gate.check(artifact, provenance, inputs)
+
 def test_new_records_count_as_drift(git_snapshot):
     """`git diff` cannot see an untracked file, and adding records is the
     commonest curation action -- thirty of them read as zero drift (#657)."""

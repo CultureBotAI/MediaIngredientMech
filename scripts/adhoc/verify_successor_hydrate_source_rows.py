@@ -25,12 +25,13 @@ COHORTS = {
 }
 
 
-def verify(occurrences: Path, culturemech: Path, labels: list[str]) -> dict:
+def verify(occurrences: Path, culturemech: Path, labels: list[str], *, original_digest=False) -> dict:
     with occurrences.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != OCCURRENCES_SHA256:
             raise ValueError("Unexpected occurrence-table digest")
     counts = {label: Counter() for label in labels}
     row_hashes = {label: [] for label in labels}
+    original_hashes = {label: [] for label in labels}
     coordinates = set()
     with occurrences.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
@@ -53,6 +54,11 @@ def verify(occurrences: Path, culturemech: Path, labels: list[str]) -> dict:
                 raise ValueError(f"Occurrence row differs from its original recipe for {label}")
             if component["preferred_term"] != label or row["local_identifier"] != COHORTS[label][0]:
                 raise ValueError(f"Unrecognized source name or local identifier for {label}")
+            if original_digest:
+                descriptor = [row["source_path"], record["id"], field, index, component]
+                literal = json.dumps(descriptor, sort_keys=True, ensure_ascii=False,
+                                     separators=(",", ":"), allow_nan=False)
+                original_hashes[label].append(hashlib.sha256(literal.encode()).hexdigest())
             counts[label][component["term"]["id"]] += 1
             serialized = json.dumps(row, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
             row_hashes[label].append(hashlib.sha256(serialized.encode()).hexdigest())
@@ -66,6 +72,9 @@ def verify(occurrences: Path, culturemech: Path, labels: list[str]) -> dict:
             "raw_term_ids": dict(sorted(counts[label].items())),
             "source_row_hashes_sha256": hashlib.sha256(joined.encode()).hexdigest(),
         }
+        if original_digest:
+            joined = "".join(digest + "\n" for digest in sorted(original_hashes[label]))
+            result[label]["original_components_sha256"] = hashlib.sha256(joined.encode()).hexdigest()
     return {
         "culturemech_revision": REVISION,
         "occurrences_sha256": OCCURRENCES_SHA256,
@@ -78,11 +87,12 @@ if __name__ == "__main__":
     parser.add_argument("occurrences", type=Path)
     parser.add_argument("culturemech", type=Path)
     parser.add_argument("--label", choices=COHORTS)
+    parser.add_argument("--original-digest", action="store_true")
     args = parser.parse_args()
     selected = [args.label] if args.label else list(COHORTS)
     print(
         json.dumps(
-            verify(args.occurrences, args.culturemech, selected),
+            verify(args.occurrences, args.culturemech, selected, original_digest=args.original_digest),
             ensure_ascii=False,
             indent=2,
             sort_keys=True,
