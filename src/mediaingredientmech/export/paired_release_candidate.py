@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -35,6 +36,27 @@ def checkout_producer(repository: Path, checkout: Path) -> None:
     selected = git(checkout, "rev-parse", "HEAD", "HEAD^{tree}").decode().splitlines()
     if selected != [registry.REVISION, SSSOM_TREE]:
         raise ValueError("Different reviewed SSSOM producer commit or tree")
+    history = "conf/frozen-release-proof-history.json"
+    revision = json.loads(git(checkout, "show", f"{registry.REVISION}:{history}"))["git_revision"]
+    available = subprocess.run(
+        [
+            "git",
+            "--no-replace-objects",
+            "-C",
+            str(checkout),
+            "cat-file",
+            "-e",
+            revision + "^{commit}",
+        ],
+        capture_output=True,
+    )
+    if available.returncode:
+        subprocess.run(
+            [sys.executable, "scripts/fetch_native_proof_history.py", "--manifest", history],
+            cwd=checkout,
+            env={**os.environ, "GIT_NO_REPLACE_OBJECTS": "1", "PYTHONPATH": str(checkout / "src")},
+            check=True,
+        )
 
 
 def build_sssom(checkout: Path, output: Path) -> None:
@@ -65,7 +87,14 @@ def checksum(name: str, raw: bytes) -> bytes:
     return f"{hashlib.sha256(raw).hexdigest()}  {name}\n".encode()
 
 
-def verified_archives(repository: Path, standalone: Path, companion: Path, canary: bool) -> dict:
+def verified_archives(
+    repository: Path,
+    standalone: Path,
+    companion: Path,
+    native_members: dict[str, bytes],
+    *,
+    canary: bool,
+) -> dict[str, bytes]:
     """Check the two physical products against the frozen edition before publishing the pair."""
     inner = (standalone / registry.ARCHIVE).read_bytes()
     inner_sum = checksum(registry.ARCHIVE, inner)
@@ -83,8 +112,8 @@ def verified_archives(repository: Path, standalone: Path, companion: Path, canar
     name = "mim-registered-owner-canary.tar.gz" if canary else registry.COMPANION
     outer = (companion / name).read_bytes()
     outer_sum = checksum(name, outer)
-    if (companion / (name + ".sha256")).read_bytes() != outer_sum:
-        raise ValueError("Different registry companion checksum")
+    if outer != native_members[name] or (companion / (name + ".sha256")).read_bytes() != outer_sum:
+        raise ValueError("Different registry companion archive or checksum")
     if not canary and outer_sum != git(
         repository, "show", f"{COMPANION_REVISION}:{REFERENCES}/{name}.sha256"
     ):
@@ -120,7 +149,7 @@ def build(repository: Path, output: Path, *, canary: bool = False) -> None:
             repository, (companion / registry.ARCHIVE).read_bytes(), owner
         )
         registry.readback(companion, reread)
-        pair = verified_archives(repository, standalone, companion, canary)
+        pair = verified_archives(repository, standalone, companion, reread, canary=canary)
         with staged_release(output, pair) as stage:
             registry.readback(stage, pair)
         registry.readback(output, pair)
