@@ -4,6 +4,7 @@ import copy
 import csv
 import io
 import json
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -32,6 +33,43 @@ def test_publisher_preserves_both_native_producers(publisher):
     assert publisher.prepare.__code__.co_code == original.prepare.__code__.co_code
     assert publisher.verify_completed.__code__.co_code == original.verify_completed.__code__.co_code
     capture.verify()
+
+
+def test_generation_requires_both_selected_pairs_before_any_native_reads(
+    publisher, tmp_path, monkeypatch
+):
+    source = tmp_path / "absent-source"
+    stage = tmp_path / "stage"
+    args = (source, source, source, None, None, stage)
+    complete = {
+        "curation_successor": "corrected.json",
+        "curation_successor_sha256": "c" * 64,
+        "cas_dispositions": "cas.json",
+        "cas_dispositions_sha256": "a" * 64,
+    }
+    for name in complete:
+        with pytest.raises(ValueError, match="both digests"):
+            publisher.generate(*args, **{k: v for k, v in complete.items() if k != name})
+    with pytest.raises(ValueError, match="both digests"):
+        publisher.generate(
+            source,
+            source,
+            source,
+            "adopt-stage",
+            "adopt-receipt",
+            stage,
+            None,
+            None,
+            *complete.values(),
+        )
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["qualified_publication", "generate", "--root", str(source), "--stage", str(stage)],
+    )
+    with pytest.raises(ValueError, match="both digests"):
+        publisher.main()
+    assert not source.exists() and not stage.exists()
 
 
 @pytest.mark.parametrize(
@@ -251,10 +289,13 @@ def test_real_levorin_hold_remains_in_selection(retained):
             {
                 "before_rows": [{"position": 1704, "row": item}],
                 "candidate_position": 1 if retained else None,
+                "candidate_row": item if retained else None,
+                "proposed_row": item if retained else None,
             }
         ]
     }
-    selected = op.bind_holds(original, copy.deepcopy(draft), obligations)
+    operations = [{"mim_id": "MIM:0001521", "rejected_identifiers": ["mesh:D002174"]}]
+    selected = op.bind_holds(original, copy.deepcopy(draft), obligations, operations)
     entry = selected["rows"][0]
     assert entry["mandatory_disposition"] == (
         "INSTALL_WITHHOLD" if retained else "REMOVE_WITH_HISTORY"
@@ -262,4 +303,41 @@ def test_real_levorin_hold_remains_in_selection(retained):
     assert entry["qualified_source_obligation"]["object_id"] == "mesh:D002174"
     draft["rows"][0]["before_rows"][0]["row"]["object_id"] = "mesh:other"
     with pytest.raises(ValueError, match="obligation differs"):
-        op.bind_holds(original, draft, obligations)
+        op.bind_holds(original, draft, obligations, operations)
+
+
+@pytest.mark.parametrize(
+    "owner,predicate,object_id,aliases,surfaces",
+    [
+        ("MIM:0001521", "skos:exactMatch", "MESH:D002174", "", ["object_id"]),
+        (
+            "MIM:0001521",
+            "skos:exactMatch",
+            "MESH:D002174",
+            "other|mesh:D002174",
+            ["object_id", "other"],
+        ),
+        ("MIM:0001521", "skos:broadMatch", "other", "MeSH:D002174", ["other"]),
+        ("MIM:0001521", "skos:broadMatch", "MESH:D002174", "", []),
+        ("MIM:0001521", "skos:exactMatch", "other", "unrelated", []),
+        ("MIM:0003275", "skos:exactMatch", "MESH:D002174", "mesh:D002174", []),
+    ],
+)
+def test_only_resolving_surfaces_of_the_reviewed_owner_are_held(
+    owner, predicate, object_id, aliases, surfaces
+):
+    candidate = {
+        "subject_id": owner,
+        "predicate_id": predicate,
+        "object_id": object_id,
+        "comment": "Earlier rejected identifier mesh:D002174",
+        "other": aliases,
+    }
+    entry = {"candidate_row": candidate, "proposed_row": candidate, "before_rows": []}
+    operations = [{"mim_id": "MIM:0001521", "rejected_identifiers": ["mesh:D002174"]}]
+    op.bind_holds(original, {"rows": [entry]}, {}, operations)
+    if surfaces:
+        assert entry["mandatory_disposition"] == "INSTALL_WITHHOLD"
+        assert entry["rejected_source_identifiers"] == {"mesh:D002174": surfaces}
+    else:
+        assert "mandatory_disposition" not in entry

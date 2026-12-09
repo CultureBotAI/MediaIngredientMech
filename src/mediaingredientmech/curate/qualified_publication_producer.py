@@ -1,8 +1,8 @@
 """Capture the December corrected-source counterpart to the native stable SSSOM publisher."""
 
-import hashlib
-import json
+import inspect
 import types
+from functools import wraps
 from pathlib import Path
 from typing import Any
 
@@ -90,7 +90,12 @@ def correction_steps(publication, endpoint, ordinary_steps):
     ]
 
 
-def bind_holds(publication, selection, obligations):
+def _identifier(token):
+    prefix, separator, local = token.strip().partition(":")
+    return (prefix.casefold(), local) if separator else ("", prefix)
+
+
+def bind_holds(publication, selection, obligations, operations):
     """Keep each previously held canonical row in the complete native selection history."""
     require = publication.require
     prior = {}
@@ -103,11 +108,8 @@ def bind_holds(publication, selection, obligations):
         for held in holds:
             require(held["position"] in prior, "qualified canonical obligation missing")
             entry, row = prior[held["position"]]
-            raw = json.dumps(
-                row, sort_keys=True, separators=(",", ":"), ensure_ascii=False
-            ).encode()
             require(
-                hashlib.sha256(raw).hexdigest() == held["row_sha256"]
+                publication.native().digest(row) == held["row_sha256"]
                 and held["disposition"] == "WITHHOLD"
                 and (row["subject_id"], row["predicate_id"], row["object_id"])
                 == (owner, held["predicate"], held["object_id"]),
@@ -117,6 +119,33 @@ def bind_holds(publication, selection, obligations):
             require(entry.get("mandatory_disposition", action) == action, "conflicting row holds")
             entry["mandatory_disposition"] = action
             entry["qualified_source_obligation"] = held
+    rejected = {
+        operation["mim_id"]: {
+            _identifier(token): token for token in operation["rejected_identifiers"]
+        }
+        for operation in operations
+    }
+    for entry in selection["rows"]:
+        row = entry["candidate_row"]
+        if row is None or not (owner_rejections := rejected.get(row["subject_id"])):
+            continue
+        exposures: dict[str, set[str]] = {}
+        for surface, tokens in (
+            ("object_id", [row["object_id"]] if row["predicate_id"] == "skos:exactMatch" else []),
+            ("other", entry["proposed_row"].get("other", "").split("|")),
+        ):
+            for token in tokens:
+                if original := owner_rejections.get(_identifier(token)):
+                    exposures.setdefault(original, set()).add(surface)
+        if exposures:
+            require(
+                entry.get("mandatory_disposition", "INSTALL_WITHHOLD") == "INSTALL_WITHHOLD",
+                "conflicting source identifier dispositions",
+            )
+            entry["mandatory_disposition"] = "INSTALL_WITHHOLD"
+            entry["rejected_source_identifiers"] = {
+                token: sorted(surfaces) for token, surfaces in sorted(exposures.items())
+            }
     return selection
 
 
@@ -155,6 +184,8 @@ def load(root, loader_bytes):
     )
     source_pins = {k: pub.native().sha(f[0]) for k, f in source_capture.files.items()}
     legacy_steps, legacy_selection = pub._cas_correction_steps, pub._selection
+    native_generate = pub.generate
+    generation_signature = inspect.signature(native_generate)
     legacy_guard: Any = pub._SourcePublicationGuard
 
     def select(root, reference, files, *, before=None, publication_receipt=None, generation=False):
@@ -195,12 +226,36 @@ def load(root, loader_bytes):
         pub, manifest, endpoint, ref
     )
 
+    @wraps(native_generate)
+    def generate(*args, **kwargs):
+        inputs = generation_signature.bind(*args, **kwargs).arguments
+        pub.require(
+            all(
+                inputs.get(name)
+                for name in (
+                    "curation_successor",
+                    "curation_successor_sha256",
+                    "cas_dispositions",
+                    "cas_dispositions_sha256",
+                )
+            )
+            and inputs["adoption_stage"] is None
+            and inputs["adoption_receipt"] is None,
+            "select the qualified source and current CAS dispositions with both digests",
+        )
+        return native_generate(*args, **kwargs)
+
     def selection(loaded):
         pub.require(loaded.successor is not None, "completed qualified correction required")
+        source = loaded.successor.loaded
         return bind_holds(
-            pub, legacy_selection(loaded), loaded.successor.loaded.predecessor.item.final_holds
+            pub,
+            legacy_selection(loaded),
+            source.predecessor.item.final_holds,
+            source.request["operations"],
         )
 
+    pub.generate = generate
     pub._selection = selection
     capture.verify()
     return capture, pub
