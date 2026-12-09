@@ -166,3 +166,79 @@ def test_comment_scope_applies_only_to_the_exact_empty_comment():
             methods.propose_chemical_comment(source, comment)
     with pytest.raises(ValueError, match="empty original"):
         methods.propose_chemical_comment(reviewed, "A replacement.")
+
+
+PROPOSALS = ROOT / "reports/successor_sssom_20261208/chemical-comment-proposals"
+
+
+def test_rifamycin_unscored_comment_replays_only_the_signed_changes():
+    source = json.loads((PROPOSALS / "rifamycin.json").read_bytes())["historical_generated_row"]
+    proposal = json.loads((PROPOSALS / "rifamycin-no-confidence.json").read_bytes())
+    reviewed = proposal["proposed_row"]
+    entry = methods.ReviewedPrimary(
+        proposal["owner_path"],
+        proposal["historical_replacement_sha256"],
+        tuple(reviewed.items()),
+        methods.UNSCORED_COMMENT_SCOPE,
+    )
+    assert methods.apply_reviewed(entry, source, entry.owner_path) == reviewed
+    assert sorted(key for key in source if source[key] != reviewed[key]) == [
+        "comment",
+        "confidence",
+    ]
+    for field in set(reviewed) - {"comment"}:
+        changed = dict(reviewed, **{field: "0.5"})
+        with pytest.raises(ValueError, match="change another field"):
+            methods.apply_reviewed(
+                entry._replace(reviewed_items=tuple(changed.items())), source, entry.owner_path
+            )
+    for score in ("", "NaN", "Infinity", "-0.1", "1.01", "missing"):
+        altered = dict(source, confidence=score)
+        with pytest.raises(ValueError, match="confidence"):
+            methods.apply_reviewed(
+                entry._replace(generated_sha256=payload_sha256(altered)), altered, entry.owner_path
+            )
+    for older_scope in (methods.COMMENT_SCOPE, methods.METHOD_SCOPE):
+        with pytest.raises(ValueError, match="change another field"):
+            methods.apply_reviewed(
+                entry._replace(correction_scope=older_scope), source, entry.owner_path
+            )
+
+
+@pytest.mark.parametrize("version", [1, 2])
+def test_unscored_comment_requires_v3(version):
+    index = json.loads(INDEX)
+    index["schema_version"] = version
+    index["entries"][0]["correction_scope"] = methods.UNSCORED_COMMENT_SCOPE
+    with pytest.raises(ValueError, match="incomplete index entry|unknown correction scope"):
+        methods.required_inputs(json.dumps(index).encode())
+
+
+def test_unscored_scope_requires_signed_field_list_and_consistent_declaration(captured):
+    index = json.loads(INDEX)
+    index["schema_version"] = 3
+    item = index["entries"][0]
+    item["correction_scope"] = methods.METHOD_SCOPE
+    assert load(json.dumps(index).encode(), captured) == load(INDEX, captured)
+    item["correction_scope"] = methods.UNSCORED_COMMENT_SCOPE
+    ref = item["proposal"]
+    proposal = json.loads(captured[ref["path"]])
+    for edits in (
+        None,
+        ["confidence"],
+        ["confidence", "comment"],
+        ["comment", "confidence", "other"],
+    ):
+        proposal["prospective_edit_fields_from_generation"] = edits
+        captured[ref["path"]] = json.dumps(proposal).encode()
+        ref["sha256"] = hashlib.sha256(captured[ref["path"]]).hexdigest()
+        with pytest.raises(ValueError, match="comment addition and confidence removal"):
+            load(json.dumps(index).encode(), captured)
+    proposal.update(
+        correction_scope=methods.METHOD_SCOPE,
+        prospective_edit_fields_from_generation=["comment", "confidence"],
+    )
+    captured[ref["path"]] = json.dumps(proposal).encode()
+    ref["sha256"] = hashlib.sha256(captured[ref["path"]]).hexdigest()
+    with pytest.raises(ValueError, match="proposal correction scope differs"):
+        load(json.dumps(index).encode(), captured)

@@ -28,6 +28,7 @@ ROLES = {
 }
 METHOD_SCOPE = "mapping_method"
 COMMENT_SCOPE = "chemical_scope_comment"
+UNSCORED_COMMENT_SCOPE = "chemical_scope_comment_without_confidence"
 
 
 class ReviewedPrimary(NamedTuple):
@@ -75,21 +76,24 @@ def _entries(index_bytes):
         isinstance(index, dict)
         and set(index) == {"schema_version", "entries"}
         and type(index["schema_version"]) is int
-        and index["schema_version"] in (1, 2)
+        and index["schema_version"] in (1, 2, 3)
         and isinstance(index["entries"], list),
         "invalid index",
     )
     seen = set()
     fields = {"subject_id", "generated_row_sha256", *ROLES}
-    if index["schema_version"] == 2:
+    scopes = (METHOD_SCOPE, COMMENT_SCOPE)
+    if index["schema_version"] >= 2:
         fields.add("correction_scope")
+    if index["schema_version"] == 3:
+        scopes += (UNSCORED_COMMENT_SCOPE,)
     for item in index["entries"]:
         _require(
             isinstance(item, dict) and set(item) == fields,
             "incomplete index entry",
         )
         _require(
-            item.get("correction_scope", METHOD_SCOPE) in (METHOD_SCOPE, COMMENT_SCOPE),
+            item.get("correction_scope", METHOD_SCOPE) in scopes,
             "unknown correction scope",
         )
         subject = item["subject_id"]
@@ -191,6 +195,14 @@ def _reviewer(report, role, item, row_hash):
     return reviewer["identity"]
 
 
+def _validate_confidence(value):
+    try:
+        number = Decimal(value)
+    except InvalidOperation as exc:
+        raise ValueError("Invalid reviewed confidence") from exc
+    _require(number.is_finite() and 0 <= number <= 1, "confidence outside [0,1]")
+
+
 def _load_entry(item, captured, parse_review_bundle, schema):
     owner_ref, proposal_ref = item["owner"], item["proposal"]
     owner = yaml.safe_load(_verified(captured, owner_ref["path"], owner_ref["sha256"]))
@@ -198,9 +210,14 @@ def _load_entry(item, captured, parse_review_bundle, schema):
         _verified(captured, proposal_ref["path"], proposal_ref["sha256"]), object_pairs_hook=_unique
     )
     scope = item.get("correction_scope", METHOD_SCOPE)
-    _require(
-        proposal.get("correction_scope", METHOD_SCOPE) == scope, "proposal correction scope differs"
-    )
+    proposal_scope = proposal.get("correction_scope", METHOD_SCOPE)
+    if scope == UNSCORED_COMMENT_SCOPE:
+        _require(
+            proposal.get("prospective_edit_fields_from_generation") == ["comment", "confidence"],
+            "proposal must specify the comment addition and confidence removal",
+        )
+        proposal_scope = proposal.get("correction_scope", UNSCORED_COMMENT_SCOPE)
+    _require(proposal_scope == scope, "proposal correction scope differs")
     row = proposal["proposed_row"]
     _require(
         isinstance(row, dict)
@@ -225,12 +242,10 @@ def _load_entry(item, captured, parse_review_bundle, schema):
         re.fullmatch(r"semapv:[A-Za-z][A-Za-z0-9_]*", row["mapping_justification"]),
         "invalid mapping method",
     )
-    if row["confidence"]:
-        try:
-            number = Decimal(row["confidence"])
-        except InvalidOperation as exc:
-            raise ValueError("Invalid reviewed confidence") from exc
-        _require(number.is_finite() and 0 <= number <= 1, "confidence outside [0,1]")
+    if scope == UNSCORED_COMMENT_SCOPE:
+        _require(row["confidence"] == "", "reviewed confidence must be empty")
+    elif row["confidence"]:
+        _validate_confidence(row["confidence"])
     identities = []
     for role in ("primary", "skeptic"):
         ref = item[role]
@@ -289,8 +304,12 @@ def apply_reviewed(entry, generated_primary_row, owner_relative_path):
     )
     result = dict(generated_primary_row)
     reviewed = entry.reviewed_row
-    if entry.correction_scope == COMMENT_SCOPE:
+    if entry.correction_scope in (COMMENT_SCOPE, UNSCORED_COMMENT_SCOPE):
         result = propose_chemical_comment(generated_primary_row, reviewed["comment"])
+        if entry.correction_scope == UNSCORED_COMMENT_SCOPE:
+            _require(bool(generated_primary_row["confidence"]), "generated confidence is empty")
+            _validate_confidence(generated_primary_row["confidence"])
+            result["confidence"] = ""
     else:
         _require(entry.correction_scope == METHOD_SCOPE, "unknown correction scope")
         for field in ("mapping_justification", "confidence"):
