@@ -20,6 +20,17 @@ ISSUE = "https://github.com/CultureBotAI/MediaIngredientMech/issues/"
 CANONICAL = "mappings/ingredient_mappings.sssom.tsv"
 DECISIONS = "reports/successor_sssom_20261208/december-dispositions.tsv"
 CLAIMS = "reports/successor_sssom_20261208/held-cas-diagnostic-claims.json"
+REQUEST = "reports/successor_sssom_20261208/held-cas-diagnostic-request.json"
+REVIEWS = (
+    (
+        "20261209T044757Z-successor-five-cas-primary",
+        "9d28a6d71faba171a1749b81d18758b817507f8d1d2a52df89fa6fc5b1e772d7",
+    ),
+    (
+        "20261209T045551Z-successor-five-cas-independent",
+        "19c82188ce3e5c38f2d81d8688f8fcd92682d705245b66ec7516f39ecede4810",
+    ),
+)
 CHECKSUM = "reports/sssom_completion_20260921/mapping_review/cas-check-digit-evidence.json"
 START = "2026-12-09T04:45:29Z"
 FINISH = "2026-12-09T04:47:57Z"
@@ -323,6 +334,51 @@ def save_primary(root, claims, finished):
     print(dest.relative_to(root))
 
 
+def bind_reports(root, claims):
+    """Bind this exact pair, then use Claw's real capture and evidence validators."""
+    from kg_microbe_utils import stable_mim as claw
+
+    sys.path.insert(0, str(root / "scripts"))
+    import record_review as native
+
+    reports, inputs = [], {}
+    for name, pin in REVIEWS:
+        path = Path(native.REPORT_ROOT) / name / "review.yaml"
+        expect(sha((root / path).read_bytes()) == pin, f"unexpected report {name}")
+        report = native.read_review(root, str(path))
+        reports.append({"path": str(path), "sha256": pin})
+        for item in report["source"]["inputs"]:
+            expect(
+                inputs.setdefault(item["path"], item["sha256"]) == item["sha256"],
+                "review input conflict",
+            )
+        md = str(path.with_name("review.md"))
+        inputs[md] = sha((root / md).read_bytes())
+    request = {
+        "schema_version": 1,
+        "capability": claims["capability"],
+        "claims": {"path": CLAIMS, "sha256": sha((root / CLAIMS).read_bytes())},
+        "reviews": reports,
+        "review_inputs": inputs,
+    }
+    path = root / REQUEST
+    raw = json_bytes(request)
+    pin = sha(raw)
+    paths, captured = claw.cas_disposition_inputs(root, path, raw, pin)
+    expect(captured == request, "native captured request differs")
+    snapshot = {p: raw if p == path else p.read_bytes() for p in paths}
+    proof = claw.cas_disposition_evidence(root, path, raw, pin, snapshot, REVISION)
+    expect(
+        proof["content"] == claims and not proof["scientific_approval_added"],
+        "unexpected diagnostic scope",
+    )
+    if not path.exists():
+        with path.open("xb") as handle:
+            handle.write(raw)
+    expect(path.read_bytes() == raw, "persisted paired request differs")
+    print(f"{len(proof['reviewer_identities'])} paired native reviews, request SHA-256 {pin}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
@@ -330,13 +386,14 @@ def main():
     parser.add_argument("--position", type=int, choices=CASES)
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--primary", action="store_true", help="replay the original dated primary")
+    parser.add_argument("--bind", action="store_true", help="verify and bind the exact native pair")
     args = parser.parse_args()
     root = args.root.resolve()
-    if args.position and (args.write or args.primary):
+    if args.position and (args.write or args.primary or args.bind):
         parser.error("persist only the complete five-claim selection")
     claims = build(root, args.claw.resolve(), [args.position] if args.position else CASES)
     raw = json_bytes(claims)
-    if args.write or args.primary:
+    if args.write or args.primary or args.bind:
         path = root / CLAIMS
         if not path.exists():
             with path.open("xb") as handle:
@@ -345,6 +402,8 @@ def main():
     print(f"{len(claims['entries'])} claims, SHA-256 {sha(raw)}")
     if args.primary:
         save_primary(root, claims, FINISH)
+    if args.bind:
+        bind_reports(root, claims)
 
 
 if __name__ == "__main__":
