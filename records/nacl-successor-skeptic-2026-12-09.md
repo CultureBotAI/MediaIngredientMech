@@ -106,3 +106,14 @@ to `.temp/nacl-successor-skeptic-wrapper-check/input-recheck.json` for native
 review verification. The prior review pair and its inputs remain required.
 The primary pair and helper were acquired as local verification inputs only;
 they remain owned by PR 1935 rather than being added to this skeptical PR.
+
+## Historical check terminal result
+
+The already-running `scripts/record_review.py check --base
+e242e99cbb4697285269e4960db30cc2224527ef` completed with exit 0 and
+`valid_reviews: 1030`, `coverage: declared_scopes_only`. Its process began
+before the compatibility successor was appended. That count describes the
+check's selected bundle list; it is not represented as a separate full-history
+check of the later pair. The later pair has its own native validation, save,
+and actual ordinary paired export/readback evidence above. No historical
+check was restarted.
