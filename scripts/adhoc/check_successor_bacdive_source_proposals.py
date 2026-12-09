@@ -28,7 +28,7 @@ INPUTS = {
     "bacdive.tsv": "4a745aa2baca91b298daa35360de746b218ddf591c56fb7f14aef2828923f969",
     "bacdive-final-source-bindings/outcomes.json": "76c38a823f6fe2449a93f3022df94ef6f1444ce475ebd553bb57db81f38d83b8",
     "bacdive-final-source-bindings/proposed-bindings.tsv": "369b9406d439694a570c21cef8ad671ea3701fba6e906dad734d9ebd3d0249d7",
-    "bacdive-owner-source-review/independent-original-materials.json": "82a932cbe5d336ee8dadc6961b11a75397750423476057fc0d053371412cd216",
+    "assay_kits_simple.json": "bcbbae81696b41691da740f78ec292204f6551675ba01e8d95217a62699e7205",
 }
 
 
@@ -54,10 +54,15 @@ def tsv(raw):
     return list(csv.DictReader(io.StringIO(raw.decode(), newline=""), delimiter="\t"))
 
 
-def check(top, only):
+def check(top, catalogue_path, only):
     raw = {}
     for name, pin in INPUTS.items():
-        raw[name] = (top / name).read_bytes()
+        path = top / name
+        if name == "assay_kits_simple.json":
+            path = catalogue_path
+        elif name == "bacdive.tsv" and (top / "source-inputs" / name).is_file():
+            path = top / "source-inputs" / name
+        raw[name] = path.read_bytes()
         require(digest(raw[name]) == pin, f"Changed input {name}")
     vocab = defaultdict(list)
     for row in tsv(raw["bacdive.tsv"]):
@@ -66,14 +71,10 @@ def check(top, only):
     decisions = {
         r["source_id"]: r for r in json.loads(raw["bacdive-final-source-bindings/outcomes.json"])
     }
-    corroborations = json.loads(
-        raw["bacdive-owner-source-review/independent-original-materials.json"]
-    )
-    corroborated = {r["source_id"]: r for r in corroborations["rows"]}
+    catalogue = json.loads(raw["assay_kits_simple.json"])["metabolites"]
     proposals = tsv(raw["bacdive-final-source-bindings/proposed-bindings.tsv"])
     require(
-        len(proposals) == len(corroborated) == 131
-        and {r["source_id"] for r in proposals} == set(corroborated),
+        len(proposals) == len({r["source_id"] for r in proposals}) == 131,
         "Unexpected proposal cohort",
     )
     selected = [p for p in proposals if only is None or p["source_id"] == only]
@@ -100,19 +101,25 @@ def check(top, only):
     output = []
     for proposal in selected:
         key, mim, target = (proposal[field] for field in ("source_id", "mim_id", "chebi_id"))
-        original, independently = decisions[key], corroborated[key]
+        original = decisions[key]
         require(
             original["outcome"] == "propose_original_bacdive_material_link"
             and digest(compact(original).encode()) == proposal["evidence_sha256"],
             "Proposal evidence differs",
         )
+        material = catalogue[original["original_catalogue_position"]]
+        fields = ("name", "chebi_id", "chebi_name", "pubchem_name", "pubchem_cid")
+        chemical = {name: material[name] for name in fields}
+        native_names = {r["label"] for r in vocab[key] if r["role"].startswith("native_tested_")}
         require(
-            all(
-                item["mim_id"] == mim and item["chebi_id"] == target
-                for item in (original, independently)
-            )
-            and original["original_catalogue_position"] == independently["catalog_position"],
-            "Original independent catalogue identity differs",
+            original["mim_id"] == mim
+            and original["chebi_id"] == target
+            and native_names == {material["name"]}
+            and {"CHEBI:" + str(n).removeprefix("CHEBI:") for n in material["chebi_id"]} == {target}
+            and digest(compact(chemical).encode()) == original["original_catalogue_identity_sha256"]
+            and material["utilization_test_types"]
+            and any(n > 0 for n in material["utilization_count"]),
+            "Original catalogue material identity or typed use differs",
         )
         native_targets = {
             row["target_id"] for row in vocab[key] if row["role"].startswith("native_tested_")
@@ -160,11 +167,12 @@ def check(top, only):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", required=True, type=Path)
+    parser.add_argument("--catalogue", required=True, type=Path)
     parser.add_argument("--only-source")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     require(not args.output.exists(), "Choose a new directory")
-    items = check(args.inventory, args.only_source)
+    items = check(args.inventory, args.catalogue, args.only_source)
     counts = Counter(
         (
             r["old_owner_sha256"] == r["december_owner_sha256"],
