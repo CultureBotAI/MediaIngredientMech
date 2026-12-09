@@ -20,14 +20,21 @@ def test_changed_original_operator_record_fails_before_loading_any_program(tmp_p
         selected.operator(tmp_path, witness)
 
 
-def test_preflight_names_the_selected_repaired_m5_capture(monkeypatch):
+@pytest.mark.parametrize(
+    "filename,digest_name",
+    [
+        ("m5-repaired-operator.json", "REPAIRED_OPERATOR_RECORD_SHA"),
+        ("m5-composed-operator.json", "COMPOSED_OPERATOR_RECORD_SHA"),
+    ],
+)
+def test_preflight_names_the_selected_m5_capture(monkeypatch, filename, digest_name):
     root = Path(__file__).resolve().parents[1]
     path = (
-        root / "reports/successor_sssom_20261208/qualified-seven-cas-1879/m5-repaired-operator.json"
+        root / "reports/successor_sssom_20261208/qualified-seven-cas-1879" / filename
     )
     raw = path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
-    assert digest == selected.REPAIRED_OPERATOR_RECORD_SHA
+    assert digest == getattr(selected, digest_name)
     monkeypatch.setitem(
         sys.modules, "kg_microbe_utils", SimpleNamespace(stable_mim=SimpleNamespace())
     )
@@ -36,6 +43,29 @@ def test_preflight_names_the_selected_repaired_m5_capture(monkeypatch):
     )
     assert result["operator_witness_sha256"] == digest != selected.OPERATOR_RECORD_SHA
     assert result["bound_claims_written"] is result["scientific_approval_added"] is False
+
+
+def test_composed_m5_capture_keeps_the_complete_roster_and_historical_runtime():
+    directory = Path(__file__).resolve().parents[1] / "reports/successor_sssom_20261208/qualified-seven-cas-1879"
+    composed = json.loads((directory / "m5-composed-operator.json").read_bytes())
+    prior_raw = (directory / "m5-repaired-operator.json").read_bytes()
+    assert hashlib.sha256(prior_raw).hexdigest() == selected.REPAIRED_OPERATOR_RECORD_SHA
+    prior = json.loads(prior_raw)
+    assert composed["operator_revision"] == "a385e9ed7fb936100cc2d44ed6624b90ce7fbbd2"
+    assert composed["runtime"] == prior["runtime"]
+    assert len(composed["source_files"]) == 50
+    assert len(composed["publication_files"]) == 53
+    assert set(composed["publication_files"]) == set(prior["publication_files"])
+    assert all(composed["publication_files"][path] == pin for path, pin in composed["source_files"].items())
+    assert {
+        path for path, pin in prior["publication_files"].items()
+        if composed["publication_files"][path] != pin
+    } == {
+        "docs/EXPANDED_SOURCE_CORRECTION.md",
+        "src/mediaingredientmech/curate/expanded_source_qualification.py",
+        "src/mediaingredientmech/curate/qualified_correction_producer.py",
+        "src/mediaingredientmech/curate/stable_sssom_publication.py",
+    }
 
 
 def test_bind_cli_reports_the_verified_operator_without_changing_the_claims(
