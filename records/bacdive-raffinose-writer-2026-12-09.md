@@ -132,3 +132,16 @@ Reproduction helpers are `scripts/adhoc/prepare_bacdive_raffinose_writer.py`,
 `verify_bacdive_raffinose_writer.py`. Outputs require new paths and the cohort
 requires a verified persisted canary. The inherited inventory helper supplies
 only common JSON/hash utilities and is independently hash-bound in the receipts.
+
+## Separate PR review
+
+[Draft PR 1948](https://github.com/CultureBotAI/MediaIngredientMech/pull/1948)
+was reviewed read-only at `a143df0033855e8e53864c9c86e5d9dbcb8a1b37`.
+The actual GitHub diff contains only the 13 new evidence, record and helper
+files relative to the inventory branch. The pass checked complete-parent input
+preservation, the genuine post-write hook, canary ordering, aggregate-only
+outputs, original/observed set comparison, 923 explicitly retained omissions,
+and separation of namespace authority from transport coverage. No further
+finding was identified beyond open issue 1947. The genuine receipts, pinned
+helpers and all earlier evidence remain unchanged; no files were edited during
+the review pass.
