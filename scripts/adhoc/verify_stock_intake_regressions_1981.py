@@ -18,6 +18,20 @@ from probe_stock_4178_intake import BASE, EXPECTED
 PREFIX = "reports/successor_sssom_20261208/withheld-graph-priorities/nested-solutions"
 
 
+def same_producer(path, captured):
+    intake.require(path.read_bytes() == captured, "Intake helper changed during native replays")
+
+
+def native_replay(invocation, path, captured):
+    """Each subprocess uses the captured helper at both invocation boundaries."""
+    same_producer(path, captured)
+    result = subprocess.run(
+        invocation, cwd=intake.ROOT, env={**os.environ, "PYTHONPATH": "src:."}, capture_output=True
+    )
+    same_producer(path, captured)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("raw", "ledger", "census", "companion", "sssom", "out"):
@@ -26,6 +40,8 @@ def main():
         "--replays", type=Path, default=intake.ROOT / ".temp/stock-4178/legacy-replays"
     )
     args = parser.parse_args()
+    helper_path = intake.ROOT / "scripts/adhoc/prepare_nested_stock_intake_2074.py"
+    helper = helper_path.read_bytes()
     args.replays.mkdir(parents=True, exist_ok=True)
     material_dir = intake.ROOT / "reports/stock_4178_native_intake"
     canary_raw, complete_raw = [
@@ -63,12 +79,7 @@ def main():
         invocation = [*command, "--stock", str(number), "--out", str(output)]
         if first:
             invocation.append("--canary")
-        run = subprocess.run(
-            invocation,
-            cwd=intake.ROOT,
-            env={**os.environ, "PYTHONPATH": "src:."},
-            capture_output=True,
-        )
+        run = native_replay(invocation, helper_path, helper)
         with (args.replays / (name + ".log")).open("xb") as stream:
             stream.write(run.stdout + run.stderr)
         intake.require(run.returncode == 0, "Native old-stock replay failed: " + name)
@@ -97,11 +108,10 @@ def main():
             "matches_original_bytes": True,
             "packet_positions": json.loads(raw)["packet_positions"],
         }
+    same_producer(helper_path, helper)
     report = {
         "base_commit": BASE,
-        "helper_sha256": intake.sha(
-            (intake.ROOT / "scripts/adhoc/prepare_nested_stock_intake_2074.py").read_bytes()
-        ),
+        "helper_sha256": intake.sha(helper),
         "stock_4178_canary_sha256": intake.sha(canary_raw),
         "stock_4178_complete_sha256": intake.sha(complete_raw),
         "stock_4178_coordinates_sha256": complete["coordinates_sha256"],

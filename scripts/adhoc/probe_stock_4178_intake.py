@@ -44,6 +44,7 @@ def main():
     parser.add_argument("--sssom", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+    companion = current.capture(args.companion, "companion", current.PINS)
     path = "scripts/adhoc/prepare_nested_stock_intake_2074.py"
     original = subprocess.check_output(
         ["git", "--no-replace-objects", "-C", str(current.ROOT), "show", BASE + ":" + path]
@@ -62,6 +63,9 @@ def main():
         )
     else:
         raise ValueError("Prior zero-mapping intake unexpectedly accepted 4178")
+    current.require(
+        args.companion.read_bytes() == companion, "Companion changed during baseline probe"
+    )
     raw = current.capture(args.sssom, "sssom", current.PINS)
     partitions = {}
     with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as archive:
@@ -107,7 +111,7 @@ def main():
         "owner": OWNER,
         "owner_sha256": OWNER_SHA,
         "sssom_sha256": current.sha(raw),
-        "companion_sha256": current.sha(args.companion.read_bytes()),
+        "companion_sha256": current.sha(companion),
         "external_mapping_commitments": commitments,
         "physical_partitions": partitions,
         "new_external_assertions": 0,

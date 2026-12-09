@@ -64,6 +64,12 @@ bytes exactly (308, 178 and 170 positions). The regression receipt SHA256 is
 The new 4178 coordinate-set digest is
 `b4cbf5ebc4f5cb8cd6b96e6937a0fb5991a8dec33c03a4b470fce5b6ad7a2176`.
 
+The separate technical reviews found two diagnostic freshness gaps, #1986 and
+#1987. Both helpers now bind their hashes to captured bytes and refuse changes
+at their native invocation boundaries. Four mutation regressions passed. The
+real corrected baseline and native replay runs produced byte-identical successor
+receipts; original evidence remains preserved. See `adversarial-review.md`.
+
 ## Reproduction
 
 Use the existing project Python 3.13 environment with `PYTHONPATH=src:.`.
