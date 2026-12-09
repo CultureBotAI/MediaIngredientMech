@@ -69,6 +69,29 @@ def require_final_hold(votes, position, digest, owner_path):
     )
 
 
+def require_retained_claim(item, prior, physical_row):
+    five.expect(
+        item["row"] == physical_row == prior["row"]
+        and all(item[field] == prior[field] for field in ("action", "owner", "invalid_tokens")),
+        f"retained diagnostic differs at {prior['row_position']}",
+    )
+
+
+def check_claim_rows(publication, inputs, claims):
+    """Compare complete claim rows with the native publisher's captured canonical bytes."""
+    reference = claims["canonical"]
+    content = inputs.read(reference["path"], reference["sha256"])
+    _, _, rows = publication.read_sssom(Path(reference["path"]), content=content)
+    for item in claims["entries"]:
+        position = item["row_position"]
+        publication.require(
+            type(position) is int
+            and 1 <= position <= len(rows)
+            and item["row"] == rows[position - 1],
+            f"CAS claim payload differs from captured canonical row {position}",
+        )
+
+
 def select(acquisition, claw_root, historical, positions):
     raw = historical.read_bytes()
     five.expect(five.sha(raw) == OLD_SHA, "different historical diagnostic input")
@@ -158,11 +181,7 @@ def select(acquisition, claw_root, historical, positions):
             current["evidence_inputs"][INHERITED_HOLDS] = five.sha(historical_hold_bytes)
         else:
             item = next(e for e in current["entries"] if e["row_position"] == position)
-            five.expect(
-                (item["action"], item["owner"], item["invalid_tokens"])
-                == (prior["action"], owner, prior["invalid_tokens"]),
-                f"retained diagnostic differs at {position}",
-            )
+            require_retained_claim(item, prior, row)
     current["entries"].sort(key=lambda entry: entry["row_position"])
     for entry in current["entries"]:
         entry["evidence"].append(FINAL_REVIEW)
@@ -195,6 +214,7 @@ def bind_source(root, head, endpoint_sha, claims):
     capture, publisher = loader.load(root, raw)
     ref = {"path": APPLICATION, "sha256": endpoint_sha}
     inputs = publisher.native().Inputs(root)
+    check_claim_rows(publisher, inputs, claims)
     endpoint = publisher._successor(root, ref, inputs, generation=True)
     five.expect(
         endpoint.reference.get("capability") == publisher.INTAKE_GENERATION,
