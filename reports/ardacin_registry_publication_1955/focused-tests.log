@@ -1,0 +1,128 @@
+............F..............................FF......                      [100%]
+=================================== FAILURES ===================================
+_ test_rehashed_review_cannot_change_identity_scope_or_independence[not_independent] _
+
+packet = ({'entries': [{'declaration': {'path': 'reports/fixture/declaration.tsv', 'sha256': '8e45a14faa03b502f00d4afab5722319e...: {...}}], 'candidate_row': None, 'entry_id': 'removed-000001', 'mandatory_disposition': 'REMOVE_WITH_HISTORY', ...}]})
+mutation = 'not_independent'
+
+    @pytest.mark.parametrize("mutation", ["same_reviewer", "wrong_target", "not_independent"])
+    def test_rehashed_review_cannot_change_identity_scope_or_independence(packet, mutation):
+        changed = copy.deepcopy(packet)
+        item = changed[0]["entries"][0]
+        ref = item["skeptic"]
+        doc = native.load_document(changed[1][ref["path"]])
+        if mutation == "same_reviewer":
+            doc["reviewer"]["identity"] = "Synthetic primary"
+        elif mutation == "wrong_target":
+            doc["targets"][0]["semantic_digest"]["sha256"] = "0" * 64
+        else:
+            doc["reviewer"]["independence"] = "not_independent"
+        changed[1][ref["path"]] = yaml.safe_dump(doc, sort_keys=False).encode()
+        md = primary._markdown(ref)
+>       changed[1][md] = native.render_markdown(doc).encode()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_registry_sssom_publication.py:316: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/record_review.py:521: in render_markdown
+    validate_review(review, schema_path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+review = {'actions': [], 'assessments': [{'area': 'identity', 'assessment_id': 'identity', 'evidence_ids': ['fixture'], 'outcom...e', 'evidence_ids': ['fixture'], 'name': 'Synthetic contract', 'required': True, ...}], 'completion': 'completed', ...}
+schema_path = PosixPath('/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-ardacin-registry-publication-1955/schema/record_review.yaml')
+
+    def validate_review(review: dict, schema_path: Path = SCHEMA_PATH) -> None:
+        """Validate shape and semantics only, without reading current target files.
+    
+        Historical reviews remain valid observations when records later change.
+        Persistence separately binds the supplied provenance to the current bytes.
+        """
+        try:
+            json.dumps(review, allow_nan=False)
+            validator = _schema_validator(schema_path.read_text(encoding="utf-8"))
+        except (OSError, TypeError, ValueError, RecursionError) as exc:
+            raise ReviewError(f"cannot validate review: {exc}") from exc
+        errors = sorted(validator.iter_errors(review), key=lambda error: str(list(error.path)))
+        if errors:
+>           raise ReviewError("; ".join(
+                f"{'.'.join(map(str, error.path)) or '<root>'}: {error.message}"
+                for error in errors[:20]
+            ))
+E           scripts.record_review.ReviewError: reviewer.independence: 'not_independent' is not one of ['independent', 'self_review', 'not_applicable', 'unknown']
+
+scripts/record_review.py:208: ReviewError
+______________ test_real_levorin_hold_remains_in_selection[True] _______________
+
+retained = True
+
+    @pytest.mark.parametrize("retained", [True, False])
+    def test_real_levorin_hold_remains_in_selection(retained):
+>       pins = json.loads((ROOT / qualification.PROOF).read_bytes())["owners"]
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_qualified_sssom_publication.py:360: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Caskroom/miniforge/base/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-ardacin-registry-publication-1955/reports/successor_sssom_20261208/primary-grounding-intake/source-predecessor-state.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-ardacin-registry-publication-1955/reports/successor_sssom_20261208/primary-grounding-intake/source-predecessor-state.json'
+
+/opt/homebrew/Caskroom/miniforge/base/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+______________ test_real_levorin_hold_remains_in_selection[False] ______________
+
+retained = False
+
+    @pytest.mark.parametrize("retained", [True, False])
+    def test_real_levorin_hold_remains_in_selection(retained):
+>       pins = json.loads((ROOT / qualification.PROOF).read_bytes())["owners"]
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_qualified_sssom_publication.py:360: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Caskroom/miniforge/base/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-ardacin-registry-publication-1955/reports/successor_sssom_20261208/primary-grounding-intake/source-predecessor-state.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-ardacin-registry-publication-1955/reports/successor_sssom_20261208/primary-grounding-intake/source-predecessor-state.json'
+
+/opt/homebrew/Caskroom/miniforge/base/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+=============================== warnings summary ===============================
+../../../../MediaIngredientMech/.venv/lib/python3.13/site-packages/linkml/generators/pydanticgen/template.py:553: 12 warnings
+  /Users/marcin/Documents/VIMSS/ontology/Mechs/MediaIngredientMech/.venv/lib/python3.13/site-packages/linkml/generators/pydanticgen/template.py:553: PydanticDeprecatedSince211: Accessing the 'model_fields' attribute on the instance is deprecated. Instead, you should access this attribute from the model class. Deprecated in Pydantic V2.11 to be removed in V3.0.
+    imports=imports, **{k: getattr(self, k, None) for k in self.model_fields if k != "imports"}
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_registry_sssom_publication.py::test_rehashed_review_cannot_change_identity_scope_or_independence[not_independent]
+FAILED tests/test_qualified_sssom_publication.py::test_real_levorin_hold_remains_in_selection[True]
+FAILED tests/test_qualified_sssom_publication.py::test_real_levorin_hold_remains_in_selection[False]
+3 failed, 48 passed, 12 warnings in 28.00s
