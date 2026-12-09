@@ -22,6 +22,7 @@ from typing import Any, Protocol, TypedDict, runtime_checkable
 from mediaingredientmech.export import culturemech_replay
 from mediaingredientmech.export import reviewed_sssom as external
 from mediaingredientmech.export import source_conservation as conservation
+from mediaingredientmech.export import source_coordinates as coordinates
 from mediaingredientmech.export import source_input_selection as source_selection
 from mediaingredientmech.mapping_scope import _load_yaml
 from mediaingredientmech.review_claims import payload_sha256
@@ -73,6 +74,7 @@ SCHEMA = "schema/record_review.yaml"
 EXTERNAL_SOURCE = "mappings/ingredient_mappings.sssom.tsv"
 PRODUCER_PATHS = (
     "src/mediaingredientmech/export/source_bindings.py",
+    "src/mediaingredientmech/export/source_coordinates.py",
     "src/mediaingredientmech/export/reviewed_sssom.py",
     "src/mediaingredientmech/additional_mappings.py",
     "src/mediaingredientmech/native_acquisition.py",
@@ -251,7 +253,7 @@ def _required_checks_pass(report: dict[str, Any], target_id: str) -> None:
     )
 
 
-def _assessment(inputs, native, reference, payload, required_inputs):
+def _assessment(inputs, native, reference, payload, required_inputs, *, coordinate_target=None):
     _keys(reference, {"path", "target_id", "assessment_id"})
     path = reference["path"]
     markdown = str(Path(path).with_name("review.md"))
@@ -286,24 +288,12 @@ def _assessment(inputs, native, reference, payload, required_inputs):
     assessments = {item["assessment_id"]: item for item in report["assessments"]}
     target = targets.get(reference["target_id"], {})
     assessment = assessments.get(reference["assessment_id"], {})
-    _require(
-        target.get("kind") == "snapshot_row"
-        and target.get("path") == payload["source_path"]
-        and target.get("selector")
-        == source_selector(payload["source_position"], payload["source_id"])
-        and target.get("semantic_digest")
-        == {
-            "algorithm": ALGORITHM,
-            "sha256": payload_sha256(payload),
-            "description": PAYLOAD_DESCRIPTION,
-        },
-        "native target does not bind complete identity payload",
-    )
-    owners = [(item["repository"], item["path"]) for item in target.get("owner_paths", [])]
-    _require(
-        owners == [(REPOSITORY, payload["owner_record"] or payload["source_path"])],
-        "native target owner differs",
-    )
+    if coordinate_target is not None:
+        _require(
+            target == coordinate_target, "native target does not bind complete coordinate cohort"
+        )
+    else:
+        _whole_source_target(target, payload)
     _require(
         assessment.get("target_ids") == [reference["target_id"]]
         and assessment.get("area") == "identity"
@@ -311,10 +301,18 @@ def _assessment(inputs, native, reference, payload, required_inputs):
         "native identity assessment differs",
     )
     dimensions = {item["name"]: item["value"] for item in assessment.get("dimensions", [])}
-    _require(
-        dimensions.get("source_identity_scope") == "all_source_occurrences",
-        "identity scope must explicitly cover all occurrences",
-    )
+    if coordinate_target is None:
+        _require(
+            dimensions.get("source_identity_scope") == "all_source_occurrences",
+            "identity scope must explicitly cover all occurrences",
+        )
+    else:
+        _require(
+            dimensions.get("source_identity_scope") == "listed_source_coordinates"
+            and dimensions.get("source_remainder") == "OPEN"
+            and dimensions.get("external_mapping_effect") == "preserve_selected_archive",
+            "coordinate vote must preserve the open remainder and external archive",
+        )
     conclusion = dimensions.get("source_identity_disposition")
     _require(
         conclusion in {"same_material", "withhold"}, "missing explicit source identity disposition"
@@ -341,6 +339,10 @@ def _assessment(inputs, native, reference, payload, required_inputs):
                 evidence[key]["kind"] in {"primary_source", "database", "authority"}
                 and evidence[key]["support"] == "supports"
                 and evidence[key]["reference"] in source_inputs
+                and (
+                    coordinate_target is None
+                    or evidence[key]["reference"] == coordinate_target["path"]
+                )
                 and evidence[key].get("snapshot_sha256")
                 == source_inputs[evidence[key]["reference"]]
                 for key in assessment["evidence_ids"]
@@ -354,6 +356,27 @@ def _assessment(inputs, native, reference, payload, required_inputs):
         "assessment": assessment,
         "provenance": provenance,
     }
+
+
+def _whole_source_target(target, payload):
+    _require(
+        target.get("kind") == "snapshot_row"
+        and target.get("path") == payload["source_path"]
+        and target.get("selector")
+        == source_selector(payload["source_position"], payload["source_id"])
+        and target.get("semantic_digest")
+        == {
+            "algorithm": ALGORITHM,
+            "sha256": payload_sha256(payload),
+            "description": PAYLOAD_DESCRIPTION,
+        },
+        "native target does not bind complete identity payload",
+    )
+    owners = [(item["repository"], item["path"]) for item in target.get("owner_paths", [])]
+    _require(
+        owners == [(REPOSITORY, payload["owner_record"] or payload["source_path"])],
+        "native target owner differs",
+    )
 
 
 def _require_unique_source_uris(identifiers: list[str], prefixes: dict[str, str]) -> None:
@@ -946,12 +969,17 @@ def _source_capabilities(inputs, cm_proof):
     return capabilities
 
 
-def _prepare(root, review_path):
+def _request_inputs(root, review_path):
     inputs = _Inputs(root)
     review_path = Path(review_path)
     if review_path.is_absolute():
         review_path = review_path.relative_to(inputs.root)
     review = external._json_bytes(inputs.read(review_path.as_posix()), str(review_path))
+    return inputs, review
+
+
+def _prepare(root, review_path, request=None):
+    inputs, review = request if request is not None else _request_inputs(root, review_path)
     _keys(
         review,
         {
@@ -1103,7 +1131,18 @@ def _prepare(root, review_path):
 
 def inspect_candidates(root, review_path):
     """Prepare exact native review targets and hashes, without an approval verdict."""
-    inputs, review, payloads, _, _, _ = _prepare(root, review_path)
+    request = _request_inputs(root, review_path)
+    inputs, review = request
+    if review.get("capability") == coordinates.CAPABILITY:
+        payload, target = coordinates.prepare(inputs, review, _table, _sssom_rows)
+        inputs.recheck()
+        return {
+            "status": "inspection_only",
+            "targets": [target],
+            "payloads": [payload],
+            "inputs": {ref["path"]: ref["sha256"] for ref in review["sources"].values()},
+        }
+    inputs, review, payloads, _, _, _ = _prepare(root, review_path, request)
     targets = [
         {
             "target_id": "source-" + str(payload["source_position"]),
@@ -1142,8 +1181,10 @@ def inspect_candidates(root, review_path):
     }
 
 
-def _load(root, review_path):
-    inputs, review, payloads, records, inventory, occurrence_count = _prepare(root, review_path)
+def _load(root, review_path, request=None):
+    inputs, review, payloads, records, inventory, occurrence_count = _prepare(
+        root, review_path, request
+    )
     _require_capture().bind(inputs)
     native = _native(inputs)
     results = []
@@ -1232,10 +1273,98 @@ def _load(root, review_path):
     return inputs, review, results, products, external_manifest, occurrence_count
 
 
+def _coordinate_products(inputs, review, receipt):
+    payload, target = coordinates.prepare(inputs, review, _table, _sssom_rows)
+    _require_capture().bind(inputs)
+    native = _native(inputs)
+    required = {ref["path"]: ref["sha256"] for ref in review["sources"].values()}
+    votes = {}
+    for role in ("primary", "skeptic"):
+        ref = review[role]
+        _require(isinstance(ref, dict), f"missing native {role} coordinate scientific review")
+        _keys(ref, {"path", "sha256", "markdown_sha256", "target_id", "assessment_id"})
+        _require(
+            ref["target_id"] == target["target_id"] and ref["assessment_id"] == "disposition",
+            "wrong coordinate vote",
+        )
+        for name, pin in (
+            (ref["path"], ref["sha256"]),
+            (str(Path(ref["path"]).with_name("review.md")), ref["markdown_sha256"]),
+        ):
+            _require(
+                isinstance(pin, str) and re.fullmatch("[a-f0-9]{64}", pin),
+                "missing coordinate review pin",
+            )
+            inputs.read(name, pin)
+        reference = {k: ref[k] for k in ("path", "target_id", "assessment_id")}
+        votes[role] = _assessment(
+            inputs, native, reference, payload, required, coordinate_target=target
+        )
+    primary, skeptic = votes["primary"], votes["skeptic"]
+    _require(
+        primary["reviewer"]["identity"] != skeptic["reviewer"]["identity"]
+        and review["primary"]["path"] != review["skeptic"]["path"]
+        and skeptic["reviewer"]["independence"] == "independent",
+        "requires distinct independent coordinate reviews",
+    )
+    approved = primary["supported"] and skeptic["supported"]
+    coverage = []
+    for row in payload["coverage"]:
+        status = "OPEN"
+        if row["scope"] == "SELECTED":
+            status = "SUPPORTED" if approved else "WITHHOLD"
+        coverage.append(
+            {
+                **row,
+                "disposition": status,
+                "owner_id": payload["owner_id"] if status == "SUPPORTED" else None,
+            }
+        )
+    receipt = (
+        _require_capture().receipt(inputs)
+        if receipt is None
+        else _require_capture().validate_receipt(receipt, inputs)
+    )
+    products = {
+        "producer.json": _json(receipt),
+        "source-coordinate-coverage.json": _json(
+            {
+                "source_id": payload["source_id"],
+                "target": target,
+                "source_inputs": payload["sources"],
+                "final_mapping": payload["final_mapping"],
+                "native_reviews": {k: review[k] for k in votes},
+                "coverage": coverage,
+            }
+        ),
+    }
+    counts = Counter(row["disposition"] for row in coverage)
+    manifest = {
+        "schema_version": 1,
+        "required_capabilities": [coordinates.CAPABILITY],
+        "semantic_status": "REVIEWED_CANDIDATE_ONLY",
+        "production_authorized": False,
+        "inputs": inputs.hashes,
+        "files": {name: _sha(raw) for name, raw in products.items()},
+        "counts": {
+            "source_occurrences": len(coverage),
+            "supported": counts["SUPPORTED"],
+            "withheld": counts["WITHHOLD"],
+            "open": counts["OPEN"],
+        },
+    }
+    products["manifest.json"] = _json(manifest)
+    inputs.recheck()
+    return products, manifest
+
+
 def expected_products(root, review_path, *, _generation_receipt=None):
     """Reconstruct all candidate bytes from current sources and native reviews."""
+    request = _request_inputs(root, review_path)
+    if request[1].get("capability") == coordinates.CAPABILITY:
+        return _coordinate_products(request[0], request[1], _generation_receipt)
     inputs, review, cases, external_products, external_manifest, occurrence_count = _load(
-        root, review_path
+        root, review_path, request
     )
     cm_proof = culturemech_replay.replay(inputs.cm_replay) if inputs.cm_replay else None
     products = {"external-" + name: raw for name, raw in external_products.items()}
@@ -1331,7 +1460,8 @@ def validate_candidate(root, review_path, output):
             not path.is_symlink() and path.is_file() and path.read_bytes() == raw,
             "candidate bytes differ: " + name,
         )
-    validate_sssom_partitions(output, manifest)
+    if coordinates.CAPABILITY not in manifest["required_capabilities"]:
+        validate_sssom_partitions(output, manifest)
     return manifest
 
 
@@ -1417,12 +1547,27 @@ def export_candidate(root, review_path, output):
 
 def consumer_claims(root, review_path, output, *, capabilities):
     """Validated candidate assertions; never infer ontology identity or subclass."""
-    _require(CAPABILITY in capabilities, "consumer lacks required capability")
+    _require(
+        CAPABILITY in capabilities or coordinates.CAPABILITY in capabilities,
+        "consumer lacks required capability",
+    )
     manifest = validate_candidate(root, review_path, output)
     _require(
         set(manifest["required_capabilities"]) <= set(capabilities),
         "consumer lacks required integration capability",
     )
+    if coordinates.CAPABILITY in manifest["required_capabilities"]:
+        document = json.loads((Path(output) / "source-coordinate-coverage.json").read_bytes())
+        return [
+            {
+                **row,
+                "source_id": document["source_id"],
+                "graph_id": graph_id(row["owner_id"]),
+                "scope": "listed_source_coordinate",
+            }
+            for row in document["coverage"]
+            if row["disposition"] == "SUPPORTED"
+        ]
     cases = json.loads((Path(output) / "source-decisions.json").read_bytes())
     claims = []
     for case in cases:

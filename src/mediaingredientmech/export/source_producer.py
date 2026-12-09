@@ -22,6 +22,7 @@ SOURCE = "src/mediaingredientmech/export/source_bindings.py"
 LOADER = "src/mediaingredientmech/export/source_producer.py"
 MODULES = (
     "mediaingredientmech.export.source_bindings",
+    "mediaingredientmech.export.source_coordinates",
     "mediaingredientmech.export.reviewed_sssom",
     "mediaingredientmech.export.culturemech_replay",
     "mediaingredientmech.export.culturemech_replay_process",
