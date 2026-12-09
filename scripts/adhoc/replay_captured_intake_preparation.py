@@ -11,7 +11,7 @@ from pathlib import Path
 from mediaingredientmech.curate import stable_sssom_publication as publication
 
 
-def check_producer(target, source, manifest_sha256):
+def check_producer(target, source, manifest_sha256, *, ancestor_loader=False):
     from mediaingredientmech.curate import qualified_publication
 
     combined, publisher = qualified_publication.implementation()
@@ -38,7 +38,7 @@ def check_producer(target, source, manifest_sha256):
     combined.verify()
     inputs.verify()
     prepared.verify()
-    return {
+    result = {
         "scope": "original_intake_producer_only",
         "target_commit": api.git(inputs.root, "rev-parse", "HEAD").decode().strip(),
         "prepared_sha256": api.sha(raw),
@@ -48,6 +48,37 @@ def check_producer(target, source, manifest_sha256):
         "original_aggregate_sha256": pins[name],
         "combined_aggregate_sha256": api.sha(publisher._CAPTURE.files[name][0]),
     }
+    if ancestor_loader:
+        successor = op.successor
+        references = successor._ancestry(original.root, expected["predecessor"])
+        reference = references[0]
+        op.require(reference["kind"] == "successor", "expected the genuine original successor")
+        root = api.root_path(reference["identity"]["root"], "first recorded ancestor")
+        guard = successor._producer_bytes(references)
+        capture, ancestor = guard.load(
+            root, "src/mediaingredientmech/curate/curation_successor_producer.py"
+        )
+        code = {name: api.sha(raw) for name, (raw, _) in capture.files.items()}
+        op.require(
+            ancestor._CAPTURE is capture
+            and code == reference["producer"]["files"]
+            and capture.runtime == reference["producer"]["runtime"],
+            "different ancestor loader, files or runtime",
+        )
+        guard.verify()
+        original.verify()
+        combined.verify()
+        inputs.verify()
+        prepared.verify()
+        result.update(
+            scope="original_intake_and_recorded_ancestor_loader",
+            ancestor_commit=reference["identity"]["head"],
+            ancestor_files=len(code),
+            ancestor_producer_files_sha256=api.sha(api.encoded(code)),
+            ancestor_runtime_sha256=api.sha(api.encoded(capture.runtime)),
+            ancestry_length=len(references),
+        )
+    return result
 
 
 def main():
@@ -58,11 +89,18 @@ def main():
     parser.add_argument("--archive", type=Path)
     parser.add_argument("--manifest-sha256", required=True)
     parser.add_argument("--producer-only", action="store_true")
+    parser.add_argument("--ancestor-loader-only", action="store_true")
     args = parser.parse_args()
-    if args.producer_only:
+    if args.producer_only or args.ancestor_loader_only:
         print(
             json.dumps(
-                check_producer(args.target, args.source, args.manifest_sha256), sort_keys=True
+                check_producer(
+                    args.target,
+                    args.source,
+                    args.manifest_sha256,
+                    ancestor_loader=args.ancestor_loader_only,
+                ),
+                sort_keys=True,
             )
         )
         return

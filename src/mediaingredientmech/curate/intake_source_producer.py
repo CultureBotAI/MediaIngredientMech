@@ -18,12 +18,27 @@ def reopen(current, source_root):
         and prepared["runtime"] == current._CAPTURE.runtime,
         "original intake acquisition, successor file set or runtime differs",
     )
-    # The recorded native loader authenticates every original file before it
-    # can compile even the first dependency. Retain the manifest and source
-    # checkout guards through all later calls using the returned successor.
+    # The original successor constructs its own nested guard when reopening a
+    # predecessor. Both compilers must authorize the same physical ancestor.
+    # Select all ancestor and Claw code through the existing native chain.
+    references = current._ancestry(root, prepared["predecessor"])
+    ancestors = current._producer_bytes(references)
+    sources = {root: pins}
+    for ancestor_root in ancestors.roots:
+        current._disjoint(root, ancestor_root)
+        sources[ancestor_root] = {
+            str(path.relative_to(ancestor_root)): api.sha(frozen.content)
+            for path, frozen in ancestors.files.items()
+            if path.is_relative_to(ancestor_root)
+        }
     guarded = current._ProducerBytes(
-        {root: pins}, identities={root: identity}, metadata=tuple(inputs.files.values())
+        sources,
+        identities={**ancestors.identities, root: identity},
+        metadata=(*ancestors.metadata, *inputs.files.values()),
+        heads=ancestors.heads,
+        absences=ancestors.absences,
     )
+    ancestors.verify()
     capture, original = guarded.load(root, LOADER)
     current.require(
         capture is original._CAPTURE
