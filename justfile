@@ -122,18 +122,22 @@ qc-supported-kgx report output="output/mim-supported-kgx":
 
 # Standalone reviewed mappings with complete dispositions and a separate backlog.
 export-reviewed-sssom report="reports/stable_ids_1265_20261108/mapping-review.json" output="output/mim-reviewed-sssom":
-    uv run --frozen python -m mediaingredientmech.export.reviewed_sssom --root . --review "$1" --output "$2"
+    uv run --frozen python -m mediaingredientmech.export.reviewed_sssom_release --root . --review "$1" --output "$2"
 
 qc-reviewed-sssom report="reports/stable_ids_1265_20261108/mapping-review.json" output="output/mim-reviewed-sssom":
-    uv run --frozen python -m mediaingredientmech.validation.reviewed_export_route --route projected --review "$1"
-    uv run --frozen python -m mediaingredientmech.export.reviewed_sssom --root . --review "$1" --output "$2" --validate-only
+    uv run --frozen python -m mediaingredientmech.validation.frozen_release_proof
+    uv run --frozen python -m mediaingredientmech.export.reviewed_sssom_release --root . --review "$1" --output "$2" --validate-only
     uv run --frozen python scripts/validate_reviewed_sssom_schema.py "$2"
+
+# Package a reviewed selection locally. Publication is a separate operation.
+package-reviewed-sssom output report="reports/stable_ids_1265_20261108/mapping-review.json":
+    uv run --frozen python -m mediaingredientmech.export.sssom_release_package --output "$1" --review "$2"
 
 # New ordinary current reviews still replay the immutable historical proof (#1325).
 # This does not select a review, create a historical root or export products.
 qc-current-reviewed-sssom report companion historical_root historical_revision output:
     uv run --frozen python -m mediaingredientmech.validation.reviewed_export_route --route ordinary --review "$1" --companion-review "$2" --historical-root "$3" --historical-revision "$4"
-    uv run --frozen python -m mediaingredientmech.export.reviewed_sssom --root . --review "$1" --output "$5" --validate-only
+    case "$1" in reports/successor_sssom_20261208/mapping-review.json) module=reviewed_sssom_release ;; *) module=reviewed_sssom ;; esac; uv run --frozen python -m "mediaingredientmech.export.$module" --root . --review "$1" --output "$5" --validate-only
     uv run --frozen python scripts/validate_reviewed_sssom_schema.py "$5"
 
 # Separate reviewed source identities; inspection is not scientific approval.

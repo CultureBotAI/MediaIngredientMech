@@ -231,7 +231,14 @@ def canonical_rows(original, additions, when):
             header.encode(),
             record,
             when[:10],
-            source="Rhea_chemical_vocabulary",
+            sources=("Rhea_chemical_vocabulary", "ChEBI"),
+            curator="codex_reviewed_chemical_inventory",
+            mapping_justification="semapv:CompositeMatching",
+            validation_method=(
+                "Reviewed Rhea class identity and frozen ChEBI definition"
+                if record.get("ingredient_type") == "CHEMICAL_CLASS"
+                else "Reviewed Rhea chemical identity and frozen ChEBI structure"
+            ),
             comment=(
                 "Reviewed identity of the complete named Rhea chemical class."
                 if record.get("ingredient_type") == "CHEMICAL_CLASS"
@@ -239,23 +246,7 @@ def canonical_rows(original, additions, when):
             ),
         )
         native.require(encoded.startswith(header.encode()), "native row header changed")
-        row = encoded[len(header.encode()) :]
-        # The common writer uses a default intake curator; keep its canonical field layout.
-        fields = next(csv.DictReader(io.StringIO(header + row.decode()), delimiter="\t"))
-        fields["source"] = (
-            "MIM:Rhea_chemical_vocabulary|MIM:ChEBI|MIM:curator=codex_reviewed_chemical_inventory"
-        )
-        fields["validation_method"] = (
-            "Reviewed Rhea class identity and frozen ChEBI definition"
-            if record.get("ingredient_type") == "CHEMICAL_CLASS"
-            else "Reviewed Rhea chemical identity and frozen ChEBI structure"
-        )
-        stream = io.StringIO()
-        writer = csv.DictWriter(
-            stream, fieldnames=header.rstrip("\n").split("\t"), delimiter="\t", lineterminator="\n"
-        )
-        writer.writerow(fields)
-        data.write(stream.getvalue().encode())
+        data.write(encoded[len(header.encode()) :])
     return "".join(native.rewrite(lines, when[:10])[0]).encode() + data.getvalue()
 
 

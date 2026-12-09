@@ -18,6 +18,11 @@ REPORT = "e6c21bee56e6fc221db776d073f8fc08b09afa85f7978c243f32ecfb0ff35369"
 PUBCHEM = "e900490fb60855e890208f99cd60fd0407b0413f7be0690a88051a8d63fdf316"
 STRUCTURE_REVIEW = "9dfff8deed5ddfaaad168c6dda4d49981b6a423334991cc0e7144525fa5c76c0"
 SALT, KINETIN = "1035", "2437"
+KINETIN_ATTRIBUTION = {
+    "sources": ("DSMZ_MediaDive", "PubChem", "ChEBI"),
+    "comment": "The MediaDive PubChem identifier and the ChEBI target agree on the complete Standard InChI.",
+    "validation_method": "Reviewed the PubChem and ChEBI molecular formula, charge and complete Standard InChI",
+}
 UNMAPPED = Path("data/curated/unmapped_ingredients.yaml")
 
 
@@ -315,7 +320,15 @@ def main():
         "mapped_target": case["external_id_suggestion"],
     }
     _, digests, additions, count = intake.predecessor.publish(
-        {path: (record, "DSMZ_MediaDive")}, owners, current, when, head, screening, approved, a.claw
+        {path: (record, "DSMZ_MediaDive")},
+        owners,
+        current,
+        when,
+        head,
+        screening,
+        approved,
+        a.claw,
+        attribution={path: KINETIN_ATTRIBUTION} if a.source == KINETIN else None,
     )
     if a.source == SALT:
         native.require(

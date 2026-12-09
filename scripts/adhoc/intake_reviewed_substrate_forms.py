@@ -329,8 +329,13 @@ def case_record(case, when, catalog, madin):
     return record, source
 
 
-def publish(plans, owners, current, when, baseline, review, approved, claw_path):
+def publish(
+    plans, owners, current, when, baseline, review, approved, claw_path, *, attribution=None
+):
     """Allocate checked record plans under the native lease and verify staged and written bytes."""
+    native.require(
+        not attribution or attribution.keys() <= plans.keys(), "unknown mapping attribution owner"
+    )
     date = when[:10]
     statuses = {v[0]["mapping_status"] for v in plans.values()}
     native.require(
@@ -370,11 +375,12 @@ def publish(plans, owners, current, when, baseline, review, approved, claw_path)
             outputs[path] = native.serialized(record, native.SCHEMA, "IngredientRecord")
             additions.append(record)
             if status == "MAPPED":
-                sssom = native.new_sssom(
+                sssom = native.assay_sssom(
                     sssom,
                     record,
                     date,
                     source=source,
+                    attribution=(attribution or {}).get(path),
                     comment="The source chemical identifier and ChEBI structure agree with the specified material.",
                 )
             else:
