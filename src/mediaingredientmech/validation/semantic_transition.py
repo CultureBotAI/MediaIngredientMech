@@ -595,6 +595,10 @@ def verify(inputs, packet_ref, history, owners, ledgers):
                 "qualified endpoint, protected CAS evidence, or source handoff differs",
             )
         closure = generation["successor_input_closure"]
+        if qualified:
+            qualified_source_steps.check_groups(
+                closure["predecessor"], source["required_groups"], source["original_drafts_root"]
+            )
         require(
             closure["reference"] == endpoint
             and closure["publication_beforeimages"] == source_manifest["publication_beforeimages"]

@@ -115,6 +115,44 @@ def section(consumer_root, read, reference):
     )
     for name, pin in expected_pins.items():
         operator.read(name, pin)
+    selector = files.ref(prepared["selector"])
+    original_drafts = {
+        ref["path"]: ref["sha256"]
+        for step in selector["steps"]
+        for ref in (step["authorized_dry_run"], step["application"])
+    }
+    intake.require(
+        len(original_drafts) == 34, "original pairs must contain distinct native receipts"
+    )
+    groups: dict[str, dict[str, str | None]] = {}
+
+    def add_group(origin, pins):
+        group = groups.setdefault(origin, {})
+        for name, pin in pins.items():
+            intake.require(
+                name not in group or group[name] == pin, "contradictory original source groups"
+            )
+            group[name] = pin
+
+    add_group(root, {**source_pins, **prepared["source_sha256"], **files.pins})
+    add_group(
+        root,
+        {
+            ref["path"]: ref["sha256"]
+            for ref in (
+                reference["receipt"],
+                reference["manifest"],
+                qmanifest["expanded_manifest"],
+                qmanifest["expanded_application"],
+                prepared["component_application"],
+                prepared["lineage"],
+            )
+        },
+    )
+    add_group(prepared["source_drafts_root"], original_drafts)
+    add_group(historical.root, historical.pins)
+    add_group(prior.root, prior.pins)
+    add_group(operator.root, operator.pins)
     return {
         "old": old,
         "history": interval,
@@ -125,7 +163,24 @@ def section(consumer_root, read, reference):
         "obligations": final,
         "qualification": qmanifest,
         "protected_cas_owners": prepared["protected_cas_owner_sha256"],
+        "required_groups": groups,
+        "original_drafts_root": prepared["source_drafts_root"],
     }
+
+
+def check_groups(recorded, required, drafts_root):
+    """Compare the declared native predecessor groups with the independently reopened inputs."""
+    intake.require(
+        isinstance(recorded, dict) and recorded.get(drafts_root) == required[drafts_root],
+        "original dry-run/application group differs",
+    )
+    for origin, pins in required.items():
+        group = recorded.get(origin)
+        intake.require(
+            isinstance(group, dict)
+            and all(name in group and group[name] == pin for name, pin in pins.items()),
+            "declared predecessor group omits an original file state",
+        )
 
 
 def verify(
@@ -210,6 +265,8 @@ def verify(
         ],
         "qualified_obligations": prior["obligations"],
         "protected_cas_owners": prior["protected_cas_owners"],
+        "required_groups": prior["required_groups"],
+        "original_drafts_root": prior["original_drafts_root"],
     }
 
 
@@ -222,6 +279,13 @@ def _four(
     manifest = source.ref(step["manifest"])
     source.pins.update(manifest["inputs"])
     request, receipt = source.ref(step["request"]), source.ref(step["receipt"])
+    api.git(
+        physical,
+        "merge-base",
+        "--is-ancestor",
+        selector["identity"]["head"],
+        request["identity"]["head"],
+    )
     before = qualified["baseline_records"]
     pins = owners.hashes(before)
     intake.require(
