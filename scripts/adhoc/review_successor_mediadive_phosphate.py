@@ -62,8 +62,7 @@ def from_archive(path):
 
 def recipe_rows(solution):
     for position, row in enumerate(solution.get("recipe", []), 1):
-        if row.get("compound_id") == 11:
-            yield f"mediadive.solution:{solution['id']}#recipe/{position}", row
+        yield f"mediadive.solution:{solution['id']}#recipe/{position}", row
 
 
 def classify(attribute):
@@ -77,6 +76,53 @@ def classify(attribute):
     if re.fullmatch(r"\d[\d.]*\s*(?:%\s*(?:w/v)?|m|mm|g/l)", text):
         return "concentration_only"
     return "other_nonempty_attribute"
+
+
+def reconcile(solutions, media, edges, one=False):
+    original = {}
+    for solution_id, solution in solutions.items():
+        require(str(solution["id"]) == solution_id, "Outer and inner solution identifiers differ")
+        for key, row in recipe_rows(solution):
+            if row.get("compound_id") != 11:
+                continue
+            require(key not in original, "Repeated original solution position")
+            original[key] = row
+    require(original, "Missing original phosphate occurrences")
+    selected = {min(original): original[min(original)]} if one else original
+    copies = Counter()
+    for medium in media.values():
+        for solution in medium.get("solutions", []):
+            for key, row in recipe_rows(solution):
+                if key not in original and row.get("compound_id") != 11:
+                    continue
+                require(key in original, "Unexpected phosphate position in medium detail")
+                require(row == original[key], "Conflicting repeated medium-detail position")
+                if key in selected:
+                    copies[key] += 1
+    require(set(copies) == set(selected), "Missing original medium-detail occurrence")
+    seen = set()
+    for edge in edges:
+        key = edge["source_assertion_id"]
+        direct = (
+            edge["subject"].startswith("mediadive.solution:")
+            and edge["predicate"] == "biolink:has_part"
+        )
+        recipe_position = key.startswith("mediadive.solution:") and "#recipe/" in key
+        if not direct and not recipe_position and edge["object"] != SOURCE:
+            continue
+        raw = json.loads(edge["source_record"]) if edge["source_record"] else {}
+        if key not in original and edge["object"] != SOURCE and raw.get("compound_id") != 11:
+            continue
+        require(key in original, "Unexpected phosphate position in ordinary graph")
+        require(direct and edge["subject"] == key.split("#")[0], "Wrong ordinary assertion")
+        require(
+            edge["object"] == SOURCE and raw == original[key],
+            "Changed emitted endpoint or original row",
+        )
+        require(key not in seen, "Repeated ordinary phosphate position")
+        seen.add(key)
+    require(selected.keys() <= seen, "Ordinary occurrence missing")
+    return selected, copies, len(original)
 
 
 def main():
@@ -105,36 +151,11 @@ def main():
         json.loads(checked(args.raw / name, digest)) for name, digest in RAW.items()
     ]
     require(compound["11"]["compound"] == owner["preferred_term"], "Dictionary/owner name differs")
-    selected = dict(item for solution in solutions.values() for item in recipe_rows(solution))
-    require(len(selected) == 1311, "Incomplete original position census")
-    if args.one:
-        key = min(selected)
-        selected = {key: selected[key]}
-    duplicated = Counter()
-    for medium in media.values():
-        for solution in medium.get("solutions", []):
-            for key, row in recipe_rows(solution):
-                if key in selected:
-                    require(row == selected[key], "Conflicting repeated medium-detail position")
-                    duplicated[key] += 1
-    require(set(duplicated) == set(selected), "Missing original medium-detail occurrence")
-    seen = set()
     edges = io.TextIOWrapper(io.BytesIO(checked(args.edges, EDGES)), newline="")
-    for edge in csv.DictReader(edges, delimiter="\t", quoting=csv.QUOTE_NONE):
-        key = edge["source_assertion_id"]
-        if key in selected:
-            require(
-                key not in seen
-                and edge["subject"] == key.split("#")[0]
-                and edge["predicate"] == "biolink:has_part",
-                "Wrong ordinary assertion",
-            )
-            require(
-                edge["object"] == SOURCE and json.loads(edge["source_record"]) == selected[key],
-                "Changed emitted endpoint or original row",
-            )
-            seen.add(key)
-    require(seen == set(selected), "Ordinary occurrence missing")
+    selected, duplicated, total = reconcile(
+        solutions, media, csv.DictReader(edges, delimiter="\t", quoting=csv.QUOTE_NONE), args.one
+    )
+    require(total == 1311, "Incomplete original position census")
     require(
         all(row["compound"] == owner["preferred_term"] for row in selected.values()),
         "Literal material label differs",
@@ -146,7 +167,7 @@ def main():
         "historical_decision_sha256": previous,
         "current_owner_sha256": OWNER_SHA,
         "ordinary_edges_sha256": EDGES,
-        "occurrences": len(seen),
+        "occurrences": len(selected),
         "repeated_medium_detail_rows": sum(duplicated.values()),
         "attribute_categories": dict(sorted(counts.items())),
         "selection": "one_occurrence" if args.one else "all_source_occurrences",
