@@ -25,11 +25,20 @@ def sha(data):
 
 
 def replay(generation, archive, index):
-    proposal_bytes = PROPOSAL.read_bytes()
-    if sha(proposal_bytes) != PROPOSAL_SHA256:
+    return replay_proposal(
+        generation, archive, index, "rifamycin", SUBJECT, PROPOSAL, PROPOSAL_SHA256
+    )
+
+
+def replay_proposal(
+    generation, archive, index, term, subject, proposal_path, proposal_sha256, *, index_sha256=None
+):
+    """Check one pinned chemical proposal against its two source snapshots and selected reviews."""
+    proposal_bytes = proposal_path.read_bytes()
+    if sha(proposal_bytes) != proposal_sha256:
         raise ValueError("Different reviewed proposal")
     proposal = json.loads(proposal_bytes)
-    archived, _ = prepare("rifamycin", generation, archive)
+    archived, _ = prepare(term, generation, archive)
     for key in (
         "archived_disposition",
         "reviewed_archive_sha256",
@@ -47,27 +56,29 @@ def replay(generation, archive, index):
     original = rows[proposal["historical_generation_position"] - 1]
     owner = proposal["owner_path"]
     if (
-        original["subject_id"] != SUBJECT
+        original["subject_id"] != subject
         or sha((ROOT / owner).read_bytes()) != proposal["owner_sha256"]
     ):
         raise ValueError("Different subject or owner")
     if index:
         index_bytes = index.read_bytes()
+        if index_sha256 is not None and sha(index_bytes) != index_sha256:
+            raise ValueError("Different scientific review roster")
         captured = {
             name: (ROOT / name).read_bytes() for name in methods.required_inputs(index_bytes)
         }
         enrolled = next(
-            item for item in json.loads(index_bytes)["entries"] if item["subject_id"] == SUBJECT
+            item for item in json.loads(index_bytes)["entries"] if item["subject_id"] == subject
         )
-        proposal_name = PROPOSAL.relative_to(ROOT).as_posix()
+        proposal_name = proposal_path.relative_to(ROOT).as_posix()
         if (
-            enrolled["proposal"] != {"path": proposal_name, "sha256": PROPOSAL_SHA256}
+            enrolled["proposal"] != {"path": proposal_name, "sha256": proposal_sha256}
             or captured[proposal_name] != proposal_bytes
         ):
             raise ValueError("Index selects a different reviewed proposal")
         entry = methods.load_reviewed(
             index_bytes, captured, parse_review_bundle=parse_review_bundle
-        )[SUBJECT]
+        )[subject]
     else:
         entry = methods.ReviewedPrimary(
             owner,
@@ -79,7 +90,7 @@ def replay(generation, archive, index):
     digest = payload_sha256(revised)
     tsv_hash = sha(_tsv(fields, [revised]))
     changes = sorted(key for key in original if original[key] != revised[key])
-    signed_tsv = PROPOSAL.with_suffix(".tsv").read_bytes()
+    signed_tsv = proposal_path.with_suffix(".tsv").read_bytes()
     if (
         changes != proposal["prospective_edit_fields_from_generation"]
         or revised != proposal["proposed_row"]
@@ -89,20 +100,28 @@ def replay(generation, archive, index):
     ):
         raise ValueError("Replayed row differs from the reviewed candidate")
     return {
-        "subject_id": SUBJECT,
+        "subject_id": subject,
         "source_generation_sha256": sha(raw),
         "original_row_sha256": payload_sha256(original),
         "replayed_row_sha256": digest,
         "physical_one_row_tsv_sha256": tsv_hash,
         "changed_fields": changes,
         "review_index_sha256": sha(index_bytes) if index else None,
-        "proposal_sha256": PROPOSAL_SHA256,
+        "proposal_sha256": proposal_sha256,
         "reviewed_archive_sha256": archived["reviewed_archive_sha256"],
         "withheld_canonical_position": archived["withheld_canonical_position"],
         "withheld_canonical_sha256": archived["withheld_canonical_sha256"],
         "archived_disposition": archived["archived_disposition"],
         "release_approval": False,
     }
+
+
+def write_receipt(path, result):
+    with path.open("x", encoding="utf-8") as out:
+        json.dump(result, out, indent=2, sort_keys=True)
+        out.write("\n")
+    if json.loads(path.read_bytes()) != result:
+        raise ValueError("Receipt readback differs")
 
 
 if __name__ == "__main__":
@@ -113,8 +132,4 @@ if __name__ == "__main__":
     parser.add_argument("--index", type=Path)
     args = parser.parse_args()
     result = replay(args.generation, args.archive, args.index)
-    with args.receipt.open("x", encoding="utf-8") as out:
-        json.dump(result, out, indent=2, sort_keys=True)
-        out.write("\n")
-    if json.loads(args.receipt.read_bytes()) != result:
-        raise ValueError("Receipt readback differs")
+    write_receipt(args.receipt, result)
