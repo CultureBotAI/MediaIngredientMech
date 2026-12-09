@@ -36,6 +36,11 @@ def load(root: Path, loader_bytes: bytes):
         "mediaingredientmech.sssom_metadata",
         "mediaingredientmech.identity_projection",
         "mediaingredientmech.curate.curation_successor",
+        "mediaingredientmech.curate.immutable_source_evidence",
+        "mediaingredientmech.curate.intake_source_producer",
+        "mediaingredientmech.validation.intake_source_transition",
+        "mediaingredientmech.validation.semantic_owner_transition",
+        "mediaingredientmech.validation.component_partonomy",
     )
     helper.MODULES = tuple(dict.fromkeys((*helper.MODULES, *adoption_modules)))
     helper.SCRIPTS = (
@@ -45,6 +50,9 @@ def load(root: Path, loader_bytes: bytes):
         "src/mediaingredientmech/curate/stable_sssom_replay.py",
         "src/mediaingredientmech/curate/curation_successor_producer.py",
         "docs/CURATION_SUCCESSOR.md",
+        "src/mediaingredientmech/curate/intake_generation_endpoint.py",
+        "src/mediaingredientmech/curate/intake_source_expansion.py",
+        "src/mediaingredientmech/curate/prospective_component_scope.py",
     )
     capture, implementation = helper.load(root, loader_bytes)
     if capture.files[ADOPTION_LOADER][0] != raw:

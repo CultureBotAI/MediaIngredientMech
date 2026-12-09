@@ -117,10 +117,58 @@ def successor_native():
     return implementation
 
 
-def _successor(root, reference, files, *, before=None, publication_receipt=None):
+INTAKE_GENERATION = "reviewed-source-inventory-for-generation-v1"
+
+
+def _intake_implementation(source_root=None):
+    """Execute each bounded operator from captured bytes with its qualified predecessor.
+
+    The prospective review was performed by the original successor closure.
+    Replacing it with the publisher's larger closure would change the scientific
+    manifest, even when both closures happen to contain the same source module.
+    """
+
+    def qualified(name, dependency, implementation):
+        path = "src/mediaingredientmech/curate/" + name + ".py"
+        module = types.ModuleType("_qualified_" + name)
+        module.__file__ = str(_CAPTURE.root / path)
+
+        def imported(package, globals=None, locals=None, fromlist=(), level=0):
+            if level == 0 and package == "mediaingredientmech.curate" and fromlist == (dependency,):
+                return types.SimpleNamespace(**{dependency: implementation})
+            return _CAPTURE.imported(package, globals, locals, fromlist, level)
+
+        module.__dict__["__builtins__"] = {**vars(builtins), "__import__": imported}
+        exec(compile(_CAPTURE.files[path][0], module.__file__, "exec"), module.__dict__)
+        return module
+
+    successor = successor_native()
+    if source_root is not None:
+        from mediaingredientmech.curate import intake_source_producer
+
+        successor = intake_source_producer.reopen(successor, source_root)
+    field = qualified("prospective_component_scope", "curation_successor", successor)
+    intake = qualified("intake_source_expansion", "prospective_component_scope", field)
+    return qualified("intake_generation_endpoint", "intake_source_expansion", intake)
+
+
+def _successor(root, reference, files, *, before=None, publication_receipt=None, generation=False):
+    value = native().document(_read_ref(files, reference))
+    if value.get("capability") == INTAKE_GENERATION:
+        require(
+            generation and before is None and publication_receipt is None,
+            "whole-source intake acceptance authorizes generation only; separate canonical publication handoff required",
+        )
+        require(
+            reference["path"] == "reports/native_expanded_intake_20261209/application.json"
+            and value.get("state") == "COMPLETE"
+            and value.get("root"),
+            "select the actual complete source application",
+        )
+        return _intake_implementation(value["root"]).Endpoint(root, reference, value)
     endpoint = successor_native().Endpoint(
         root,
-        native().document(_read_ref(files, reference)),
+        value,
         publication=before if publication_receipt is not None else None,
         publication_receipt=publication_receipt,
     )
@@ -724,7 +772,7 @@ def generate(
             "path": str(_path(root, curation_successor).relative_to(root)),
             "sha256": curation_successor_sha256,
         }
-        endpoint = _successor(root, endpoint_ref, endpoint_inputs)
+        endpoint = _successor(root, endpoint_ref, endpoint_inputs, generation=True)
         adopted, adoption_files = endpoint, list(endpoint_inputs.files.values())
         adoption = None
     else:
@@ -922,6 +970,33 @@ def _cas_correction_steps(endpoint):
     reference or copied receipt can introduce another source correction.
     """
     api = native()
+    if getattr(endpoint, "reference", {}).get("capability") == INTAKE_GENERATION:
+        # Preserve the authentic corrective operations and do not manufacture
+        # a new correction for an existing token on the intake transition.
+        endpoint.check()
+        intake = endpoint.acquisition
+        original = _cas_correction_steps(intake.predecessor.endpoint)
+        require(
+            original[-1]["after"] == intake.prior_owners,
+            "intake predecessor differs from actual terminal source corrections",
+        )
+        require(
+            all(
+                intake.prior_owners.get(p) == intake.owners.get(p) == pin
+                for p, pin in intake.lineage["protected_cas_owner_sha256"].items()
+            ),
+            "protected CAS owner changed during source intake",
+        )
+        return [
+            *original,
+            {
+                "root": str(endpoint.root),
+                "operations": [],
+                "before": intake.prior_owners,
+                "after": intake.owners,
+                "selected_before": {},
+            },
+        ]
     steps: list[dict] = []
     roots: list[Path] = []
     limit = successor_native().MAX_SUCCESSOR_ANCESTRY + 1

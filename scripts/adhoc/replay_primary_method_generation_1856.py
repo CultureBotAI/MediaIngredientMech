@@ -17,8 +17,10 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def replay(root, claw, kg, manifest_path):
+def replay(root, claw, kg, manifest_path, *, publisher=publication, expected_manifest_sha256=None):
     manifest_raw = manifest_path.read_bytes()
+    if expected_manifest_sha256 is not None and digest(manifest_raw) != expected_manifest_sha256:
+        raise ValueError("Diagnostic manifest differs from the selected generation")
     manifest = json.loads(manifest_raw)
     roots = (root, claw, kg)
     captured, absent = {}, []
@@ -31,7 +33,7 @@ def replay(root, claw, kg, manifest_path):
                 raise ValueError(f"Diagnostic input appeared: {path}")
             absent.append(path)
         else:
-            frozen = publication.FrozenFile.capture(path)
+            frozen = publisher.FrozenFile.capture(path)
             if digest(frozen.content) != item["sha256"]:
                 raise ValueError(f"Diagnostic input changed: {path}")
             captured[str(path)] = frozen
@@ -55,7 +57,10 @@ def replay(root, claw, kg, manifest_path):
                 "path": str(Path(reference["path"]).relative_to(root)),
                 "sha256": reference["sha256"],
             }
-    publication._replay_generation(
+    publisher._check_primary_method_index(
+        root, manifest["source_revisions"]["mim"], claw, captured, historical=True
+    )
+    publisher._replay_generation(
         root,
         claw,
         kg,
