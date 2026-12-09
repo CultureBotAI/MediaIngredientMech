@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
+import json
 from pathlib import Path
 import re
 import unicodedata
@@ -21,6 +23,39 @@ REJECTION_ID = re.compile(r"[A-Za-z][A-Za-z0-9.]*:[A-Za-z0-9][A-Za-z0-9._~-]*\Z"
 
 def _label_key(name: str) -> str:
     return unicodedata.normalize("NFC", name).strip().casefold()
+
+
+def _source_decisions(ledger, rejections):
+    path = ledger.with_name("unified_source_owner_decisions.json")
+    if not path.exists():
+        return {}
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    if set(doc) != {"version", "decisions"} or doc["version"] != 1 or not doc["decisions"]:
+        raise ValueError("invalid source-owner document")
+    decisions = {}
+    rows = {(r["ingredient_name"], r["rejected_id"], r["mim_id"]) for r in rejections}
+    for decision in doc["decisions"]:
+        name = decision["source_label"]
+        owner = decision["permanent_owner"]
+        relative = decision["owner_record"]
+        if (name in decisions or decision["decision"] not in {"ABSTAIN", "PERMANENT_OWNER"}
+                or not re.fullmatch(r"MIM:[0-9]{7}", owner)
+                or type(decision["source_rows"]) is not int or decision["source_rows"] <= 0
+                or not re.fullmatch(r"[a-f0-9]{64}", decision["cohort_sha256"])
+                or not re.fullmatch(r"data/ingredients/(?:mapped|unmapped)/[^/\\]+\.yaml", relative)
+                or (decision["ledger_label"], decision["rejected_id"], decision["legacy_owner_id"]) not in rows
+                or (name != decision["ledger_label"] and (name, decision["rejected_id"], "") not in rows)):
+            raise ValueError(f"{name}: invalid source scope or missing original rejection")
+        owner_path = ledger.resolve().parent.parent / relative
+        if hashlib.sha256(owner_path.read_bytes()).hexdigest() != decision["owner_sha256"]:
+            raise ValueError(f"{name}: reviewed owner changed")
+        decisions[name] = decision
+    for decision in decisions.values():
+        parent = decisions.get(decision["ledger_label"])
+        if not parent or any(parent[k] != decision[k] for k in (
+                "legacy_owner_id", "scientific_id", "permanent_owner", "rejected_id", "owner_sha256")):
+            raise ValueError("inconsistent source-owner migration")
+    return decisions
 
 
 def check(artifact: Path = ARTIFACT, ledger: Path = LEDGER) -> list[str]:
@@ -54,24 +89,43 @@ def check(artifact: Path = ARTIFACT, ledger: Path = LEDGER) -> list[str]:
                 return [f"{ledger}: rejected ID equals corrected identity"]
             seen.add(key)
             rejections.append(row)
+        decisions = _source_decisions(ledger, rejections)
+        observed = set()
         with artifact.open(encoding="utf-8", newline="") as handle:
             reader = csv.DictReader(handle, delimiter="\t")
             if not {"ingredient_name", *IDENTITY_COLUMNS}.issubset(reader.fieldnames or []):
                 return [f"{artifact}: missing identity columns"]
+            if decisions and not {"occurrence_count", "synonyms", "mapping_status"}.issubset(reader.fieldnames):
+                return [f"{artifact}: missing source-decision fields"]
             for line, row in enumerate(reader, 2):
                 if None in row or any(row[c] is None for c in ("ingredient_name", *IDENTITY_COLUMNS)):
                     return [f"{artifact}:{line}: malformed export row"]
+                name = row["ingredient_name"]
+                decision = decisions.get(name)
+                if decision:
+                    abstain = decision["decision"] == "ABSTAIN"
+                    if (name in observed or row["occurrence_count"] != str(decision["source_rows"])
+                            or row["mapping_status"] != ("SOURCE_ABSTAIN" if abstain else "MIM_OWNER_ONLY")
+                            or row["mim_id"] != ("" if abstain else decision["permanent_owner"])
+                            or any(row[c] != "" for c in (*IDENTITY_COLUMNS, "synonyms") if c != "mim_id")):
+                        problems.append(f"{artifact}:{line}: violates reviewed source decision for {name}")
+                    observed.add(name)
                 for rejected in rejections:
                     same_label = _label_key(row["ingredient_name"]) == _label_key(rejected["ingredient_name"])
                     same_identity = bool(rejected["mim_id"]) and row["mim_id"] == rejected["mim_id"]
+                    migrated = decisions.get(rejected["ingredient_name"])
+                    if migrated and rejected["mim_id"] == migrated["legacy_owner_id"]:
+                        same_identity |= row["mim_id"] in (migrated["permanent_owner"], migrated["scientific_id"])
                     if not (same_label or same_identity):
                         continue
-                    if same_label and rejected["mim_id"] and not same_identity:
+                    if same_label and rejected["mim_id"] and not same_identity and not decision:
                         problems.append(f"{artifact}:{line}: {row['ingredient_name']} lost its curated identity {rejected['mim_id']}")
                     for column in IDENTITY_COLUMNS:
                         if row[column] == rejected["rejected_id"]:
                             problems.append(f"{artifact}:{line}: {row['ingredient_name']} republishes rejected {row[column]} in {column}")
-    except (OSError, UnicodeError, csv.Error) as error:
+        for name in sorted(set(decisions) - observed):
+            problems.append(f"{artifact}: missing reviewed source group {name}")
+    except (OSError, UnicodeError, csv.Error, ValueError, KeyError, TypeError) as error:
         problems.append(str(error))
     return problems
 

@@ -1,5 +1,30 @@
 # Unified comparison rebuild for the December MIM candidate
 
+## Candidate source-owner decisions
+
+The proposed [five source decisions](unified_source_owner_decisions.json) cover 78
+original CultureMech components. The three magnesium spellings account for 36.
+Their existing source-label routing and the unique legacy-to-permanent migration
+support retaining MIM:0001680 as the sole endpoint. The comparison carries no
+scientific primary, CAS, ChEBI term, graph-node alias or synonyms on those rows.
+[Source-label review](https://github.com/CultureBotAI/MediaIngredientMech/issues/663)
+[Identifier migration](https://github.com/CultureBotAI/MediaIngredientMech/issues/1245)
+
+The 39 ferric occurrences have competing owner claims. The three chromium
+occurrences identify the variable hydrate, but the reviewed chemical record
+retains a separate source-membership hold. Both cohorts abstain. The owner IDs in
+their input entries identify which historical owner owes the original parent veto.
+The producer emits an empty owner for those 42 occurrences.
+[Ferric owner question](https://github.com/CultureBotAI/MediaIngredientMech/issues/873)
+[Chromium and magnesium review](https://github.com/CultureBotAI/MediaIngredientMech/pull/1447)
+
+For a candidate replay, place this JSON in an isolated MIM checkout at
+`mappings/unified_source_owner_decisions.json`. The updated Claw producer and
+MIM checker discover the file there. Use `--original-digest` on the source
+readback below to reproduce each complete-component hash independently.
+The file in this report directory has no effect on the historical release,
+SSSOM decisions or production build.
+
 ## Source checks for the sulfate hydrates
 
 The M5 occurrence table and the original CultureMech records at `13c710defa9eddf17dab531f40b915e449f68663` agree on 78 complete component descriptors across five source spellings. The three historical ledger labels account for 74 of them. Of the 78 original descriptors, 48 carry ChEBI identifiers for the anhydrous parents and 30 carry MediaDive source identifiers. The local lookup column gives the anhydrous ChEBI identifier in all 78 rows. [Counts by source spelling and original term](hydrate-source-counts.json)
