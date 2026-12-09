@@ -29,3 +29,25 @@ python scripts/adhoc/diagnose_newly_held_publication_selection.py "$PRODUCTS" "$
 ```
 
 The full diagnostic SHA-256 is `4e58933d83ebd4b7cd0c3cca3dd05ebb59c810ee9b9ba63b0cec33e930dce29d`. The report concerns the earlier generator, selected current owner bytes, and the publication selector’s row proposals. A qualified publication from the complete 9,980-owner corpus still needs its own source, generation, review, and application evidence.
+
+## Reviewed changes to the proposed comments
+
+The [one-row canary](comment-canary-429.json) reopened the Ardacin B proposal and both sibling entries. The [three-row replay](comment-corrections-three.json) then compared all 26 entries in the subject histories above. Three proposed comments changed. The historical rows, source tokens, other fields and suppressions reproduced in full. The three existing release decisions are WITHHOLD.
+
+| Original row | Reason for selecting the generated comment | Decision still needed |
+| ---: | --- | --- |
+| 429 | The earlier Ardacin B comment names an obsolete parent. The current owner and the generated comment identify the revised parent. | Assess the local assertion and each removed or added parent row against the production generation. |
+| 1570 | The previous CAS row describes the hydrated NCI identity as a parent. Its generated comment preserves the CAS object as history. | The formal withdrawal remains active. A new external identity claim needs its own evidence and full-row reviews. |
+| 1571 | The local-handle row likewise misstates the role of the hydrated NCI identity. | Assess the removed broad mapping and the new exact mapping individually. |
+
+The [independent asparagine assessment](../../../reviews/structured/20261209T164115Z-asparagine-comment-provenance/review.md) covers the identity and comment history of both rows. The remaining Rifamycin and Xanthine comments need separate review of their source-observation and chemical-form claims. The release candidate still requires both full-row review bundles on the actual production inputs.
+
+To reproduce these results at this revision, use the same input directory and reviewed archive as above. Both output paths must be new.
+
+```bash
+operator=0bae9e3b18a2ed4f6897dc3f1250daa1203247a7
+python scripts/adhoc/diagnose_newly_held_publication_selection.py "$PRODUCTS" "$REVIEWED_SSSOM_ARCHIVE" canary.json --comment-operator "$operator" --only-position 429
+python scripts/adhoc/diagnose_newly_held_publication_selection.py "$PRODUCTS" "$REVIEWED_SSSOM_ARCHIVE" three.json --comment-operator "$operator"
+```
+
+The self-contained receipts preserve all before and after rows. Their scoped entry IDs and input hashes apply to this diagnostic. The production selector must compute its own from the complete physical inputs.

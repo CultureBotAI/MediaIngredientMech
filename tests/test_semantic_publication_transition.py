@@ -119,6 +119,11 @@ def test_reviewed_comment_is_reconstructed_after_relocation(tmp_path):
     stale["producer"]["files"][source] = "0" * 64
     with pytest.raises(ValueError, match="matching publication producer"):
         transition._verify_comment_producer(evidence, root, stale)
+    for field, value in (("schema_version", 0), ("status", "unchecked"), ("runtime", {})):
+        stale = copy.deepcopy(manifest)
+        stale["producer"][field] = value
+        with pytest.raises(ValueError, match="matching publication producer"):
+            transition._verify_comment_producer(evidence, root, stale)
     del manifest["inputs"][source]
     with pytest.raises(ValueError, match="missing comment producer input"):
         transition._verify_comment_producer(evidence, root, manifest)

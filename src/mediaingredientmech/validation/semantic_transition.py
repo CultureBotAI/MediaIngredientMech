@@ -404,8 +404,15 @@ def _verify_comment_producer(evidence, root, manifest):
     source = "src/mediaingredientmech/curate/stable_sssom_publication.py"
     expected = {name: identity.sha(raw) for name, (raw, _) in publication._CAPTURE.files.items()}
     producer = manifest["producer"]
+    required = {
+        "schema_version": 1,
+        "status": "GENERATION_CONTEXT_ATTESTATION",
+        "source_sha256": expected[source],
+        "files": expected,
+        "runtime": publication._CAPTURE.runtime,
+    }
     require(
-        producer["files"] == expected and producer["source_sha256"] == expected[source],
+        isinstance(producer, dict) and all(producer.get(k) == v for k, v in required.items()),
         "generated comment requires the matching publication producer",
     )
     for name, pin in expected.items():
