@@ -33,6 +33,16 @@ def original_operator(consumer_root, read, reference):
         )
         # Preserve the same-program historical packet's original 47-member contract.
         revision = reference["identity"]["head"]
+        mode = api.git(
+            consumer_root,
+            "--no-replace-objects",
+            "ls-tree",
+            "--format=%(objectmode)",
+            revision,
+            "--",
+            source,
+        )
+        intake.require(mode.strip() == b"100644", "nonregular or absent Git input: " + source)
         intake.require(
             operator.read(source, reference["module_sha256"])
             == api.git(
