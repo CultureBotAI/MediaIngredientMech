@@ -18,6 +18,7 @@ five = seven.five
 OPERATOR_RECORD = "reports/successor_sssom_20261208/qualified-operator-1871/m5-operator.json"
 OPERATOR_RECORD_SHA = "dbf7c77c081ef79c7f5a5601ab2c521a59ea0e532aa40dfb48587614e1621ac4"
 REPAIRED_OPERATOR_RECORD_SHA = "15891835ed20173cc22be564f6c0c1c02786e2ec28d57d2a7aa45de9014366ab"
+COMPOSED_OPERATOR_RECORD_SHA = "f9b400e184773bb51430670df45a08e7279ccbf6849d0fd14c49acd44012a577"
 LOADER = "src/mediaingredientmech/curate/qualified_publication_producer.py"
 CLAIMS = "reports/successor_sssom_20261208/qualified-four-owner-seven-cas-claims.json"
 
@@ -26,7 +27,8 @@ def operator(root, witness):
     raw = witness.read_bytes()
     witness_sha = five.sha(raw)
     five.expect(
-        witness_sha in {OPERATOR_RECORD_SHA, REPAIRED_OPERATOR_RECORD_SHA},
+        witness_sha
+        in {OPERATOR_RECORD_SHA, REPAIRED_OPERATOR_RECORD_SHA, COMPOSED_OPERATOR_RECORD_SHA},
         "unrecognized qualified operator witness",
     )
     expected = json.loads(raw)
