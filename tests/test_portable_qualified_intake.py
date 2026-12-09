@@ -104,3 +104,26 @@ def test_absolute_stages_must_be_under_the_selected_acquisition(tmp_path):
         transition.capture(
             tmp_path / "source", tmp_path / "another" / "stage", "receipt.json", "evidence"
         )
+
+
+@pytest.mark.parametrize(
+    "change", ["missing_absence", "different_owner", "lost_draft", "extra_draft"]
+)
+def test_portable_predecessor_requires_named_absences_and_exact_original_draft_group(change):
+    required = {
+        "/originals": {"dry.json": "a", "apply.json": "b"},
+        "/source": {"owner": "o", "formerly-absent": None},
+    }
+    groups = copy.deepcopy(required)
+    groups["/source"]["another-native-input"] = "z"
+    steps.check_groups(groups, required, "/originals")
+    if change == "missing_absence":
+        del groups["/source"]["formerly-absent"]
+    elif change == "different_owner":
+        groups["/source"]["owner"] = "changed"
+    elif change == "lost_draft":
+        del groups["/originals"]["dry.json"]
+    else:
+        groups["/originals"]["unselected.json"] = "x"
+    with pytest.raises(ValueError, match="group"):
+        steps.check_groups(groups, required, "/originals")
