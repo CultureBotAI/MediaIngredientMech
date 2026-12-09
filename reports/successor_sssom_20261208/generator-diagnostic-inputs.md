@@ -34,3 +34,18 @@ and the Claw implementation is `5669421db46a6e6142479caecd761dc57928ac78`.
 The checked-in helpers take explicit input paths. The historical seven-claim
 document has SHA-256 `fa167316cc8208e8b950d5108e172d46bbcfc725f2886c787ce7155c6793c14b`.
 The original generation document has SHA-256 `98039a72d330009ce2de60b2562720d0f4d70b06c28dcf99426e15f4c5f05963`.
+
+## Final successor dispositions
+
+The integrated generator should select
+`reports/successor_sssom_20261208/three-local-final-review-diagnostic-proposal.json`,
+SHA-256 `1033c77a0926241ccfbe3c9cf81e3c065f5336b19e4d62b1791b7faba0d8d371`.
+M5 and a separate checkout at the same integrated commit reproduced the file
+byte for byte. The earlier three-local proposal is retained for replay.
+
+Both diagnostic helpers bind the exact row, source position, owner path and
+WITHHOLD decision in the final 9,620-row mapping review, SHA-256
+`6374af91fe7d9243923b0b46e6b4c6d3328682826766b07d22b27bdbeb6adea2`.
+All ten decisions agree with the historical holds for these selected rows.
+The seven-case claims still require the completed source application and two
+scientific assessments of those exact claims. [Final-review finding](https://github.com/CultureBotAI/MediaIngredientMech/issues/1771)

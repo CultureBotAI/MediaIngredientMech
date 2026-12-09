@@ -19,6 +19,8 @@ import prepare_five_held_cas_diagnostics as five
 OLD_SHA = "fa167316cc8208e8b950d5108e172d46bbcfc725f2886c787ce7155c6793c14b"
 OLD_HEAD = "7bcc5a5b156b4117970b76ed6cb617e7b3c89a6e"
 APPLICATION = "reports/native_expanded_intake_20261209/application.json"
+FINAL_REVIEW = "reports/successor_sssom_20261208/mapping-review.json"
+FINAL_SHA = "6374af91fe7d9243923b0b46e6b4c6d3328682826766b07d22b27bdbeb6adea2"
 GENERATION_HEAD = "715419acf1258bc45146f8a2dfd30839c4b8e84d"
 INHERITED_HOLDS = "reports/stable_ids_1265_20261108/mapping-evidence.json"
 CLAIMS = "reports/successor_sssom_20261208/seven-cas-diagnostic-claims.json"
@@ -42,6 +44,31 @@ def write_once(path, raw):
         )
 
 
+def final_votes(root, head):
+    raw = (root / FINAL_REVIEW).read_bytes()
+    five.expect(
+        five.sha(raw) == FINAL_SHA and raw == five.git(root, "show", f"{head}:{FINAL_REVIEW}"),
+        "Different final successor mapping review",
+    )
+    decisions = json.loads(raw)["decisions"]
+    five.expect(len(decisions) == 9620, "Incomplete final successor mapping review")
+    return decisions
+
+
+def require_final_hold(votes, position, digest, owner_path):
+    selected = votes[position - 1]
+    five.expect(
+        (
+            selected["source_position"],
+            selected["row_sha256"],
+            selected["owner_record"],
+            selected["disposition"],
+        )
+        == (position, digest, owner_path, "WITHHOLD"),
+        f"Final successor hold differs at {position}",
+    )
+
+
 def select(acquisition, claw_root, historical, positions):
     raw = historical.read_bytes()
     five.expect(five.sha(raw) == OLD_SHA, "different historical diagnostic input")
@@ -57,6 +84,8 @@ def select(acquisition, claw_root, historical, positions):
     from kg_microbe_utils import stable_mim as claw
 
     current_rows = five.tables(acquisition / five.CANONICAL)
+    final = final_votes(acquisition, five.REVISION)
+    current["evidence_inputs"][FINAL_REVIEW] = FINAL_SHA
     decisions = {int(r["source_position"]): r for r in five.tables(acquisition / five.DECISIONS)}
     historical_hold_bytes = (acquisition / INHERITED_HOLDS).read_bytes()
     five.expect(
@@ -77,6 +106,7 @@ def select(acquisition, claw_root, historical, positions):
         decision = decisions[position]
         owner = prior["owner"]
         path = owner["path"]
+        require_final_hold(final, position, claw._cas_digest(row), path)
         owner_raw = (acquisition / path).read_bytes()
         five.expect(
             row == prior["row"]
@@ -134,6 +164,8 @@ def select(acquisition, claw_root, historical, positions):
                 f"retained diagnostic differs at {position}",
             )
     current["entries"].sort(key=lambda entry: entry["row_position"])
+    for entry in current["entries"]:
+        entry["evidence"].append(FINAL_REVIEW)
     return current
 
 

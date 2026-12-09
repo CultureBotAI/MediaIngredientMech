@@ -10,11 +10,18 @@ import sys
 from pathlib import Path
 
 import prepare_five_held_cas_diagnostics as five
-from prepare_seven_current_cas_diagnostics import GENERATION_HEAD, write_once
+from prepare_seven_current_cas_diagnostics import (
+    FINAL_REVIEW,
+    FINAL_SHA,
+    GENERATION_HEAD,
+    final_votes,
+    require_final_hold,
+    write_once,
+)
 
 GENERATION_SHA = "98039a72d330009ce2de60b2562720d0f4d70b06c28dcf99426e15f4c5f05963"
 PRIOR_PROPOSAL_SHA = "80ab90b0ff326768ffe62d16989d92a1b9eab633981119f97b2e4095402697dc"
-OUT = "reports/successor_sssom_20261208/three-local-diagnostic-proposal.json"
+OUT = "reports/successor_sssom_20261208/three-local-final-review-diagnostic-proposal.json"
 MATERIALS = {
     1413: ("MIM:0001264", "UNDEFINED_MIXTURE", "kgmicrobe.ingredient:halomicin"),
     1487: ("MIM:0001333", "UNDEFINED_MIXTURE", "kgmicrobe.ingredient:indochrome"),
@@ -59,6 +66,8 @@ def build(root, claw_root, historic, positions):
 
     canonical = {"path": five.CANONICAL, "sha256": five.sha(committed(five.CANONICAL))}
     evidence[five.DECISIONS] = five.sha(committed(five.DECISIONS))
+    final = final_votes(root, GENERATION_HEAD)
+    evidence[FINAL_REVIEW] = FINAL_SHA
     rows = five.tables(root / five.CANONICAL)
     decisions = {int(d["source_position"]): d for d in five.tables(root / five.DECISIONS)}
     for position in positions:
@@ -72,6 +81,7 @@ def build(root, claw_root, historic, positions):
             "historical compatibility row differs",
         )
         owner = item["owner"]
+        require_final_hold(final, position, claw._cas_digest(row), owner["path"])
         source = decision["review_evidence"]
         owner_bytes = committed(owner["path"])
         historical_evidence = committed(source)
@@ -103,7 +113,7 @@ def build(root, claw_root, historic, positions):
                 "row": row,
                 "row_position": position,
                 "reason": f"Propose omitting the historical compound handle from diagnostic generation. The permanent {form} record carries the ingredient primary {primary}. Preserve the full prior assertion and WITHHOLD history for canonical review.",
-                "evidence": [owner["path"], five.DECISIONS, source],
+                "evidence": [owner["path"], five.DECISIONS, source, FINAL_REVIEW],
             }
         )
     proposal = {
