@@ -1,0 +1,13 @@
+# Ardacin B independent skeptical review
+
+Reviewed the full 13-field identity-only proposal at `89cb43e510825dc29036997f95c29eb7f5bd8979` independently of its author and historical votes. Original KG declaration, import, preserved handle and permanent-owner evidence support the new exact local-registry row at digest `03d0401069c70555750328601788da574a2640214ef25fd347331459f87efcb6`.
+
+Saved the native pair under `reviews/structured/20261209T221913Z-ardacin-registry-skeptic/`, with material-only evidence and reproduction helpers. Scoped decision: SUPPORT. Historical registry/parent holds are unchanged; no release enrollment or scientific approval of other owner claims is made.
+
+The inspector's first attempt used an unsupported `git grep -x` option and stopped before writing an evidence trace. It was corrected to an anchored expression, rerun for this one target, and the persisted trace and input inspection were verified before assessment. Strict validation completed with zero errors. The native history check runs once after saving the immutable pair; its terminal result is recorded separately.
+
+The adversarial PR review found a substantive method defect: SEMAPV defines `ManualMappingCuration` as human-performed, and the broader SSSOM guidance does not establish human judgment for this agent-authored candidate. Filed #1954. The first full-row SUPPORT was therefore corrected through an append-only native WITHHOLD pair at `20261209T222845Z-ardacin-original-method-withhold`; the first pair and source inputs remain unchanged.
+
+Independently assessed the separate complete `MappingReview` successor at `2909ce6dd0c17d6fc3f1012bbc681ec13a83ba2d`, digest `9f27ef71df7b0f72a781a58dc3485718b844d8f060b8fca893c75c2c176a5a75`. Reopened every original evidence Git blob and both captured method authorities. All 13 fields were inspected, with only the method differing. SUPPORT is saved in `20261209T222942Z-ardacin-mapping-review-skeptic`. The actual task evaluated a pre-specified candidate; SSSOM permits MappingReview as an independent justification. These are corrections and a different target assessed by the same skeptic, not extra independent voters. No release enrollment follows.
+
+The final native history check exited 0 with 1,029 valid reviews, including the two appended pairs. Native committed-byte verification passed for the original hold's 18 inputs and the successor's 21 inputs. The revised adversarial pass found no additional issue. Both standards originals are durably registered and read back locally; their Drive publication attempts exited 2 and remain pending. Scientific pin `9923f0f845945ebebbec176af551844172cc0839` is unchanged.

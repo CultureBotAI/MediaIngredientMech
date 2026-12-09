@@ -1,0 +1,76 @@
+{
+  "repository": "CultureBotAI/MediaIngredientMech",
+  "source": {
+    "git_revision": "89cb43e510825dc29036997f95c29eb7f5bd8979",
+    "inputs": [
+      {
+        "path": "MAPPING_SEMANTICS.md",
+        "role": "context",
+        "sha256": "a65b37f42339e0469aa4f3b6e088a12d08aa30de573babff8f373ea4d5d16c58"
+      },
+      {
+        "path": "data/ids/mim_id_lifecycle.tsv",
+        "role": "context",
+        "sha256": "58a6eea78d16f130cb66a8340970a314bfacee2ab7d2c7e05da38e41398aadb2"
+      },
+      {
+        "path": "data/ids/mim_id_registry.tsv",
+        "role": "context",
+        "sha256": "94e49af49d351825ac47cf2f42cf3104138a1bbcd9d21791b77dd3b1b359dee7"
+      },
+      {
+        "path": "data/ingredients/mapped/Ardacin_B.yaml",
+        "role": "context",
+        "sha256": "985a4649b83da818ede8bf9798bf0af3dda517d26991d5cb6974132c08443f2a"
+      },
+      {
+        "path": "reports/ardacin_registry_identity_20261209/candidate-row.tsv",
+        "role": "context",
+        "sha256": "3d9e8488f3eb119248a84ad62ea97d71cbdcf2dff56db0a70c818aa3228dc835"
+      },
+      {
+        "path": "reports/ardacin_registry_identity_20261209/proposal.json",
+        "role": "target",
+        "sha256": "efae492e35e2338fd9d21836224bcbf7c947fe8a60ad89fbce0799f61842fd2d"
+      },
+      {
+        "path": "reports/ardacin_registry_identity_20261209/provenance.json",
+        "role": "context",
+        "sha256": "0c29afbbcd5c17c2855a821ca5e3119b9e4717c72216285f7c2c11c5b8746618"
+      },
+      {
+        "path": "reports/ardacin_registry_skeptic_20261209/evidence.json",
+        "role": "context",
+        "sha256": "7bedea20238ed1a0caf8f598bc2af0be5a0dd97de3cd3fa2c5c071bfd8144fcf"
+      },
+      {
+        "path": "scripts/adhoc/inspect_ardacin_registry_skeptic.py",
+        "role": "context",
+        "sha256": "2dc1ab7563233e7e842b4472fa40835cdf07e7927dbc360f42c08a3ce8bcc8c9"
+      }
+    ],
+    "state": "working_tree"
+  },
+  "status": "inspection_only",
+  "targets": [
+    {
+      "kind": "snapshot_row",
+      "label": "Ardacin B registry identity: complete 13-field candidate",
+      "owner_paths": [
+        {
+          "path": "data/ingredients/mapped/Ardacin_B.yaml",
+          "repository": "CultureBotAI/MediaIngredientMech",
+          "role": "Maintained permanent material owner"
+        }
+      ],
+      "path": "reports/ardacin_registry_identity_20261209/proposal.json",
+      "selector": "proposed_row",
+      "semantic_digest": {
+        "algorithm": "sha256",
+        "description": "Native payload_sha256 of all 13 proposed_row string fields.",
+        "sha256": "03d0401069c70555750328601788da574a2640214ef25fd347331459f87efcb6"
+      },
+      "target_id": "registry-row"
+    }
+  ]
+}

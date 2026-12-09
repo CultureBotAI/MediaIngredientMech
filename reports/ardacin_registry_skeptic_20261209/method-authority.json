@@ -1,0 +1,95 @@
+{
+  "accessed_at": "2026-12-09T22:25:39Z",
+  "judgment": "The ManualMappingCuration field is not warranted for this newly agent-authored candidate. MappingReview is a valid independent justification for assessing the already-specified pair, provided the new complete row is independently reviewed.",
+  "originals": [
+    {
+      "bytes": 50655,
+      "local_original": "/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-ardacin-registry-skeptic-20261209/.temp/ardacin-method-authority/semapv.owl",
+      "path": "semapv.owl",
+      "repository": "mapping-commons/semantic-mapping-vocabulary",
+      "revision": "0db5676d4ce4854543281a6c983a55fd9a6ef521",
+      "sha256": "f072f1472767530231f045a67f717066754b1e83301f02ec030381cdb4045c6b",
+      "source_url": "https://raw.githubusercontent.com/mapping-commons/semantic-mapping-vocabulary/0db5676d4ce4854543281a6c983a55fd9a6ef521/semapv.owl"
+    },
+    {
+      "bytes": 12291,
+      "local_original": "/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-ardacin-registry-skeptic-20261209/.temp/ardacin-method-authority/mapping-justifications.md",
+      "path": "src/docs/mapping-justifications.md",
+      "repository": "mapping-commons/sssom",
+      "revision": "0d7a1472c87f45dea4df76e0e7d22cc63bdc59db",
+      "sha256": "8bb8841d1973718bcee7551d24d6a1e3f5299a366f30558919dcf4c3c6944947",
+      "source_url": "https://raw.githubusercontent.com/mapping-commons/sssom/0d7a1472c87f45dea4df76e0e7d22cc63bdc59db/src/docs/mapping-justifications.md"
+    }
+  ],
+  "scope": "Method provenance only; chemical identity evidence is unaffected.",
+  "semapv_terms": {
+    "AgentBasedMatching": {
+      "annotations": [
+        {
+          "property": "{http://www.w3.org/2000/01/rdf-schema#}comment",
+          "text": "Distinguished from single-step LLM-based matching by the agent's autonomy over its own process. Distinguished from composite matching, which combines heterogeneous matching techniques under a fixed pipeline, by the agent's runtime control over what to do next. In current practice, agent-based matchers are predominantly driven by large language models, but this class does not commit to a particular agent technology \u2014 a specific process may also be classified as semapv:LLMBasedMatching (or any other matching class) where appropriate."
+        },
+        {
+          "property": "{http://www.w3.org/2004/02/skos/core#}altLabel",
+          "text": "agentic matching"
+        },
+        {
+          "property": "{http://www.w3.org/2004/02/skos/core#}altLabel",
+          "text": "agentic ontology matching"
+        },
+        {
+          "property": "{http://www.w3.org/2004/02/skos/core#}definition",
+          "text": "A matching process in which an autonomous agent plans and executes a multi-step workflow \u2014 typically involving tool use, retrieval, intermediate reasoning, and self-evaluation \u2014 to determine matches between entities. The agent decides at runtime what information to gather, which techniques to apply, and when to stop."
+        },
+        {
+          "property": "{http://www.w3.org/2004/02/skos/core#}example",
+          "text": "An agent is given a pair of candidate entities and autonomously decides to look up their labels, query an external knowledge base, retrieve definitions, compare them with a similarity measure, and revise its judgement before producing a final match decision; the OntoAligner toolkit provides agentic matching of this kind."
+        },
+        {
+          "property": "{http://www.w3.org/2004/02/skos/core#}prefLabel",
+          "text": "agent-based matching process"
+        }
+      ],
+      "iri": "https://w3id.org/semapv/vocab/AgentBasedMatching"
+    },
+    "ManualMappingCuration": {
+      "annotations": [
+        {
+          "property": "{http://www.w3.org/2004/02/skos/core#}definition",
+          "text": "A matching process that is performed by a human agent and is based on human judgement and domain knowledge."
+        },
+        {
+          "property": "{http://www.w3.org/2004/02/skos/core#}example",
+          "text": "A human curator determines that a subject should be mapped to an object by virtue of their domain expertise."
+        },
+        {
+          "property": "{http://www.w3.org/2004/02/skos/core#}prefLabel",
+          "text": "manual mapping curation"
+        }
+      ],
+      "iri": "https://w3id.org/semapv/vocab/ManualMappingCuration"
+    },
+    "MappingReview": {
+      "annotations": [
+        {
+          "property": "{http://www.w3.org/2004/02/skos/core#}definition",
+          "text": "A process that is concerned with determining if a mapping \u201ccandidate\u201d (otherwise determined) is reasonable/correct."
+        },
+        {
+          "property": "{http://www.w3.org/2004/02/skos/core#}example",
+          "text": "A match between a subject A and an object B was established elsewhere, and a human reviewer determined that the mapping is true (or false) based on an independent evaluation."
+        },
+        {
+          "property": "{http://www.w3.org/2004/02/skos/core#}prefLabel",
+          "text": "mapping review"
+        }
+      ],
+      "iri": "https://w3id.org/semapv/vocab/MappingReview"
+    }
+  },
+  "shared_catalog": "Exact artifact identifier absent in list; get did not retrieve content. No shared-publication success claimed.",
+  "sssom_guidance": {
+    "manual_section": "Broader narrative wording permits a usually-human expert agent; this conflicts with the vocabulary's specific human-performed definition.",
+    "mapping_review_section": "A specified existing mapping can be independently evaluated without searching alternatives; review may be the independent justification."
+  }
+}
