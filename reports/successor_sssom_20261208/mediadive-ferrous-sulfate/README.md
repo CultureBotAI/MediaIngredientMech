@@ -26,3 +26,5 @@ cmp "$R/native-claims.json" "$S/claims-replay.json"
 ```
 
 The one-position canary is `mediadive.solution:1351#recipe/9`. M1 and M5 independently reproduced its evidence receipt (`1d0dddb364c7b09c90346ee899b71a3ee85a5affa1d4bd0d5d8fe613fefc103b`) before validating the four-position evidence receipt (`2afd65ab3a5ab1497266f1f7e7cd550cdc65dcd0468a6dc7af0b81be54f770b3`). Each scientific assessment binds the exact four-position target. KG-Microbe must consume the reviewed source positions and external assertion and verify their occurrences in its own final archive. [KG-Microbe production requirement](https://github.com/Knowledge-Graph-Hub/kg-microbe/issues/1985)
+
+The coverage JSON and the four-claim readback are byte-identical on M1 and M5. The producer receipt also records the runtime and checkout location. On the reviewed run, its differing values were the checkout root, 17 module paths and Python runtime identification. Use the portable coverage digest for KG-Microbe and preserve each machine's original producer receipt.

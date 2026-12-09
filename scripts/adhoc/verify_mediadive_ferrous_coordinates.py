@@ -47,6 +47,33 @@ def require(ok, message):
         raise ValueError(message)
 
 
+def count_source_edges(edges, entries):
+    """Reconcile edges selected by their source record with edges selected by their locator."""
+    seen = set()
+    for edge in edges:
+        locator = edge["source_assertion_id"]
+        record = json.loads(edge["source_record"]) if edge["source_record"] else None
+        from_ingredient = isinstance(record, dict) and record.get("compound_id") == 12
+        require(
+            from_ingredient == (locator in entries),
+            "Graph source ingredient and original coordinate membership differ",
+        )
+        if locator not in entries:
+            continue
+        _, item = entries[locator]
+        require(
+            locator not in seen
+            and edge["subject"] == locator.split("#")[0]
+            and edge["predicate"] == "biolink:has_part"
+            and edge["object"] == TARGET
+            and record == item,
+            "Different original graph occurrence",
+        )
+        seen.add(locator)
+    require(seen == set(entries), "Graph omits original positions")
+    return len(seen)
+
+
 def verify(root, inspection_path):
     inspection = json.loads(inspection_path.read_bytes())
     (payload,) = inspection["payloads"]
@@ -141,26 +168,11 @@ def verify(root, inspection_path):
         delimiter="\t",
         quoting=csv.QUOTE_NONE,
     )
-    seen = set()
-    for edge in edges:
-        locator = edge["source_assertion_id"]
-        if locator not in entries:
-            continue
-        parent, item = entries[locator]
-        require(
-            locator not in seen
-            and edge["subject"] == locator.split("#")[0]
-            and edge["predicate"] == "biolink:has_part"
-            and edge["object"] == TARGET
-            and json.loads(edge["source_record"]) == item,
-            "Different original graph occurrence",
-        )
-        seen.add(locator)
-    require(seen == set(entries), "Graph omits original positions")
+    graph_positions = count_source_edges(edges, entries)
     census = original("census-final.json")
     (cohort,) = (r for r in census["curation_rows"] if r["source_id"] == SOURCE)
     require(
-        cohort["occurrences"] == len(seen)
+        cohort["occurrences"] == graph_positions
         and cohort["endpoint"] == TARGET
         and cohort["identity_evidence"] == "missing_current_source_identity_review"
         and census["source_members"]["edges.tsv"]["sha256"]
@@ -199,7 +211,7 @@ def verify(root, inspection_path):
         "native_target": target["semantic_digest"]["sha256"],
         "prior_census": cohort,
         "full_original_positions": len(entries),
-        "graph_positions_recovered": len(seen),
+        "graph_positions_recovered": graph_positions,
         "embedded_parent_copies": sum(len(v) for v in copies.values()),
         "positions_with_nonempty_attribute": sum(
             bool(item.get("attribute")) for _, item in entries.values()
