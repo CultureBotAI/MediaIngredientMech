@@ -32,6 +32,8 @@ The M1 refusal control supplied actual prepared intake manifest `a542f0004c44a58
 
 ## Repaired M5 operator
 
+Both the diagnostic preflight and a successful `bind` print the selected operator revision and M5 witness SHA-256. The fields in the binding command's output accompany the separately established source-correction reference and the SHA-256 of the unsigned claims file.
+
 For the December correction running on `e16099f31eeea8d902698e677a66a8ace5deb7ff`, pass `--operator-witness reports/successor_sssom_20261208/qualified-seven-cas-1879/m5-repaired-operator.json` to the same command, with `--operator` set to the repaired checkout. Both complete M5 captures have 50 source files, 53 publication files and the same runtime. Only `src/mediaingredientmech/curate/intake_source_producer.py` changed. The original witness refused that file on the repaired checkout. Replaying the historical checkout with its original witness reproduced its original row-1841 output byte for byte.
 
 The real M5 check started with row 1841, then verified all seven rows. Both receipts identify the repaired operator and exact witness `15891835ed20173cc22be564f6c0c1c02786e2ec28d57d2a7aa45de9014366ab`. All seven original owners, rows and diagnostic actions agree with the earlier selection. Five remain diagnostic holds and two retain their historical invalid-CAS retirement decisions. The corrected source still requires a completed endpoint and two independent reviews of its bound claims. [M5 capture](m5-repaired-operator.json) · [Canary](repaired-m5-canary.json) · [Seven-row replay](repaired-m5-full.json)

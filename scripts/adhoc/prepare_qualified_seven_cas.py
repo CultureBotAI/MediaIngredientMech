@@ -159,7 +159,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--operator", required=True, type=Path)
     parser.add_argument(
-        "--operator-witness", type=Path, help="pinned M5 operator record (defaults to the original #1874 selection)"
+        "--operator-witness",
+        type=Path,
+        help="pinned M5 operator record (defaults to the original #1874 selection)",
     )
     for name in ("acquisition", "claw", "historical"):
         parser.add_argument("--" + name, required=True, type=Path)
@@ -209,6 +211,8 @@ def main():
             {
                 "scope": "unsigned qualified-source diagnostic selection",
                 "written": args.write,
+                "operator_revision": revision,
+                "operator_witness_sha256": witness_sha,
                 "claims": {"path": CLAIMS, "sha256": five.sha(raw)},
                 "source_correction": ref,
                 "scientific_approval_added": False,

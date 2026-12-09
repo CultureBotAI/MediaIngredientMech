@@ -22,14 +22,69 @@ def test_changed_original_operator_record_fails_before_loading_any_program(tmp_p
 
 def test_preflight_names_the_selected_repaired_m5_capture(monkeypatch):
     root = Path(__file__).resolve().parents[1]
-    path = root / "reports/successor_sssom_20261208/qualified-seven-cas-1879/m5-repaired-operator.json"
+    path = (
+        root / "reports/successor_sssom_20261208/qualified-seven-cas-1879/m5-repaired-operator.json"
+    )
     raw = path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     assert digest == selected.REPAIRED_OPERATOR_RECORD_SHA
-    monkeypatch.setitem(sys.modules, "kg_microbe_utils", SimpleNamespace(stable_mim=SimpleNamespace()))
-    result = selected.preflight({"canonical": {}, "entries": []}, json.loads(raw)["operator_revision"], digest)
+    monkeypatch.setitem(
+        sys.modules, "kg_microbe_utils", SimpleNamespace(stable_mim=SimpleNamespace())
+    )
+    result = selected.preflight(
+        {"canonical": {}, "entries": []}, json.loads(raw)["operator_revision"], digest
+    )
     assert result["operator_witness_sha256"] == digest != selected.OPERATOR_RECORD_SHA
     assert result["bound_claims_written"] is result["scientific_approval_added"] is False
+
+
+def test_bind_cli_reports_the_verified_operator_without_changing_the_claims(
+    tmp_path, monkeypatch, capsys
+):
+    witness = (
+        Path(__file__).resolve().parents[1]
+        / "reports/successor_sssom_20261208/qualified-seven-cas-1879/m5-repaired-operator.json"
+    )
+    revision = json.loads(witness.read_bytes())["operator_revision"]
+    digest = hashlib.sha256(witness.read_bytes()).hexdigest()
+    claims = {"entries": [], "source_correction": {"path": "endpoint.json", "sha256": "a" * 64}}
+    monkeypatch.setattr(selected, "operator", lambda root, path: (None, None, revision, digest))
+    monkeypatch.setattr(selected.seven, "select", lambda *args: {})
+    monkeypatch.setattr(selected, "bind", lambda *args, **kwargs: claims)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "prepare_qualified_seven_cas",
+            "--acquisition",
+            str(tmp_path),
+            "--claw",
+            str(tmp_path),
+            "--historical",
+            str(tmp_path),
+            "--operator",
+            str(tmp_path),
+            "--operator-witness",
+            str(witness),
+            "bind",
+            "--target",
+            str(tmp_path),
+            "--target-head",
+            "b" * 40,
+            "--endpoint",
+            "endpoint.json",
+            "--endpoint-sha256",
+            "a" * 64,
+        ],
+    )
+    selected.main()
+    receipt = json.loads(capsys.readouterr().out)
+    assert (receipt["operator_revision"], receipt["operator_witness_sha256"]) == (revision, digest)
+    assert receipt["claims"] == {
+        "path": selected.CLAIMS,
+        "sha256": selected.five.sha(selected.five.json_bytes(claims)),
+    }
+    assert receipt["written"] is receipt["scientific_approval_added"] is False
 
 
 def test_first_source_read_and_separate_original_row_must_agree_in_every_cell():
