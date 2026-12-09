@@ -107,6 +107,10 @@ bump-sssom-header *ARGS:
 qc-sssom:
     uv run --frozen python scripts/validate_sssom_invariants.py
 
+# Check the actual selected KG-Microbe tables in a reproducible release build.
+qc-release-sssom ontologies checksums sssom rejects:
+    uv run --frozen python scripts/validate_sssom_invariants.py "$3" --pinned-ontologies "$1" "$2" --reject-tsv "$4"
+
 # Export the complete explicit MIM ingredient graph into a new directory.
 export-kgx output="output/mim-kgx":
     uv run --frozen python -m mediaingredientmech.export.kgx --output "$1"
