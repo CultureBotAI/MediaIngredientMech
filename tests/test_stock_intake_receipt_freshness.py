@@ -65,3 +65,25 @@ def test_unchanged_helper_permits_native_result(tmp_path, monkeypatch):
     result = SimpleNamespace(returncode=0)
     monkeypatch.setattr(replay.subprocess, "run", lambda *args, **kwargs: result)
     assert replay.native_replay(["synthetic-native"], helper, b"unchanged") is result
+
+
+def test_actual_child_executes_captured_body_during_transient_path_replacement(
+    tmp_path, monkeypatch
+):
+    helper = tmp_path / "producer.py"
+    captured = b"print('captured producer body')\n"
+    helper.write_bytes(captured)
+    actual_run = replay.subprocess.run
+
+    def transient_replacement(*args, **kwargs):
+        helper.write_bytes(b"raise RuntimeError('mutable pathname executed')\n")
+        try:
+            return actual_run(*args, **kwargs)
+        finally:
+            helper.write_bytes(captured)
+
+    monkeypatch.setattr(replay.subprocess, "run", transient_replacement)
+    result = replay.native_replay([sys.executable, str(helper)], helper, captured)
+    assert result.returncode == 0
+    assert result.stdout == b"captured producer body\n"
+    assert helper.read_bytes() == captured

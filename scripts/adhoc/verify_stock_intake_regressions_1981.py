@@ -16,6 +16,18 @@ import prepare_nested_stock_intake_2074 as intake
 from probe_stock_4178_intake import BASE, EXPECTED
 
 PREFIX = "reports/successor_sssom_20261208/withheld-graph-priorities/nested-solutions"
+# The child verifies and executes the captured bytes, never the mutable helper
+# pathname. Keep this bootstrap here as part of the replay's source provenance.
+ENTRYPOINT = """import hashlib, sys
+from pathlib import Path
+source = sys.stdin.buffer.read()
+path, expected = sys.argv[1:3]
+if hashlib.sha256(source).hexdigest() != expected:
+    raise ValueError('Captured native intake source differs')
+sys.argv = [path, *sys.argv[3:]]
+sys.path.insert(0, str(Path(path).parent))
+exec(compile(source, path, 'exec'), {'__name__': '__main__', '__file__': path})
+"""
 
 
 def same_producer(path, captured):
@@ -23,10 +35,14 @@ def same_producer(path, captured):
 
 
 def native_replay(invocation, path, captured):
-    """Each subprocess uses the captured helper at both invocation boundaries."""
+    """Execute the authenticated captured helper body with its ordinary CLI."""
     same_producer(path, captured)
     result = subprocess.run(
-        invocation, cwd=intake.ROOT, env={**os.environ, "PYTHONPATH": "src:."}, capture_output=True
+        [invocation[0], "-c", ENTRYPOINT, str(path), intake.sha(captured), *invocation[2:]],
+        input=captured,
+        cwd=intake.ROOT,
+        env={**os.environ, "PYTHONPATH": "src:."},
+        capture_output=True,
     )
     same_producer(path, captured)
     return result
@@ -112,6 +128,8 @@ def main():
     report = {
         "base_commit": BASE,
         "helper_sha256": intake.sha(helper),
+        "native_execution_source": "sha256_verified_captured_bytes",
+        "captured_entrypoint_sha256": intake.sha(ENTRYPOINT.encode()),
         "stock_4178_canary_sha256": intake.sha(canary_raw),
         "stock_4178_complete_sha256": intake.sha(complete_raw),
         "stock_4178_coordinates_sha256": complete["coordinates_sha256"],

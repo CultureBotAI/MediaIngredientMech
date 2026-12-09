@@ -65,10 +65,13 @@ The new 4178 coordinate-set digest is
 `b4cbf5ebc4f5cb8cd6b96e6937a0fb5991a8dec33c03a4b470fce5b6ad7a2176`.
 
 The separate technical reviews found two diagnostic freshness gaps, #1986 and
-#1987. Both helpers now bind their hashes to captured bytes and refuse changes
-at their native invocation boundaries. Four mutation regressions passed. The
-real corrected baseline and native replay runs produced byte-identical successor
-receipts; original evidence remains preserved. See `adversarial-review.md`.
+#1987. The corrected baseline records the validated captured companion. The
+final replay child verifies and executes the captured producer bytes instead
+of opening the mutable helper pathname. Five freshness tests passed, including
+a real subprocess with transient path replacement. Final replay receipt SHA256:
+`597c0d34a0d76c0164297f981258c43bd4147e88e5e067e2b19cc2541d729518`
+(`native-regressions-captured.json`). All three original packets again match
+exactly. Earlier boundary-only evidence is retained; see `adversarial-review.md`.
 
 ## Reproduction
 

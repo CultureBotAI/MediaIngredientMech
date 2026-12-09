@@ -35,3 +35,19 @@ match the original recorded bytes exactly, and the native 4178 packet remains
 The original receipts are retained; the corrective executions have separate
 successor files and logs. The main intake producer and native review inputs did
 not change during these diagnostic fixes.
+
+The independent recheck at `b345ed6ccf7383434c5e359a4e9fd7bd3c4cbb56`
+accepted #1986 but correctly kept #1987 open: boundary checks prove before/after
+consistency, not the exact bytes executed between them. The final correction
+passes the captured native producer bytes through stdin to a recorded bootstrap.
+The child verifies their SHA256 before compile/exec and retains the original
+helper file location, import path and CLI arguments. It does not execute the
+mutable helper pathname. A real subprocess test transiently replaces that path
+and proves the original captured body executes; all five freshness tests pass.
+
+The same 5980 canary followed by the three complete original stock replays passed
+under captured-byte execution. Final diagnostic receipt:
+`native-regressions-captured.json`, SHA256
+`597c0d34a0d76c0164297f981258c43bd4147e88e5e067e2b19cc2541d729518`.
+It records both the native producer digest and the captured bootstrap digest.
+The earlier boundary-only receipts remain as historical evidence.
