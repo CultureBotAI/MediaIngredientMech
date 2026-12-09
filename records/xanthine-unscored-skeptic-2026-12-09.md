@@ -79,6 +79,15 @@ YAML only. Rerunning it creates a new timestamp and never edits the saved pair.
 
 The native inspection, complete physical trace, one-owner strict validation
 (zero ERROR rows), native review validation and native save all passed. The
-whole retained-review append-only check was started against cc0a69bad.
+whole retained-review append-only check passed against cc0a69bad: 1,023 valid
+retained bundles, with coverage confined to their declared scopes.
 No corpus, mappings, schemas, native source code, proposal bytes, historical
 reviews or release ledgers were edited.
+
+The observation was committed as `1ed916234a27b7abe28a6b4f0289211a7b7df98d`
+in [draft PR 1926](https://github.com/CultureBotAI/MediaIngredientMech/pull/1926).
+The separate read-only audit of its committed diff, published file list,
+target bindings and helper logic found no further defect. `git diff --check`
+passed for this review-only diff. The proposal TSV was outside the changed
+files; its final empty field was verified by the 13-column parser. The original
+review and all new native bundle bytes remain unchanged. The PR is unmerged.
