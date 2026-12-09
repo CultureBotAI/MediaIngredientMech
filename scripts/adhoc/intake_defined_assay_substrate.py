@@ -28,7 +28,7 @@ from export_individual_records import PER_RECORD_AUTHORED_FIELDS, sanitize_filen
 
 from mediaingredientmech.curate.curation_event import record_curation_event
 from mediaingredientmech.curate.stable_id_adoption import Claw, serialized
-from mediaingredientmech.sssom_grading import confidence_for, justification_for, predicate_for
+from mediaingredientmech.sssom_grading import predicate_for
 from mediaingredientmech.stable_ids import (
     LIFECYCLE_PATH,
     REGISTRY_PATH,
@@ -221,9 +221,18 @@ def new_sssom(
     record,
     date,
     *,
-    source="BacDive_assay_catalog",
-    comment="Neutral acid confirmed by chemical structure and source identifier.",
+    sources,
+    curator,
+    mapping_justification,
+    validation_method,
+    comment,
+    confidence="",
 ):
+    """Encode the supplied matching process independently of the predicate's identity grade."""
+    require(
+        sources and curator and mapping_justification and validation_method,
+        "missing mapping method or source",
+    )
     lines = original.decode().splitlines(keepends=True)
     header = next(line for line in lines if not line.startswith("#"))
     stream = io.StringIO()
@@ -239,17 +248,47 @@ def new_sssom(
             "object_id": record["identifier"],
             "object_label": record["ontology_mapping"]["ontology_label"],
             "object_source": object_source_for(record["identifier"]),
-            "mapping_justification": justification_for(grade),
+            "mapping_justification": mapping_justification,
             "mapping_date": date,
-            "source": f"MIM:{source}|MIM:ChEBI|MIM:curator=codex_defined_substrate_intake",
-            "confidence": confidence_for(grade),
+            "source": "|".join(
+                [*(f"MIM:{source}" for source in sources), f"MIM:curator={curator}"]
+            ),
+            "confidence": confidence,
             "comment": comment,
             "other": "",
-            "validation_method": "Curated source ID, canonical label and ChEBI structure",
+            "validation_method": validation_method,
         }
     )
     lines.append(stream.getvalue())
     return "".join(rewrite(lines, date)[0]).encode()
+
+
+def assay_sssom(
+    original,
+    record,
+    date,
+    source="BacDive_assay_catalog",
+    *,
+    attribution=None,
+    comment="Neutral acid confirmed by chemical structure and source identifier.",
+):
+    """Encode the source and structural checks completed by the substrate intake."""
+    return new_sssom(
+        original,
+        record,
+        date,
+        curator="codex_defined_substrate_intake",
+        mapping_justification="semapv:CompositeMatching",
+        **(
+            attribution
+            if attribution is not None
+            else {
+                "sources": (source, "ChEBI"),
+                "comment": comment,
+                "validation_method": "Curated source ID, canonical label and ChEBI structure",
+            }
+        ),
+    )
 
 
 def aggregate_with(original, records, timestamp, *, status="MAPPED"):
@@ -340,7 +379,7 @@ def main():
             path: record_bytes,
             REGISTRY_PATH: dump_registry(plan.registry),
             AGGREGATE: aggregate_with(original[AGGREGATE], [projected], when),
-            SSSOM: new_sssom(original[SSSOM], record, date),
+            SSSOM: assay_sssom(original[SSSOM], record, date),
         }
         require(outputs[REGISTRY_PATH].startswith(original[REGISTRY_PATH]), "old mint rows differ")
 

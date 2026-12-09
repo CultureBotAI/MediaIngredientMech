@@ -6,6 +6,7 @@ covered subprocess, never current mapping/companion admission.
 """
 
 import json
+import shlex
 import subprocess
 from pathlib import Path
 
@@ -457,18 +458,26 @@ def test_real_native_checker_rejects_a_committed_scientific_change(tmp_path, rea
         route._projection_check(destination)
 
 
-def test_default_route_selectors_match_native_export_commands():
+def test_successor_route_selectors_match_native_export_commands():
     workflow = yaml.safe_load((ROOT / ".github/workflows/qc-reviewed-sssom.yaml").read_text())
-    runs = [x.get("run", "") for x in workflow["jobs"]["reviewed-sssom"]["steps"]]
+    job = workflow["jobs"]["reviewed-sssom"]
+    runs = [x.get("run", "") for x in job["steps"]]
     checks = [x for x in runs if "mediaingredientmech.validation.reviewed_export_route" in x]
     assert len(checks) == 1
-    assert "--route projected" in checks[0]
-    assert f"--review {route.DEFAULT_REVIEW}" in checks[0]
-    assert f"--companion-review {route.DEFAULT_COMPANION}" in checks[0]
+    mapping = "reports/successor_sssom_20261208/mapping-review.json"
+    companion = "reports/successor_sssom_20261208/companion-review.json"
+    ordinary = shlex.split(checks[0].replace("\\\n", " "))
+    assert ordinary[ordinary.index("--route") + 1] == "ordinary"
+    assert ordinary[ordinary.index("--review") + 1] == mapping
+    assert ordinary[ordinary.index("--companion-review") + 1] == companion
+    historical = ordinary[ordinary.index("--historical-root") + 1]
+    revision = ordinary[ordinary.index("--historical-revision") + 1]
+    assert historical.startswith("$RUNNER_TEMP/")
+    assert revision.startswith("$") and job["env"][revision[1:]] == HISTORICAL_REVISION
+    assert ["git", "worktree", "add", "--detach", historical, revision] in [
+        shlex.split(run) for run in runs[: runs.index(checks[0])] if run.startswith("git ")
+    ]
+    assert any(f"--review {mapping}" in x and "export.reviewed_sssom_release" in x for x in runs)
     assert any(
-        f"--review {route.DEFAULT_REVIEW}" in x and "export.reviewed_sssom" in x for x in runs
-    )
-    assert any(
-        f"--review {route.DEFAULT_COMPANION}" in x and "export.ingredient_bundle export" in x
-        for x in runs
+        f"--review {companion}" in x and "export.ingredient_bundle export" in x for x in runs
     )

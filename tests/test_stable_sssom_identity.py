@@ -126,6 +126,30 @@ def make_review(fixture, rows=None, dispositions=None, owner_paths=None):
     return path
 
 
+@pytest.mark.parametrize("status", ["MAPPED", "UNMAPPED", "AMBIGUOUS"])
+def test_stale_label_can_only_be_retained_on_a_verified_registered_withhold(stable_fixture, status):
+    root, _, owner, record, row, _ = stable_fixture
+    (root / owner).write_text(
+        yaml.safe_dump(dict(record, preferred_term="Current term", mapping_status=status))
+    )
+    for decision in ("SUPPORTED", "WITHHOLD"):
+        path = make_review(stable_fixture, [row], [decision])
+        doc = json.loads(path.read_text())
+        doc["owner_resolution"] = "registered-permanent-withholds/v1"
+        write_json(path, doc)
+        if decision == "SUPPORTED":
+            with pytest.raises(ValueError, match="not MAPPED|label differs"):
+                reviewed.load_review(root, path)
+        else:
+            loaded = reviewed.load_review(root, path)
+            assert loaded["decisions"][0]["owner_record"] == owner
+            assert loaded["decisions"][0]["disposition"] == "WITHHOLD"
+            doc["inputs"].pop(str(REGISTRY_PATH))
+            write_json(path, doc)
+            with pytest.raises(ValueError, match="identity input missing"):
+                reviewed.load_review(root, path)
+
+
 @pytest.mark.parametrize("with_cas", [False, True])
 def test_native_cerium_shape_uses_mim_identity_without_slug(stable_fixture, monkeypatch, with_cas):
     root, _, owner, _, row, metadata = stable_fixture
