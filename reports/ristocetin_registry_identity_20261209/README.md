@@ -8,6 +8,19 @@ The native November generation contains the same triple at position 2775. The De
 
 ## Reproduction
 
+The primary and skeptical reviewers both supported the complete proposed assertion. The native reader accepted the pair and reproduced every field of the reviewed row. Both hosts verified all 23 declared primary input files and all four skeptical input files. Eight primary context files were retained privately by digest. The duplicate-review control produced zero receipt bytes. [Primary review](https://github.com/CultureBotAI/MediaIngredientMech/pull/1971) · [Skeptical review](https://github.com/CultureBotAI/MediaIngredientMech/pull/1968) · [Skeptical canary](skeptical-canary.json)
+
+Applying that entry to actual November row 2775 reached the method-only writer's field check. It refused the reviewed changes to the source, comment and mapping date. Both hosts returned the same 5,341-byte paired receipt, SHA-256 `b0e215984b3f6737fa352de41b8fd5de3f71ea3fca220f8203b5c4f00f6da007`. Historical registry and parent rows retain their withheld dispositions. [Paired native receipt](paired-native-readback.json) · [Publication issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/1972)
+
+To repeat the paired readback, fetch both review commits and point `working_tree` at the root containing the primary assessment's original eight `.temp/ristocetin-primary` context files. Their digests are in the receipt.
+
+```sh
+PYTHONPATH=.:src python scripts/adhoc/check_ristocetin_registry_reviews.py "$mim" "$november_generation" \
+    --primary 17a5c40a94e913b9d4ddb65a2c872cf84a50543b 20261209T231145Z-ristocetin-b-registry-primary \
+    --skeptic daf4fe9a4b504160a955af78aa3ed562342c5383 20261209T230428Z-ristocetin-b-registry-skeptic \
+    --evidence "$working_tree"
+```
+
 Use MIM and KG clones containing the cited historical commits, the corresponding physical December MIM owner root, the reviewed December release archive, and the original November generated SSSOM file. Both Git revisions and input digests are checked before the program writes the review packet. Add `--check` to compare every byte with an existing packet.
 
 ```sh
