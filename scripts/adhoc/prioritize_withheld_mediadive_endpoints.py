@@ -23,9 +23,15 @@ PINS = {
 }
 
 
-def capture(path, role):
+CENSUS_SHA256 = {
+    "water": PINS["census"],
+    "reviewed-nacl": "5f9b3d89fd820e75f17a9b3a225b37cddf5f1ae37964c4587a22fddd7fb82f1f",
+}
+
+
+def capture(path, role, pins):
     raw = path.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != PINS[role]:
+    if hashlib.sha256(raw).hexdigest() != pins[role]:
         raise ValueError(f"Different {role} acquisition")
     return raw
 
@@ -39,10 +45,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for role in PINS:
         parser.add_argument("--" + role, type=Path, required=True)
+    parser.add_argument("--census-edition", choices=CENSUS_SHA256, default="water")
+    parser.add_argument("--outstanding-only", action="store_true",
+                        help="Count external positions still missing a source identity review")
     parser.add_argument("--source-id", help="Inspect exactly one emitted source before processing the full table")
     parser.add_argument("--summary", action="store_true", help="Print aggregate JSON instead of the ranked TSV")
     args = parser.parse_args()
-    solutions = json.loads(capture(args.solutions, "solutions"))
+    pins = {**PINS, "census": CENSUS_SHA256[args.census_edition]}
+    solutions = json.loads(capture(args.solutions, "solutions", pins))
     observed, names = Counter(), defaultdict(set)
     for solution in solutions.values():
         for occurrence in solution.get("recipe", []):
@@ -51,13 +61,13 @@ def main():
             source = f"mediadive.ingredient:{occurrence['compound_id']}"
             observed[source] += 1
             names[source].add(occurrence["compound"])
-    census = json.loads(capture(args.census, "census"))
+    census = json.loads(capture(args.census, "census", pins))
     counts = Counter()
     for row in census["curation_rows"]:
         counts[row["source_id"]] += row["occurrences"]
     if observed != counts or sum(counts.values()) != census["mediadive"]["occurrences"]:
         raise ValueError("Original positions differ from the complete source census")
-    with tarfile.open(fileobj=io.BytesIO(capture(args.release, "release")), mode="r:gz") as archive:
+    with tarfile.open(fileobj=io.BytesIO(capture(args.release, "release", pins)), mode="r:gz") as archive:
         supported = mapping_rows(archive, "ingredient_mappings.sssom.tsv")
         withheld = mapping_rows(archive, "withheld_mappings.sssom.tsv")
         decisions = mapping_rows(archive, "mapping-dispositions.tsv")
@@ -75,6 +85,8 @@ def main():
     results = []
     for c in census["curation_rows"]:
         if c["emitted_kind"] != "external" or (args.source_id and c["source_id"] != args.source_id):
+            continue
+        if args.outstanding_only and c["identity_evidence"] != "missing_current_source_identity_review":
             continue
         target = claims[c["endpoint"]]
         eligible = target["supported_exact"] - target["nonexact"] - target["held"]
@@ -106,8 +118,13 @@ def main():
                 "targets": len({r["emitted_target"] for r in rows}),
                 "original_positions": sum(r["original_positions"] for r in rows),
             }
-        print(json.dumps({"inputs": PINS, "selection": args.source_id or "all emitted external source endpoints",
-                          "groups": groups, "source_decisions_added": 0}, indent=2))
+        result = {"inputs": pins, "selection": args.source_id or "all emitted external source endpoints",
+                  "groups": groups, "source_decisions_added": 0}
+        if args.outstanding_only:
+            result["identity_evidence_filter"] = "missing_current_source_identity_review"
+            result["full_census_occurrences"] = census["mediadive"]["occurrences"]
+            result["full_census_identity_evidence"] = census["mediadive"]["occurrences_by_identity_evidence"]
+        print(json.dumps(result, indent=2))
     else:
         writer = csv.DictWriter(sys.stdout, fieldnames=results[0], delimiter="\t", lineterminator="\n")
         writer.writeheader()

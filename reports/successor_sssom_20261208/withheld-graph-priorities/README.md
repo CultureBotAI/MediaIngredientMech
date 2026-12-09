@@ -1,5 +1,28 @@
 # Priorities from the actual MediaDive graph
 
+## Outstanding positions in the 166-position build
+
+The current source census accepts 162 permanent MIM and four exact external positions. Of the 34,967 positions still awaiting a source identity decision, 25,680 currently emit an external identifier. The largest group comprises **22,832 positions** whose emitted target appears only in withheld MIM assertions. These cover 421 MediaDive source IDs and 321 external targets. An existing MIM owner can still represent the original whole material once a source review establishes that link. [Current KG build](https://github.com/Knowledge-Graph-Hub/kg-microbe/pull/2055) · [Ranked open positions](current-outstanding/endpoints.tsv) · [Counts and input hashes](current-outstanding/summary.json)
+
+| Target status for an outstanding external position | Positions |
+|---|---:|
+| Only withheld assertions | 22,832 |
+| At least one eligible exact MIM owner | 2,139 |
+| Supported rows with no eligible exact owner | 2 |
+| Absent from both SSSOM partitions | 707 |
+
+Prioritize source reviews for yeast extract (1,849 positions), sodium chloride (1,653), calcium chloride dihydrate (1,443), magnesium sulfate heptahydrate (1,252) and ammonium chloride (1,128). Together these account for 7,325 outstanding positions with withheld-only external targets. Review each distinct preparation and chemical form, and retain exceptions at their original source coordinates. Among candidates with an eligible exact target, 405 iron(II) sulfate heptahydrate positions still need review. Four positions for the same material have already passed the source check. Water and other ingredients that emit a provider or KG-local ID have their own queues. [Ingredient production requirement](https://github.com/Knowledge-Graph-Hub/kg-microbe/issues/1985)
+
+To reproduce this selection, run the command below with the exact inputs in the counts file. M1 and M5 each verified the iron source before running the full inventory. The 749 ranked rows were byte-identical across machines, with SHA-256 `bfc6fcfafb4c8430b136d67358818377ec8129697c3c0e4a2b9b34c239554331`.
+
+```sh
+python scripts/adhoc/prioritize_withheld_mediadive_endpoints.py \
+  --release "$MIM_ARCHIVE" --census "$KG_CENSUS" --solutions "$ORIGINAL_SOLUTIONS" \
+  --census-edition reviewed-nacl --outstanding-only
+```
+
+## Earlier 134-position build
+
 Of the 25,712 MediaDive ingredient occurrences emitted with external identifiers, **22,860 point to targets that occur exclusively in the withheld MIM table**. These are 421 provider IDs and 321 target IDs. The source census for this rehearsal credits zero verified external occurrences. This [ranked table](endpoints.tsv) joins the emitted target to both MIM release partitions. A positive join identifies owner candidates for a separate source decision. [Ordinary KG-Microbe graph](https://github.com/Knowledge-Graph-Hub/kg-microbe/pull/2011) · [MIM successor release](https://github.com/CultureBotAI/MediaIngredientMech/pull/1815)
 
 | Emitted external target in the MIM release | MediaDive IDs | Ingredient occurrences |
