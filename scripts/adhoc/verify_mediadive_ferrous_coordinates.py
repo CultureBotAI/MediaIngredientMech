@@ -47,13 +47,13 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def count_source_edges(edges, entries):
+def count_source_edges(edges, entries, *, compound_id=12, target=TARGET):
     """Reconcile edges selected by their source record with edges selected by their locator."""
     seen = set()
     for edge in edges:
         locator = edge["source_assertion_id"]
         record = json.loads(edge["source_record"]) if edge["source_record"] else None
-        from_ingredient = isinstance(record, dict) and record.get("compound_id") == 12
+        from_ingredient = isinstance(record, dict) and record.get("compound_id") == compound_id
         require(
             from_ingredient == (locator in entries),
             "Graph source ingredient and original coordinate membership differ",
@@ -65,7 +65,7 @@ def count_source_edges(edges, entries):
             locator not in seen
             and edge["subject"] == locator.split("#")[0]
             and edge["predicate"] == "biolink:has_part"
-            and edge["object"] == TARGET
+            and edge["object"] == target
             and record == item,
             "Different original graph occurrence",
         )
