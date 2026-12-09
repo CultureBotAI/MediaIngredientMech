@@ -8,6 +8,14 @@ Use the maintained Python environment. In the committed operator checkout, inspe
 PYTHONPATH=src python scripts/adhoc/check_qualified_successor_operator_1871.py inspect
 ```
 
+On the acquisition machine, check that the combined publisher can reopen the 29 files used to prepare the December source. Supply the original acquisition checkout and the digest recorded for its preparation. This reads and compiles the original aggregator. The JSON receipt identifies both aggregator versions. The full source application has its own completion receipt.
+
+```sh
+PYTHONPATH=src python scripts/adhoc/replay_captured_intake_preparation.py \
+  --producer-only --target "$PWD" --source "$ORIGINAL_INTAKE_ROOT" \
+  --manifest-sha256 a542f0004c44a58d5d5d0a9315f6819ac69dadf4ac285547fd19194d3e3ccb0e
+```
+
 For an existing Claw diagnostic, use its original MIM, Claw and KG-Microbe roots and an independently recorded generation-manifest digest. The command verifies the full input inventory, the enrolled primary-method index and the three regenerated files. The receipt identifies the MIM operator independently of the earlier diagnostic's source revisions.
 
 ```sh

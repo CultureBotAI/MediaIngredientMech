@@ -120,7 +120,7 @@ def successor_native():
 INTAKE_GENERATION = "reviewed-source-inventory-for-generation-v1"
 
 
-def _intake_implementation():
+def _intake_implementation(source_root=None):
     """Execute each bounded operator from captured bytes with its qualified predecessor.
 
     The prospective review was performed by the original successor closure.
@@ -142,7 +142,12 @@ def _intake_implementation():
         exec(compile(_CAPTURE.files[path][0], module.__file__, "exec"), module.__dict__)
         return module
 
-    field = qualified("prospective_component_scope", "curation_successor", successor_native())
+    successor = successor_native()
+    if source_root is not None:
+        from mediaingredientmech.curate import intake_source_producer
+
+        successor = intake_source_producer.reopen(successor, source_root)
+    field = qualified("prospective_component_scope", "curation_successor", successor)
     intake = qualified("intake_source_expansion", "prospective_component_scope", field)
     return qualified("intake_generation_endpoint", "intake_source_expansion", intake)
 
@@ -154,7 +159,13 @@ def _successor(root, reference, files, *, before=None, publication_receipt=None,
             generation and before is None and publication_receipt is None,
             "whole-source intake acceptance authorizes generation only; separate canonical publication handoff required",
         )
-        return _intake_implementation().Endpoint(root, reference, value)
+        require(
+            reference["path"] == "reports/native_expanded_intake_20261209/application.json"
+            and value.get("state") == "COMPLETE"
+            and value.get("root"),
+            "select the actual complete source application",
+        )
+        return _intake_implementation(value["root"]).Endpoint(root, reference, value)
     endpoint = successor_native().Endpoint(
         root,
         value,

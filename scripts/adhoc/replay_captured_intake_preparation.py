@@ -5,22 +5,74 @@ manifest digest. Output is a verified preparation digest and owner count.
 """
 
 import argparse
+import json
 from pathlib import Path
 
 from mediaingredientmech.curate import stable_sssom_publication as publication
 
 
+def check_producer(target, source, manifest_sha256):
+    from mediaingredientmech.curate import qualified_publication
+
+    combined, publisher = qualified_publication.implementation()
+    api = publisher.native()
+    inputs = api.Inputs(api.root_path(target, "integrated release operator"))
+    combined.bind(inputs)
+    op = publisher._intake_implementation(source).source
+    original = op.successor._CAPTURE
+    prepared = api.Inputs(original.root)
+    raw = prepared.read(op.MANIFEST, manifest_sha256)
+    expected = api.document(raw)
+    pins = {p: api.sha(b) for p, (b, _) in original.files.items()}
+    op.require(
+        inputs.read(op.MANIFEST, manifest_sha256) == raw
+        and len(pins) == 29
+        and pins == expected["source_producer"]
+        and expected["source_acquisition"] == op.successor._identity(original.root)
+        and original.runtime == expected["runtime"],
+        "signed original intake producer differs",
+    )
+    name = "scripts/aggregate_records.py"
+    original.script(name)
+    original.verify()
+    combined.verify()
+    inputs.verify()
+    prepared.verify()
+    return {
+        "scope": "original_intake_producer_only",
+        "target_commit": api.git(inputs.root, "rev-parse", "HEAD").decode().strip(),
+        "prepared_sha256": api.sha(raw),
+        "original_source_commit": expected["source_acquisition"]["head"],
+        "source_producer_files": pins,
+        "source_producer_files_sha256": api.sha(api.encoded(pins)),
+        "original_aggregate_sha256": pins[name],
+        "combined_aggregate_sha256": api.sha(publisher._CAPTURE.files[name][0]),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("target", "source", "receipts", "archive"):
+    for name in ("target", "source"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--receipts", type=Path)
+    parser.add_argument("--archive", type=Path)
     parser.add_argument("--manifest-sha256", required=True)
+    parser.add_argument("--producer-only", action="store_true")
     args = parser.parse_args()
+    if args.producer_only:
+        print(
+            json.dumps(
+                check_producer(args.target, args.source, args.manifest_sha256), sort_keys=True
+            )
+        )
+        return
+    if args.receipts is None or args.archive is None:
+        parser.error("--receipts and --archive are required for full preparation verification")
     api = publication.native()
     target = api.root_path(args.target, "integrated generation target")
     inputs = api.Inputs(target)
     publication._CAPTURE.bind(inputs)
-    op = publication._intake_implementation().source
+    op = publication._intake_implementation(args.source).source
     current = op.Acquisition(args.source, args.receipts, args.archive)
     expected = inputs.read(op.MANIFEST, args.manifest_sha256)
     op.require(

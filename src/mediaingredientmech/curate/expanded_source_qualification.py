@@ -219,6 +219,9 @@ class Qualification:
             and completed["manifest"] == self.expansion_manifest,
             "exact completed original expansion required",
         )
+        # Only a completed original source may select its historical producer.
+        # This qualification and the later correction use the current operator.
+        self.source = publication._intake_implementation(self.root).source
         implementation = executing_module(self.source)
         prior = self.inputs.ref(self.expansion_manifest)
         self.proof = api.document(self.inputs.read(PROOF, PROOF_SHA))

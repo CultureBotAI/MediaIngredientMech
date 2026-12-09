@@ -10,10 +10,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from mediaingredientmech.curate import curation_successor, qualified_publication
+from mediaingredientmech.curate import (
+    curation_successor,
+    qualified_correction,
+    qualified_publication,
+)
 from mediaingredientmech.curate import expanded_source_qualification as qualification
 from mediaingredientmech.curate import qualified_publication_producer as op
 from mediaingredientmech.curate import stable_sssom_publication as original
+from tests.test_stable_id_adoption import commit, initialize
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -33,6 +38,79 @@ def test_publisher_preserves_both_native_producers(publisher):
     assert publisher.prepare.__code__.co_code == original.prepare.__code__.co_code
     assert publisher.verify_completed.__code__.co_code == original.verify_completed.__code__.co_code
     capture.verify()
+
+
+def test_qualified_generation_checks_prospective_primary_index_before_cas(publisher, tmp_path):
+    root, claw = tmp_path / "mim", tmp_path / "claw"
+    initialize(root)
+    claw.mkdir()
+    for relative, (raw, _) in publisher._CAPTURE.files.items():
+        path = root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+    commit(root)
+    index = root / publisher.PRIMARY_METHOD_INDEX
+    index.parent.mkdir(parents=True, exist_ok=True)
+    index.write_bytes((ROOT / publisher.PRIMARY_METHOD_INDEX).read_bytes())
+    cas = root / "cas.json"
+    cas.write_bytes(b"{}\n")
+
+    def generate():
+        return publisher.generate(
+            root,
+            claw,
+            tmp_path,
+            None,
+            None,
+            "trial",
+            curation_successor="endpoint.json",
+            curation_successor_sha256="b" * 64,
+            cas_dispositions="cas.json",
+            cas_dispositions_sha256="a" * 64,
+        )
+
+    with pytest.raises(ValueError, match="unversioned primary method index"):
+        generate()
+    commit(root)
+    with pytest.raises(ValueError, match="Claw cannot consume enrolled primary methods"):
+        generate()
+    # The native index guard checks capability presence. The separate CAS guard
+    # below deliberately stops before any Claw module or source endpoint executes.
+    module = claw / publisher.CLAW_PRIMARY_METHODS
+    module.parent.mkdir(parents=True)
+    module.touch()
+    with pytest.raises(ValueError, match="CAS disposition digest differs"):
+        generate()
+
+
+def test_qualified_publisher_rejects_original_four_owner_producer_files(publisher, tmp_path):
+    """The #1785 operator at 8b7e6695ec1cb4db572390ecf458aa5e5faa6171 produced this fixture.
+
+    In that checkout, run the native qualified_correction.implementation() to
+    get (capture, correction), then persist the following bytes:
+
+        api = correction.native()
+        api.encoded(capture.receipt(api.Inputs(capture.root))["files"])
+    """
+    capture, correction = qualified_correction.implementation()
+    api = publisher.native()
+    producer = capture.receipt(api.Inputs(ROOT))
+    fixture = ROOT / "tests/fixtures/qualified-correction-8b7e6695e-files.json"
+    frozen = fixture.read_bytes()
+    assert api.sha(frozen) == "c539b51a0c6484e47e605a96e02ea05035454cca3cebb9f6bc073f3127d80ae7"
+    original_files = api.document(frozen)
+    assert len(original_files) == 49
+    assert original_files != producer["files"]
+    raw = api.encoded(
+        {"capability": correction.CAPABILITY, "producer": {**producer, "files": original_files}}
+    )
+    (tmp_path / "endpoint.json").write_bytes(raw)
+    reference = {"path": "endpoint.json", "sha256": api.sha(raw)}
+    for generation in (True, False):
+        with pytest.raises(
+            ValueError, match="completed qualified correction and its exact source producer"
+        ):
+            publisher._successor(tmp_path, reference, api.Inputs(tmp_path), generation=generation)
 
 
 def test_generation_requires_both_selected_pairs_before_any_native_reads(

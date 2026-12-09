@@ -37,6 +37,7 @@ def load(root: Path, loader_bytes: bytes):
         "mediaingredientmech.identity_projection",
         "mediaingredientmech.curate.curation_successor",
         "mediaingredientmech.curate.immutable_source_evidence",
+        "mediaingredientmech.curate.intake_source_producer",
         "mediaingredientmech.validation.intake_source_transition",
         "mediaingredientmech.validation.semantic_owner_transition",
         "mediaingredientmech.validation.component_partonomy",
