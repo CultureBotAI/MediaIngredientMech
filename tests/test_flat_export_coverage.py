@@ -10,6 +10,7 @@ both halves of the fix: the column exists, and the gate fails without it.
 
 import csv
 import importlib.util
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -109,12 +110,26 @@ def build(tmp_path, records, csv_rows, header=None):
     (tmp_path / "data" / "curated" / "unmapped_ingredients.yaml").write_text(
         yaml.safe_dump({"ingredients": []}))
     (tmp_path / "docs" / "data").mkdir(parents=True)
-    cols = header or ["identifier", "preferred_term", "synonyms"]
-    lines = [",".join(cols)] + [",".join(r) for r in csv_rows]
+    cols = [*(header or ["identifier", "preferred_term", "synonyms"]), "mim_id"]
+    ids = [f"MIM:{n:07d}" for n in range(1, len(records) + 1)]
+    lines = [",".join(cols)] + [
+        ",".join([*row, f"MIM:{n:07d}"]) for n, row in enumerate(csv_rows, 1)
+    ]
     body = "\n".join(lines) + "\n"
     # the gate covers all three flat CSVs; mapped/ mirror `records`, unmapped is
     # empty here so its header alone satisfies it
     (tmp_path / "docs" / "data" / "all_ingredients.csv").write_text(body)
+    lists = [{"mim_id": mim_id} for mim_id in ids]
+    browser = {"ingredients": [{"record_id": mim_id} for mim_id in ids]}
+    (tmp_path / "docs/data/all_ingredients.json").write_text(json.dumps(lists))
+    (tmp_path / "docs/data/ingredients.json").write_text(json.dumps(browser))
+    ledgers = tmp_path / "data/ids"
+    ledgers.mkdir()
+    (ledgers / "mim_id_registry.tsv").write_text(
+        "mim_id\tlabel_at_minting\tminted_on\tstatus\treplaced_by\n"
+        + "".join(f"{i}\t{r['preferred_term']}\t2026-12-01\tactive\t\n" for i, r in zip(ids, records))
+    )
+    (ledgers / "mim_id_lifecycle.tsv").write_text("mim_id\tstatus\treplaced_by\tchanged_at\treason\n")
     (tmp_path / "docs" / "data" / "mapped_ingredients.csv").write_text(body)
     (tmp_path / "docs" / "data" / "unmapped_ingredients.csv").write_text(",".join(cols) + "\n")
     # the label index is a different shape (one row per label) and has its own check
@@ -137,6 +152,9 @@ def build(tmp_path, records, csv_rows, header=None):
     (tmp_path / "src" / "mediaingredientmech" / "synonym_policy.py").write_text(
         POLICY.read_text()
     )
+    for name in ("stable_ids.py", "mapping_scope.py"):
+        original = ROOT / "src/mediaingredientmech" / name
+        (tmp_path / "src/mediaingredientmech" / name).write_bytes(original.read_bytes())
     (
         tmp_path / "src" / "mediaingredientmech" / "utils" / "culturemech_occurrences.py"
     ).write_text(OCCURRENCES.read_text())
@@ -157,6 +175,17 @@ def test_gate_passes_when_every_label_is_published(tmp_path):
     repo = build(tmp_path, [rec("CHEBI:16004", "(R)-lactate", ["D-lactate"])],
                  [["CHEBI:16004", "(R)-lactate", "D-lactate"]])
     assert run(repo).returncode == 0
+
+
+def test_registry_finds_missing_owner_even_when_labels_and_row_count_match(tmp_path):
+    rows = [["CHEBI:1", "Shared label", ""], ["CHEBI:1", "Shared label", ""]]
+    repo = build(tmp_path, [rec("CHEBI:1", "Shared label"), rec("CHEBI:1", "Shared label")], rows)
+    browser = {"ingredients": [{"record_id": "MIM:0000001"}] * 2}
+    (repo / "docs/data/ingredients.json").write_text(json.dumps(browser))
+    result = run(repo)
+    assert result.returncode == 2
+    assert "1 missing MIM ID(s): MIM:0000002" in result.stdout
+    assert "1 duplicated MIM ID(s): MIM:0000001" in result.stdout
 
 
 def test_gate_fails_when_a_synonym_is_unpublished(tmp_path):
