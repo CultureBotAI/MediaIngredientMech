@@ -38,8 +38,10 @@ def check_identifier_ownership(correction, records, replacements):
 
 
 def check_proposals(correction, target, records, operations, selected, files, timestamp, registry):
+    native = correction.native()
     projection = dict(records)
     changes = {}
+    written_hashes = {}
     replacements = {}
     native_input = SimpleNamespace(root=target, request={"timestamp": timestamp})
     for mid in selected:
@@ -47,19 +49,20 @@ def check_proposals(correction, target, records, operations, selected, files, ti
         name = op["before"]["path"]
         before = records[name]
         proposal = op["proposal"]
-        after = load_record(files.read(proposal["path"], proposal["sha256"]))
+        after = native.load_yaml(files.read(proposal["path"], proposal["sha256"]))
         for ref in op["evidence"]:
             files.read(ref["path"], ref["sha256"])
         delta = correction._validate_change(native_input, op, before, after)
         api.require(op["after_path"] == name, "profile requires an in-place correction")
         projection[name] = after
+        written_hashes[name] = native.sha(native.serialized(after, target / native.SCHEMA))
         changes[mid] = sorted(delta)
         if before.get("identifier") != after["identifier"]:
             replacements[mid] = (name, after["identifier"])
     correction.validate_records(registry, projection)
     for population in (records, projection):
         check_identifier_ownership(correction, population, replacements)
-    return changes
+    return changes, written_hashes
 
 
 def qualification(files, digest, correction, archive, proof, timestamp):
@@ -160,14 +163,12 @@ def run(args):
     correction.validate_records(registry, records)
     ops = profile.four_operations(original["operations"], proof["owners"], inventory)
     selected = profile.OWNERS[:1] if getattr(args, "canary", False) else profile.OWNERS
-    projected_inventory = dict(inventory)
     for mid in selected:
         op = ops[mid]
         api.require(
             op["proposal"] == proof["owners"][mid]["proposal"], "different proposal reference"
         )
-        projected_inventory[op["after_path"]] = op["proposal"]["sha256"]
-    changes = check_proposals(
+    changes, written_hashes = check_proposals(
         correction, target, records, ops, selected, files, timestamp, registry
     )
     api.require(
@@ -186,7 +187,8 @@ def run(args):
             "scope": "proposed record fit against the complete pre-correction registry",
             "owner_count": len(inventory),
             "owner_inventory_sha256": digest,
-            "projected_inventory_sha256": inventory_digest(projected_inventory),
+            "projected_inventory_sha256": inventory_digest(inventory | written_hashes),
+            "serialized_owner_sha256": written_hashes,
             "original_request_sha256": profile.ORIGINAL_REQUEST["sha256"],
             "changed_fields": changes,
             "operator_revision": OPERATOR,
