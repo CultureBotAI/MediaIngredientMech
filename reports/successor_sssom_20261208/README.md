@@ -21,3 +21,29 @@ The paired companion separately accounts for 51 historical claims. It supports 1
 The ordinary review binds the complete canonical source, native owners, policy and row evidence. The standalone release selection pins that review and its companion. The December withdrawal and ID migration proofs are replayed from the historical repository. The package contains both mapping tables, their position-by-position dispositions, checksums and the 2,956 historical ID migrations. [Release selection](release-selection.json) · [Export and replay commands](../../docs/CURRENT_REVIEWED_EXPORTS.md)
 
 KG-Microbe's candidate registry has 9,980 permanent owners. Its current release importer needs a recipe for the successor's paired review and a new registry package pin. The ordinary KG-Microbe refresh and production graph build still require those changes. The full MIM canonical table also retains 81 invariant findings, all in this candidate's withheld partition. [KG-Microbe integration](https://github.com/Knowledge-Graph-Hub/kg-microbe/issues/1979) · [MIM publication gates](https://github.com/CultureBotAI/MediaIngredientMech/issues/1431)
+
+## Canonical corrections tested against the KG-Microbe build
+
+The M5 validator read all 9,620 assertions with checksums for the six KG-Microbe node tables used by Rule B4. The selected ontology transform supplied ChEBI, ENVO, FOODON and UBERON. The separately finalized ontology-stub producer supplied the BTO and MICRO nodes referenced by the graph. In release mode the validator also checks that every applicable target has its canonical label. Its source TSV has no field for synonym scope. [Six input hashes](kg-microbe-ontology-nodes.sha256) · [Release validation](https://github.com/CultureBotAI/MediaIngredientMech/issues/1841)
+
+| Input | Native findings | Affected rows | Reviewed release disposition |
+|---|---:|---:|---|
+| Current canonical SSSOM | 81 | 78 | All withheld |
+| Proposed corrections to those 78 rows | 0 | 0 | All 78 still withheld |
+
+M1 and M5 produced byte-identical rejection TSVs for both inputs. The proposed table preserves all 8,312 supported rows and 1,230 other withheld rows byte for byte. Seventy-five changes remove rejected names. Three concern the polymer, hydrate and salt assertions at positions 2305, 1569 and 2394. The current canonical-file rejection test still fails on the rejected names. Native generation and a new decision on each changed assertion are required before installation. Review the three historical CAS display strings in context and carry the formal withdrawals forward. [Comparison of both physical diagnostics](pinned-canonical-comparison.json) · [Evidence for the trial and its three CAS strings](https://github.com/CultureBotAI/MediaIngredientMech/blob/3c5c70add14889a1f94fa78304066d9d1bf1b120/reports/successor_sssom_20261208/canonical-preflight/three-native-rows.md)
+
+To reproduce, set `full` to the selected KG-Microbe `data/transformed/ontologies` directory and `stubs` to its selected `data/transformed/ontologies_stubs` directory. Set `trial` to the table reconstructed from the [archived correction patch and verified first-stage projection](https://github.com/CultureBotAI/MediaIngredientMech/pull/1743). Run from this candidate checkout using Bash. The first validation should exit 2 and the trial should exit 0. The comparator authenticates both physical diagnostics and verifies the original review against every source position.
+
+```bash
+out=.temp/pinned-ontology-review
+mkdir -p "$out/nodes"
+ln -s "$full"/{chebi,envo,foodon,uberon}_nodes.tsv "$stubs"/{bto,micro}_nodes.tsv "$out/nodes/"
+report=reports/successor_sssom_20261208
+source=mappings/ingredient_mappings.sssom.tsv
+just qc-release-sssom "$out/nodes" "$report/kg-microbe-ontology-nodes.sha256" "$source" "$out/current.tsv"
+just qc-release-sssom "$out/nodes" "$report/kg-microbe-ontology-nodes.sha256" "$trial" "$out/trial.tsv"
+uv run --frozen python scripts/adhoc/compare_pinned_successor_rejections.py "$source" "$trial" \
+  "$report/mapping-review.json" "$out/current.tsv" "$out/trial.tsv" > "$out/comparison.json"
+cmp "$out/comparison.json" "$report/pinned-canonical-comparison.json"
+```
