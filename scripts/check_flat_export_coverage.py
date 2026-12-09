@@ -22,7 +22,8 @@ Two independent failures, so two checks:
 
   COVERAGE   every preferred_term and every published synonym in the curated
              collections must be resolvable from each flat CSV. Freshness alone
-             would not catch an export that consistently drops labels.
+             would not catch an export that consistently drops labels. Each active
+             permanent ID must occur once in both full lists and the browser.
 
 Exits 2 on either.
 """
@@ -217,6 +218,45 @@ def check_coverage(limit: int) -> int:
     return rc
 
 
+def check_registry_coverage(limit: int) -> int:
+    """A shared label can survive even if one of its registered owners disappears (#1691)."""
+    sys.path.insert(0, str(ROOT / "src"))
+    from mediaingredientmech.stable_ids import load_registry
+
+    states = load_registry(ROOT).states
+    expected = {mim_id for mim_id, (state, _) in states.items() if state == "active"}
+    rc = 0
+    products = (
+        ("all_ingredients.csv", "mim_id"),
+        ("all_ingredients.json", "mim_id"),
+        ("ingredients.json", "record_id"),
+    )
+    for name, field in products:
+        path = DOCS / name
+        if not path.is_file():
+            rc = fail(f"Missing registry export: {name}")
+            continue
+        with path.open(encoding="utf-8", newline="") as stream:
+            if name.endswith(".csv"):
+                rows = csv.DictReader(stream)
+            elif name == "ingredients.json":
+                rows = json.load(stream)["ingredients"]
+            else:
+                rows = json.load(stream)
+            counts = collections.Counter(row.get(field) or "<missing ID>" for row in rows)
+        missing = expected - counts.keys()
+        extra = counts.keys() - expected
+        repeated = {mim_id for mim_id, count in counts.items() if count > 1}
+        for reason, ids in (
+            ("missing", missing), ("unregistered or inactive", extra), ("duplicated", repeated)
+        ):
+            if ids:
+                rc = fail(f"{name}: {len(ids)} {reason} MIM ID(s): {', '.join(sorted(ids)[:limit])}")
+    if rc == 0:
+        print(f"registry: all {len(expected)} active MIM IDs occur once in both lists and the browser")
+    return rc
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--limit", type=int, default=20, help="how many gaps to print")
@@ -227,8 +267,9 @@ def main() -> int:
     rc = 0 if args.skip_freshness else check_freshness()
     rc = check_coverage(args.limit) or rc
     rc = check_label_index(args.limit) or rc
+    rc = check_registry_coverage(args.limit) or rc
     if rc == 0:
-        print("\nOK: docs/data/ is fresh and every curated label is published.")
+        print("\nOK: all curated labels and active MIM IDs are published.")
     return rc
 
 

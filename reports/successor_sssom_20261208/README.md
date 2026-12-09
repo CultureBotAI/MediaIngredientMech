@@ -2,6 +2,8 @@
 
 The review supports 8,312 of 9,620 canonical mapping rows. The supported table covers 8,264 permanent MIM subjects. Another 953 subjects occur only in the withheld table. A subject with a withheld external mapping keeps its registered MIM identity.
 
+The public ingredient lists and browser cover all 9,980 active registry IDs on this candidate. Their mapping status comes from each native ingredient record. Use the reviewed SSSOM partitions for decisions about a particular mapping. The full export preserves missing occurrence counts for 6,927 entries. On M5, the list and browser checks recovered all 15,459 curated labels and the site build verified all 9,980 ingredient pages. To repeat the checks, run `just qc-flat-coverage` and `uv run --frozen python scripts/build_pages_site.py --output <new-directory>`. [Export coverage issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/1691)
+
 | Source of decision | Supported | Withheld |
 |---|---:|---:|
 | December supported row with identical owner and assertion | 1,506 | 0 |
