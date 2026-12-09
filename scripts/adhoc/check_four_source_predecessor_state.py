@@ -40,19 +40,11 @@ def object_sha(value):
     return digest(compact(value).encode())
 
 
-def read_ref(root, ref):
-    path = root / ref["path"]
-    require(path.is_file() and not path.is_symlink(), f"Expected a regular file at {path}")
-    raw = path.read_bytes()
-    require(digest(raw) == ref["sha256"], f"Wrong bytes for {path}")
-    return raw
+def read_ref(inputs, ref):
+    return inputs.read(ref["path"], ref["sha256"])
 
 
-def document(root, ref):
-    return json.loads(read_ref(root, ref))
-
-
-def check_maintained(root, repo, rev, expected):
+def check_maintained(inputs, repo, rev, expected, absences):
     require(
         set(expected) == {MARKER, *AGGREGATES, *LEDGERS, *PUBLICATION},
         "Incomplete maintained state",
@@ -63,11 +55,12 @@ def check_maintained(root, repo, rev, expected):
     for path, pin in expected.items():
         if pin is None:
             require(
-                path not in tracked and not os.path.lexists(root / path),
+                path not in tracked and not os.path.lexists(inputs.root / path),
                 f"Unexpected {path} at {rev}",
             )
+            absences.add(inputs.root / path)
         else:
-            raw = read_ref(root, {"path": path, "sha256": pin})
+            raw = inputs.read(path, pin)
             require(
                 raw == git(repo, "show", rev + ":" + path),
                 f"Git and physical source disagree at {path}",
@@ -110,10 +103,10 @@ def scope_for(holds):
     }
 
 
-def final_rows(root, selected, live):
+def final_rows(inputs, selected, live):
     name = "reports/successor_sssom_20261208/mapping-review.json"
-    review = document(root, {"path": name, "sha256": CURRENT_REVIEW})
-    raw = read_ref(root, {"path": TABLE, "sha256": live[TABLE]})
+    review = inputs.ref({"path": name, "sha256": CURRENT_REVIEW})
+    raw = inputs.read(TABLE, live[TABLE])
     require(
         review["source_sha256"] == live[TABLE] and len(review["decisions"]) == 9620,
         "Wrong canonical source",
@@ -146,17 +139,43 @@ def final_rows(root, selected, live):
     return result
 
 
-def check(args):
-    root, old, four = args.current, args.prior, args.four
+def git_identity(root):
+    return git(root, "rev-parse", "HEAD").decode().strip(), digest(
+        git(root, "ls-files", "--stage", "-z")
+    )
+
+
+def verify_readback(root, starting_identity, held_owners, captures, absences):
+    for inputs in captures:
+        inputs.verify()
     require(
-        git(root, "rev-parse", "HEAD").decode().strip() == CURRENT,
+        native.inventory(root) == held_owners,
+        "Complete live owner inventory changed during readback",
+    )
+    require(
+        not any(os.path.lexists(p) for p in absences),
+        "Absent publication path appeared during readback",
+    )
+    require(git_identity(root) == starting_identity, "Source HEAD or index changed during readback")
+
+
+def check(args):
+    root = args.current
+    live, old, four, evidence = (
+        native.Inputs(p) for p in (root, args.prior, args.four, args.evidence)
+    )
+    absences = set()
+    starting_identity = git_identity(root)
+    require(
+        starting_identity[0] == CURRENT,
         "Select the exact December acquisition",
     )
-    prepared_raw = (
-        args.evidence / "reports/native_expanded_intake_20261209/prepared-guarded.json"
-    ).read_bytes()
-    require(digest(prepared_raw) == PREPARED, "Wrong prepared generation manifest")
-    prepared = json.loads(prepared_raw)
+    prepared = evidence.ref(
+        {
+            "path": "reports/native_expanded_intake_20261209/prepared-guarded.json",
+            "sha256": PREPARED,
+        }
+    )
     prior = prepared["predecessor"]
     require(
         prior["kind"] == "successor"
@@ -167,12 +186,12 @@ def check(args):
         and prepared["capability"] == "reviewed-source-inventory-for-generation-v1",
         "Unexpected baseline or acquisition scope",
     )
-    prior_manifest = document(old, prior["manifest"])
-    prior_receipt = document(old, prior["receipt"])
-    prior_request = document(old, prior_manifest["request"])
-    four_receipt = document(four, PROPOSAL_RECEIPT)
-    four_manifest = document(four, four_receipt["manifest"])
-    four_request = document(four, four_manifest["request"])
+    prior_manifest = old.ref(prior["manifest"])
+    prior_receipt = old.ref(prior["receipt"])
+    prior_request = old.ref(prior_manifest["request"])
+    four_receipt = four.ref(PROPOSAL_RECEIPT)
+    four_manifest = four.ref(four_receipt["manifest"])
+    four_request = four.ref(four_manifest["request"])
     completed(prior_receipt, prior_manifest)
     completed(four_receipt, four_manifest)
     require(
@@ -199,22 +218,23 @@ def check(args):
         **prior["publication_beforeimages"],
     }
     current_state = prepared["source_sha256"]
-    check_maintained(old, root, BASE, prior_state)
-    check_maintained(root, root, CURRENT, current_state)
-    marker = json.loads((root / MARKER).read_bytes())
+    check_maintained(old, root, BASE, prior_state, absences)
+    check_maintained(live, root, CURRENT, current_state, absences)
+    marker = json.loads(live.read(MARKER, current_state[MARKER]))
     require(
         current_state[MARKER] == prior_state[MARKER]
         and marker["request"] == prior_manifest["request"]
         and marker["predecessor"] == prior_manifest["predecessor"],
         "Marker refers to a different operation",
     )
-    transition = document(args.evidence, prepared["lineage"])
+    transition = evidence.ref(prepared["lineage"])
     prior_git = native.baseline_inventory(root, BASE)
     current_git = native.baseline_inventory(root, CURRENT)
+    held_owners = native.inventory(root)
     require(
         prior_git == prior_manifest["after_inventory"]
         and object_sha(current_git) == prepared["owner_inventory_sha256"]
-        and native.hashes(native.inventory(root)) == current_git,
+        and native.hashes(held_owners) == current_git,
         "Complete native inventory differs from historical or physical evidence",
     )
     history = (
@@ -262,7 +282,7 @@ def check(args):
         not git(root, "rev-list", "--first-parent", BASE + ".." + CURRENT, "--", *paths).strip(),
         "A selected owner changed on the December branch",
     )
-    rows = final_rows(root, selected, current_state)
+    rows = final_rows(live, selected, current_state)
     result = {}
     for mid, op in sorted(selected.items()):
         before, proposal, holds = op["before"], op["proposal"], op["residual_holds"]
@@ -276,7 +296,7 @@ def check(args):
             "Changed historical operation or receipt",
         )
         require(
-            read_ref(root, before)
+            read_ref(live, before)
             == read_ref(old, before)
             == read_ref(four, four_receipt["beforeimages"][path])
             == git(root, "show", BASE + ":" + path)
@@ -293,6 +313,7 @@ def check(args):
             "residual_holds_shape": scope_for(holds),
             "current_canonical_rows": rows[mid],
         }
+    verify_readback(root, starting_identity, held_owners, (live, old, four, evidence), absences)
     return {
         "schema_version": 1,
         "scope": "Source evidence for a prospective correction predecessor",
