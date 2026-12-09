@@ -34,7 +34,7 @@ def staged_release(output: Path, files: dict[str, bytes]) -> Iterator[Path]:
             if not os.path.samestat(parent.stat(), os.fstat(fd)):
                 raise ValueError("Release output parent changed")
             try:
-                _rename_exclusive(fd, stage.relative_to(parent).as_posix(), fd, output.name)
+                _rename_exclusive(fd, f"{stage.parent.name}/{stage.name}", fd, output.name)
             except FileExistsError as exc:
                 raise ValueError("Release output must be new") from exc
     finally:

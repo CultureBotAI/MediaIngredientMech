@@ -136,6 +136,27 @@ def release_writer(request, tmp_path, monkeypatch):
     return write, package, "validate"
 
 
+def test_release_to_relative_parent_directory(tmp_path, monkeypatch, release_writer):
+    write, _, _ = release_writer
+    working = tmp_path / "working"
+    working.mkdir()
+    monkeypatch.chdir(working)
+    write(Path("../result"))
+    assert (tmp_path / "result" / "manifest.json").read_bytes() == b"manifest.json\n"
+
+
+def test_release_rejects_relative_path_through_symlink(tmp_path, monkeypatch, release_writer):
+    write, _, _ = release_writer
+    real = tmp_path / "real" / "child"
+    real.mkdir(parents=True)
+    (tmp_path / "link").symlink_to(real, target_is_directory=True)
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(ValueError, match="alias refused"):
+        write(Path("link/../result"))
+    assert not (real.parent / "result").exists()
+    assert not (tmp_path / "result").exists()
+
+
 def test_interrupted_release_never_exposes_partial_output_and_can_retry(
     tmp_path, monkeypatch, release_writer
 ):
