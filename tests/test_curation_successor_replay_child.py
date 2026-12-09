@@ -66,6 +66,23 @@ def test_actual_replay_child_imports_original_claw_before_native_membership_refu
         run()
 
 
+def test_replay_child_uses_full_generation_budget_and_reports_timeout(replay_child, monkeypatch):
+    _, _, guard, _, run = replay_child
+    original = guard._run
+
+    def launch(args, **kwargs):
+        if args[0] == "git":
+            return original(args, **kwargs)
+        assert kwargs["timeout"] == 1800
+        raise subprocess.TimeoutExpired(args, kwargs["timeout"])
+
+    monkeypatch.setattr(guard, "_run", launch)
+    with pytest.raises(
+        ValueError, match="native SSSOM generation replay timed out after 1800 seconds"
+    ):
+        run()
+
+
 @pytest.mark.parametrize("change", ["wrong-bytes", "same-bytes", "symlink", "hardlink", "parent"])
 def test_actual_replay_child_refuses_launch_time_drift_before_sentinel(
     replay_child, monkeypatch, change

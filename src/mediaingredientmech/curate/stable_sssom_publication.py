@@ -44,6 +44,7 @@ from mediaingredientmech.stable_ids import (
 
 CAPABILITY = "reviewed-stable-sssom-publication-v1"
 GENERATION = "native-stable-sssom-invocation-v1"
+GENERATION_TIMEOUT_SECONDS = 1800
 CANONICAL = "mappings/ingredient_mappings.sssom.tsv"
 PRIMARY_METHOD_INDEX = "mappings/reviewed_primary_mapping_methods.json"
 CLAW_PRIMARY_METHODS = "src/kg_microbe_utils/reviewed_primary_methods.py"
@@ -554,14 +555,19 @@ def _replay_generation(
         "import sys; exec(compile(sys.argv[1], sys.argv[2], 'exec'), "
         "{'__name__': '__main__', '__file__': sys.argv[2]})"
     )
-    process = subprocess.run(
-        [sys.executable, "-c", bootstrap, raw.decode("utf-8"), str(_CAPTURE.root / name)],
-        input=native().encoded(payload),
-        cwd=root,
-        env={**os.environ, **_environment(root, claw, kg)},
-        capture_output=True,
-        timeout=180,
-    )
+    try:
+        process = subprocess.run(
+            [sys.executable, "-c", bootstrap, raw.decode("utf-8"), str(_CAPTURE.root / name)],
+            input=native().encoded(payload),
+            cwd=root,
+            env={**os.environ, **_environment(root, claw, kg)},
+            capture_output=True,
+            timeout=GENERATION_TIMEOUT_SECONDS,
+        )
+    except subprocess.TimeoutExpired:
+        raise ValueError(
+            f"Independent native SSSOM generation replay timed out after {GENERATION_TIMEOUT_SECONDS} seconds"
+        ) from None
     # #1342: retain native diagnostics on the diagnostic channel, never in
     # the replay/CLI JSON. Genuine generation stdout/stderr are already held.
     if process.stderr:
@@ -776,7 +782,7 @@ def generate(
             cwd=root,
             env={**os.environ, **receipt["environment"]},
             capture_output=True,
-            timeout=1800,
+            timeout=GENERATION_TIMEOUT_SECONDS,
         )
         tree.put("stdout.txt", process.stdout)
         tree.put("stderr.txt", process.stderr)
