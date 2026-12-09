@@ -10,10 +10,21 @@ import pytest
 
 from mediaingredientmech import primary_mapping_methods as methods
 from mediaingredientmech.review_claims import payload_sha256
+from scripts.adhoc import check_rifamycin_scoped_replay as replay
 from scripts.adhoc.prepare_chemical_comment_proposal import verify_complete_wording
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "reports/successor_sssom_20261208/chemical-comment-proposals"
+
+
+def test_replay_rejects_metadata_change_even_when_all_thirteen_fields_match(tmp_path, monkeypatch):
+    proposal = json.loads(replay.PROPOSAL.read_bytes())
+    proposal["archived_disposition"] = "SUPPORTED"
+    changed = tmp_path / "proposal.json"
+    changed.write_text(json.dumps(proposal))
+    monkeypatch.setattr(replay, "PROPOSAL", changed)
+    with pytest.raises(ValueError, match="Different reviewed proposal"):
+        replay.replay(tmp_path / "generation.tsv", tmp_path / "archive.tar.gz", None)
 
 
 @pytest.mark.parametrize(
