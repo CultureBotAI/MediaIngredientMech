@@ -116,3 +116,14 @@ The recorded run explicitly reopened and verified the canary before launching
 the cohort, so this does not change the saved material evidence. The finding is
 left open as follow-up; the helper and native pair captured in this observation
 remain immutable. No additional material-identity finding was identified.
+
+## Terminal historical-check result
+
+The already-running check subsequently finished with exit code 0: 1,020 valid
+reviews, `declared_scopes_only`, including this saved pair. Command:
+`PYTHONPATH=src:. python scripts/record_review.py check --base 783620bbf7b891aca8e849891b40f255c98f6e98`.
+The [retained terminal log](../reports/bacdive_acetone_material_20261209/historical-check.log)
+has SHA-256 `aff6b50c67c43859891de206d6ef687f2ebe9d4c5c0669450f7dd9fcde0de963`.
+It contains only the existing topClass deprecation notice and successful
+summary. No rerun was launched. This is native artifact/provenance validation,
+not expansion of the scientific scope or admission of a source binding.
