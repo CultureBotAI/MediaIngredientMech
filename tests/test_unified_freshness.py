@@ -72,6 +72,26 @@ def test_a_freshly_stamped_snapshot_passes(snapshot):
     assert gate.check(*snapshot) == []
 
 
+def test_source_epoch_reproduces_the_complete_stamp(snapshot, monkeypatch):
+    artifact, provenance, inputs = snapshot
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "0")
+    assert gate.stamp(artifact, provenance, inputs)["stamped_at"] == "1970-01-01T00:00:00Z"
+    first = provenance.read_bytes()
+    monkeypatch.setenv("TZ", "Pacific/Auckland")
+    gate.stamp(artifact, provenance, inputs)
+    assert provenance.read_bytes() == first
+
+
+@pytest.mark.parametrize("value", ["", "01", "1.5", "-1", "１２", "9223372036854775807"])
+def test_invalid_source_epoch_preserves_the_stamp(snapshot, monkeypatch, value):
+    artifact, provenance, inputs = snapshot
+    before = provenance.read_bytes()
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", value)
+    with pytest.raises(ValueError, match="SOURCE_DATE_EPOCH"):
+        gate.stamp(artifact, provenance, inputs)
+    assert provenance.read_bytes() == before
+
+
 def test_a_hand_edited_artifact_always_fails(snapshot):
     """A generated file edited in place is refused regardless of drift."""
     artifact, provenance, inputs = snapshot
