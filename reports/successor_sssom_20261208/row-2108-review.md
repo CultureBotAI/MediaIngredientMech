@@ -1,0 +1,20 @@
+# Nicotinic acid and tablet product names
+
+Keep the December assertion at position 2108 withheld. The permanent owner `MIM:0001893` and `CHEBI:15940` identify the same neutral acid. The #1729 correction still exports Niacor and Niaspan as names of that acid. Both products contain niacin plus inactive ingredients. [Niacor label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bf287412-160b-403f-8eb4-57f29a475902) · [Niaspan label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ccc64ee7-f581-493b-b8c2-6147a0db197e)
+
+The M1 and M5 replays used the original ChEBI graph and #1729 trial table. Both reproduced the [field-level review input](row-2108-scope.json), SHA-256 `3db3221eb757efc941f0b0756ee88e32acab43599c644ba5d1bf0a677a129030`. The owner's InChI matches the neutral acid. ChEBI gives the conjugate base and the amide separate structures, and includes “niacin” among the related names on both acid and amide. Its entries for the two tablet brands have related-synonym scope and the brand-name type. [ChEBI acid](https://www.ebi.ac.uk/chebi/CHEBI:15940) · [Conjugate base](https://www.ebi.ac.uk/chebi/CHEBI:32544) · [Amide](https://www.ebi.ac.uk/chebi/CHEBI:17154)
+
+| Input to the KG-Microbe single-row test | What the literal-name writer emitted |
+|---|---|
+| Original held assertion | 23 rows, including nicotinate, Niacor and Niaspan |
+| #1729 correction | 22 rows, including both product names. Removing nicotinate resolved the original base-name objection. |
+| Historical row narrowed to the exact IUPAC name | Three rows for the acid label, the systematic name and the permanent MIM cross-reference |
+| Native selection after the proposed two-brand source correction | 21 rows. The acid label generates one exact lexical match, 19 other names generate close matches, and the permanent MIM identifier generates one typed exact match to ChEBI. |
+
+These tests used the KG-Microbe lookup emitter with each row supplied individually. None resulted in a typed CAS cross-reference or a source ingredient admission. The one-name historical trial retains older source metadata. The ordinary publication selector rejects attempts to substitute a different alias list after generation. [First three KG-Microbe readbacks](row-2108-kgm-lexical-transport.json) · [Native selector and refusal control](row-2108-native-publication-selector.json)
+
+The proposed MIM source correction preserves both product spellings and their original provenance. It marks them as rejected labels for exact matching on the neutral-acid owner. The two synonym classifications and the appended curation history are the only changes. Both label XML files were verified at their recorded versions, and the proposed owner was validated with the maintained ingredient schema. Its application belongs in the reviewed source transition. [Proposed change and original label digests](row-2108-owner-correction.json)
+
+Claw generated the corrected owner's row with 20 alternate names. The MIM publication selector combined it with the original canonical history, retained the December 9 date and left the validation method blank. The resulting 13-field row has SHA-256 `712e5022b365e3f97441ff0553d5da00e0b299ece6b6f07858da55b6f4e6317a`. Niacor, Niaspan and Nicotinate remain absent. Niacin, Niacin (B3) and the CAS string still produce lexical close matches in KG-Microbe. The 21-row lookup TSV has SHA-256 `1fe8154a9c201fe0e857de2065d301f8ec98f440900427255b4b5b93e818bd8a`. [Source projection](row-2108-source-native-projection.json) · [MIM selection](row-2108-brand-corrected-publication-selector.json) · [KG-Microbe readback](row-2108-brand-corrected-kgm-lookup.json)
+
+The two scientific reviews assess the proposed changes to the owner record. The complete source transition and assessment of the newly generated mapping are still pending. The repository review validator found 1,023 valid review records within their declared scopes. [Primary review](../../reviews/structured/20261209T134900Z-nicotinic-owner-brand-primary/review.md) · [Independent review](../../reviews/structured/20261209T134957Z-nicotinic-owner-brands-skeptic/review.md)
