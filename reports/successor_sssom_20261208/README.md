@@ -20,7 +20,7 @@ The paired companion separately accounts for 51 historical claims. It supports 1
 
 The ordinary review binds the complete canonical source, native owners, policy and row evidence. The standalone release selection pins that review and its companion. The December withdrawal and ID migration proofs are replayed from the historical repository. The package contains both mapping tables, their position-by-position dispositions, checksums and the 2,956 historical ID migrations. [Release selection](release-selection.json) · [Export and replay commands](../../docs/CURRENT_REVIEWED_EXPORTS.md)
 
-KG-Microbe's candidate registry has 9,980 permanent owners. Its current release importer needs a recipe for the successor's paired review and a new registry package pin. The ordinary KG-Microbe refresh and production graph build still require those changes. The full MIM canonical table also retains 81 invariant findings, all in this candidate's withheld partition. [KG-Microbe integration](https://github.com/Knowledge-Graph-Hub/kg-microbe/issues/1979) · [MIM publication gates](https://github.com/CultureBotAI/MediaIngredientMech/issues/1431)
+KG-Microbe's candidate registry has 9,980 permanent owners. The open KG-Microbe importer PR implements the paired-review recipe and registry package pin. Production adoption of that importer and verification of the final graph are pending. The full MIM canonical table retains 81 invariant findings, all in this candidate's withheld partition. [KG-Microbe importer](https://github.com/Knowledge-Graph-Hub/kg-microbe/pull/1980) · [MIM publication gates](https://github.com/CultureBotAI/MediaIngredientMech/issues/1431)
 
 ## Canonical corrections tested against the KG-Microbe build
 
@@ -29,7 +29,7 @@ The M5 validator read all 9,620 assertions with checksums for the six KG-Microbe
 | Input | Native findings | Affected rows | Reviewed release disposition |
 |---|---:|---:|---|
 | Current canonical SSSOM | 81 | 78 | All withheld |
-| Proposed corrections to those 78 rows | 0 | 0 | All 78 still withheld |
+| Proposed replacements for those 78 rows | 0 | 0 | Each replacement awaits review |
 
 M1 and M5 produced byte-identical rejection TSVs for both inputs. The proposed table preserves all 8,312 supported rows and 1,230 other withheld rows byte for byte. Seventy-five changes remove rejected names. Three concern the polymer, hydrate and salt assertions at positions 2305, 1569 and 2394. The current canonical-file rejection test still fails on the rejected names. Native generation and a new decision on each changed assertion are required before installation. Review the three historical CAS display strings in context and carry the formal withdrawals forward. [Comparison of both physical diagnostics](pinned-canonical-comparison.json) · [Evidence for the trial and its three CAS strings](https://github.com/CultureBotAI/MediaIngredientMech/blob/3c5c70add14889a1f94fa78304066d9d1bf1b120/reports/successor_sssom_20261208/canonical-preflight/three-native-rows.md)
 
@@ -41,9 +41,11 @@ mkdir -p "$out/nodes"
 ln -s "$full"/{chebi,envo,foodon,uberon}_nodes.tsv "$stubs"/{bto,micro}_nodes.tsv "$out/nodes/"
 report=reports/successor_sssom_20261208
 source=mappings/ingredient_mappings.sssom.tsv
-just qc-release-sssom "$out/nodes" "$report/kg-microbe-ontology-nodes.sha256" "$source" "$out/current.tsv"
-just qc-release-sssom "$out/nodes" "$report/kg-microbe-ontology-nodes.sha256" "$trial" "$out/trial.tsv"
+just qc-release-sssom "$out/nodes" "$report/kg-microbe-ontology-nodes.sha256" "$source" "$out/current.tsv" > "$out/current.log" 2>&1 || test "$?" -eq 2
+just qc-release-sssom "$out/nodes" "$report/kg-microbe-ontology-nodes.sha256" "$trial" "$out/trial.tsv" > "$out/trial.log" 2>&1
 uv run --frozen python scripts/adhoc/compare_pinned_successor_rejections.py "$source" "$trial" \
-  "$report/mapping-review.json" "$out/current.tsv" "$out/trial.tsv" > "$out/comparison.json"
+  "$report/mapping-review.json" "$out/current.tsv" "$out/trial.tsv" "$out/current.log" "$out/trial.log" > "$out/comparison.json"
 cmp "$out/comparison.json" "$report/pinned-canonical-comparison.json"
 ```
+
+M5 returned exit 2 on the current file and exit 0 on the trial. The candidate log SHA-256 is `bb905003b9ee767b6744c4123d6ec6779f47e511e6516f28448158da7fac7dd8`. The trial log SHA-256 is `6987ebb4c95e8111ceae79e2add51267cd3ac17e1c3dd863edb3a1c40c768f2b`. The comparator accepts `--recorded-m5` to authenticate those original transcripts. A new run checks the six-namespace verification line and outcome in each transcript.
