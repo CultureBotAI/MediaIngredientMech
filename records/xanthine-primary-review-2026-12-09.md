@@ -36,3 +36,14 @@ were changed.
 Saved scientific review:
 `reviews/structured/20261209T191653Z-xanthine-full-row-primary/review.yaml` and
 its derived `review.md`. It contains no scientific findings requiring curation.
+
+Draft PR: https://github.com/CultureBotAI/MediaIngredientMech/pull/1921, stacked
+on the candidate branch for #1903. A separate read-only review of commit
+`903d5770ce342371a8905aa4ed53aa35e18d9689` checked the full diff, source limits,
+hash binding, preserved input files, output handling and rendered review. No
+actionable findings were identified, so no new issue was filed.
+
+A second execution of the final helper wrote a fresh private output and
+reproduced the committed inspection report byte for byte (`cmp`, exit 0),
+SHA256 `a4f8914d298559b328c93ad6359d8c6c8e43d4cac87e58c7beb09c24330a98d9`.
+The complete candidate JSON and TSV hashes were rechecked after the review.
