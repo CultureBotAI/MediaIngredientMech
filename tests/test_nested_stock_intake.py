@@ -98,3 +98,52 @@ def test_two_embedded_copies_are_one_coordinate_and_the_full_homonym_set_is_boun
     del solutions["1725"]
     with pytest.raises(ValueError, match="Different same-name stock definitions"):
         intake.original_positions(tmp_path, stock)
+
+
+def test_stock_241_counts_positions_and_reference_parents_separately(monkeypatch, tmp_path):
+    stock = replace(
+        intake.MODIFIED_WOLIN,
+        positions=2,
+        reference_parents=1,
+        definition_copies=2,
+        embedded_references=4,
+    )
+    child = {"id": 241, "name": "stock", "recipe": []}
+    row = {"solution_id": 241, "solution": "stock", "compound_id": None}
+    parent = {"id": 1, "name": "parent", "recipe": [row, row]}
+    inputs = {
+        "solutions": {"1": parent, "241": child},
+        "media_detailed": {str(i): {"solutions": [parent, child]} for i in (1, 2)},
+        "catalogue": {"data": [{"id": 1}, {"id": 2}]},
+    }
+    monkeypatch.setattr(intake, "capture", lambda path, *_: intake.encoded(inputs[path.stem]))
+    assert set(intake.original_positions(tmp_path, stock)[1]) == {
+        "mediadive.solution:1#recipe/1",
+        "mediadive.solution:1#recipe/2",
+    }
+    with pytest.raises(ValueError, match="Different distinct reference parent count"):
+        intake.original_positions(tmp_path, replace(stock, reference_parents=2))
+
+
+def test_source_241_review_revisions_both_bind_the_frozen_owner(monkeypatch):
+    stock = intake.MODIFIED_WOLIN
+    owner = {"path": "data/ingredients/mapped/DSMZ_161_Modified_Wolin_Mineral_Solution.yaml"}
+    # Production resolves the original review commits. An ordinary shallow CI clone
+    # still contains both identical review bundles on this branch.
+    monkeypatch.setattr(
+        intake,
+        "revision_files",
+        lambda root, revision, paths: {p: (root / p).read_bytes() for p in paths},
+    )
+    monkeypatch.setattr(
+        intake.native, "source_provenance", lambda *_: {"status": "git_commit_verified"}
+    )
+    reviews = intake.scientific_reviews(owner, stock)
+    assert {
+        role: row["source_revision"] for role, row in reviews.items()
+    } == stock.review_source_revisions
+    wrong = dict(stock.review_source_revisions, skeptic=stock.review_source_revisions["primary"])
+    with pytest.raises(ValueError, match="scientific assessment"):
+        intake.scientific_reviews(owner, replace(stock, review_source_revisions=wrong))
+    with pytest.raises(ValueError, match="frozen permanent owner bytes"):
+        intake.scientific_reviews(owner, replace(stock, owner_sha="0" * 64))

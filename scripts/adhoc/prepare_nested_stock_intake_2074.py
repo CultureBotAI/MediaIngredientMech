@@ -37,6 +37,8 @@ class Stock:
     review_evidence: dict
     homonyms: tuple[int, ...] = ()
     embedded_references: int | None = None
+    reference_parents: int | None = None
+    review_source_revisions: dict[str, str] | None = None
 
     @property
     def source_id(self):
@@ -131,7 +133,56 @@ SELENITE_TUNGSTATE = Stock(
         },
     },
 )
-STOCKS = {stock.number: stock for stock in (WOLIN, SELENITE_TUNGSTATE)}
+MODIFIED_WOLIN_OWNER_SHA = "fc76866fea7b95fa4d08b056926166186610dcc30e30d101f8d08d37c38f5e4b"
+MODIFIED_WOLIN = Stock(
+    number=241,
+    owner="MIM:0002999",
+    owner_sha=MODIFIED_WOLIN_OWNER_SHA,
+    positions=170,
+    definition_copies=169,
+    embedded_references=182,
+    reference_parents=169,
+    homonyms=(241,),
+    reviews={
+        "primary": (
+            "a45114d7534a41049eacb47714ca9505861a2497",
+            "20261209T174500Z-mediadive-stock-241-primary",
+            "3498560ed64c07df24b1fc3edcfd39674c9a9561e06878b89d7e7446e1761a89",
+            "d32302f1e4e6f0a717f48087fa85fbe160788f39018a2467a6cd6d0a16f34dd1",
+        ),
+        "skeptic": (
+            "369cdbf5aa22f97a56c0b114439c62994bbf635d",
+            "20261209T175121Z-mediadive-stock-241-skeptic",
+            "fcfde151d1d6da6dec136995fd2d51561a3a4243527b51226ab0d98ae1b142fb",
+            "8edcaa5d0ffdfa5ae1a360cdfdfecbb0be09edcfab0f65fcfcdfc914a5a1ed76",
+        ),
+    },
+    review_source_revisions={
+        "primary": "d0bde7d3112cb526459bf2af0208f8526046021d",
+        "skeptic": "a45114d7534a41049eacb47714ca9505861a2497",
+    },
+    review_evidence={
+        "primary": {
+            "original": PINS["solutions"],
+            "embedded": PINS["media_detailed"],
+            "audit": PINS["audit"],
+            "owner": MODIFIED_WOLIN_OWNER_SHA,
+            "register": PINS["companion"],
+            "inventory": "b8d1c705829f69aba249d171a77d699235fc0f40f7f626586404086deaf556ef",
+            "canary": "2b88e8f60e7403a8ab72ccee03101c73bf19a5dc3c14113ac4134356d9311e2d",
+            "result": "24d1e38cf26376e680ae2af02688905ca57aafe60e4ffba91152082477e15ba2",
+        },
+        "skeptic": {
+            "source": PINS["solutions"],
+            "embedded": PINS["media_detailed"],
+            "audit": PINS["audit"],
+            "owner": MODIFIED_WOLIN_OWNER_SHA,
+            "second-stock": "72b1645ea0b6e07002603249a9d7bc70c3807a6b94870ca4120467510e72eb73",
+            "registry": PINS["companion"],
+        },
+    },
+)
+STOCKS = {stock.number: stock for stock in (WOLIN, SELENITE_TUNGSTATE, MODIFIED_WOLIN)}
 
 
 def original_positions(directory, stock=WOLIN):
@@ -182,6 +233,11 @@ def original_positions(directory, stock=WOLIN):
         stock.embedded_references is None or mentions == stock.embedded_references,
         "Different embedded reference count",
     )
+    if stock.reference_parents is not None:
+        require(
+            len({locator.split("#", 1)[0] for locator in positions}) == stock.reference_parents,
+            "Different distinct reference parent count",
+        )
     return definition, positions
 
 
@@ -346,11 +402,14 @@ def scientific_reviews(owner, stock=WOLIN):
         )
         (target,) = doc["targets"]
         (assessment,) = doc["assessments"]
+        source_revision = (
+            stock.review_source_revisions[role] if stock.review_source_revisions else REVISION
+        )
         require(
             doc["scientific_review"] is True
             and doc["completion"] == "completed"
             and doc["verdict"] == "pass_with_limitations"
-            and doc["source"]["git_revision"] == REVISION
+            and doc["source"]["git_revision"] == source_revision
             and target["path"] == owner["path"]
             and target["label"] == stock.owner
             and target["target_id"] == f"stock-{stock.number}"
@@ -376,6 +435,13 @@ def scientific_reviews(owner, stock=WOLIN):
             "independence": independence,
             "outcome": assessment["outcome"],
         }
+        if stock.review_source_revisions:
+            require(
+                [item for item in doc["source"]["inputs"] if item["role"] == "target"]
+                == [{"path": owner["path"], "sha256": stock.owner_sha, "role": "target"}],
+                "Scientific review did not select the frozen permanent owner bytes",
+            )
+            reviewed[role]["source_revision"] = source_revision
     return reviewed
 
 
