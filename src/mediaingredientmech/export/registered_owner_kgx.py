@@ -22,6 +22,7 @@ from mediaingredientmech.export.sssom_release_package import ARCHIVE
 from mediaingredientmech.export.sssom_release_package import archive as pack
 from mediaingredientmech.export.supported_kgx import _json, _tsv
 from mediaingredientmech.ingredient_bundle_contract import _base_table
+from mediaingredientmech.inventory_categories import validate_inventory_categories
 from mediaingredientmech.stable_ids import (
     LIFECYCLE_PATH,
     MIM_PREFIX,
@@ -47,12 +48,15 @@ CANONICAL = "mappings/ingredient_mappings.sssom.tsv"
 SUPPORTED = "ingredient_mappings.sssom.tsv"
 WITHHELD = "withheld_mappings.sssom.tsv"
 COMPANION = "mim-registered-owner-kgx.tar.gz"
+INVENTORY_FIELD = "ingredient_inventory_categories"
 REGISTRY_COLUMNS = (
     "mim_id",
     "resolver_uri",
     "registry_status",
     "replaced_by",
     "mapping_status",
+    "ingredient_type",
+    INVENTORY_FIELD,
     "ingredient_node",
     "source_record",
     "owner_sha256",
@@ -193,7 +197,16 @@ def owner_declarations(registry, records, blobs, counts, owner=None):
             name, record = sources[identifier]
             status = record["mapping_status"]
             ip.require(status in ACTIVE_MATERIAL | {"REJECTED"}, "unknown native mapping status")
-            row.update(mapping_status=status, source_record=name, owner_sha256=ip.sha(blobs[name]))
+            validate_inventory_categories(record)
+            categories = "|".join(record.get("inventory_categories", []))
+            material_type = record.get("ingredient_type") or ""
+            row.update(
+                mapping_status=status,
+                source_record=name,
+                owner_sha256=ip.sha(blobs[name]),
+                ingredient_type=material_type,
+            )
+            row[INVENTORY_FIELD] = categories
             if status != "REJECTED":
                 label = record["preferred_term"]
                 ip.require(isinstance(label, str) and label.strip(), "empty native preferred label")
@@ -204,6 +217,8 @@ def owner_declarations(registry, records, blobs, counts, owner=None):
                         "category": "biolink:NamedThing",
                         "provided_by": SOURCE,
                         "node_kind": "ingredient",
+                        "ingredient_type": material_type,
+                        INVENTORY_FIELD: categories,
                         "source_record": name,
                     }
                 )
@@ -219,7 +234,7 @@ def products(repository, package, owner=None):
     counts, release = _counts(package, blobs, records)
     nodes, rows = owner_declarations(registry, records, blobs, counts, owner)
     files = {
-        "mim_nodes.tsv": _tsv(NODE_COLUMNS, nodes),
+        "mim_nodes.tsv": _tsv((*NODE_COLUMNS, INVENTORY_FIELD), nodes),
         "mim_edges.tsv": _tsv(EDGE_COLUMNS, []),
         "registered-identities.tsv": _tsv(REGISTRY_COLUMNS, rows),
     }
@@ -250,6 +265,16 @@ def products(repository, package, owner=None):
         "registry_sha256": ip.sha(blobs[str(REGISTRY_PATH)]),
         "lifecycle_sha256": ip.sha(blobs[str(LIFECYCLE_PATH)]),
         "registered_identities": len(rows),
+        "inventory_categories_by_owner": dict(
+            sorted(
+                collections.Counter(
+                    category
+                    for entry in rows
+                    for category in (entry.get(INVENTORY_FIELD) or "").split("|")
+                    if category
+                ).items()
+            )
+        ),
         "ingredient_nodes": len(nodes),
         "ingredient_nodes_without_supported_sssom": sum(
             row["ingredient_node"] == "true" and row["supported_sssom_rows"] == 0 for row in rows

@@ -4,6 +4,7 @@ import hashlib
 
 import pytest
 
+from mediaingredientmech import inventory_categories as inventory
 from mediaingredientmech.export import registered_owner_kgx as export
 from mediaingredientmech.export import sssom_release_package as package
 from mediaingredientmech.stable_ids import Lifecycle, Mint, Registry, StableIdError
@@ -36,20 +37,60 @@ def test_owner_declarations_keep_rejection_distinct_from_lifecycle():
         )
     }
     blobs = dict.fromkeys(records, b"source")
+    records[identifiers[0]].update(
+        ingredient_type="SINGLE_INGREDIENT",
+        inventory_categories=[inventory.REACTION_CATEGORY],
+        curation_history=[
+            {
+                "curator": "fixture",
+                "timestamp": "2026-12-08T12:00:00Z",
+                "action": inventory.REACTION_ACTION,
+                inventory.EVIDENCE_FIELD: {
+                    "category": inventory.REACTION_CATEGORY,
+                    "source": "Rhea",
+                    "source_role": "reaction_input",
+                    "source_material_id": "CHEBI:123",
+                    "source_evidence_sha256": "a" * 64,
+                    "identity_evidence_sha256": "b" * 64,
+                },
+            }
+        ],
+    )
     counts = {identifiers[1]: {"WITHHOLD": 1}}
     nodes, table = export.owner_declarations(registry, records, blobs, counts)
     assert [n["id"] for n in nodes] == identifiers[:2]
     assert all(n["name"] == "shared label" and n["category"] == "biolink:NamedThing" for n in nodes)
     assert all(
-        set(n) == {"id", "name", "category", "provided_by", "node_kind", "source_record"}
+        set(n)
+        == {
+            "id",
+            "name",
+            "category",
+            "provided_by",
+            "node_kind",
+            "source_record",
+            "ingredient_type",
+            export.INVENTORY_FIELD,
+        }
         for n in nodes
     )
+    assert (
+        nodes[0][export.INVENTORY_FIELD]
+        == table[0][export.INVENTORY_FIELD]
+        == inventory.REACTION_CATEGORY
+    )
+    assert nodes[0]["ingredient_type"] == table[0]["ingredient_type"] == "SINGLE_INGREDIENT"
+    assert nodes[1][export.INVENTORY_FIELD] == table[1][export.INVENTORY_FIELD] == ""
+    assert nodes[1]["ingredient_type"] == table[1]["ingredient_type"] == ""
     assert table[1]["withheld_sssom_rows"] == 1
     assert table[2]["registry_status"] == "active" and table[2]["ingredient_node"] == "false"
     assert table[3]["registry_status"] == "merged" and table[3]["replaced_by"] == identifiers[0]
     assert table[2]["resolver_uri"].endswith("MIM_0000003")
     with pytest.raises(StableIdError, match="each have exactly one"):
         export.owner_declarations(registry, {i: records[i] for i in identifiers[:2]}, blobs, counts)
+    records[identifiers[0]]["curation_history"].clear()
+    with pytest.raises(ValueError, match="requires a RECORDED_REACTION_INPUT_CATEGORY"):
+        export.owner_declarations(registry, records, blobs, counts)
 
 
 @pytest.mark.parametrize("fault", ["", "physical_partition", "owner", "position", "row_digest"])
