@@ -50,7 +50,14 @@ The four review-pinned audit inputs are `canary-audit.json`, `cohort-audit.json`
 `material-readback.json`, and `owner-strict.tsv` under
 `.temp/nacl-successor-skeptic/`. Byte-identical durable copies, plus `saved.json`
 and the verification receipt, are committed in
-`reports/nacl_successor_skeptic_1933/`. Restore these copies to the original
-`.temp/nacl-successor-skeptic/` paths before invoking the save helper's `verify`
-mode in another checkout. Keep an existing verification receipt and use the
-native reader directly for subsequent read-only verification.
+`reports/nacl_successor_skeptic_1933/`. For a fresh verification, restore only
+the four audit inputs and `saved.json` to `.temp/nacl-successor-skeptic/`.
+Leave the historical `native-verification.json` in `reports/`; the save helper's
+`verify` mode creates a new receipt and requires that output path to be absent.
+Keep an existing private verification receipt and use the native reader directly
+for subsequent read-only verification.
+
+The separate read-only review of draft PR 1936 found one minor restoration-doc
+ambiguity, recorded as [issue 1937](https://github.com/CultureBotAI/MediaIngredientMech/issues/1937).
+The clarified input/output distinction above addresses it. No scientific finding
+was identified, and neither native review file was edited during the follow-up.
