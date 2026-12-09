@@ -21,6 +21,7 @@ PRESERVED = (
     "src/mediaingredientmech/curate/qualified_publication_producer.py",
     "src/mediaingredientmech/primary_mapping_methods.py",
 )
+REVIEWED_ROW = "9f27ef71df7b0f72a781a58dc3485718b844d8f060b8fca893c75c2c176a5a75"
 
 
 def sha(raw):
@@ -36,6 +37,17 @@ def git(*args):
     return subprocess.check_output(["git", "--no-replace-objects", "-C", str(ROOT), *args])
 
 
+def verify_admitted_row(row, recorded_sha256, proposal):
+    """Recompute the complete payload; a digest label alone is not verification."""
+    actual = sha(
+        json.dumps(row, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+    )
+    require(
+        row == proposal and actual == recorded_sha256 == REVIEWED_ROW,
+        "Admitted payload differs from the exact reviewed row",
+    )
+
+
 def verify():
     head = git("rev-parse", "HEAD").decode().strip()
     baseline_raw = (ROOT / REPORT / "original-canary.json").read_bytes()
@@ -49,11 +61,18 @@ def verify():
         baseline["release_decisions_added"] == 0 and not baseline["source_qualification_verified"],
         "False source or release scope",
     )
+    captured = {}
     for path, digest in baseline["input_sha256"].items():
+        captured[path] = (ROOT / ".temp/registry-publication-1955/inputs" / path).read_bytes()
         require(
-            sha((ROOT / ".temp/registry-publication-1955/inputs" / path).read_bytes()) == digest,
+            sha(captured[path]) == digest,
             "Changed private review input: " + path,
         )
+    proposal_ref = baseline["primary_index_probe"]["entries"][0]["proposal"]
+    require(
+        sha(captured[proposal_ref["path"]]) == proposal_ref["sha256"], "Frozen proposal differs"
+    )
+    proposal = json.loads(captured[proposal_ref["path"]])["proposed_row"]
     before, after = baseline["native_selection"], integrated["admitted_selection"]
     target = integrated["registry_admission"]["entry_id"]
     changed = []
@@ -77,9 +96,12 @@ def verify():
                 ),
                 "Original row or hold changed",
             )
+            verify_admitted_row(
+                new["proposed_row"], new["registry_row_admission"]["reviewed_row_sha256"], proposal
+            )
             changed.append(new["registry_row_admission"]["reviewed_row_sha256"])
     require(
-        changed == ["9f27ef71df7b0f72a781a58dc3485718b844d8f060b8fca893c75c2c176a5a75"],
+        changed == [REVIEWED_ROW],
         "Wrong admitted material row",
     )
     require(
@@ -115,6 +137,11 @@ def verify():
             "Required native test did not pass: " + name,
         )
         checks[name] = sha(raw)
+    helper_log = (ROOT / REPORT / "receipt-mutation-tests.log").read_bytes()
+    require(
+        "5 passed" in helper_log.decode() and "FAILED " not in helper_log.decode(),
+        "Receipt mutation tests did not pass",
+    )
     return {
         "implementation_commit": head,
         "base_commit": BASE,
@@ -126,6 +153,7 @@ def verify():
         "preserved_operators": preserved,
         "publication_producer_files": producer,
         "native_test_logs": checks,
+        "receipt_mutation_tests_sha256": sha(helper_log),
         "qualified_source_verified": False,
         "canonical_writes": 0,
         "enrolled_assertions": 0,

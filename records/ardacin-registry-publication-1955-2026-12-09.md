@@ -53,6 +53,14 @@ now reaches the original beforeimage checks. The earlier canary receipts remain
 as historical implementation evidence; `compatible-canary.json` selects the
 corrected producer and the same unchanged scientific row.
 
+Read-only review of pushed PR #1969 at `15ef86ecfa4e768b9c40e36afa08322950a12d59`
+identified a secondary-verifier gap (#1970): the helper trusted a nested digest
+label without recomputing the nested row. The native admission and genuine
+canary already checked the actual row. The helper now compares the entire
+payload to the rehashed frozen proposal and recomputes its canonical digest.
+Five focused mutation controls passed. The first immutable phase receipt is
+retained, and a successor receipt records verification with the corrected helper.
+
 Reproduction helpers are `scripts/adhoc/replay_ardacin_registry_publication_1955.py`
 and `scripts/adhoc/verify_registry_publication_phase_1955.py`. The committed
 receipt records the exact implementation commit, preserved operator digests,
