@@ -125,8 +125,60 @@ def review_target(manifest_hash):
     }
 
 
+class OriginalOperator:
+    """Refreeze the original code as data; only the trusted local capture executes."""
+
+    def __init__(self, source, capture, implementation, selected=None):
+        self.source = source
+        self.capture = capture
+        self.implementation = implementation
+        api = source.api
+        self.executing_identity = source.successor._identity(capture.root)
+        name = implementation.path.relative_to(capture.root).as_posix()
+        require(
+            implementation.content
+            == api.git(capture.root, "show", self.executing_identity["head"] + ":" + name),
+            "qualification producer differs from its recorded Git revision",
+        )
+        original = self.executing_identity if selected is None else selected["identity"]
+        self.inputs = api.Inputs(api.root_path(original["root"], "original qualification operator"))
+        self.identity = source.successor._identity(self.inputs.root)
+        require(self.identity == original, "original operator identity changed")
+        pins = {p: api.sha(raw) for p, (raw, _) in capture.files.items()}
+        self.reference = {
+            "identity": self.identity,
+            "module_sha256": api.sha(implementation.content),
+            "captured_original_runtime": capture.runtime,
+            "captured_original_files": pins,
+        }
+        require(
+            selected is None or selected == self.reference,
+            "current producer differs from original qualification source or runtime",
+        )
+        self.inputs.read(name, self.reference["module_sha256"])
+        require(
+            self.inputs.read(name)
+            == api.git(self.inputs.root, "show", self.identity["head"] + ":" + name),
+            "original qualification module differs from its commit",
+        )
+        for path, pin in pins.items():
+            self.inputs.read(path, pin)
+        self.check()
+
+    def check(self):
+        self.inputs.verify()
+        self.implementation.verify()
+        self.capture.verify()
+        identity = self.source.successor._identity
+        require(
+            identity(self.inputs.root) == self.identity
+            and identity(self.capture.root) == self.executing_identity,
+            "qualification operator checkout changed",
+        )
+
+
 class Qualification:
-    def __init__(self, root, historical_root, expansion_sha):
+    def __init__(self, root, historical_root, expansion_sha, *, replay_operator=False):
         self.source = publication._intake_implementation().source
         api = self.source.api
         self.root = api.root_path(root, "expanded source")
@@ -250,14 +302,16 @@ class Qualification:
                 inherited is None or inherited == op["residual_holds"],
                 "upstream residual holds differ",
             )
-        self.implementation = self.source.FrozenFile.capture(Path(__file__).absolute())
-        self.code_root = publication._CAPTURE.root
-        self.code_identity = self.source.successor._identity(self.code_root)
-        name = self.implementation.path.relative_to(self.code_root).as_posix()
-        require(
-            self.implementation.content
-            == api.git(self.code_root, "show", self.code_identity["head"] + ":" + name),
-            "qualification producer differs from its recorded Git revision",
+        selected = (
+            api.document(self.inputs.read(MANIFEST))["qualification_producer"]
+            if replay_operator
+            else None
+        )
+        self.operator = OriginalOperator(
+            self.source,
+            publication._CAPTURE,
+            self.source.FrozenFile.capture(Path(__file__).absolute()),
+            selected,
         )
         self.check()
 
@@ -265,16 +319,11 @@ class Qualification:
         self.historical.verify()
         self.inputs.verify()
         self.expanded.check()
-        self.implementation.verify()
+        self.operator.check()
         require(
             self.source.successor._identity(self.historical.root) == self.historical_identity,
             "historical four-owner Git checkout changed",
         )
-        require(
-            self.source.successor._identity(self.code_root) == self.code_identity,
-            "qualification producer checkout changed",
-        )
-        publication._CAPTURE.verify()
 
     def verify_native(self):
         self.before.verify_native()
@@ -302,14 +351,7 @@ class Qualification:
             "source_context": self.context_ref,
             "selected_owners": list(OWNERS),
             "current_canonical_obligations": self.final_holds,
-            "qualification_producer": {
-                "identity": self.code_identity,
-                "module_sha256": self.source.api.sha(self.implementation.content),
-                "captured_original_runtime": publication._CAPTURE.runtime,
-                "captured_original_files": {
-                    k: self.source.api.sha(v[0]) for k, v in publication._CAPTURE.files.items()
-                },
-            },
+            "qualification_producer": self.operator.reference,
             "authorized_only_after_acceptance": ACTION,
             "maintained_writes": [],
             "release_approval": False,
@@ -436,6 +478,7 @@ class Predecessor:
             self.root,
             self.manifest["historical_four_root"],
             self.manifest["expanded_application"]["sha256"],
+            replay_operator=True,
         )
         self.native = self.item.source.successor
         require(
@@ -534,6 +577,7 @@ class Predecessor:
             self.item.expanded.archive,
             self.item.expanded.scope_guard.inputs,
             self.item.historical,
+            self.item.operator.inputs,
         ):
             group = groups.setdefault(str(inputs.root), {})
             for name, frozen in inputs.files.items():
@@ -542,16 +586,6 @@ class Predecessor:
                 group[name] = pin
         groups.setdefault(str(self.root), {}).update(api.hashes(self.maintained))
         groups[str(self.root)].update(self.native._optional_hashes(self.publication))
-        operator = groups.setdefault(str(self.item.code_root), {})
-        for name, (raw, _) in publication._CAPTURE.files.items():
-            pin = api.sha(raw)
-            require(
-                name not in operator or operator[name] == pin, "conflicting original operator pin"
-            )
-            operator[name] = pin
-        operator[self.item.implementation.path.relative_to(self.item.code_root).as_posix()] = (
-            api.sha(self.item.implementation.content)
-        )
         self.check()
         return groups
 
@@ -565,7 +599,12 @@ def main():
     parser.add_argument("--acceptance")
     parser.add_argument("--sha256")
     args = parser.parse_args()
-    item = Qualification(args.root, args.historical_four_root, args.expansion_sha256)
+    item = Qualification(
+        args.root,
+        args.historical_four_root,
+        args.expansion_sha256,
+        replay_operator=args.operation in {"apply", "verify"},
+    )
     if args.operation == "inspect":
         manifest = item.prepared()
         print(

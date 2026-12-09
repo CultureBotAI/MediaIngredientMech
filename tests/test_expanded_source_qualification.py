@@ -264,3 +264,75 @@ def test_versioned_native_inspect_binds_current_row_to_new_scientific_target(mon
     for payload, target in zip(result["payloads"], result["targets"], strict=True):
         assert payload["current_canonical_obligations"] == held[payload["mim_id"]]
         assert target["semantic_digest"]["sha256"] == current.native().digest(payload)
+
+
+def test_replay_authenticates_original_operator_from_another_trusted_checkout(tmp_path):
+    from tests.test_stable_id_adoption import commit, initialize
+
+    source = original._intake_implementation().source
+    roots = [tmp_path / "initial", tmp_path / "reader"]
+    for root in roots:
+        initialize(root)
+        (root / "qualification.py").write_bytes(b"fixture implementation\n")
+        (root / "intake.py").write_bytes(b"fixture native dependency\n")
+        commit(root)
+
+    def open_operator(root, selected=None, runtime="fixture-runtime"):
+        inputs = source.api.Inputs(root)
+        native = inputs.read("intake.py")
+        capture = SimpleNamespace(
+            root=root, files={"intake.py": (native, None)}, runtime=runtime, verify=inputs.verify
+        )
+        return op.OriginalOperator(
+            source, capture, source.FrozenFile.capture(root / "qualification.py"), selected
+        )
+
+    first = open_operator(roots[0])
+    replay = open_operator(roots[1], first.reference)
+    assert replay.reference == first.reference
+    assert replay.inputs.root == roots[0] and replay.capture.root == roots[1]
+    assert set(replay.inputs.files) == {"qualification.py", "intake.py"}
+    with pytest.raises(ValueError, match="current producer differs"):
+        open_operator(roots[1], first.reference, runtime="different-runtime")
+    (roots[1] / "intake.py").write_bytes(b"changed reader dependency\n")
+    with pytest.raises(ValueError, match="current producer differs"):
+        open_operator(roots[1], first.reference)
+    (roots[1] / "intake.py").write_bytes(b"fixture native dependency\n")
+    replay.check()
+    (roots[0] / "intake.py").write_bytes(b"changed original dependency\n")
+    with pytest.raises(ValueError, match="Captured input changed"):
+        replay.check()
+    with pytest.raises(ValueError, match="input hash differs"):
+        open_operator(roots[1], first.reference)
+
+
+def test_copy_of_completed_qualification_cannot_select_a_foreign_root(tmp_path):
+    api = original.native()
+    target, copied = tmp_path / "target", tmp_path / "copied"
+    target.mkdir()
+    (copied / op.DIRECTORY).mkdir(parents=True)
+    identity = {"root": str(copied)}
+    manifest = api.encoded({"source_identity": identity})
+    selected = {"path": op.MANIFEST, "sha256": api.sha(manifest)}
+    receipt = api.encoded(
+        {
+            "manifest": selected,
+            "state": "COMPLETE",
+            "capability": op.CAPABILITY,
+            "root": str(tmp_path / "original"),
+        }
+    )
+    (copied / op.MANIFEST).write_bytes(manifest)
+    (copied / op.APPLICATION).write_bytes(receipt)
+    with pytest.raises(ValueError, match="identity or receipt differs"):
+        op.Predecessor(
+            target,
+            {
+                "kind": op.CAPABILITY,
+                "identity": identity,
+                "manifest": selected,
+                "receipt": {"path": op.APPLICATION, "sha256": api.sha(receipt)},
+                "publication_beforeimages": {},
+                "historical_reviews": [],
+            },
+        )
