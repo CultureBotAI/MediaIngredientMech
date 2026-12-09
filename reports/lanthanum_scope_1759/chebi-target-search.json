@@ -1,0 +1,32 @@
+{
+  "chebi": {
+    "filename": "chebi.db",
+    "sha256": "081d065c12487e567fac48ab8c5ee87cc533b2ac89e22f47c119be4ee37ff0b7",
+    "queries": {
+      "exact_cas": {
+        "sql": "SELECT * FROM statements WHERE value = ?",
+        "parameters": [
+          "10277-43-7"
+        ]
+      },
+      "full_inchikey": {
+        "sql": "SELECT * FROM statements WHERE value = ?",
+        "parameters": [
+          "GJKFIJKSBFYMQK-UHFFFAOYSA-N"
+        ]
+      },
+      "lanthanum_nitrate_labels": {
+        "sql": "SELECT * FROM statements WHERE lower(value) LIKE ?",
+        "parameters": [
+          "%lanthan%nitrate%"
+        ]
+      }
+    },
+    "matches": {
+      "exact_cas": [],
+      "full_inchikey": [],
+      "lanthanum_nitrate_labels": []
+    },
+    "records": {}
+  }
+}
