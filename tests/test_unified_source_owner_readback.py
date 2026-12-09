@@ -69,3 +69,22 @@ def test_other_names_of_the_previous_and_current_owner_keep_the_original_veto(tm
     other = dict.fromkeys(FIELDS, "")
     other.update(ingredient_name="Alternate source", mim_id=owner, chebi_id="CHEBI:32599")
     assert any("republishes rejected" in s for s in checked(tmp_path, rows + [other], ledger))
+
+
+@pytest.mark.parametrize("field,value", [("permanent_owner", "MIM:0009999"),
+                                          ("scientific_id", "cas:wrong")])
+def test_other_selector_for_the_same_hashed_owner_is_refused(tmp_path, field, value):
+    ledger, rows = fixture(tmp_path)
+    path = ledger.with_name(DECISIONS.name)
+    doc = json.loads(path.read_text())
+    doc["decisions"][0][field] = value
+    path.write_text(json.dumps(doc))
+    assert any("disagree with reviewed native owner" in s for s in checked(tmp_path, rows, ledger))
+
+
+def test_conflicting_duplicate_decision_key_is_refused(tmp_path):
+    ledger, rows = fixture(tmp_path)
+    path = ledger.with_name(DECISIONS.name)
+    path.write_text(path.read_text().replace('"decision": "ABSTAIN"',
+                    '"decision": "PERMANENT_OWNER", "decision": "ABSTAIN"', 1))
+    assert any("duplicate source decision" in s for s in checked(tmp_path, rows, ledger))

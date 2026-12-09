@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reject reviewed bad identities in the unified export, without external deps.
+"""Reject reviewed bad identities in the unified export.
 
 See docs/UNIFIED_MAPPING_REJECTIONS.md for identity and exact-label scopes.
 """
@@ -12,6 +12,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +30,16 @@ def _source_decisions(ledger, rejections):
     path = ledger.with_name("unified_source_owner_decisions.json")
     if not path.exists():
         return {}
-    doc = json.loads(path.read_text(encoding="utf-8"))
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError("duplicate source decision key")
+        return result
+
+    sys.path.insert(0, str(ROOT / "src"))
+    from mediaingredientmech.occurrence_coverage import _load_owner_document
+
+    doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
     if set(doc) != {"version", "decisions"} or doc["version"] != 1 or not doc["decisions"]:
         raise ValueError("invalid source-owner document")
     decisions = {}
@@ -46,9 +56,18 @@ def _source_decisions(ledger, rejections):
                 or (decision["ledger_label"], decision["rejected_id"], decision["legacy_owner_id"]) not in rows
                 or (name != decision["ledger_label"] and (name, decision["rejected_id"], "") not in rows)):
             raise ValueError(f"{name}: invalid source scope or missing original rejection")
-        owner_path = ledger.resolve().parent.parent / relative
-        if hashlib.sha256(owner_path.read_bytes()).hexdigest() != decision["owner_sha256"]:
+        root = ledger.resolve().parent.parent
+        owner_path = root / relative
+        if owner_path.resolve() != owner_path:
+            raise ValueError(f"{name}: owner path is indirect")
+        raw = owner_path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != decision["owner_sha256"]:
             raise ValueError(f"{name}: reviewed owner changed")
+        record = _load_owner_document(raw)
+        if (record.get("mim_id") != owner or record.get("identifier") != decision["scientific_id"]
+                or decision["legacy_owner_id"] not in (record.get("legacy_identifiers") or [])
+                or record.get("mapping_status") != "MAPPED"):
+            raise ValueError(f"{name}: claimed IDs disagree with reviewed native owner")
         decisions[name] = decision
     for decision in decisions.values():
         parent = decisions.get(decision["ledger_label"])
