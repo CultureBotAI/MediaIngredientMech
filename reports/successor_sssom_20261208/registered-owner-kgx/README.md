@@ -17,6 +17,16 @@ The canary was `MIM:0002957`, whose native record identifies 17β-Estradiol. It 
 
 ## Reproduce the candidate
 
+From a checkout containing this registry companion and its original Git history, the following builds both archives in a new directory.
+
+```sh
+just package-reviewed-candidate output/mim-reviewed-candidate-pair
+```
+
+The command checks out the exact SSSOM producer in private temporary storage, selects the December 8 review explicitly and runs its native build and validation. It then rebuilds the registry companion, verifies its complete manifest and compares both physical archives with the original edition's SHA-256 checksums. The output contains both archives and their checksum files. Candidate CI retains these four files as an Actions artifact. A one-owner run uses the same command with a new output path and a final `canary` argument. That run checks the complete mapping release and returns the previously verified `MIM:0002957` registry declaration.
+
+Use a checkout with the candidate branch's full Git history. When its historical proof object is already available, the package command can run offline. When the proof object is missing, the command runs the original producer's `fetch_native_proof_history.py` to authenticate the retained public tag and its declared source files.
+
 Use the original `mim-reviewed-sssom.tar.gz` from producer `3d44f8229e58e9d35783473b71ba2435095e088a` with SHA-256 `1e5357160774064ae652e6494dbc20cc3906a70117019b8be526053847c16ea9`. From a checkout with that Git object available, run the following in a new output directory.
 
 ```sh
