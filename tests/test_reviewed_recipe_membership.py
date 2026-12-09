@@ -10,7 +10,7 @@ from mediaingredientmech.occurrence_coverage import occurrence_view
 from mediaingredientmech.utils.culturemech_occurrences import membership_key
 from scripts import build_culturemech_membership as build
 from scripts import refresh_occurrence_statistics as refresh
-from scripts.reviewed_recipe_membership import occurrences
+from scripts.reviewed_recipe_membership import check_aggregate, load_scope, occurrences
 
 
 def terms(tmp_path):
@@ -107,3 +107,30 @@ def test_no_partial_or_expanded_source_scope(tmp_path, change):
         scope["occurrences_sha256"] = hashlib.sha256(contents).hexdigest()
     with pytest.raises(ValueError):
         list(occurrences(raw, scope))
+
+
+def test_missing_scope_cannot_downgrade_a_previously_scoped_product(tmp_path):
+    assert load_scope(tmp_path) is None
+    stored = tmp_path / "mappings/culturemech_recipe_membership.tsv"
+    stored.parent.mkdir()
+    stored.write_text("# reviewed_source_receipt_sha256=earlier\n")
+    with pytest.raises(ValueError, match="prior scoped product"):
+        load_scope(tmp_path)
+    stored.unlink()
+    (tmp_path / "UNIFIED_INGREDIENT_MAPPING.provenance.json").write_text(
+        '{"source_owner_inputs_sha256": {}}'
+    )
+    with pytest.raises(ValueError, match="active source decisions went missing"):
+        load_scope(tmp_path)
+
+
+def test_mismatched_refresh_aggregate_and_unrelated_permanent_count(tmp_path):
+    import shutil
+
+    path = "data/ingredients/mapped/Mgso4_X_6_H2o.yaml"
+    (tmp_path / path).parent.mkdir(parents=True)
+    shutil.copyfile(build.REPO_ROOT / path, tmp_path / path)
+    with pytest.raises(ValueError, match="unique active reviewed owner"):
+        check_aggregate(tmp_path, [{"mim_id": "MIM:0001680", "identifier": "unreviewed"}])
+    other = {"mim_id": "MIM:0001111", "identifier": "CHEBI:1234"}
+    assert membership_key(other, {"MIM:0001111": (2, 2)}) == "CHEBI:1234"

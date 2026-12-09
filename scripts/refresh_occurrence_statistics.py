@@ -218,6 +218,8 @@ def main() -> int:
     print(provenance)
     curator = IngredientCurator(data_path=DATA, curator_name="refresh_occurrence_statistics")
     curator.load()
+    if scope is not None:
+        reviewed.check_aggregate(Path(__file__).resolve().parents[1], curator.records)
     changes, stranded, rejected = plan(curator.records, fresh)
     shared = shared_identifiers(curator.records)
 

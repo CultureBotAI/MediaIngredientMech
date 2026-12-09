@@ -5,6 +5,8 @@ import hashlib
 import json
 from collections import defaultdict
 
+import yaml
+
 from mediaingredientmech.stable_ids import load_registry
 from mediaingredientmech.utils.culturemech_occurrences import mim_identifier_for_occurrence
 from scripts.check_unified_freshness import inputs_digest
@@ -13,6 +15,7 @@ RECEIPT = "reports/successor_unified_20261208/reviewed-unified-source-owners.jso
 RECEIPT_SHA = "4a7f5a744ba8c86b5c377f4e806a49764d30103e8b7b5b77d5f3da5ae0d520a0"
 POLICY = "mappings/unified_source_owner_decisions.json"
 CATALOG_DIGEST = "ab7108bf283e656799825c62185edcd2f154bb3bbb08ae736d7d35fcc9926d1d"
+MAPPED_SHA = "8dabfd10d150f8979bc3a9c6a5aaa330d0def3b2256e39d1419109e233b56863"
 
 
 def check(value, message):
@@ -28,10 +31,27 @@ def sha(path):
 def load_scope(root):
     policy = root / POLICY
     if not policy.exists():
+        comparison = root / "UNIFIED_INGREDIENT_MAPPING.provenance.json"
+        if comparison.exists() and "source_owner_inputs_sha256" in json.loads(
+            comparison.read_bytes()
+        ):
+            raise ValueError("Reviewed recipe membership: active source decisions went missing")
+        for name in (
+            "mappings/culturemech_recipe_membership.tsv",
+            "reports/culturemech_membership_unknown_ids.tsv",
+        ):
+            existing = root / name
+            if existing.exists():
+                with existing.open("rb") as stream:
+                    check(
+                        b"reviewed_source_receipt_sha256=" not in stream.readline(),
+                        "prior scoped product requires active source decisions",
+                    )
         return None
     report = root / RECEIPT
-    check(sha(report) == RECEIPT_SHA, "reviewed source receipt changed")
-    receipt = json.loads(report.read_bytes())
+    raw_report = report.read_bytes()
+    check(hashlib.sha256(raw_report).hexdigest() == RECEIPT_SHA, "reviewed source receipt changed")
+    receipt = json.loads(raw_report)
     check(
         inputs_digest(root / "data/ingredients") == (CATALOG_DIGEST, 9980),
         "native owner inventory differs from the reviewed source comparison",
@@ -41,18 +61,38 @@ def load_scope(root):
         registry.states.get("MIM:0001680") == ("active", ""),
         "permanent magnesium owner is absent or retired",
     )
+    raw_decisions = policy.read_bytes()
     for name, expected in receipt["native_freshness_policy"].items():
-        check(
-            sha(root / "mappings" / name) == expected, "source decision or rejection ledger changed"
+        digest = (
+            hashlib.sha256(raw_decisions).hexdigest()
+            if name == policy.name
+            else sha(root / "mappings" / name)
         )
+        check(digest == expected, "source decision or rejection ledger changed")
     check(
         sha(root / "UNIFIED_INGREDIENT_MAPPING.tsv") == receipt["output_sha256"],
         "ordinary source comparison does not match its reviewed output",
     )
-    decisions = json.loads(policy.read_bytes())["decisions"]
+    decisions = json.loads(raw_decisions)["decisions"]
     for row in decisions:
         check(sha(root / row["owner_record"]) == row["owner_sha256"], "reviewed owner changed")
     return receipt
+
+
+def check_aggregate(root, records):
+    path = root / "data/ingredients/mapped/Mgso4_X_6_H2o.yaml"
+    raw = path.read_bytes()
+    check(
+        hashlib.sha256(raw).hexdigest()
+        == "ba049cf1a2c01bb624e101641e473c94927907d8b87a1aa8215b2e692d64691c",
+        "reviewed magnesium record changed",
+    )
+    owner = yaml.safe_load(raw)
+    selected = [r for r in records if r.get("mim_id") == "MIM:0001680"]
+    check(
+        selected == [owner] and owner.get("mapping_status") == "MAPPED",
+        "the aggregate does not contain the unique active reviewed owner",
+    )
 
 
 def occurrences(path, scope=None):

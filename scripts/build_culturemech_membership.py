@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import subprocess
 import sys
 from collections import defaultdict
@@ -80,12 +81,13 @@ def provenance(occurrences: Path, edges: int, recipes: int, records: int) -> str
 
 
 def mim_identifiers(scope=None) -> set[str]:
-    data = yaml.safe_load(CURATED.read_text(encoding="utf-8"))
+    raw = CURATED.read_bytes()
     if scope is not None:
-        selected = [r for r in data["ingredients"] if r.get("mim_id") == "MIM:0001680"]
-        owner = yaml.safe_load((REPO_ROOT / "data/ingredients/mapped/Mgso4_X_6_H2o.yaml").read_bytes())
-        reviewed.check(selected == [owner] and owner.get("mapping_status") == "MAPPED",
-                       "the aggregate does not contain the unique active reviewed owner")
+        reviewed.check(hashlib.sha256(raw).hexdigest() == reviewed.MAPPED_SHA,
+                       "native mapped aggregate changed")
+    data = yaml.safe_load(raw)
+    if scope is not None:
+        reviewed.check_aggregate(REPO_ROOT, data["ingredients"])
     return {
         str(r.get("identifier") or "")
         for r in data["ingredients"]
