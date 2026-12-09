@@ -44,6 +44,39 @@ class OriginalInputs:
         self.read(str(Path(role["path"]).with_name("review.md")), role["markdown_sha256"])
 
 
+def original_producer(consumer_root, files, prepared, field_manifest):
+    """Retain both preparations' shared original producer as portable evidence."""
+    identity = prepared["source_acquisition"]
+    pins = prepared["source_producer"]
+    field = field_manifest["producer"]
+    intake.require(
+        identity == field_manifest["acquisition"]
+        and identity["root"] == files.root
+        and identity["head"] == intake.scope.HEAD
+        and isinstance(pins, dict)
+        and len(pins) == 29
+        and pins == field["native_files"]
+        and prepared["runtime"] == field["runtime"],
+        "original intake and component producer identities differ",
+    )
+    git = intake.api.git
+    entries = git(consumer_root, "ls-tree", "-z", identity["head"], "--", *pins)
+    original = {}
+    for entry in entries.split(b"\0"):
+        if entry:
+            metadata, path = entry.split(b"\t", 1)
+            mode, kind, object_id = metadata.decode().split()
+            intake.require(mode in {"100644", "100755"} and kind == "blob", "non-file producer")
+            original[path.decode()] = object_id
+    intake.require(original.keys() == pins.keys(), "original intake producer Git files differ")
+    for name, pin in pins.items():
+        recorded = files.read(name, pin)
+        intake.require(
+            recorded == git(consumer_root, "cat-file", "blob", original[name]),
+            "original intake producer differs from its Git revision: " + name,
+        )
+
+
 def original_qualification(consumer_root, read, reference):
     """Read both completed acceptances and replay their exact, independently scoped native votes."""
     api = intake.api
@@ -120,6 +153,7 @@ def original_qualification(consumer_root, read, reference):
     )
     field = files.ref(prepared["component_application"])
     field_manifest = files.ref(field["manifest"])
+    original_producer(consumer_root, files, prepared, field_manifest)
     loaded = SimpleNamespace(root=consumer_root, inputs=files, head=intake.scope.HEAD)
     scientists = set()
     for name in ("primary", "skeptic"):
