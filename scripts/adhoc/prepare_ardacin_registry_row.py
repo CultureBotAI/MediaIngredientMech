@@ -58,6 +58,16 @@ def declaration_line(raw):
     return line
 
 
+def structured_row(fields, review_input):
+    """Require the reviewer's complete JSON target to round-trip through the 13-column TSV."""
+    table = _tsv(fields, [review_input["proposed_row"]])
+    review_json = (json.dumps(review_input, indent=2, sort_keys=True) + "\n").encode()
+    decoded = list(csv.DictReader(io.StringIO(table.decode()), delimiter="\t", strict=True))
+    if decoded != [json.loads(review_json)["proposed_row"]]:
+        raise ValueError("TSV and structured review input describe different rows")
+    return table, review_json
+
+
 def prepare(mim, kg, generation, withheld):
     declaration = git_file(
         kg, KG, DECLARATION, "9d917e8ef4082764d989e1c1cdb63e6533b228e46466af0217386c2c3861d5a4"
@@ -121,7 +131,6 @@ def prepare(mim, kg, generation, withheld):
         mapping_date="2026-12-09",
         confidence="",
     )
-    table = _tsv(fields, [candidate])
     review_input = {
         "proposed_row": candidate,
         "proposed_row_sha256": payload_sha256(candidate),
@@ -130,10 +139,18 @@ def prepare(mim, kg, generation, withheld):
         "owner_sha256": digest(current),
         "historical_held_registry_sha256": HISTORICAL,
     }
-    review_json = (json.dumps(review_input, indent=2, sort_keys=True) + "\n").encode()
-    decoded = list(csv.DictReader(io.StringIO(table.decode()), delimiter="\t", strict=True))
-    if decoded != [json.loads(review_json)["proposed_row"]]:
-        raise ValueError("TSV and structured review input describe different rows")
+    table, review_json = structured_row(fields, review_input)
+    corrected = dict(candidate, mapping_justification="semapv:MappingReview")
+    corrected_table, corrected_json = structured_row(
+        fields,
+        {
+            **review_input,
+            "proposed_row": corrected,
+            "proposed_row_sha256": payload_sha256(corrected),
+            "supersedes_proposal_sha256": digest(review_json),
+            "supersedes_row_sha256": payload_sha256(candidate),
+        },
+    )
     receipt = {
         "status": "PROPOSED_FOR_REVIEW",
         "kg_declaration": {
@@ -161,6 +178,8 @@ def prepare(mim, kg, generation, withheld):
         "candidate-row.tsv": table,
         "proposal.json": review_json,
         "provenance.json": (json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode(),
+        "mapping-review-row.tsv": corrected_table,
+        "mapping-review-proposal.json": corrected_json,
     }
 
 
