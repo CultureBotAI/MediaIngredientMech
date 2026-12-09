@@ -457,7 +457,7 @@ class Qualification:
 class Predecessor:
     """Read and continuously guard the source side of a subsequent native correction."""
 
-    def __init__(self, target, reference):
+    def __init__(self, target, reference, *, open_qualification=None):
         api = publication.native()
         api.keys(
             reference,
@@ -490,12 +490,15 @@ class Predecessor:
             and self.receipt["root"] == str(self.root),
             "source qualification identity or receipt differs",
         )
-        self.item = Qualification(
-            self.root,
-            self.manifest["historical_four_root"],
-            self.manifest["expanded_application"]["sha256"],
-            replay_operator=True,
-        )
+        if open_qualification is None:
+            self.item = Qualification(
+                self.root,
+                self.manifest["historical_four_root"],
+                self.manifest["expanded_application"]["sha256"],
+                replay_operator=True,
+            )
+        else:
+            self.item = open_qualification(self.root, self.manifest, self.files)
         self.native = self.item.source.successor
         require(
             self.item.expanded.identity == reference["identity"],
