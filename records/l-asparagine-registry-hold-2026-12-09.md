@@ -142,3 +142,14 @@ provenance, NCIT synonym semantics, inherited confidence, unchanged sibling
 holds, truthful primary attribution and native verification claims. No further
 finding was identified beyond open issues 1883 and 1944. No files or outputs
 were edited during that review pass.
+
+## Terminal historical-check result
+
+The existing native check completed with exit code 0: 1,020 valid reviews,
+`declared_scopes_only`, including the saved primary pair. Command:
+`PYTHONPATH=src:. python scripts/record_review.py check --base a61317dce40759b9964153eaca58290c3f9e73f9`.
+The [terminal log](../reports/l_asparagine_registry_1883/historical-check.log)
+has SHA-256 `aff6b50c67c43859891de206d6ef687f2ebe9d4c5c0669450f7dd9fcde0de963`.
+It contains the known topClass deprecation notice and successful summary.
+The identical summary hash to the separate acetone run reflects the same
+1,020-review count and log text, not shared execution or a substituted check.
