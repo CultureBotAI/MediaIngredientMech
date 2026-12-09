@@ -1,5 +1,33 @@
 # Priorities from the actual MediaDive graph
 
+## Nested solution references
+
+The finalized source contains 4,821 references to 1,960 child solutions in addition to the 35,133 direct compound positions. Its selected MIM admission covers **zero** of these nested positions. The evidence queue links 255 child IDs and 1,725 positions to candidate permanent owners. The remaining 1,705 child IDs and 3,096 positions have no candidate under the checks below. [Child IDs and frequencies](nested-solutions/child-ids.tsv) · [Owner candidates](nested-solutions/owner-candidates.tsv) · [Counts and input digests](nested-solutions/summary.json)
+
+| Evidence or boundary | Child IDs | Original positions |
+| --- | ---: | ---: |
+| Exact typed provider identifier in a MIM record, registry crosswalk or SSSOM assertion | 0 | 0 |
+| Original provider record URL in structured owner mapping or component evidence | 8 | 681 |
+| Entire child definition name equals a MIM preferred name | 246 | 1,043 |
+| Entire incoming reference name equals a MIM preferred name | 247 | 1,044 |
+| Candidate owner has a registered stock-solution or undefined-mixture type | 246 | 1,712 |
+| Missing child definitions | 3 | 3 |
+
+The evidence groups overlap. Seven permanent stock owners cite the eight provider solution IDs. Start individual review with child 5980 (308 positions), 777 (178) and 241 (170). Their candidate owners are MIM:0002997, MIM:0003232 and MIM:0002999 respectively. None of the eight structured links arises from an exact preferred-name match. Child 5980 has two direct references to its original provider record in the native MIM owner, which has zero rows in either SSSOM partition. [KG-Microbe source review for 5980](https://github.com/Knowledge-Graph-Hub/kg-microbe/issues/2074)
+
+The 255 candidates refer to 25 distinct MIM owners. Each child has at most one candidate here, but 11 owners recur across 241 child IDs and 1,006 positions. A repeated preferred name can conceal different preparations. Nine child IDs have a candidate of another or unspecified native type. Of the three missing definitions, child 2269 has a name lead from its single incoming reference. Children 6420 and 6572 have none. All three require original definition evidence.
+
+The helper joins each original nested position to its complete native audit row, reads the paired registry and both SSSOM partitions, and authenticates all 9,980 original MIM owners plus the registry and lifecycle files. Exact provider URLs are recognized in structured evidence for the entire mapping or component assertion. Embedded prose, component-level citations and external ingredient IDs grant no source identity. Name comparisons preserve case and compare the entire original string. The tables omit source names and formulations. [Nested gate and source census](https://github.com/Knowledge-Graph-Hub/kg-microbe/pull/2071)
+
+Reproduce the single-child check in a fresh directory, then remove the source ID option and choose a second fresh directory to reproduce all 1,960 IDs.
+
+```sh
+PYTHONPATH=src python scripts/adhoc/rank_nested_mediadive_materials.py \
+  --census "$NESTED_CENSUS_JSON" --audit "$MEDIADIVE_NESTED_IDENTITY_TSV" \
+  --raw "$ORIGINAL_MEDIADIVE_GENERATION" --companion "$MIM_REGISTRY_COMPANION" \
+  --source-id mediadive.solution:5980 --output "$FRESH_CANARY_DIRECTORY"
+```
+
 ## Outstanding positions in the 166-position build
 
 The current source census accepts 162 permanent MIM and four exact external positions. Of the 34,967 positions still awaiting a source identity decision, 25,680 currently emit an external identifier. The largest group comprises **22,832 positions** whose emitted target appears only in withheld MIM assertions. These cover 421 MediaDive source IDs and 321 external targets. An existing MIM owner can still represent the original whole material once a source review establishes that link. [Current KG build](https://github.com/Knowledge-Graph-Hub/kg-microbe/pull/2055) · [Ranked open positions](current-outstanding/endpoints.tsv) · [Counts and input hashes](current-outstanding/summary.json)
