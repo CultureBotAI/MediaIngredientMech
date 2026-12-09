@@ -12,7 +12,9 @@ MIM:0000963 is the registered material for distilled water. The candidate withho
 | All of those fields empty | 118 | 120 |
 | Total | 3,958 | 6,779 |
 
-Start the coordinate review with the 118 in the last group. All have the original material name, and the original solution titles match their titles in all 120 medium views. A title describes its enclosing solution or medium. Assess any preparation language against the ingredient row before selecting an owner. The current source exporter requires an assessment covering every occurrence of a provider key. The subgroup needs a coordinate-scoped decision before the ordinary build can use it on its own. [Source binding contract](https://github.com/CultureBotAI/MediaIngredientMech/blob/4fb2cb386e8797981e65e1a9b548a8e82b75d600/src/mediaingredientmech/export/source_bindings.py#L313-L317)
+An independent reading of the 118 original solution titles and all 120 embedded copies across 116 media found that each water entry is a constituent of a multi-ingredient solution. All original and embedded solution titles agree. One enclosing medium explicitly describes artificial seawater. Several other enclosing titles describe marine media, sea salt, a concentrate or a solution. Those titles describe the enclosing formulation. The original rows continue to identify the constituent as distilled water.
+
+The resulting proposal assigns `MIM:0000963` to the listed ingredient positions for source review. The other 3,840 positions retain their open status, and the external ChEBI assertion stays withheld. The current exporter requires an assessment covering every occurrence of the provider key. The scoped proposal needs support in the ordinary exporter and graph builder before these 118 can enter the production count. [Coordinate-scoped source export](https://github.com/CultureBotAI/MediaIngredientMech/issues/1798)
 
 ## Reproduction
 
@@ -21,3 +23,5 @@ Run `scripts/adhoc/review_distilled_water_source_contexts.py` under the MIM envi
 `--coordinate` checks one original position. `--ledger` emits source-row digests and the pointers to each medium copy. Medium solution indexes are zero-based, and recipe positions in source coordinates are one-based. `--titles` emits the titles for the 118 positions in the last group. Read each position through its recorded pointer to inspect the full provider context.
 
 The two machines reproduced the same full summary and title packet. The coordinate ledger has SHA-256 `28d193a5cccd0238fc98f72bf371a8c83737890f6ce048c1b733f4147dc9693e`. The title packet has SHA-256 `7f0cfe9f4db4683d534bb87612aad1b5669e907d9ce018f391d15caaeb40c548`.
+
+Pass those two JSONL files and the original solutions to `scripts/adhoc/propose_distilled_water_coordinates.py` with `--ledger`, `--titles` and `--solutions`. It rechecks the reviewed MIM record, held assertion, complete original source row and presence of another identified constituent in each solution. It reproduced a single eligible position and refused an explicitly qualified one. The full 118-position proposal has SHA-256 `5a5528f04489deac6c446531f95ee5892e44ce5ee22031cca3b4288a0f8014bf`.
