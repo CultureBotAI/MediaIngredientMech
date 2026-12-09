@@ -52,3 +52,19 @@ def test_parent_alias_refused(evidence):
     (target / ".temp").symlink_to(source / ".temp", target_is_directory=True)
     with pytest.raises(ValueError, match="alias"):
         stage_evidence(target, source, [ref])
+
+
+def test_later_file_change_invalidates_installed_evidence(evidence):
+    source, target, ref = evidence
+    verify = stage_evidence(target, source, [ref])
+    (target / ref["path"]).write_bytes(b"changed during inventory check")
+    with pytest.raises(ValueError, match="changed"):
+        verify()
+
+
+def test_later_addition_invalidates_directory_membership(evidence):
+    source, target, ref = evidence
+    verify = stage_evidence(target, source, [ref])
+    (target / ref["path"]).with_name("unexpected.json").write_bytes(b"extra")
+    with pytest.raises(ValueError, match="directory differs"):
+        verify()

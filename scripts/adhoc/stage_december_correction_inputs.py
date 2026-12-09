@@ -46,13 +46,19 @@ def stage_evidence(target, mirror, references):
             except OSError:
                 if not final.is_dir():
                     raise
-    api.no_alias(final)
-    actual = {path.relative_to(target).as_posix() for path in final.iterdir()}
-    api.require(actual == set(pins), "target evidence directory differs from selected files")
+    installed = api.Inputs(target)
     for name, pin in pins.items():
-        api.Inputs(target).read(name, pin)
+        installed.read(name, pin)
     original.verify()
-    return pins
+
+    def verify_installed():
+        installed.verify()
+        api.no_alias(final)
+        actual = {path.relative_to(target).as_posix() for path in final.iterdir()}
+        api.require(actual == set(pins), "target evidence directory differs from selected files")
+        return pins
+
+    return verify_installed
 
 
 def run(target, archive, mirror, canary):
@@ -130,7 +136,7 @@ def run(target, archive, mirror, canary):
         op = operations[mid]
         api.require(op["proposal"] == selected[mid]["proposal"], "proposal path or hash differs")
         refs.extend([op["proposal"], *op["evidence"]])
-    pins = stage_evidence(target, mirror, refs)
+    verify_installed = stage_evidence(target, mirror, refs)
     historical.verify()
     files.verify()
     program_inputs.verify()
@@ -143,6 +149,7 @@ def run(target, archive, mirror, canary):
             api.hashes(api.inventory(target)) == inventory, "target owner inventory changed"
         )
     api.require(identity == correction._identity(target), "target Git identity changed")
+    pins = verify_installed()
     return {
         "scope": "one-owner input canary" if canary else "complete correction input staging",
         "target": identity,
