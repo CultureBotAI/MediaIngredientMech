@@ -21,6 +21,20 @@ python scripts/adhoc/prioritize_withheld_mediadive_endpoints.py \
   --census-edition reviewed-nacl --outstanding-only
 ```
 
+### Existing MIM entries for targets absent from both mapping tables
+
+The 53 MediaDive source IDs in this group occur at 707 open positions. We compared their original labels with the preferred names of all 9,896 eligible material nodes in the December registry download. For 23 source IDs (554 positions), one existing MIM entry has the identical case-sensitive name. The other 30 (153 positions) need a wider search of identifiers, synonyms and preparations. An exact name is a lead for review. All 53 source decisions remain open. [Per-source results and input hashes](current-outstanding/unlisted-target-preferred-names.json)
+
+Of the 23 leads, 20 have only withheld external assertions and three have no release assertion. Bacto peptone has 104 positions and a registered whole-mixture lead, MIM:0000431. Its row for MICRO:0000178 is withheld. Deionized water has 66 positions and a lead, MIM:0003220, with no release assertion. Review the original material against each owner before selecting a permanent MIM endpoint. [Registry package](https://github.com/CultureBotAI/MediaIngredientMech/pull/1875)
+
+The sulfur canary returned MIM:0002427. KG emits CHEBI:17909, while the MIM owner's assertion to CHEBI:33403 is withheld. To reproduce the canary, run the command below with the candidate registry companion. Omit the final option for the complete 53-source queue.
+
+```sh
+python scripts/adhoc/inspect_unlisted_mediadive_target_names.py \
+  --ranking reports/successor_sssom_20261208/withheld-graph-priorities/current-outstanding/endpoints.tsv \
+  --companion "$MIM_REGISTRY_COMPANION" --source-id mediadive.ingredient:80
+```
+
 ## Earlier 134-position build
 
 Of the 25,712 MediaDive ingredient occurrences emitted with external identifiers, **22,860 point to targets that occur exclusively in the withheld MIM table**. These are 421 provider IDs and 321 target IDs. The source census for this rehearsal credits zero verified external occurrences. This [ranked table](endpoints.tsv) joins the emitted target to both MIM release partitions. A positive join identifies owner candidates for a separate source decision. [Ordinary KG-Microbe graph](https://github.com/Knowledge-Graph-Hub/kg-microbe/pull/2011) · [MIM successor release](https://github.com/CultureBotAI/MediaIngredientMech/pull/1815)
