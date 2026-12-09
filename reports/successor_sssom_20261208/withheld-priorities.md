@@ -2,6 +2,12 @@
 
 The [complete queue](withheld-priorities.tsv) contains one row per withheld candidate assertion. Its 1,025 permanent MIM subjects include 953 whose assertions are all withheld and 72 with a separate supported assertion. An additional 763 registered materials have no canonical assertion in this release candidate. These numbers describe MIM-to-target claims. KG-Microbe also needs evidence connecting the original source material to a permanent MIM record.
 
+## First source binding for the KG-Microbe build
+
+Start with MediaDive 4, distilled water. Across 3,958 original recipe occurrences, the successor currently emits the provider identifier. Permanent MIM:0000963 exists for distilled water. Review the source-to-MIM binding at the level of that supplied material and keep assertion 1078 to ChEBI water withheld. This single source accounts for 42% of the successor's source-only MediaDive occurrences. [Distilled water source review](https://github.com/Knowledge-Graph-Hub/kg-microbe/issues/1988)
+
+The December and successor resolver pairs were exercised on the same 35,133 recipe occurrences from 1,214 MediaDive source IDs. The successor pair produced 749 external, 41 KG-local and 424 provider-only IDs (9,329 provider-only occurrences). December produced 755, 42 and 417 respectively. Seven December source-to-MIM fallbacks cover 1,331 occurrences in the successor's provider-only group. Six referenced MIM records have changed since that review. If all seven are approved against the successor, 417 provider-only IDs would remain across 7,998 occurrences. Those are projected counts. [Seven source bindings and candidate evidence](https://github.com/Knowledge-Graph-Hub/kg-microbe/issues/1987)
+
 ## Start with the 17 newly withheld assertions
 
 1. Correct the five rows with explicit rejected synonyms, then review every field in each regenerated row. The affected materials are lipoic acid, EDTA, ferric ammonium citrate, menadione and nicotinic acid. For the sixth material in the same issue, JCM 403 vitamin solution, the provider wording occurs in both label columns. Its reviewed MediaDive source binding and the name of its KG-Microbe target require separate decisions. [Rejected-name issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/1698) · [Mixture source review](https://github.com/CultureBotAI/MediaIngredientMech/pull/1711)
