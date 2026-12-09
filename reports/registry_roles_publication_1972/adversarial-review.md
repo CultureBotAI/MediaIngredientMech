@@ -29,6 +29,15 @@ and symlink escape. The rerun uses a separate successor filename, preserving
 the original failed evidence. Native producer bytes and both original material
 canaries remain unchanged.
 
+A second read-only pass examined the corrective diff at
+`cd2de221e9731574de59d8f40a6f4319eafcc8a1`, all changed paths, and the passing
+path regressions. It found no additional issue. The actual successor verifier
+then completed: receipt SHA256
+`1aec1abbc41365f393ece074e01fbc7141079a420c7667e5db024cf3560337d3`, two exact
+admission reproductions, 12 real-input refusals, and an ordinary CLI source
+refusal with no stage created. The helper-only fix is complete in this branch;
+#1978 remains the historical record of the finding.
+
 No other implementation finding was identified in this pass. Successful full
 qualified-source publication remains explicitly untested because the actual
 completed full source is not available here; the normal entry point refuses

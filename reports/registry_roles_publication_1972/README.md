@@ -80,6 +80,22 @@ rejects six mutations of each actual input packet. It also invokes the normal
 public CLI and confirms that missing qualified-source digests fail before any
 generation stage is created.
 
+The successful immutable implementation pin is
+`cd2de221e9731574de59d8f40a6f4319eafcc8a1`. Its successor receipt is
+`immutable-phase-verification-successor.json`, SHA256
+`1aec1abbc41365f393ece074e01fbc7141079a420c7667e5db024cf3560337d3`.
+Both exact admissions reproduced, all 12 actual-input mutations were refused,
+and the normal CLI exited 1 before creating a generation stage. The prior
+failed helper run is retained for review finding #1978; its correction passed
+three additional path regressions. The 64 native/adapter checks and the three
+helper checks therefore supply 67 passing focused tests across the two logs.
+
+```sh
+python scripts/adhoc/verify_registry_roles_phase_1972.py \
+  --commit cd2de221e9731574de59d8f40a6f4319eafcc8a1 \
+  --output reports/registry_roles_publication_1972/immutable-phase-verification-successor.json
+```
+
 ## Remaining qualified publication step
 
 Supply the actual completed qualified full source and current CAS dispositions
