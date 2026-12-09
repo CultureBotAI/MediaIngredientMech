@@ -16,7 +16,6 @@ import tarfile
 import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
-from urllib.parse import urlsplit
 
 import yaml
 from inspect_unlisted_mediadive_target_names import PINS as PAIR
@@ -84,16 +83,14 @@ def encoded(data):
 
 def provider_uri(value):
     """Recognize complete provider record URLs, excluding prose, queries and other input kinds."""
-    if not isinstance(value, str) or not value.startswith(("https://", "http://")):
+    if not isinstance(value, str):
         return None
-    parts = urlsplit(value)
-    path = re.fullmatch(
-        r"/(?:(?:rest/solution|solutions?)/([1-9][0-9]*)|download/solution/([1-9][0-9]*)(?:/pdf)?)/?",
-        parts.path,
+    match = re.fullmatch(
+        r"https?://(?ai:mediadive\.dsmz\.de)/"
+        r"(?:(?:rest/solution|solutions?)/([1-9][0-9]*)|download/solution/([1-9][0-9]*)(?:/pdf)?)/?",
+        value,
     )
-    if parts.netloc.lower() != "mediadive.dsmz.de" or parts.query or parts.fragment or not path:
-        return None
-    return "mediadive.solution:" + (path[1] or path[2])
+    return "mediadive.solution:" + (match[1] or match[2]) if match else None
 
 
 def provider_inputs(census, ledger, raw_dir):

@@ -32,6 +32,11 @@ def test_recognizes_the_original_provider_record(route):
         "https://mediadive.dsmz.de/download/solution/4178/pdf?x=595",
         "https://mediadive.dsmz.de/download/solution/4178/pdf#595",
         "https://mediadive.dsmz.de/download/solution/4178/pdf, see stock 595",
+        "https://mediadive.dsmz.de/download/solution/41\t78/pdf",
+        "https://mediadive.dsmz.de/down\nload/solution/4178/pdf",
+        "https://media\rdive.dsmz.de/download/solution/4178/pdf",
+        "https://mediadive.dsmz.de/download/solution/4178/pdf?",
+        "https://mediadive.dsmz.de/download/solution/4178/pdf#",
     ],
 )
 def test_does_not_bind_an_unrelated_or_ambiguous_reference(url):
