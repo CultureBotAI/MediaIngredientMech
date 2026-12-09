@@ -286,17 +286,25 @@ def _producer_paths(claw):
     return tuple(sorted(paths))
 
 
-def _check_primary_method_index(root, revision, claw, captured=None):
+def _check_primary_method_index(root, revision, claw, captured=None, *, historical=False):
     """A new source revision cannot be published through a pre-enrollment producer."""
     api = native()
-    if not api.git(root, "ls-tree", revision, "--", PRIMARY_METHOD_INDEX):
-        if captured is None:
-            require(
-                not os.path.lexists(root / PRIMARY_METHOD_INDEX), "unversioned primary method index"
-            )
+    index = root / PRIMARY_METHOD_INDEX
+    entry = api.git(root, "ls-tree", revision, "--", PRIMARY_METHOD_INDEX)
+    if not historical and revision != "HEAD":
+        require(
+            entry == api.git(root, "ls-tree", "HEAD", "--", PRIMARY_METHOD_INDEX),
+            "generation and publication select different primary method indexes",
+        )
+    if not entry:
+        if not historical:
+            require(not os.path.lexists(index), "unversioned primary method index")
+        require(
+            captured is None or str(index) not in captured,
+            "unversioned generated primary method index",
+        )
         return
     require((claw / CLAW_PRIMARY_METHODS).is_file(), "Claw cannot consume enrolled primary methods")
-    index = root / PRIMARY_METHOD_INDEX
     selected = api.git(root, "show", f"{revision}:{PRIMARY_METHOD_INDEX}")
     require(
         FrozenFile.capture(index).content == selected,
@@ -309,7 +317,7 @@ def _check_primary_method_index(root, revision, claw, captured=None):
         )
 
 
-def _generation_check(root, receipt, files, *, before=None):
+def _generation_check(root, receipt, files, *, before=None, historical=False):
     """Bind a real maintained invocation, not a plausible standalone manifest."""
     api = native()
     api.keys(
@@ -452,7 +460,7 @@ def _generation_check(root, receipt, files, *, before=None):
                 api.sha(frozen.content) == item["sha256"], "generation source changed: " + str(path)
             )
             captured[str(path)] = frozen
-    _check_primary_method_index(root, receipt["head"], claw, captured)
+    _check_primary_method_index(root, receipt["head"], claw, captured, historical=historical)
     producers = {
         str(path): api.sha(FrozenFile.capture(path).content) for path in _producer_paths(claw)
     }
@@ -504,6 +512,9 @@ def _generation_check(root, receipt, files, *, before=None):
     _replay_generation(
         root, claw, kg, receipt, manifest, manifest_raw, candidate, sidecar, captured, absent
     )
+    index = root / PRIMARY_METHOD_INDEX
+    if not historical and str(index) not in captured and index not in absent:
+        absent.append(index)
     return manifest, candidate, sidecar, captured, absent, owners, records
 
 
@@ -1298,7 +1309,9 @@ class Loaded:
         self.inputs.files.update(
             {name: frozen for name, frozen in self.before.items() if frozen is not None}
         )
-        generation = _generation_check(self.root, self.generation, self.inputs, before=self.before)
+        generation = _generation_check(
+            self.root, self.generation, self.inputs, before=self.before, historical=historical
+        )
         (
             self.manifest,
             self.candidate,

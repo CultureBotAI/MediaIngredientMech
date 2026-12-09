@@ -48,6 +48,8 @@ def test_enrolled_primary_methods_require_versioned_capture(tmp_path):
     with pytest.raises(ValueError, match="unversioned primary method index"):
         pub._check_primary_method_index(root, "HEAD", claw)
     selected = commit(root)
+    with pytest.raises(ValueError, match="generation and publication select different"):
+        pub._check_primary_method_index(root, legacy, claw, {})
     with pytest.raises(ValueError, match="Claw cannot consume"):
         pub._check_primary_method_index(root, selected, claw, {})
     module = claw / pub.CLAW_PRIMARY_METHODS
@@ -57,7 +59,9 @@ def test_enrolled_primary_methods_require_versioned_capture(tmp_path):
         pub._check_primary_method_index(root, selected, claw, {})
     captured = {str(index): pub.FrozenFile.capture(index)}
     pub._check_primary_method_index(root, selected, claw, captured)
-    pub._check_primary_method_index(root, legacy, claw, {})
+    pub._check_primary_method_index(root, legacy, claw, {}, historical=True)
+    with pytest.raises(ValueError, match="unversioned generated"):
+        pub._check_primary_method_index(root, legacy, claw, captured, historical=True)
     index.write_bytes(b"{}")
     with pytest.raises(ValueError, match="differs from revision"):
         pub._check_primary_method_index(root, selected, claw, captured)
