@@ -24,8 +24,18 @@ def main():
         intake, publisher._CAPTURE, original["executing_module"](intake)
     )
     reference = subject.reference
+    current_differs = False
     if args.reopen:
         reference = intake.api.document(args.reopen.read_bytes())
+        if reference != subject.reference:
+            try:
+                original["OriginalOperator"](
+                    intake, publisher._CAPTURE, original["executing_module"](intake), reference
+                )
+            except ValueError as exc:
+                if "current producer differs from original qualification" not in str(exc):
+                    raise
+                current_differs = True
         inputs = replay.recorded_operator_inputs(publisher, reference)
         old, check = replay.recorded_qualification(publisher, reference, inputs)
         old_source = old["publication"]._intake_implementation().source
@@ -56,6 +66,12 @@ def main():
         "runtime": reference["captured_original_runtime"],
         "source_qualification_verified": False,
         "prospective_operator_revision": subject.identity["head"] if args.reopen else None,
+        "prospective_publisher_sha256": subject.reference["captured_original_files"][
+            "src/mediaingredientmech/curate/stable_sssom_publication.py"
+        ]
+        if args.reopen
+        else None,
+        "original_strict_reconstruction_rejected_prospective_bytes": current_differs,
     }
     subject.check()
     print(json.dumps(result, sort_keys=True, indent=2))

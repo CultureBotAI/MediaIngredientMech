@@ -32,7 +32,7 @@ def _loader(root, path):
 
 
 def recorded_operator_inputs(publisher, reference):
-    """Authenticate the original recipe for executing code before opening any historical loader."""
+    """Authenticate the original qualification compiler, source revision and runtime before execution."""
     api, native = publisher.native(), publisher.successor_native()
     api.keys(
         reference,
