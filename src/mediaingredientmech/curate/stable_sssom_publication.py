@@ -953,6 +953,65 @@ def _cas_source_correction(manifest, endpoint, endpoint_ref):
         _cas_source_withdrawals(claims, _cas_correction_steps(endpoint))
 
 
+def comment_input_sha256(entry):
+    """Bind a comment choice to its complete original, generated and merged rows at these positions."""
+    fields = (
+        "owner",
+        "owner_sha256",
+        "before_rows",
+        "candidate_position",
+        "candidate_row",
+        "proposed_row",
+    )
+    return native().digest({field: entry[field] for field in fields})
+
+
+def _select_generated_comments(request, items):
+    """Use the complete generated comment only for expressly identified changed rows."""
+    if "generated_comments" not in request:
+        return
+    api = native()
+    choices = request["generated_comments"]
+    require(isinstance(choices, dict) and choices, "nonempty generated comment selection required")
+    pending = dict(choices)
+    for entry in items:
+        key = entry["entry_id"]
+        if key not in pending:
+            continue
+        choice = pending.pop(key)
+        api.keys(choice, {"input_sha256", "reason"})
+        require(
+            isinstance(choice["reason"], str) and choice["reason"].strip(),
+            "comment selection needs a rationale",
+        )
+        require(
+            entry["before_rows"] and entry["candidate_row"] is not None,
+            "comment selection requires a matched row",
+        )
+        require(
+            choice["input_sha256"] == comment_input_sha256(entry), "comment selection input differs"
+        )
+        proposed = entry["proposed_row"]
+        generated = entry["candidate_row"]["comment"]
+        require(proposed["comment"] != generated, "comment selection would change nothing")
+        entry["generated_comment_selection"] = {
+            **choice,
+            "prior_proposed_row_sha256": api.digest(proposed),
+        }
+        proposed["comment"] = generated
+    require(not pending, "unknown generated comment selection")
+
+
+def _retention_policy(request):
+    if "generated_comments" in request:
+        return (
+            "Matched rows retain prior source tokens and comments except at identified positions with an explicit "
+            "generated-comment selection. All prior rows, stamps and suppressions remain in selection history. "
+            "No validation stamp is inherited."
+        )
+    return "Matched rows retain prior source tokens and comments; all prior rows/stamps/suppressions remain in selection history. No validation stamp is inherited."
+
+
 def _selection(loaded):
     """Derive every changed/retained/removed payload; decisions remain unassessed."""
     api = native()
@@ -1056,6 +1115,7 @@ def _selection(loaded):
                 "reason": None,
             }
         )
+    _select_generated_comments(loaded.request, items)
     rows = [entry["proposed_row"] for entry in items if entry["proposed_row"] is not None]
     # Preserve the complete previous suppression payload, including its exact
     # vocabulary, while resolving endpoint aliases through the native registry.
@@ -1221,20 +1281,20 @@ class Loaded:
         self.root = self.inputs.root
         self.path = str(_path(self.root, request_path).relative_to(self.root))
         self.request = api.document(self.inputs.read(self.path))
-        api.keys(
-            self.request,
-            {
-                "schema_version",
-                "capability",
-                "head",
-                "generation",
-                "selection",
-                "reviews",
-                "review_inputs",
-                "operational_policy",
-                "historical_reviews",
-            },
-        )
+        fields = {
+            "schema_version",
+            "capability",
+            "head",
+            "generation",
+            "selection",
+            "reviews",
+            "review_inputs",
+            "operational_policy",
+            "historical_reviews",
+        }
+        if isinstance(self.request, dict) and "generated_comments" in self.request:
+            fields.add("generated_comments")
+        api.keys(self.request, fields)
         require(
             self.request["schema_version"] == 1 and self.request["capability"] == CAPABILITY,
             "unsupported publication contract",
@@ -1602,7 +1662,7 @@ def _outputs(loaded):
         "reviews": loaded.request["reviews"],
         "review_inputs": loaded.request["review_inputs"],
         "historical_publication": history,
-        "retention_policy": "Matched rows retain prior source tokens and comments; all prior rows/stamps/suppressions remain in selection history. No validation stamp is inherited.",
+        "retention_policy": _retention_policy(loaded.request),
         "artifacts": {
             CANONICAL: api.sha(tsv),
             SUPPRESSIONS: api.sha(_tsv(SIDECAR_FIELDS, selection["suppression"]["proposed"])),

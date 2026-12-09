@@ -399,6 +399,20 @@ def _cas(evidence, root, generation, manifest, before, candidate, owners, source
         publication._cas_source_withdrawals(selected_claims, source["corrections"])
 
 
+def _verify_comment_producer(evidence, root, manifest):
+    """A historical producer must be capable of the requested row selection."""
+    source = "src/mediaingredientmech/curate/stable_sssom_publication.py"
+    expected = {name: identity.sha(raw) for name, (raw, _) in publication._CAPTURE.files.items()}
+    producer = manifest["producer"]
+    require(
+        producer["files"] == expected and producer["source_sha256"] == expected[source],
+        "generated comment requires the matching publication producer",
+    )
+    for name, pin in expected.items():
+        require(manifest["inputs"].get(name) == pin, "missing comment producer input: " + name)
+        evidence.read(root, {"path": name, "sha256": pin})
+
+
 def verify(inputs, packet_ref, history, owners, ledgers):
     """Reconstruct native semantic links; never claim portable transaction replay."""
     from mediaingredientmech.validation.semantic_owner_transition import verify_owner_steps
@@ -412,6 +426,8 @@ def verify(inputs, packet_ref, history, owners, ledgers):
     _, receipt = _link(evidence, root, selected["receipt"])
     _, manifest = _link(evidence, root, selected["manifest"])
     _, request = _link(evidence, root, selected["request"])
+    if "generated_comments" in request:
+        _verify_comment_producer(evidence, root, manifest)
     require(
         receipt["manifest"] == selected["manifest"] and manifest["request"] == selected["request"],
         "publication native reference chain differs",
@@ -606,7 +622,7 @@ def verify(inputs, packet_ref, history, owners, ledgers):
         "historical_publication": (
             None if old_provenance is None else read_json(old_provenance.content)
         ),
-        "retention_policy": "Matched rows retain prior source tokens and comments; all prior rows/stamps/suppressions remain in selection history. No validation stamp is inherited.",
+        "retention_policy": publication._retention_policy(request),
         "artifacts": {
             publication.CANONICAL: identity.sha(tsv),
             publication.SUPPRESSIONS: identity.sha(suppression),
