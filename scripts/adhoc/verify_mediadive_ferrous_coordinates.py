@@ -20,6 +20,8 @@ SOURCE = "mediadive.ingredient:12"
 OWNER = "MIM:0001089"
 TARGET = "CHEBI:75836"
 LABEL = "FeSO4 x 7 H2O"
+REVIEWED_REQUEST = "8b636a16702aad59fcaba483554d863b4d817e443c9b115623e8496a7d7d44b2"
+REVIEWED_COVERAGE = "7a0de1a316c4fd7d5280281444b438e6169c090b901e5df28e9e2cc9a6861313"
 CANARY = "mediadive.solution:1351#recipe/9"
 SELECTION = [
     CANARY,
@@ -57,7 +59,8 @@ def verify(root, inspection_path):
         and payload["owner_id"] == OWNER,
         "Different native scientific target",
     )
-    inputs = dict(inspection["inputs"])
+    inputs = {ref["path"]: ref["sha256"] for ref in payload["sources"].values()}
+    require(inputs == inspection["inputs"], "Inspection index differs from enrolled source inputs")
     inputs.update(EXTRA)
     captured = {}
     for path, expected in inputs.items():
@@ -211,9 +214,16 @@ def verify(root, inspection_path):
 def read_claims(root, review, output, receipt):
     """Read the ordinary consumer's claims and reconcile their exact original coordinates."""
     root, review, output = root.resolve(), review.resolve(), output.resolve()
+    require(
+        hashlib.sha256(review.read_bytes()).hexdigest() == REVIEWED_REQUEST,
+        "Different reviewed coordinate request",
+    )
     claims = source_bindings.consumer_claims(
         root, review, output, capabilities={source_bindings.coordinates.CAPABILITY}
     )
+    coverage = (output / "source-coordinate-coverage.json").read_bytes()
+    coverage_sha256 = hashlib.sha256(coverage).hexdigest()
+    require(coverage_sha256 == REVIEWED_COVERAGE, "Different reviewed coverage bytes")
     expected = {item["coordinate"]: item for item in receipt["selected"]}
     require(
         len(claims) == len(expected) == 4
@@ -241,9 +251,7 @@ def read_claims(root, review, output, receipt):
         "source_occurrences": receipt["full_original_positions"],
         "open": receipt["remainder_open"],
         "target": receipt["native_target"],
-        "coverage_sha256": hashlib.sha256(
-            (output / "source-coordinate-coverage.json").read_bytes()
-        ).hexdigest(),
+        "coverage_sha256": coverage_sha256,
         "external_assertion": receipt["release_assertion"],
     }
 
