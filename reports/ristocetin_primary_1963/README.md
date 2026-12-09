@@ -11,7 +11,9 @@ The exact input is `bca2d50df926ba95be2161402dea5434dcc3c6dd:reports/ristocetin_
 
 The unchanged November generated registry row is `35156ec2…`; the unchanged December registry row is `45bf121e…`. December parent position 2465 and registry position 2466 both retain WITHHOLD. This review does not approve parent-derived structures, generic-complex identity, other factors, source occurrences, organism associations, recipes or graph output. It adds no release decisions or source bindings.
 
-The actual physical source check, ordinary proposal preparer `--check`, one-owner strict validation, helper lint, native inspection/validation/save and saved primary-role admission check passed. A repository-wide append-only check remains to be completed after the active Marine check; a passing scoped check is not reported as that broader result.
+The actual physical source check, ordinary proposal preparer `--check`, one-owner strict validation, helper lint, native inspection/validation/save and saved primary-role admission check passed. The repository-wide append-only check against `bca2d50df` passed for 1,027 bundles with `declared_scopes_only` coverage. The [retained log](all-review-check.log) SHA256 is `8cf3fec13ccd29131627fac10012cdbf3dafb17dceb4b8580d479cd25e996f0e`. The saved primary pair remains byte-identical.
+
+A separate read-only review of this draft PR checked all eight added files, the full source/target/owner binding, source projections, helper side effects and native primary-role receipt. It found no additional issue within this scope. The source proposal and historical records were not changed.
 
 Private originals remain at the eight exact `.temp/ristocetin-primary/` paths enumerated in `inspection.json`. They are explicit native source inputs and are available for the authorized two-host verifier. The helper reproduces the same receipt without copying unrelated metadata into the public review.
 
