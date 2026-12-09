@@ -59,7 +59,7 @@ an ID nor resolving an alias grants mapping or scientific-review authority.
 
 ### Reviewed source identities (candidate contract #1299)
 
-The separate `reviewed-source-bindings-v1` product can assert an original
+The separate reviewed source-binding product can assert an original
 source entity `skos:exactMatch MIM:<seven-digit-id>` only after explicit,
 independent scientific review of the complete source entity, every captured
 occurrence and the current owning record. This is a source identity assertion,

@@ -342,6 +342,57 @@ def fixture(tmp_path):
     return Fixture(tmp_path)
 
 
+def test_v2_preserves_rejected_source_labels_only_in_original_evidence(fixture):
+    f = fixture
+    for path, label in ((list(f.records)[0], "RAW EXACT"), (list(f.records)[2], "raw close")):
+        f.records[path]["synonyms"] = [{"synonym_text": label, "synonym_type": "REJECTED_LABEL"}]
+        (f.root / path).write_text(yaml.safe_dump(f.records[path]))
+        f.review["record_inputs"][path] = external.digest(f.root / path)
+    f.make_external()
+    f.review["external_review"]["sha256"] = external.digest(f.root / "external-review.json")
+    f.seal(withheld={3})
+    legacy, _ = binding.expected_products(f.root, f.review_path)
+    historical_cases = json.loads(legacy["source-decisions.json"])
+    assert historical_cases[0]["binding"]["subject_label"] == "raw exact"
+
+    f.review.update(schema_version=2, capability=binding.CAPABILITY_V2)
+    f.save()
+    manifest = binding.export_candidate(f.root, f.review_path, f.output)
+    assert manifest["required_capabilities"] == [binding.CAPABILITY_V2]
+    assert manifest["schema_version"] == 2
+    for name, raw in legacy.items():
+        if name.startswith("external-"):
+            assert (f.output / name).read_bytes() == raw
+    cases = json.loads((f.output / "source-decisions.json").read_bytes())
+    assert [case["payload"] for case in cases] == [case["payload"] for case in historical_cases]
+    assert [case["disposition"] for case in cases] == [
+        case["disposition"] for case in historical_cases
+    ]
+    assert "subject_label" not in cases[0]["binding"]
+    assert "subject_label" not in cases[2]["binding"]
+    assert cases[2]["payload"]["source_row"]["name"] == "raw close"
+    assert (
+        binding._sssom_rows((f.output / "source-bindings.sssom.tsv").read_bytes())[0][
+            "subject_label"
+        ]
+        == ""
+    )
+    assert (
+        binding._sssom_rows((f.output / "withheld-source-bindings.sssom.tsv").read_bytes())[0][
+            "subject_label"
+        ]
+        == ""
+    )
+    with pytest.raises(ValueError, match="capability"):
+        binding.consumer_claims(f.root, f.review_path, f.output, capabilities={binding.CAPABILITY})
+    claims = binding.consumer_claims(
+        f.root, f.review_path, f.output, capabilities={binding.CAPABILITY_V2}
+    )
+    assert claims[0]["object_label"] == "Exact"
+    assert "subject_label" not in claims[0]
+    assert claims[1]["subject_label"] == "raw hydrate"
+
+
 def test_complete_candidate_preserves_external_predicates_and_mim_only(fixture):
     f = fixture
     manifest = binding.export_candidate(f.root, f.review_path, f.output)

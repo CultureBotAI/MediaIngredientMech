@@ -33,6 +33,7 @@ from mediaingredientmech.stable_ids import (
     validate_id,
     validate_records,
 )
+from mediaingredientmech.synonym_policy import NON_RESOLVING_SYNONYM_TYPES
 
 
 @runtime_checkable
@@ -67,6 +68,7 @@ class _Occurrence(TypedDict):
 
 
 CAPABILITY = "reviewed-source-bindings-v1"
+CAPABILITY_V2 = "reviewed-source-bindings-v2"
 REPOSITORY = "CultureBotAI/MediaIngredientMech"
 HELPER = "scripts/record_review.py"
 SCHEMA = "schema/record_review.yaml"
@@ -935,9 +937,9 @@ def _combined_source_inputs(inputs, review, rows):
     return required
 
 
-def _source_capabilities(inputs, cm_proof):
+def _source_capabilities(inputs, cm_proof, version):
     """Membership follows validated execution, never an input capability claim."""
-    capabilities = [CAPABILITY]
+    capabilities = [CAPABILITY if version == 1 else CAPABILITY_V2]
     if cm_proof is not None:
         capabilities.append(culturemech_replay.CAPABILITY)
     if inputs.combined_conservation:
@@ -966,8 +968,11 @@ def _prepare(root, review_path):
         }
         | ({"culturemech_intake_replay"} if "culturemech_intake_replay" in review else set()),
     )
+    version = review["schema_version"]
     _require(
-        review["schema_version"] == 1 and review["capability"] == CAPABILITY, "unsupported contract"
+        type(version) is int
+        and (version, review["capability"]) in ((1, CAPABILITY), (2, CAPABILITY_V2)),
+        "unsupported contract",
     )
     source = review["source"]
     _keys(
@@ -1142,6 +1147,19 @@ def inspect_candidates(root, review_path):
     }
 
 
+def _source_label_fields(label, record, version):
+    """V2 keeps explicitly rejected owner aliases in the original source payload."""
+    if version == 2:
+        rejected = {
+            str(item.get("synonym_text") or "").strip().casefold()
+            for item in record.get("synonyms") or []
+            if str(item.get("synonym_type") or "").strip().upper() in NON_RESOLVING_SYNONYM_TYPES
+        }
+        if label.strip().casefold() in rejected:
+            return {}
+    return {"subject_label": label}
+
+
 def _load(root, review_path):
     inputs, review, payloads, records, inventory, occurrence_count = _prepare(root, review_path)
     _require_capture().bind(inputs)
@@ -1191,7 +1209,11 @@ def _load(root, review_path):
                 "skeptic": skeptic,
                 "binding": {
                     "subject_id": identifier,
-                    "subject_label": payload["source_row"][source["label_column"]],
+                    **_source_label_fields(
+                        payload["source_row"][source["label_column"]],
+                        record,
+                        review["schema_version"],
+                    ),
                     "predicate_id": "skos:exactMatch",
                     "object_id": record.get("mim_id", ""),
                     "object_label": record.get("preferred_term", ""),
@@ -1284,8 +1306,8 @@ def expected_products(root, review_path, *, _generation_receipt=None):
         "withheld_without_owner": sum(case["payload"]["owner_record"] is None for case in cases),
     }
     manifest = {
-        "schema_version": 1,
-        "required_capabilities": _source_capabilities(inputs, cm_proof),
+        "schema_version": review["schema_version"],
+        "required_capabilities": _source_capabilities(inputs, cm_proof, review["schema_version"]),
         "semantic_status": "REVIEWED_CANDIDATE_ONLY",
         "production_authorized": False,
         "curie_map": {"MIM": MIM_PREFIX, "MIM.ingredient": MIM_PREFIX},
@@ -1417,7 +1439,10 @@ def export_candidate(root, review_path, output):
 
 def consumer_claims(root, review_path, output, *, capabilities):
     """Validated candidate assertions; never infer ontology identity or subclass."""
-    _require(CAPABILITY in capabilities, "consumer lacks required capability")
+    _require(
+        CAPABILITY in capabilities or CAPABILITY_V2 in capabilities,
+        "consumer lacks required capability",
+    )
     manifest = validate_candidate(root, review_path, output)
     _require(
         set(manifest["required_capabilities"]) <= set(capabilities),
