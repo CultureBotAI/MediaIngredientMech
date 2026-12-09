@@ -42,14 +42,21 @@ def pinned(path, expected):
 
 def read_authorities(path):
     selected = {}
+    digest = hashlib.sha256()
+
+    class AuthenticatedInput:
+        def read(self, size=-1):
+            raw = stream.read(size)
+            digest.update(raw)
+            return raw
+
     with path.open("rb") as stream:
-        require(hashlib.file_digest(stream, "sha256").hexdigest() == CHEBI, "Changed ChEBI release")
-        stream.seek(0)
-        for node in ijson.items(stream, "graphs.item.nodes.item"):
+        for node in ijson.items(AuthenticatedInput(), "graphs.item.nodes.item"):
             curie = node.get("id", "").rsplit("/", 1)[-1].replace("CHEBI_", "CHEBI:", 1)
             if curie in TARGETS:
                 require(curie not in selected, f"Duplicate authority {curie}")
                 selected[curie] = node
+    require(digest.hexdigest() == CHEBI, "Changed ChEBI release")
     require(set(selected) == TARGETS, "Missing chemical authority")
     return selected
 
