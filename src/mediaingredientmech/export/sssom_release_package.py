@@ -18,6 +18,7 @@ from mediaingredientmech import identity_projection as ip
 from mediaingredientmech.curie import mim_curie_for_stem
 from mediaingredientmech.export import reviewed_sssom as native
 from mediaingredientmech.export import reviewed_sssom_release as release
+from mediaingredientmech.export.release_directory import staged_release
 from mediaingredientmech.export.sssom_withdrawals import require
 from mediaingredientmech.identity_projection import MAPPING_REVIEW
 from mediaingredientmech.validation.frozen_release_proof import frozen_root
@@ -72,8 +73,7 @@ def package_products(
         **(comparison or {}),
     }
     rendered_notes = Template(notes.decode()).substitute(values).encode()
-    readme = (
-        f"""# MediaIngredientMech reviewed SSSOM
+    readme = f"""# MediaIngredientMech reviewed SSSOM
 
 Producer commit: `{head}`.
 Source SSSOM SHA256: `{manifest["source_sha256"]}`.
@@ -106,9 +106,7 @@ Check with `shasum -a 256 -c SHA256SUMS`.
 Reproduce from this clean producer commit using:
 `just package-reviewed-sssom <new-output-directory>`.
 
-""".encode()
-        + rendered_notes
-    )
+""".encode() + rendered_notes
     if "successor_selection" in manifest:
         successor = manifest["successor_selection"]
         readme = f"""# MediaIngredientMech reviewed SSSOM
@@ -283,15 +281,11 @@ def validate(root: Path, output: Path, *, review: Path = Path(MAPPING_REVIEW)) -
 
 def build(root: Path, output: Path, *, review: Path = Path(MAPPING_REVIEW)) -> dict:
     files, _, loaded = expected(root, review)
-    require(not any(p.is_symlink() for p in (output, *output.parents)), "aliased package output")
-    require(not output.exists(), "package output must be new")
     native._check_snapshot(loaded)
-    output.mkdir(parents=True, exist_ok=False)
-    for name, raw in files.items():
-        with (output / name).open("xb") as stream:
-            stream.write(raw)
-    native._check_snapshot(loaded)
-    return validate(root, output, review=review)
+    with staged_release(output, files) as stage:
+        receipt = validate(root, stage, review=review)
+        native._check_snapshot(loaded)
+    return receipt
 
 
 def main() -> None:

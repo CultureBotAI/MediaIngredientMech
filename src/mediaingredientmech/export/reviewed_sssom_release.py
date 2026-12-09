@@ -12,6 +12,7 @@ from pathlib import Path
 
 from mediaingredientmech.export import reviewed_sssom as native
 from mediaingredientmech.export import sssom_successor
+from mediaingredientmech.export.release_directory import staged_release
 from mediaingredientmech.export.sssom_current_selection import select_current
 from mediaingredientmech.export.sssom_withdrawals import apply_withdrawals, require
 from mediaingredientmech.identity_projection import MAPPING_REVIEW
@@ -75,15 +76,11 @@ def validate_reviewed(root: Path, review_path: Path, output: Path) -> dict:
 def export_reviewed(root: Path, review_path: Path, output: Path) -> dict:
     loaded = load_release_review(root, review_path)
     expected, _ = products(loaded)
-    require(not any(p.is_symlink() for p in (output, *output.parents)), "aliased output")
-    require(not output.exists(), "output must be new; preserve previous attempts")
     native._check_snapshot(loaded)
-    output.mkdir(parents=True, exist_ok=False)
-    for name, raw in expected.items():
-        with (output / name).open("xb") as stream:
-            stream.write(raw)
-    native._check_snapshot(loaded)
-    return validate_reviewed(root, review_path, output)
+    with staged_release(output, expected) as stage:
+        manifest = validate_reviewed(root, review_path, stage)
+        native._check_snapshot(loaded)
+    return manifest
 
 
 def main() -> None:

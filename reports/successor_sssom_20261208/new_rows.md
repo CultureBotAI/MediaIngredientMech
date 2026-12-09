@@ -77,7 +77,7 @@ assess the vocabulary available to the consumer. Another 360 supported rows
 use CAS or KG-Microbe's own identifiers outside the ontology term check.
 
 One additional supported MeSH row at source position 1202 uses an alternate
-term missing from its KG-Microbe stub. The NLM 2026 record C016600 assigns
+term missing from its KG-Microbe stub. The NLM record C016600 assigns
 “ferrous citrate” (T096719) and “monoferrous acid citrate” (T096720) to the
 same preferred concept, M0066717. The former is its preferred term. MIM's
 object label is a valid entry term. Four absent NCIT targets and one absent
@@ -86,6 +86,11 @@ MeSH target occur in the withheld product.
 
 `successor-term-qc.json` contains the exact reviewed source and selection
 hashes, per-prefix stub and transform hashes, counts, and exception positions.
+The checker pins the reviewed canonical table, ordinary selection, eight KG-Microbe
+input files and complete native reject table. It requires every native reject
+to match exactly one source fingerprint, with no duplicate findings and all
+81 findings accounted for. The labels and reported input hashes come from the
+same captured file bytes.
 Regenerate it from the review branch with the following commands. The first
 command reports the 81 canonical findings and writes their TSV.
 

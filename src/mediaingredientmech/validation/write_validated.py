@@ -125,7 +125,9 @@ def validate_ingredient(
             except ValueError as exc:
                 errors.append(
                     ValidationResult(
-                        type="inventory_category_evidence", severity=Severity.ERROR, message=str(exc)
+                        type="inventory_category_evidence",
+                        severity=Severity.ERROR,
+                        message=str(exc),
                     )
                 )
     return errors

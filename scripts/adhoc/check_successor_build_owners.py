@@ -16,6 +16,15 @@ from collections import Counter
 from pathlib import Path
 
 BUILD_SHA = "7e7e1541205915f3065d3ce71e4488c1086a862a917fd485a87b03a4d3a6110e"
+SOURCE_SHA = "915cc2362ccbcc698bba5b69d819d4b19ccb3c5823b28250a5e266d24a2a775e"
+REVIEW_SHA = "6374af91fe7d9243923b0b46e6b4c6d3328682826766b07d22b27bdbeb6adea2"
+SELECTION_SHA = "2cb3c7e0531b25cec43715a7c694ee2dc8ef0772e500e39632ace54aa4fcdb2f"
+EXPECTED_COUNTS = {"source": 9620, "supported": 8312, "withhold": 1308}
+EXPECTED_TABLES = {
+    "ingredient_mappings.sssom.tsv": "7700a8fca989c00997ee1de7923953a0ed6c795b2ac3e4dc13af29b89d0ff429",
+    "withheld_mappings.sssom.tsv": "7e10084d3bc7bf6df85afe34da7a89a9de778ccfaa0d2fb723765064ef99154e",
+    "mapping-dispositions.tsv": "0f6c2307610609902551d9c1982c8eae592819b44e50c5801728fc36b85a5b61",
+}
 
 
 def sha(data):
@@ -37,6 +46,34 @@ def by_key(records, field):
     return result
 
 
+def checked_decisions(package, previous):
+    names = package.getnames()
+    check(len(set(names)) == len(names), "Duplicate package member")
+
+    def read(name):
+        member = package.getmember(name)
+        check(member.isfile(), f"Expected regular package member: {name}")
+        return package.extractfile(member).read()
+
+    manifest = json.loads(read("manifest.json"))
+    selection = manifest.get("successor_selection", {})
+    check(
+        manifest.get("counts") == EXPECTED_COUNTS
+        and manifest.get("source_sha256") == SOURCE_SHA
+        and manifest.get("review_sha256") == REVIEW_SHA
+        and selection.get("selection_sha256") == SELECTION_SHA
+        and manifest.get("files") == EXPECTED_TABLES,
+        "Package differs from the complete reviewed successor",
+    )
+    tables = {name: read(name) for name in EXPECTED_TABLES}
+    for name, raw in tables.items():
+        check(sha(raw) == EXPECTED_TABLES[name], f"Reviewed package bytes differ: {name}")
+    records = by_key(rows(tables["mapping-dispositions.tsv"]), "source_position")
+    check(set(records) == {str(i) for i in range(1, EXPECTED_COUNTS["source"] + 1)}, "Position gap")
+    check(previous.keys() <= records.keys(), "Missing a December decision")
+    return records
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", type=Path, required=True)
@@ -55,13 +92,7 @@ def main():
         source = json.loads(archive.read("candidate/native-input-manifest.json"))
         previous = by_key(rows(archive.read("release/mapping-dispositions.tsv")), "source_position")
     with tarfile.open(fileobj=io.BytesIO(release), mode="r:gz") as package:
-        decisions = package.extractfile("mapping-dispositions.tsv").read()
-        manifest = json.load(package.extractfile("manifest.json"))
-    check(sha(decisions) == manifest["files"]["mapping-dispositions.tsv"], "Stale decision table")
-    records = by_key(rows(decisions), "source_position")
-    check(
-        set(records) == {str(i) for i in range(1, manifest["counts"]["source"] + 1)}, "Position gap"
-    )
+        records = checked_decisions(package, previous)
     selected = [records[str(args.position)]] if args.position is not None else records.values()
     counts = Counter()
     subjects = set()
@@ -97,8 +128,8 @@ def main():
         check(
             counts
             == {
-                "SUPPORTED": manifest["counts"]["supported"],
-                "WITHHOLD": manifest["counts"]["withhold"],
+                "SUPPORTED": EXPECTED_COUNTS["supported"],
+                "WITHHOLD": EXPECTED_COUNTS["withhold"],
             },
             "Decision counts differ",
         )
