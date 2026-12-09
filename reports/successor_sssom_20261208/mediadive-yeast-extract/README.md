@@ -21,4 +21,4 @@ python scripts/adhoc/read_mediadive_coordinate_claims.py --review "$R/reviewed-c
 cmp "$R/native-claims.json" "$S/claims-replay.json"
 ```
 
-The one-position inspection reproduced on M1 and M5 at `4ade7acb7ec18c50fb56639761d0b441e877a78406c1e784e8b2e3d184dfcb6c`, followed by the full 27-position inspection at `fb096918d6d37ce8ee34d0bd8d7ad85fb91634129031fc1e628d6592dd50b656`. The signed native coverage and consumer claims have their own digests in the readback. Each host retains its own producer receipt.
+The one-position inspection reproduced on M1 and M5 at `4ade7acb7ec18c50fb56639761d0b441e877a78406c1e784e8b2e3d184dfcb6c`, followed by the full 27-position inspection at `fb096918d6d37ce8ee34d0bd8d7ad85fb91634129031fc1e628d6592dd50b656`. Both hosts then independently generated the signed package at `98f9a47f0` and compared their native consumer readbacks with the committed receipt. The portable coverage SHA-256 is `05b327d2106fffc6548dd2ad8d7a93a13a45373e46a4f9ce2027606151a7b359`. Each host retains its own producer receipt.

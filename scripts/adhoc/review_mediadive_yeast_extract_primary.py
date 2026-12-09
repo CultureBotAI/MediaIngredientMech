@@ -250,9 +250,22 @@ def main():
     (target,) = inspection["targets"]
     schema = ROOT / "schema/record_review.yaml"
     report = primary("2026-12-09T11:05:24Z", target)
+    path = f"reviews/structured/{report['review_id']}/review.yaml"
+    original_revision = "b1c55e3a7c4f59d6e014e348a25b8880a755ecbb"
+    if (ROOT / path).exists():
+        require(
+            rr.file_sha256(ROOT, path)
+            == "4305e185ba42875c578ac4993cf073381ee0fc377574a06a4d487631094f2409",
+            "Saved primary differs from the reviewed original",
+        )
+        # Original authorship stays at the recorded base. All source digests
+        # above were independently computed from the current checkout.
+        report["source"]["git_revision"] = original_revision
+        require(rr.read_review(ROOT, path, schema) == report, "Saved primary changed")
+    else:
+        require(report["source"]["git_revision"] == original_revision, "Original base required")
     rr.validate_review(report, schema)
     if args.save:
-        path = f"reviews/structured/{report['review_id']}/review.yaml"
         if not (ROOT / path).exists():
             rr.save_review(ROOT, report, schema)
         require(rr.read_review(ROOT, path, schema) == report, "Saved primary changed")

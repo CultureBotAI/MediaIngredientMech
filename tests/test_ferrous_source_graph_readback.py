@@ -19,6 +19,7 @@ def test_source_record_and_locator_must_agree_in_both_directions(source_id, targ
         "object": target,
     }
     originals = {coordinate: ({}, record)}
+
     def count(edges):
         return count_source_edges(edges, originals, compound_id=source_id, target=target)
 
