@@ -19,6 +19,8 @@ The [owner ledger](owners.tsv) records each current target, owner digest, origin
 
 The [external-target check](external-target-checks.json) found an exact preferred-label match in the frozen KG-Microbe inputs for 31 of the 50 ontology assertions. Nineteen distinct terms fall outside the selected subset tables, including six MICRO, two NCIt and eleven MeSH terms. Verify these terms in their original vocabularies and check the node in the staged graph before using it as an endpoint. All 26 CAS numbers pass their check digit. Twenty-five also appear in the current owner's dedicated CAS property. The selenium dioxide record names CAS 7446-08-4 as its identifier and cites source evidence, with no separate chemical-property confirmation. The ledger preserves each historical hold for current scientific review. [External-target follow-up](https://github.com/CultureBotAI/MediaIngredientMech/issues/1751)
 
+All 76 individual outcomes also reproduced against [the separately finalized M5 ontology inputs](m5-finalized-target-checks.json). Their five table digests differ from those in the earlier release-term audit. The second check reads each node-table digest from its source finalization receipt. Eleven recovered assertions share their subject, predicate and object with an existing held December row, while all eleven differ in at least one other field. Retain the existing whole-row decisions when assessing those replacements.
+
 The 17β-estradiol canary (MIM:0002957) recovered the historical ChEBI:16469 exact row from original candidate and applied position 43. M5 and the second checkout produced byte-identical 523-owner ledgers, summaries and complete 513-row review inputs. The extraction adds zero current release approvals or recipe bindings.
 
 ## Reproduce on the frozen sources
@@ -32,4 +34,6 @@ cmp .temp/grounding-all/owners.tsv reports/successor_sssom_20261208/primary-grou
 cmp .temp/grounding-all/summary.json reports/successor_sssom_20261208/primary-grounding-intake/summary.json
 PYTHONPATH=src python scripts/adhoc/check_recovered_external_targets.py --intake .temp/grounding-all/historical-intake.tsv --requirements "$REQUIREMENTS" --transforms "$KGM_TRANSFORMED" --output .temp/grounding-all/external-target-checks.json
 cmp .temp/grounding-all/external-target-checks.json reports/successor_sssom_20261208/primary-grounding-intake/external-target-checks.json
+PYTHONPATH=src python scripts/adhoc/check_recovered_external_targets.py --intake .temp/grounding-all/historical-intake.tsv --requirements "$REQUIREMENTS" --transforms "$M5_KGM_TRANSFORMED" --m5-finalized --output .temp/grounding-all/m5-finalized.json
+cmp .temp/grounding-all/m5-finalized.json reports/successor_sssom_20261208/primary-grounding-intake/m5-finalized-target-checks.json
 ```
