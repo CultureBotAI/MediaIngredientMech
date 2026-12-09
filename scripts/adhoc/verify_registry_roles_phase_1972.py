@@ -22,12 +22,22 @@ from scripts.adhoc import replay_registry_roles_1972 as replay
 ROOT = replay.ROOT
 
 
+def output_path(value, root=ROOT):
+    """Resolve the CLI destination before work and keep receipt locators portable."""
+    path = value.resolve()
+    replay.require(
+        path.is_relative_to(root.resolve()), "Phase output must be inside this repository"
+    )
+    return path
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--commit", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--packet", type=Path, default=ROOT / ".temp/registry-roles-1972/inputs")
     args = parser.parse_args()
+    args.output = output_path(args.output)
     commit = subprocess.check_output(
         ["git", "rev-parse", args.commit + "^{commit}"], cwd=ROOT, text=True
     ).strip()
