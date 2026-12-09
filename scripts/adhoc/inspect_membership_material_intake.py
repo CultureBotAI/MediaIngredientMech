@@ -34,7 +34,11 @@ def snapshot(root, revision, name):
 
 def authority(directory, identifier):
     accession = identifier.split(":")[1]
-    raw = (directory / (accession + ".json")).read_bytes()
+    return authority_bytes((directory / (accession + ".json")).read_bytes(), identifier)
+
+
+def authority_bytes(raw, identifier):
+    accession = identifier.split(":")[1]
     parsed = json.loads(raw)
     prior.verify(
         parsed["id"] == int(accession) and parsed["chebi_accession"] == identifier,

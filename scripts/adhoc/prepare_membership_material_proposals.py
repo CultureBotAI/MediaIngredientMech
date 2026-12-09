@@ -110,6 +110,16 @@ AUTHORITY = {
     "CHEBI:4356": ["50453"],
     "CHEBI:46760": ["39063"],
 }
+ALTERNATE_PINS = {
+    "91259": "ceb0ca803b94094f67e2d1da8ee07d8921bc54b545c840b809b0080a49fad60b",
+    "39060": "94a36fa082dd852ce1cffb8f0b328a51922dd5d0a52b6bfe2b3d73d738cdee2c",
+    "39063": "c02b7a3acb3e49984830f94d4b869b02ea794355481cb26329de9deb382418f9",
+    "131389": "099c5b142b162aff69507c5baf6a5de1119d2938116fe40d1a8079885128576b",
+    "131391": "3ffb28ea0ad64538c79ab07ade24f40621d29c72652d4ed79aa30d36b703ebfb",
+    "31380": "61b8d94084f667f6fdd0c04789678d0efa8273ec3dec122283a0bbbc6cc6feb5",
+    "50453": "e548a9110d6f5ab1c49dc1e3b8e2ed9408193ed14308564cba2d258ebfcf319e",
+    "CID62881": "486a3ed4fc4122aadbb4737c633dc19dfc75091b6866a7fbc9482d6f0caaded1",
+}
 NEW = {
     "Methoxyacetate": (
         "Methoxyacetate",
@@ -130,6 +140,26 @@ NEW = {
         ],
     ),
 }
+
+
+def freeze_authorities(directory, cases):
+    pins = {
+        sid.split(":")[1]: case["source_chemical"]["original_response_sha256"]
+        for sid, case in cases.items()
+    }
+    for sid in cases:
+        for accession in AUTHORITY.get(sid, []):
+            pins[accession] = ALTERNATE_PINS[accession]
+    if "CHEBI:4356" in cases:
+        pins["CID62881"] = ALTERNATE_PINS["CID62881"]
+    frozen = {}
+    for accession, digest in pins.items():
+        raw = (directory / (accession + ".json")).read_bytes()
+        prior.verify(
+            prior.sha(raw) == digest, "chemical authority bytes differ: " + accession
+        )
+        frozen[accession] = raw
+    return frozen
 
 
 def real_owner_index():
@@ -213,6 +243,10 @@ def main():
     )
     current = json.loads(current_raw)
     history = json.loads(history_raw)
+    selection = (
+        current["cases"] if not args.only else {args.only: current["cases"][args.only]}
+    )
+    authorities = freeze_authorities(args.authority, selection)
     records, digests, by_id, index = real_owner_index()
     canonical_rows, canonical_index = canonical(by_id)
     rr = {
@@ -222,12 +256,8 @@ def main():
     registry = parse_registry(rr[str(REGISTRY_PATH)], rr[str(LIFECYCLE_PATH)])
     validate_records(registry, records)
     cases, proposed, seen = [], {}, set()
-    for sid, case in current["cases"].items():
-        if args.only and sid != args.only:
-            continue
-        raw_authority = json.loads(
-            (args.authority / (sid.split(":")[1] + ".json")).read_bytes()
-        )
+    for sid, case in selection.items():
+        raw_authority = json.loads(authorities[sid.split(":")[1]])
         for label in sorted({r["label"] for r in case["originals"]}):
             action, selected, explanation = CASES[label]
             hist = [
@@ -293,7 +323,7 @@ def main():
                 "scope_owners": [],
                 "chemical_authorities": [case["source_chemical"]]
                 + [
-                    source.authority(args.authority, "CHEBI:" + n)
+                    source.authority_bytes(authorities[n], "CHEBI:" + n)
                     for n in AUTHORITY.get(sid, [])
                 ],
             }
@@ -331,7 +361,7 @@ def main():
                         ]
                     )
                 else:
-                    raw = (args.authority / "CID62881.json").read_bytes()
+                    raw = authorities["CID62881"]
                     (alt,) = json.loads(raw)["PropertyTable"]["Properties"]
                     prior.verify(
                         alt["CID"] == 62881
