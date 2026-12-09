@@ -13,6 +13,10 @@ The December and successor resolver pairs were exercised on the same 35,133 reci
 1. Correct the five rows with explicit rejected synonyms, then review every field in each regenerated row. The affected materials are lipoic acid, EDTA, ferric ammonium citrate, menadione and nicotinic acid. For the sixth material in the same issue, JCM 403 vitamin solution, the provider wording occurs in both label columns. Its reviewed MediaDive source binding and the name of its KG-Microbe target require separate decisions. [Rejected-name issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/1698) · [Mixture source review](https://github.com/CultureBotAI/MediaIngredientMech/pull/1711)
 2. Review the eleven other changed-owner assertions. Five have superseded grounding, labels or matching methods. Five require evidence for the preparation, molecular form or synonym scope. One contains a source observation whose evidentiary basis differs from the chemical identity. The issue identifies the original source position and related broader claims. [Eleven-assertion review](https://github.com/CultureBotAI/MediaIngredientMech/issues/1701)
 
+M1 and M5 independently compared the December decisions with the historical native producer output. All 17 newly held assertions have an identical owner record across those inputs and exactly one generated row with the same subject, predicate and target. The complete payload changes in every case. Positions 429, 1571 and 2936 also have additional generated rows for the same subject. No selected row retains a literal alias marked rejected on its current owner. Check the ordinary publication selector’s output as well, since it combines existing and generated provenance and comments. The 17 decisions remain withheld. [Full row comparisons, including sibling assertions](newly-held-native-comparison.json)
+
+For elemental sulfur, the independent scientific review supports the material identity and manual curation method. Several of the 16 alternate names can also retrieve the sulfur atom or polysulfur from ChEBI. Preserve the context of those names on the ingredient record and restrict their use in general lookup before publishing the complete row. KG-Microbe still has 123 open occurrences for MediaDive compound 80. Each needs source evidence for the ingredient endpoint. [Sulfur review](../../reviews/structured/20261209T154952Z-elemental-sulfur-complete-row/review.yaml) · [MIM alias decision](https://github.com/CultureBotAI/MediaIngredientMech/issues/1881) · [KG-Microbe source issue](https://github.com/Knowledge-Graph-Hub/kg-microbe/issues/1991)
+
 ## Carry the 16 formal withdrawals forward
 
 An exact identity that was formally withdrawn needs new, independently reviewed evidence. Keep the withdrawal visible to graph consumers. A source may still link to the material's permanent MIM ID if its whole-material identity is established. [Withdrawn rows and reasons](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/reports/sssom_release_20261203/withdrawal-evidence.json)
@@ -47,6 +51,13 @@ From the candidate checkout, run the commands below against the archive produced
 ```sh
 python scripts/adhoc/successor_withheld_priorities.py /path/to/mim-reviewed-sssom.tar.gz --only-position 1082
 python scripts/adhoc/successor_withheld_priorities.py /path/to/mim-reviewed-sssom.tar.gz | diff reports/successor_sssom_20261208/withheld-priorities.tsv -
+```
+
+To reproduce the native comparison, pass the December candidate archive and the historical native generation’s TSV and manifest. Run the single sulfur position first, then repeat for all 17. The original M5 manifest and the relocated M1 manifest have different recorded paths. The normalized row array has SHA-256 `4c5c40f7146fe989882cc21f333a3fb5392e856993f885e374e587fa8b3897a8` on both hosts.
+
+```sh
+python scripts/adhoc/compare_new_holds_to_native_generation.py "$release" "$generated" "$manifest" --only-position 2719
+python scripts/adhoc/compare_new_holds_to_native_generation.py "$release" "$generated" "$manifest" | jq -Sc '.rows' | shasum -a 256
 ```
 
 The source-overlap check uses the `material-source-status.tsv` from `all-source-status-1aadd0e6-with-empirical` on M5. The producer/key field identifies the original source. Only named owner columns for the listed evidence types enter the comparison. MediaDive 1977 reproduced as an admitted binding with a withheld owner assertion before the full run. The M5 and local aggregate outputs have SHA-256 `88d5fece336a7dff5c29f20b7d1b2f388d071ac7c077a9471b57d4f6b3b91530`.
