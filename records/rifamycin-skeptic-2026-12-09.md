@@ -98,3 +98,12 @@ documented in its digest description. Its native validation and save both
 passed. Recreate this explicit target form with the assembly helper's
 `--target-json` option. This additional report retains all scientific and
 release boundaries, including no automatic enrollment.
+
+The full native `record_review.py check --base 661541cea3a7ffe5cb9cd409be1683a20fdc0a8b`
+scan finished with exit 0 and 1,023 valid reviews. It began before the JSON
+addendum was saved. Both new bundles subsequently passed explicit native
+validation together, and the JSON addendum passed the native save's historical
+input verification. Git comparison confirms that the original TSV bundle is
+byte-identical to its first commit. Read-only review of PR #1919 at `3d612ba5e`
+found no further issues. The PR remains open and unmerged, with CI queued at
+the last inspection.
