@@ -35,3 +35,27 @@ canonical rows for this MIM entry, including position 2936, whose
 two label fields use a rejected title. Native inspection alone confers
 no scientific admission or publication authority.
 [Release issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/1698)
+
+## Paired native candidate
+
+At commit `90472886f48880fb75662c1ceb9d2081612ea2cc`, the native exporter
+on M5 produced one supported source identity across all eleven occurrences. A
+fresh validate-only run reconstructed the persisted package. The supported
+external table, withheld external table and row dispositions each matched
+the successor release byte for byte. Both external assertions for this
+owner are withheld. [M5 readback](m5-readback.json)
+
+```sh
+REVIEW=reports/mediadive_1855_source_identity_20261208/source-review.json
+CASE=.temp/mediadive-1855
+PYTHONPATH=src python -B -m mediaingredientmech.export.source_bindings --root . --review "$REVIEW" --output "$CASE/paired-candidate" > "$CASE/paired-export-readback.json"
+PYTHONPATH=src python -B -m mediaingredientmech.export.source_bindings --root . --review "$REVIEW" --output "$CASE/paired-candidate" --validate-only > "$CASE/paired-validation.json"
+python -B scripts/adhoc/check_mediadive_1855_candidate.py "$CASE/paired-candidate" "$CASE/paired-export-readback.json" "$CASE/paired-validation.json" "$SUCCESSOR_RELEASE"
+```
+
+The first command needs a new output directory and the two-receipt
+comparison uses the same checkout. The historical source row presents the
+provider's pointer in its subject-label field. Its use as a global name is
+held pending a consumer check. Source admission to KG-Microbe and production
+publication remain open. [Source-label issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/1716) ·
+[Provider URL issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/1712)
