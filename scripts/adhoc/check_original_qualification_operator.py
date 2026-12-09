@@ -21,7 +21,7 @@ def portable_control(checkout, reference, original):
     readers = semantic_transition._QualifiedReaders(checkout)
     api = readers.steps.api
     with TemporaryDirectory() as temporary:
-        directory = Path(temporary)
+        directory = Path(temporary).resolve(strict=True)
         files = []
         for name, frozen in sorted(original.files.items()):
             member = "members/" + name

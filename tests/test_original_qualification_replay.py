@@ -111,6 +111,28 @@ def test_portable_route_requires_each_additional_original_compiler_file(operator
         steps.original_operator(root, read, selected)
 
 
+def test_same_program_portable_mode_preserves_original_source_file_mode(operator, monkeypatch):
+    from mediaingredientmech.validation import qualified_source_steps as steps
+
+    publisher, selected, root = operator
+    original = root / "original.py"
+    native = root / "publisher.py"
+    monkeypatch.setattr(steps.qualification, "__file__", str(original))
+    capture = steps.history.publication._CAPTURE
+    monkeypatch.setattr(capture, "runtime", publisher._CAPTURE.runtime)
+    monkeypatch.setattr(capture, "files", {"publisher.py": (native.read_bytes(), None)})
+
+    def read(path, ref):
+        assert path == str(root)
+        return (root / ref["path"]).read_bytes()
+
+    assert len(steps.original_operator(root, read, selected).pins) == 2
+    original.chmod(0o755)
+    selected["identity"]["head"] = commit(root)
+    with pytest.raises(ValueError, match="nonregular or absent Git input"):
+        steps.original_operator(root, read, selected)
+
+
 def test_native_predecessor_rejects_unregistered_historical_compiler(tmp_path):
     """Exercise the ordinary correction selector without obtaining or simulating a qualification vote."""
     api = publication.native()
