@@ -8,15 +8,24 @@ import pytest
 from mediaingredientmech.utils.wide_tsv import wide_tsv_reader
 
 
-def test_interleaved_readers_keep_independent_character_limits():
-    limit = csv.field_size_limit()
-    value = "é" * (limit + 1)
+@pytest.mark.parametrize("caller_limit", [64, 1 << 30])
+def test_interleaved_readers_keep_independent_character_limits(caller_limit):
+    value = "é" * 65
     data = "id\ttext\nx\t" + value + "\n"
-    large = wide_tsv_reader(io.StringIO(data), len(value))
-    smaller = wide_tsv_reader(io.StringIO(data), limit)
-    ordinary = csv.DictReader(io.StringIO(data), delimiter="\t")
-    assert next(large) == {"id": "x", "text": value}
-    for reader in (smaller, ordinary):
+    previous_limit = csv.field_size_limit(caller_limit)
+    try:
+        large = wide_tsv_reader(io.StringIO(data), len(value))
+        smaller = wide_tsv_reader(io.StringIO(data), len(value) - 1)
+        ordinary = csv.DictReader(io.StringIO(data), delimiter="\t")
+        expected = {"id": "x", "text": value}
+        assert next(large) == expected
         with pytest.raises(csv.Error, match="field larger"):
-            next(reader)
-    assert csv.field_size_limit() == limit
+            next(smaller)
+        if caller_limit < len(value):
+            with pytest.raises(csv.Error, match="field larger"):
+                next(ordinary)
+        else:
+            assert next(ordinary) == expected
+        assert csv.field_size_limit() == caller_limit
+    finally:
+        csv.field_size_limit(previous_limit)
