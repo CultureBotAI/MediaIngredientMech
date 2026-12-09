@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from mediaingredientmech.curate import expanded_source_qualification, qualified_correction
 from mediaingredientmech.curate import qualified_correction_producer as replay
 from mediaingredientmech.curate import stable_sssom_publication as publication
 from tests.test_stable_id_adoption import commit, initialize
@@ -73,3 +74,42 @@ def test_checks_the_physical_historical_files_and_rejects_later_edits(operator):
         inputs.verify()
     with pytest.raises(ValueError, match="input hash differs"):
         replay.recorded_operator_inputs(publisher, selected)
+
+
+def test_native_predecessor_rejects_unregistered_historical_compiler(tmp_path):
+    """Exercise the ordinary correction selector without obtaining or simulating a qualification vote."""
+    api = publication.native()
+    target, source = tmp_path / "target", tmp_path / "source"
+    target.mkdir()
+    (source / expanded_source_qualification.DIRECTORY).mkdir(parents=True)
+    identity = {"root": str(source)}
+    selected = {
+        "identity": {"head": "0" * 40},
+        "module_sha256": "0" * 64,
+        "captured_original_files": {},
+        "captured_original_runtime": {},
+    }
+    prep = api.encoded({"source_identity": identity, "qualification_producer": selected})
+    manifest = {"path": expanded_source_qualification.MANIFEST, "sha256": api.sha(prep)}
+    capability = expanded_source_qualification.CAPABILITY
+    receipt = api.encoded(
+        {"manifest": manifest, "state": "COMPLETE", "capability": capability, "root": str(source)}
+    )
+    (source / manifest["path"]).write_bytes(prep)
+    (source / expanded_source_qualification.APPLICATION).write_bytes(receipt)
+    _, current = qualified_correction.implementation()
+    with pytest.raises(ValueError, match="unsupported historical qualification operator"):
+        current.Predecessor(
+            target,
+            {
+                "kind": capability,
+                "identity": identity,
+                "manifest": manifest,
+                "receipt": {
+                    "path": expanded_source_qualification.APPLICATION,
+                    "sha256": api.sha(receipt),
+                },
+                "publication_beforeimages": {},
+                "historical_reviews": [],
+            },
+        )

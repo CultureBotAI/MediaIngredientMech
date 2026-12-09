@@ -138,31 +138,29 @@ def load(root: Path, loader_bytes: bytes):
     module.__dict__["_EXECUTED_MODULE"] = capture.files[QUALIFICATION][0]
     ordinary_loaded = correction.Loaded
 
-    def open_qualification(source_root, manifest, files):
-        selected = manifest["qualification_producer"]
-        current_pins = {p: publisher.native().sha(raw) for p, (raw, _) in original.files.items()}
-        if selected["captured_original_files"] == current_pins and selected[
-            "module_sha256"
-        ] == publisher.native().sha(capture.files[QUALIFICATION][0]):
-            reader = module.Qualification
-            check = None
-        else:
+    class SelectedPredecessor(module.Predecessor):
+        def _qualification(self):
+            selected = self.manifest["qualification_producer"]
+            api = publisher.native()
+            current_pins = {p: api.sha(raw) for p, (raw, _) in original.files.items()}
+            if selected["captured_original_files"] == current_pins and selected[
+                "module_sha256"
+            ] == api.sha(capture.files[QUALIFICATION][0]):
+                return super()._qualification()
             inputs = recorded_operator_inputs(publisher, selected)
             # The native intake authenticates the acquisition, its producer and all older
             # producer roots. Its guard is also the parent of any recorded subprocess.
-            predecessor = publisher._intake_implementation(source_root).source.successor
+            predecessor = publisher._intake_implementation(self.root).source.successor
             intake_guard = predecessor.subprocess._authenticated_producer_guard
             historical, check = recorded_qualification(
                 publisher, selected, inputs, intake_guard=intake_guard
             )
-            reader = historical["Qualification"]
-        item = reader(
-            source_root,
-            manifest["historical_four_root"],
-            manifest["expanded_application"]["sha256"],
-            replay_operator=True,
-        )
-        if check is not None:
+            item = historical["Qualification"](
+                self.root,
+                self.manifest["historical_four_root"],
+                self.manifest["expanded_application"]["sha256"],
+                replay_operator=True,
+            )
             # The prospective transaction must continue to protect its historical loader,
             # CLI and guide as well as the original qualification's 46 publisher inputs.
             for path, digest in ORIGINAL_CORRECTION_FILES.items():
@@ -171,16 +169,12 @@ def load(root: Path, loader_bytes: bytes):
 
             def verify():
                 original_check()
-                files.verify()
+                self.files.verify()
                 check()
 
             item.check = verify
             item.check()
-        return item
-
-    class SelectedPredecessor(module.Predecessor):
-        def __init__(self, target, reference):
-            super().__init__(target, reference, open_qualification=open_qualification)
+            return item
 
     # The base is the Loaded class in this fresh private native capture.
     class QualifiedLoaded(ordinary_loaded):  # type: ignore[misc, valid-type]
