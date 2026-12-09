@@ -45,6 +45,8 @@ from mediaingredientmech.stable_ids import (
 CAPABILITY = "reviewed-stable-sssom-publication-v1"
 GENERATION = "native-stable-sssom-invocation-v1"
 CANONICAL = "mappings/ingredient_mappings.sssom.tsv"
+PRIMARY_METHOD_INDEX = "mappings/reviewed_primary_mapping_methods.json"
+CLAW_PRIMARY_METHODS = "src/kg_microbe_utils/reviewed_primary_methods.py"
 SUPPRESSIONS = "mappings/suppressed_aliases.tsv"
 PROVENANCE = "mappings/stable_sssom_publication.json"
 DIAGNOSTIC_MANIFEST = "mappings/stable_sssom_generation.json"
@@ -274,10 +276,48 @@ def _producer_paths(claw):
         directory = claw / "src" / package
         no_alias(directory)
         paths.update(directory.rglob("*.py"))
+    if (claw / CLAW_PRIMARY_METHODS) in paths:
+        paths.update(
+            {
+                claw / "src/kg_microbe_governance/artifacts/scripts/record_review.py",
+                claw / "uv.lock",
+            }
+        )
     return tuple(sorted(paths))
 
 
-def _generation_check(root, receipt, files, *, before=None):
+def _check_primary_method_index(root, revision, claw, captured=None, *, historical=False):
+    """A new source revision cannot be published through a pre-enrollment producer."""
+    api = native()
+    index = root / PRIMARY_METHOD_INDEX
+    entry = api.git(root, "ls-tree", revision, "--", PRIMARY_METHOD_INDEX)
+    if not historical and revision != "HEAD":
+        require(
+            entry == api.git(root, "ls-tree", "HEAD", "--", PRIMARY_METHOD_INDEX),
+            "generation and publication select different primary method indexes",
+        )
+    if not entry:
+        if not historical:
+            require(not os.path.lexists(index), "unversioned primary method index")
+        require(
+            captured is None or str(index) not in captured,
+            "unversioned generated primary method index",
+        )
+        return
+    require((claw / CLAW_PRIMARY_METHODS).is_file(), "Claw cannot consume enrolled primary methods")
+    selected = api.git(root, "show", f"{revision}:{PRIMARY_METHOD_INDEX}")
+    require(
+        FrozenFile.capture(index).content == selected,
+        "enrolled primary index differs from revision",
+    )
+    if captured is not None:
+        require(
+            str(index) in captured and captured[str(index)].content == selected,
+            "generation omitted the selected primary method index",
+        )
+
+
+def _generation_check(root, receipt, files, *, before=None, historical=False):
     """Bind a real maintained invocation, not a plausible standalone manifest."""
     api = native()
     api.keys(
@@ -420,6 +460,7 @@ def _generation_check(root, receipt, files, *, before=None):
                 api.sha(frozen.content) == item["sha256"], "generation source changed: " + str(path)
             )
             captured[str(path)] = frozen
+    _check_primary_method_index(root, receipt["head"], claw, captured, historical=historical)
     producers = {
         str(path): api.sha(FrozenFile.capture(path).content) for path in _producer_paths(claw)
     }
@@ -471,6 +512,9 @@ def _generation_check(root, receipt, files, *, before=None):
     _replay_generation(
         root, claw, kg, receipt, manifest, manifest_raw, candidate, sidecar, captured, absent
     )
+    index = root / PRIMARY_METHOD_INDEX
+    if not historical and str(index) not in captured and index not in absent:
+        absent.append(index)
     return manifest, candidate, sidecar, captured, absent, owners, records
 
 
@@ -635,6 +679,7 @@ def generate(
         for value, role in ((root, "target"), (claw_root, "Claw"), (kg_root, "KG input"))
     )
     _CAPTURE.bind(api.Inputs(root))
+    _check_primary_method_index(root, "HEAD", claw)
     require(
         bool(registry_retirement_proposal) == bool(registry_retirement_proposal_sha256),
         "registry retirement proposal and explicit digest are required together",
@@ -1264,7 +1309,9 @@ class Loaded:
         self.inputs.files.update(
             {name: frozen for name, frozen in self.before.items() if frozen is not None}
         )
-        generation = _generation_check(self.root, self.generation, self.inputs, before=self.before)
+        generation = _generation_check(
+            self.root, self.generation, self.inputs, before=self.before, historical=historical
+        )
         (
             self.manifest,
             self.candidate,

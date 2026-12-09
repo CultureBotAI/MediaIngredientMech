@@ -21,3 +21,16 @@ cmp .temp/putrescine-2394-review/review-input.json reports/successor_sssom_20261
 just qc-release-sssom "$selected_nodes" reports/successor_sssom_20261208/kg-microbe-ontology-nodes.sha256 \
   .temp/putrescine-2394-review/trial.sssom.tsv .temp/putrescine-2394-review/rejects.tsv
 ```
+
+## Native generator input
+
+The [method index](../../mappings/reviewed_primary_mapping_methods.json) selects the original owner, the full proposal, and the authoritative YAML and rendered Markdown for both scientific reviews. The native review parser verifies each pair. The method reader restricts its change to `mapping_justification` and `confidence` and checks the complete original and proposed rows.
+
+M1 and M5 separately read the November Claw-generated table at SHA-256 `a8928a885c5dd9f0cd3620c28bd502bdf41ae2e826e5aa83b0767f27f25de670`. Its position 2691 contains the historical salt assertion used to correct December position 2394. Both hosts produced the same [scientific readback](row-2394-native-method-replay.json), SHA-256 `7d1389046196bd80d2026a03f081e814f4f9423cd5fd9b328fa93436f62b38a3`. The MIM release ledger retains its original decisions. [Native producer integration](https://github.com/CultureBotAI/MediaIngredientMech/issues/1856)
+
+Run the readback in the MIM Python 3.13 environment with `PYTHONPATH=src:.` and a copy of that original native table.
+
+```sh
+python scripts/adhoc/check_primary_mapping_method_1856.py "$original_generated_table" > "$new_receipt"
+cmp "$new_receipt" reports/successor_sssom_20261208/row-2394-native-method-replay.json
+```
