@@ -39,6 +39,9 @@ LIMITS = {
     "release_authority": "none",
 }
 
+# Set by the native private loader to the bytes from which it compiled this module.
+_EXECUTED_MODULE: bytes | None = None
+
 
 def require(condition, message):
     if not condition:
@@ -77,7 +80,7 @@ def current_holds(canonical, ledger, selected):
         ),
         delimiter="\t",
     )
-    by_owner = {mid: [] for mid in selected}
+    by_owner: dict[str, list[dict[str, object]]] = {mid: [] for mid in selected}
     for position, (row, decision) in enumerate(zip(rows, ledger["decisions"], strict=True), 1):
         mid = row["subject_id"]
         if mid in by_owner:
@@ -177,6 +180,15 @@ class OriginalOperator:
         )
 
 
+def executing_module(source):
+    frozen = source.FrozenFile.capture(Path(__file__).absolute())
+    require(
+        _EXECUTED_MODULE is not None and frozen.content == _EXECUTED_MODULE,
+        "running qualification differs from its captured implementation",
+    )
+    return frozen
+
+
 class Qualification:
     def __init__(self, root, historical_root, expansion_sha, *, replay_operator=False):
         self.source = publication._intake_implementation().source
@@ -207,6 +219,7 @@ class Qualification:
             and completed["manifest"] == self.expansion_manifest,
             "exact completed original expansion required",
         )
+        implementation = executing_module(self.source)
         prior = self.inputs.ref(self.expansion_manifest)
         self.proof = api.document(self.inputs.read(PROOF, PROOF_SHA))
         ledger = api.document(self.inputs.read(DECISIONS, DECISIONS_SHA))
@@ -310,7 +323,7 @@ class Qualification:
         self.operator = OriginalOperator(
             self.source,
             publication._CAPTURE,
-            self.source.FrozenFile.capture(Path(__file__).absolute()),
+            implementation,
             selected,
         )
         self.check()
@@ -636,4 +649,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from mediaingredientmech.curate.qualified_correction import implementation
+
+    _, correction = implementation()
+    correction.qualification_main()
