@@ -35,9 +35,11 @@ import collections
 import csv
 import filecmp
 import json
+import re
 import subprocess
 import sys
 import tempfile
+from datetime import datetime
 from pathlib import Path
 
 import yaml
@@ -55,12 +57,11 @@ COVERAGE = {
     "mapped_ingredients.csv": ("mapped_ingredients.yaml",),
     "unmapped_ingredients.csv": ("unmapped_ingredients.yaml",),
 }
-# Regenerated deterministically. The .md exports embed a `Generated:` timestamp,
-# so they can never compare equal and are excluded from the freshness check.
 DETERMINISTIC = sorted(
     {f"{stem}_ingredients.{ext}"
      for stem in ("all", "mapped", "unmapped") for ext in ("csv", "json")}
     | {"label_index.csv"})   # per-label resolution with precedence (#232)
+MARKDOWN = [f"{stem}_ingredients.md" for stem in ("all", "mapped", "unmapped")]
 
 
 def fail(msg: str) -> int:
@@ -68,11 +69,43 @@ def fail(msg: str) -> int:
     return 2
 
 
-def _browser_payload(path: Path):
-    """ingredients.json minus its `metadata.generated` stamp, which changes every
-    run — so compare the payload, not the bytes."""
-    doc = json.loads(path.read_text())
-    return doc.get("ingredients")
+def _validate_time(value: str) -> None:
+    """Only ignore a valid UTC instant in the producer's ISO format."""
+    if not isinstance(value, str) or not re.fullmatch(
+        r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{6})?\+00:00", value
+    ):
+        raise ValueError("missing or invalid generated time")
+    datetime.fromisoformat(value)
+
+
+def _markdown_payload(path: Path) -> bytes:
+    parts = path.read_bytes().split(b"\n", 3)
+    if len(parts) != 4 or not parts[2].startswith(b"Generated: "):
+        raise ValueError("missing Markdown generated header")
+    _validate_time(parts[2][len(b"Generated: "):].decode("ascii"))
+    parts[2] = b"Generated: "
+    return b"\n".join(parts)
+
+
+def _unique_fields(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate browser JSON field")
+    return obj
+
+
+def _browser_payload(path: Path) -> str:
+    doc = json.loads(path.read_bytes(), object_pairs_hook=_unique_fields)
+    _validate_time(doc["metadata"].pop("generated"))
+    # Canonical JSON keeps true, 1 and 1.0 distinct and ignores object key order.
+    return json.dumps(doc, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def _matches_generated(live: Path, generated: Path, payload) -> bool:
+    try:
+        return payload(live) == payload(generated)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return False
 
 
 def check_freshness() -> int:
@@ -83,8 +116,10 @@ def check_freshness() -> int:
         if proc.returncode != 0:
             return fail(f"export_lists.py failed:\n{proc.stdout}\n{proc.stderr}")
         stale = [name for name in DETERMINISTIC
-                 if not (DOCS / name).exists()
+                 if not (DOCS / name).is_file() or not (Path(tmp) / name).is_file()
                  or not filecmp.cmp(DOCS / name, Path(tmp) / name, shallow=False)]
+        stale.extend(name for name in MARKDOWN
+                     if not _matches_generated(DOCS / name, Path(tmp) / name, _markdown_payload))
         # ingredients.json comes from a different producer and was outside every
         # gate — it was the artifact that DID resolve merged labels correctly and
         # was itself stale by a record. Issue #233.
@@ -94,7 +129,7 @@ def check_freshness() -> int:
         if proc.returncode != 0:
             return fail(f"browser_export.py failed:\n{proc.stdout}\n{proc.stderr}")
         live = DOCS / "ingredients.json"
-        if not live.exists() or _browser_payload(live) != _browser_payload(Path(tmp) / "ingredients.json"):
+        if not _matches_generated(live, Path(tmp) / "ingredients.json", _browser_payload):
             stale.append("ingredients.json")
     if stale:
         # the two artifacts come from different producers reading different
@@ -109,7 +144,7 @@ def check_freshness() -> int:
             + "".join(f"  {n:26} regenerate with {remedy[n]}\n" for n in stale)
             + "\nCommit the result. A stale export keeps publishing records that "
               "curation has already deleted or merged.")
-    print(f"freshness: {len(DETERMINISTIC) + 1} regenerated artifact(s) match their producers")
+    print(f"freshness: {len(DETERMINISTIC) + len(MARKDOWN) + 1} regenerated artifact(s) match their producers")
     return 0
 
 
