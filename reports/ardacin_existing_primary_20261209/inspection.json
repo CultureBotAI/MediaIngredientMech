@@ -1,0 +1,103 @@
+{
+  "canonical_position": 429,
+  "captures": [
+    {
+      "path": ".temp/ardacin-existing-primary/evidence/kg-declaration.tsv",
+      "sha256": "ccd2e7510f347ac6986898ce62a0c732f542fbc05cafe24e5c1f6be166672f6e",
+      "source_path": "kg_microbe/transform_utils/metatraits/mappings/special_chemical_mappings.tsv",
+      "source_revision": "08ac8a0c32542706ddfaedf0101b19c25bebfbd7"
+    },
+    {
+      "path": ".temp/ardacin-existing-primary/evidence/kg-namespace-introduction.tsv",
+      "sha256": "9d917e8ef4082764d989e1c1cdb63e6533b228e46466af0217386c2c3861d5a4",
+      "source_path": "kg_microbe/transform_utils/metatraits/mappings/special_chemical_mappings.tsv",
+      "source_revision": "78a0234605a5315fb2926ec4fdc61b3cda0345e0"
+    },
+    {
+      "path": ".temp/ardacin-existing-primary/evidence/original-mim-owner.yaml",
+      "sha256": "5126d2cdcc9db8ebe99477353c9fb34b30db7ce27d51ed82f1514030442e0e6c",
+      "source_path": "data/ingredients/mapped/Ardacin_B.yaml",
+      "source_revision": "64765dc94ef1e18cbae8042ea9209c5678b2b1c4"
+    },
+    {
+      "path": ".temp/ardacin-existing-primary/evidence/retained-builder.py",
+      "sha256": "e5571d3bf5b29003324559dbe33abadc08978a6db8140a880ffa05f201b28462",
+      "source_path": "scripts/build_mim_ingredient_sssom.py",
+      "source_revision": "54054de9b7b5cd60650dc65939a4f87edf542867"
+    }
+  ],
+  "chronology": {
+    "kg_mim_reimport": {
+      "committed_at": "2026-04-25T22:05:59-07:00",
+      "revision": "5383e08f5a491091f003de9aebec058df33a8022",
+      "subject": "Regenerate unified mappings: absorb 113 new MIM antibiotic curations"
+    },
+    "kg_namespace": {
+      "committed_at": "2026-04-14T19:06:32-07:00",
+      "revision": "78a0234605a5315fb2926ec4fdc61b3cda0345e0",
+      "subject": "Migrate KGM: prefix to typed kgmicrobe.X: namespaces"
+    },
+    "mim_import": {
+      "committed_at": "2026-04-25T22:04:19-07:00",
+      "revision": "64765dc94ef1e18cbae8042ea9209c5678b2b1c4",
+      "subject": "Curate 113 kg-microbe unmapped antibiotic compounds"
+    }
+  },
+  "confidence_origin": "Fixed native registry-row export grade; no measured probability established",
+  "corrected_row": {
+    "comment": "Registry/identity row preserving kgmicrobe.compound:ardacin_b alongside parent CHEBI:24396.",
+    "confidence": "0.99",
+    "mapping_date": "2026-11-10",
+    "mapping_justification": "semapv:ManualMappingCuration",
+    "object_id": "kgmicrobe.compound:ardacin_b",
+    "object_label": "Ardacin B",
+    "object_source": "kgm:compound",
+    "other": "",
+    "predicate_id": "skos:exactMatch",
+    "source": "MIM:kg-microbe metatraits unmapped_compounds.tsv|MIM:NCIT via OLS (label-exact)|MIM:curator=backfill_parent_terms|MIM:https://www.jstage.jst.go.jp/article/antibiotics1968/38/5/38_5_561/_pdf; https://www.jstage.jst.go.jp/article/antibiotics1968/39/5/39_5_652/_pdf; CHEBI:24396 via captured OLS4|MIM:curator=stable_id_adoption",
+    "subject_id": "MIM:0000376",
+    "subject_label": "Ardacin B",
+    "validation_method": ""
+  },
+  "declarations": [
+    {
+      "capture": "kg-declaration.tsv",
+      "line": 79,
+      "material_fields": {
+        "category": "biolink:ChemicalEntity",
+        "chemical_name": "ardacin B",
+        "ontology_id": "kgmicrobe.compound:ardacin_b",
+        "ontology_name": "ardacin B"
+      }
+    },
+    {
+      "capture": "kg-namespace-introduction.tsv",
+      "line": 79,
+      "material_fields": {
+        "category": "biolink:ChemicalEntity",
+        "chemical_name": "ardacin B",
+        "ontology_id": "kgmicrobe.compound:ardacin_b",
+        "ontology_name": "ardacin B"
+      }
+    }
+  ],
+  "dispositions_written": 0,
+  "excluded_claims": [
+    "organism association",
+    "recipe",
+    "production attribution",
+    "graph admission"
+  ],
+  "field_count": 13,
+  "full_row_sha256": "78029d1ae7e9721731107ef5f2b4cb4d6108e4a211c91b5e85a0373b4f0efa37",
+  "historical_disposition": "WITHHOLD",
+  "owner_sha256": "985a4649b83da818ede8bf9798bf0af3dda517d26991d5cb6974132c08443f2a",
+  "source_tokens": [
+    "MIM:kg-microbe metatraits unmapped_compounds.tsv",
+    "MIM:NCIT via OLS (label-exact)",
+    "MIM:curator=backfill_parent_terms",
+    "MIM:https://www.jstage.jst.go.jp/article/antibiotics1968/38/5/38_5_561/_pdf; https://www.jstage.jst.go.jp/article/antibiotics1968/39/5/39_5_652/_pdf; CHEBI:24396 via captured OLS4",
+    "MIM:curator=stable_id_adoption"
+  ],
+  "target_file_sha256": "0994dd0a83b7007af54d84f36ac83ebbd61b2a4c6cdc132151fc2e632f1848c3"
+}
