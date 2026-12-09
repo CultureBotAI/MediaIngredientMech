@@ -469,6 +469,41 @@ def _cas(evidence, root, generation, manifest, before, candidate, owners, source
         publication._cas_source_withdrawals(selected_claims, source["corrections"])
 
 
+def _publication_profile(manifest):
+    """Select the producer that the native source handoff requires."""
+    from mediaingredientmech.curate import qualified_publication_producer
+
+    if (
+        manifest.get("source_publication_handoff", {}).get("capability")
+        == qualified_publication_producer.HANDOFF
+    ):
+        from mediaingredientmech.curate import qualified_publication
+
+        return qualified_publication.implementation()[1]
+    return publication
+
+
+def _verify_comment_producer(evidence, root, manifest, capture):
+    """A historical producer must be capable of the requested row selection."""
+    source = "src/mediaingredientmech/curate/stable_sssom_publication.py"
+    expected = {name: identity.sha(raw) for name, (raw, _) in capture.files.items()}
+    producer = manifest["producer"]
+    required = {
+        "schema_version": 1,
+        "status": "GENERATION_CONTEXT_ATTESTATION",
+        "source_sha256": expected[source],
+        "files": expected,
+        "runtime": capture.runtime,
+    }
+    require(
+        isinstance(producer, dict) and all(producer.get(k) == v for k, v in required.items()),
+        "generated comment requires the matching publication producer",
+    )
+    for name, pin in expected.items():
+        require(manifest["inputs"].get(name) == pin, "missing comment producer input: " + name)
+        evidence.read(root, {"path": name, "sha256": pin})
+
+
 def verify(inputs, packet_ref, history, owners, ledgers):
     """Reconstruct native semantic links; never claim portable transaction replay."""
     from mediaingredientmech.validation.semantic_owner_transition import verify_owner_steps
@@ -482,6 +517,9 @@ def verify(inputs, packet_ref, history, owners, ledgers):
     _, receipt = _link(evidence, root, selected["receipt"])
     _, manifest = _link(evidence, root, selected["manifest"])
     _, request = _link(evidence, root, selected["request"])
+    native_publication = _publication_profile(manifest)
+    if "generated_comments" in request:
+        _verify_comment_producer(evidence, root, manifest, native_publication._CAPTURE)
     require(
         receipt["manifest"] == selected["manifest"] and manifest["request"] == selected["request"],
         "publication native reference chain differs",
@@ -511,10 +549,7 @@ def verify(inputs, packet_ref, history, owners, ledgers):
     }
     from mediaingredientmech.curate import qualified_publication_producer as qualified_profile
 
-    qualified = (
-        manifest.get("source_publication_handoff", {}).get("capability")
-        == qualified_profile.HANDOFF
-    )
+    qualified = native_publication is not publication
     require(before[publication.CANONICAL] is not None, "missing original canonical beforeimage")
     if not qualified:
         require(
@@ -546,11 +581,9 @@ def verify(inputs, packet_ref, history, owners, ledgers):
         inputs.root,
     )
     if qualified:
-        from mediaingredientmech.curate import qualified_publication
-
         readers = _QualifiedReaders(Path(__file__).absolute().parents[3], inputs)
         qualified_source_steps = readers.steps
-        capture, _ = qualified_publication.implementation()
+        capture = native_publication._CAPTURE
         for name, (raw, _) in capture.files.items():
             require(
                 inputs.read(name) == raw, "qualified publication implementation differs: " + name
@@ -741,7 +774,7 @@ def verify(inputs, packet_ref, history, owners, ledgers):
         "historical_publication": (
             None if old_provenance is None else read_json(old_provenance.content)
         ),
-        "retention_policy": "Matched rows retain prior source tokens and comments; all prior rows/stamps/suppressions remain in selection history. No validation stamp is inherited.",
+        "retention_policy": publication._retention_policy(request),
         "artifacts": {
             publication.CANONICAL: identity.sha(tsv),
             publication.SUPPRESSIONS: identity.sha(suppression),
@@ -804,18 +837,12 @@ def capture(root, stage, receipt_path, output):
     )
     output = safe_member(root, str(output))
     require(not os.path.lexists(output), "evidence output already occupied")
-    native_publication = publication
     selector_manifest = read_json(FrozenFile.capture(stage / "manifest.json").content)
     from mediaingredientmech.curate import qualified_publication_producer as qualified_profile
 
-    qualified = (
-        selector_manifest.get("source_publication_handoff", {}).get("capability")
-        == qualified_profile.HANDOFF
-    )
+    native_publication = _publication_profile(selector_manifest)
+    qualified = native_publication is not publication
     if qualified:
-        from mediaingredientmech.curate import qualified_publication
-
-        _, native_publication = qualified_publication.implementation()
         readers = _QualifiedReaders(Path(__file__).absolute().parents[3])
     native_publication.verify_completed(root, stage, receipt_path)
     captured = {}
