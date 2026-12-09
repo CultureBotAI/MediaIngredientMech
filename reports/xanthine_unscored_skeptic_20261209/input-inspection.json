@@ -1,0 +1,130 @@
+{
+  "status": "inspection_only",
+  "repository": "CultureBotAI/MediaIngredientMech",
+  "source": {
+    "git_revision": "cc0a69bad16396ed5ad57b0c5be3cf687e320237",
+    "state": "working_tree",
+    "inputs": [
+      {
+        "path": "MAPPING_SEMANTICS.md",
+        "sha256": "a65b37f42339e0469aa4f3b6e088a12d08aa30de573babff8f373ea4d5d16c58",
+        "role": "context"
+      },
+      {
+        "path": "data/curated/mapped_ingredients.yaml",
+        "sha256": "8dabfd10d150f8979bc3a9c6a5aaa330d0def3b2256e39d1419109e233b56863",
+        "role": "context"
+      },
+      {
+        "path": "data/ids/mim_id_lifecycle.tsv",
+        "sha256": "58a6eea78d16f130cb66a8340970a314bfacee2ab7d2c7e05da38e41398aadb2",
+        "role": "context"
+      },
+      {
+        "path": "data/ids/mim_id_registry.tsv",
+        "sha256": "94e49af49d351825ac47cf2f42cf3104138a1bbcd9d21791b77dd3b1b359dee7",
+        "role": "context"
+      },
+      {
+        "path": "data/ingredients/mapped/Xanthine.yaml",
+        "sha256": "b69f45727c5b23b93828370a437fca038a3e1c7a356172e247ef5d3357a70291",
+        "role": "target"
+      },
+      {
+        "path": "mappings/ingredient_mappings.sssom.tsv",
+        "sha256": "915cc2362ccbcc698bba5b69d819d4b19ccb3c5823b28250a5e266d24a2a775e",
+        "role": "context"
+      },
+      {
+        "path": "reports/sssom_completion_20260921/mapping_review/chemical-scope-review.md",
+        "sha256": "2640ed96433d8a134385d15fa39a7a3149042882305aefcbb62b884bad23bc52",
+        "role": "context"
+      },
+      {
+        "path": "reports/successor_sssom_20261208/chemical-comment-proposals/xanthine.json",
+        "sha256": "9bcd0673169f585529047a5e5ee03a35afa176d5012cc7834a4b196c446c3d22",
+        "role": "context"
+      },
+      {
+        "path": "reports/successor_sssom_20261208/chemical-comment-proposals/xanthine.tsv",
+        "sha256": "4c6bfb897bb280f963701e986e2c1a4007cdfe82ebe84eaf0b752f7b43f95bd6",
+        "role": "context"
+      },
+      {
+        "path": "reports/xanthine_unscored_1921/xanthine-no-confidence.json",
+        "sha256": "8897c3d70eb7add134db6998e52ce6130c47ebf84a410afb7884081539f94ce5",
+        "role": "target"
+      },
+      {
+        "path": "reports/xanthine_unscored_1921/xanthine-no-confidence.tsv",
+        "sha256": "983a023edd0665440405ae4c7eccda712ac98f2341f06dc0987ee418223796ae",
+        "role": "context"
+      },
+      {
+        "path": "schema/record_review.yaml",
+        "sha256": "229baf9b69118a1fe318e4c31085c0820e4e3d1365e7b04d6ace451b7c35f9bb",
+        "role": "context"
+      },
+      {
+        "path": "src/mediaingredientmech/primary_mapping_methods.py",
+        "sha256": "b0d17ea3a2b9dd48ad68fe3b5cbf1624f2495e1641d8c84f3b2ae8fe7f5e61d1",
+        "role": "context"
+      },
+      {
+        "path": "src/mediaingredientmech/schema/mediaingredientmech.yaml",
+        "sha256": "5d23a1fe91588652321f36317c8894b6699e002e122915e9d1e59d7f3c3e2cfb",
+        "role": "context"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "target_id": "xanthine-full-row",
+      "path": "reports/xanthine_unscored_1921/xanthine-no-confidence.json",
+      "selector": "$.proposed_row; subject_id=MIM:0002647; predicate_id=skos:exactMatch; object_id=CHEBI:17712",
+      "label": "Exact 13-field unscored Xanthine JSON proposal",
+      "kind": "snapshot_row",
+      "semantic_digest": {
+        "algorithm": "sha256",
+        "sha256": "bda9eea2e93d1fb35f7ee83500a79145a86883bdaa89c912c833837739cf56be",
+        "description": "SHA-256 of UTF-8 JSON for all 13 row fields, sort_keys true, ensure_ascii false, separators comma and colon without spaces."
+      },
+      "owner_paths": [
+        {
+          "repository": "CultureBotAI/MediaIngredientMech",
+          "path": "data/ingredients/mapped/Xanthine.yaml",
+          "role": "Maintained ingredient identity and provenance owner"
+        },
+        {
+          "repository": "CultureBotAI/MediaIngredientMech",
+          "path": "data/curated/mapped_ingredients.yaml",
+          "role": "Synchronized owner selected by mim_id=MIM:0002647"
+        },
+        {
+          "repository": "CultureBotAI/culturebotai-claw",
+          "path": "scripts/build_mim_ingredient_sssom.py",
+          "role": "Historical producer of the beforeimage; prospective confidence omission is explicit in the new proposal"
+        }
+      ]
+    },
+    {
+      "target_id": "xanthine-owner",
+      "path": "data/ingredients/mapped/Xanthine.yaml",
+      "selector": "mim_id=MIM:0002647",
+      "label": "Chemical identity and provenance of the Xanthine owner",
+      "kind": "maintained",
+      "owner_paths": [
+        {
+          "repository": "CultureBotAI/MediaIngredientMech",
+          "path": "data/ingredients/mapped/Xanthine.yaml",
+          "role": "Maintained individual record"
+        },
+        {
+          "repository": "CultureBotAI/MediaIngredientMech",
+          "path": "data/curated/mapped_ingredients.yaml",
+          "role": "Maintained synchronized aggregate"
+        }
+      ]
+    }
+  ]
+}
