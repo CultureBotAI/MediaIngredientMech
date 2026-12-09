@@ -60,3 +60,9 @@ fields. `git -c core.whitespace=-blank-at-eol diff 9af10f85b..HEAD --check`
 passes. This clarification addresses #1925 without modifying the physical
 candidate or immutable scientific review. The audit found no additional
 actionable defect.
+
+The full native append-only check subsequently completed with exit code 0:
+`scripts/record_review.py check --base 9af10f85b677281d507dbb8e4f580016dd800be3`
+validated 1,023 retained bundles. Its persisted JSON result is
+`.temp/xanthine-primary-1903/unscored-review-check.json`; coverage remains
+`declared_scopes_only`, with no release decision implied.
