@@ -38,9 +38,19 @@ scientific coverage. [M5 result and fingerprints](reviewed-unified-source-owners
 python scripts/adhoc/readback_unified_source_owners.py "$MIM" "$CLAW" "$CULTUREMECH" "$CULTUREMECH/output/ingredient_occurrences.tsv"
 ```
 
-The separate membership-edge builder still groups the three magnesium spellings
-by their historical KG-local ID. Its source-to-recipe edges need a permanent-owner
-migration under the existing membership review. [Tracking issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/1245)
+The candidate ordinary recipe-membership build now uses the same five source
+decisions. It adds 36 edges from permanent MIM:0001680 to 36 distinct recipes,
+bringing the edge count from 201,450 to 201,486. The 39 ferric and three chromium
+components produce no membership edges. Independent M5 readback compared all
+201,486 edge counts and all 56 entries in the unknown-ID report against the
+original occurrence table. The historical release remains active during review.
+[Membership fingerprints and source counts](reviewed-recipe-membership.json)
+[Tracking issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/1245)
+
+```sh
+just build-membership "$CULTUREMECH/output/ingredient_occurrences.tsv"
+python scripts/adhoc/readback_reviewed_hydrate_membership.py "$CULTUREMECH/output/ingredient_occurrences.tsv" "$CULTUREMECH"
+```
 
 ## Source checks for the sulfate hydrates
 

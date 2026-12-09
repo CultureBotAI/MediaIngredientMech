@@ -17,6 +17,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from mediaingredientmech.occurrence_coverage import occurrence_view
 from mediaingredientmech.utils.culturemech_occurrences import (
     effective_occurrence_statistics,
     membership_counts,
@@ -160,6 +161,11 @@ def test_every_published_identifier_is_held_by_active_record(edges, records):
         selected = [row for row in edges if row["mim_identifier"] in permanent]
         assert len(selected) == sum(int(r["occurrences"]) for r in selected) == 36
         assert len({r["recipe_id"] for r in selected}) == 36
+        owner = next(record for record in records if record["mim_id"] == "MIM:0001680")
+        counts = occurrence_view(owner, membership_counts(ARTIFACT))
+        assert (counts["media_count"], counts["total_occurrences"], counts["occurrence_statistics_state"]) == (
+            36, 36, "MEMBERSHIP"
+        )
         active.update(permanent)
     absent = sorted({row["mim_identifier"] for row in edges} - active)
 
