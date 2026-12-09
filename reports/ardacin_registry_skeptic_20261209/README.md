@@ -1,13 +1,21 @@
 # Independent Ardacin B registry assessment
 
-SUPPORT the complete proposed row from candidate commit `89cb43e510825dc29036997f95c29eb7f5bd8979`, with native full-row SHA-256 `03d0401069c70555750328601788da574a2640214ef25fd347331459f87efcb6`. The assertion connects permanent `MIM:0000376` to the producer-declared `kgmicrobe.compound:ardacin_b` at the same named B-component scope.
+The final scoped decision is **SUPPORT** for the separate `MappingReview` successor from candidate commit `2909ce6dd0c17d6fc3f1012bbc681ec13a83ba2d`, full-row SHA-256 `9f27ef71df7b0f72a781a58dc3485718b844d8f060b8fca893c75c2c176a5a75`. The assertion connects permanent `MIM:0000376` to the producer-declared `kgmicrobe.compound:ardacin_b` at the same named B-component scope.
+
+The earlier candidate, digest `03d0401069c70555750328601788da574a2640214ef25fd347331459f87efcb6`, is **WITHHOLD** because its `ManualMappingCuration` method has a human-performed definition that is not established for this agent-authored row. My first full-row SUPPORT was wrong about that field. The separate adversarial PR pass found the error; [issue #1954](https://github.com/CultureBotAI/MediaIngredientMech/issues/1954) records it. The first pair is unchanged, and a new native pair expressly retracts that complete-row judgment while preserving the supported chemical identity.
+
+- [Original-row method hold](../../reviews/structured/20261209T222845Z-ardacin-original-method-withhold/review.yaml) and [Markdown](../../reviews/structured/20261209T222845Z-ardacin-original-method-withhold/review.md)
+- [Separate MappingReview successor](../../reviews/structured/20261209T222942Z-ardacin-mapping-review-skeptic/review.yaml) and [Markdown](../../reviews/structured/20261209T222942Z-ardacin-mapping-review-skeptic/review.md)
+- [Pinned method authority](method-authority.json)
+
+SEMAPV's term definition requires a human for manual curation; SSSOM's broader narrative wording and MIM's grading convention do not supply missing human provenance. SEMAPV defines `MappingReview` as determining whether an already-specified candidate is correct, and SSSOM explicitly allows it as an independent justification. This task reviewed the given held pair and did not choose among alternative ontology targets. The complete successor was separately inspected; only `mapping_justification` changes. The same skeptic authored all three pairs, so they are not three independent votes.
 
 The skeptic independently reopened the original KG declaration, the earlier namespace predecessor, the typed namespace entry and migration, the original loader, the MIM import, the frozen owner and permanent-ID ledgers. These form an explicit identifier lineage rather than a label-only inference. The proposal's 13 TSV fields equal its JSON `proposed_row`; its provenance locators, curation date, method, empty confidence and narrowly worded comment were individually assessed. No historical vote or primary review supplied this judgment.
 
 The original December registry and parent rows remain held. This assessment changes no release selection, binding, ingredient record or graph. Formula, structure, parent mappings, biological annotations, source occurrences, preparations and conditions are outside its scientific scope.
 
-- [Native assessment](../../reviews/structured/20261209T221913Z-ardacin-registry-skeptic/review.yaml)
-- [Rendered assessment](../../reviews/structured/20261209T221913Z-ardacin-registry-skeptic/review.md)
+- [First assessment, retained with its method error](../../reviews/structured/20261209T221913Z-ardacin-registry-skeptic/review.yaml)
+- [First rendered assessment](../../reviews/structured/20261209T221913Z-ardacin-registry-skeptic/review.md)
 - [Independent original-evidence trace](evidence.json)
 - [Saved pair digests](saved.json)
 - [Captured inputs](input-inspection.json)
