@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-primary-registry-publication-1972/src/mediaingredientmech/curate/registry_roles_publication.py", line 18, in <module>
+    implementation()[1].main()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-primary-registry-publication-1972/src/mediaingredientmech/curate/stable_sssom_publication.py", line 2423, in main
+    result = generate(
+        args.root,
+    ...<10 lines>...
+        args.cas_dispositions_sha256,
+    )
+  File "/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-primary-registry-publication-1972/src/mediaingredientmech/curate/qualified_publication_producer.py", line 232, in generate
+    pub.require(
+    ~~~~~~~~~~~^
+        all(
+        ^^^^
+    ...<10 lines>...
+        "select the qualified source and current CAS dispositions with both digests",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-primary-registry-publication-1972/src/mediaingredientmech/curate/stable_sssom_publication.py", line 292, in require
+    raise ValueError("Stable SSSOM publication: " + message)
+ValueError: Stable SSSOM publication: select the qualified source and current CAS dispositions with both digests
