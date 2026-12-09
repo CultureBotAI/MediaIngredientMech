@@ -1,0 +1,3 @@
+# Original and prospective qualification code
+
+The M1 control used the prospective publisher at `2e0c8b13925d13493339e279b28281df7a8e2b6f` and the correction adapter at `3a4c78ace5f663fa2a265808590b6aa334802e7c`. Their clean Git composition has tree `effe8e2d2918c22f7af7223ada98b14af3b40b8c`. The semantic acquisition reader reopened all 50 relocated compiler members for the historical publisher and retained the 47-member shape for the same-program control. The original qualification guard independently refused substitution of the prospective publisher. The complete source qualification and correction require their original technical and scientific assessments. [M1 operator and portable-reader receipt](e160-qualification-operator-replay.json)
