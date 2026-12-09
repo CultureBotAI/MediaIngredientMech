@@ -26,4 +26,6 @@ python scripts/adhoc/capture_marine2216_identity_sources.py \
   --kg ../kgm-nacl-open-coverage-20261209
 ```
 
-The helpers refuse changed retained inputs. Native inspection, schema validation and save passed, as did lint on all three helpers. A repository-wide append-only check against `783620bbf` is running; its eventual result must be read from the retained log and is not implied by the scoped checks.
+The helpers refuse changed retained inputs. Native inspection, schema validation and save passed, as did lint on all three helpers. The repository-wide append-only check against `783620bbf` passed with 1,020 valid bundles and `declared_scopes_only` coverage. The retained [check log](all-review-check.log) has SHA256 `aff6b50c67c43859891de206d6ef687f2ebe9d4c5c0669450f7dd9fcde0de963`.
+
+A separate read-only review of the draft PR checked the exact source projections, immutable row and review pair, source hashes, helper side effects and scope. It found no additional issue beyond the documented method-attribution finding #1964. No source or review bytes were changed during that pass.
