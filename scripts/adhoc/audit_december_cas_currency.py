@@ -25,6 +25,7 @@ ALIAS_SHA = "00420542391df9048107ccc61598ba366896502b80a8be388f9f6a12cbeeff7b"
 ONTOLOGY_SHA = "956121229645554215975ddd24956fe1401982fde42520017bfcf643335668e1"
 DECISIONS_SHA = "6374af91fe7d9243923b0b46e6b4c6d3328682826766b07d22b27bdbeb6adea2"
 MAPPED_SHA = "8dabfd10d150f8979bc3a9c6a5aaa330d0def3b2256e39d1419109e233b56863"
+ANNOTATIONS_SHA = "320b8a77ceadceb2aec83b880be2bf6d8d86208337f4c4f8d8b0996c180f2509"
 # MIM #1763 source positions. The current trial can diagnose these assertions.
 INVALID_CAS = {953, 1266, 1548, 1841, 1868, 2173, 2487}
 OLD_LOCAL = {1413, 1487, 2604}
@@ -76,6 +77,7 @@ def main():
     selection = json.loads(checked(review, DECISIONS_SHA).read_bytes())
     ledger = selection["decisions"]
     checked(checks.MAPPED, MAPPED_SHA)
+    checked(checks.ANNOTATION_AUDIT, ANNOTATIONS_SHA)
     records = checks.records.__wrapped__()
     routes = checks.annotation_routes.__wrapped__()
     writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
@@ -96,6 +98,7 @@ def main():
             "candidate_permanent_owner_findings",
             "alias_permanent_owner_findings",
             "ontology_permanent_owner_findings",
+            "original_row_sha256",
         )
     )
     for pos, (row, alias, trial, decision) in enumerate(
@@ -134,6 +137,7 @@ def main():
                 *findings,
                 diagnostic,
                 *owner_findings,
+                decision["row_sha256"],
             )
         )
 

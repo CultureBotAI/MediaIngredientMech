@@ -6,6 +6,7 @@ ChEBI node table. Prints observed lookup and node-xref evidence as JSON.
 
 import argparse
 import csv
+import gzip
 import hashlib
 import json
 import subprocess
@@ -60,6 +61,15 @@ def main():
         matches = [r for r in csv.DictReader(stream, delimiter="\t") if r["id"] == TARGET]
     if len(matches) != 1:
         raise ValueError("Expected exactly one transformed target node")
+    with gzip.open(args.candidate, "rt", encoding="utf-8", newline="") as stream:
+        lines = (line for line in stream if not line.startswith("#"))
+        subjects = [
+            [row["subject_id"], row["predicate_id"]]
+            for row in csv.DictReader(lines, delimiter="\t")
+            if row["subject_id"].startswith("MIM:") and row["object_id"] == TARGET
+        ]
+    if subjects != [[SUBJECT, "skos:exactMatch"]]:
+        raise ValueError("Unexpected permanent MIM owners or predicates for the ontology target")
     with redirect_stdout(sys.stderr):
         runtime.load_unified_mappings(args.candidate, expected_sha256=CANDIDATE)
     xrefs = sorted(runtime.get_node_enrichment(TARGET)["xref"].split("|"))
@@ -73,12 +83,14 @@ def main():
                 "chebi_transform_sha256": NODES,
                 "subject": SUBJECT,
                 "target": TARGET,
+                "target_mim_assertions": subjects,
                 "cas": CAS,
                 "transformed_node_cas_xref": CAS in matches[0]["xref"].split("|"),
                 "lookup_by_subject": runtime.find_chebi_by_xref(SUBJECT),
                 "lookup_by_name": runtime.find_chebi_by_name("methylmalonic acid"),
                 "lookup_by_cas": runtime.find_chebi_by_xref(CAS),
                 "enrichment_xrefs": xrefs,
+                "cas_in_identity_xrefs": CAS in runtime.get_xrefs(TARGET),
                 "existing_acriflavine_cas_lookup": runtime.find_chebi_by_xref("cas:65589-70-0"),
                 "withdrawn_asparagine_mapping_is_runtime_xref": "cas:5794-13-8"
                 in runtime.get_xrefs("NCIT:C87433"),
