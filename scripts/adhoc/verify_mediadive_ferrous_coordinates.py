@@ -12,6 +12,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from mediaingredientmech.export import source_bindings
 from mediaingredientmech.mapping_scope import _load_yaml
 from mediaingredientmech.review_claims import payload_sha256
 
@@ -20,8 +21,12 @@ OWNER = "MIM:0001089"
 TARGET = "CHEBI:75836"
 LABEL = "FeSO4 x 7 H2O"
 CANARY = "mediadive.solution:1351#recipe/9"
-SELECTION = [CANARY, "mediadive.solution:3691#recipe/6", "mediadive.solution:3725#recipe/9",
-             "mediadive.solution:3744#recipe/6"]
+SELECTION = [
+    CANARY,
+    "mediadive.solution:3691#recipe/6",
+    "mediadive.solution:3725#recipe/9",
+    "mediadive.solution:3744#recipe/6",
+]
 INSPECTIONS = {
     (CANARY,): "15b565d26d94a909c9f51c02d7e7868bc5f621c51ddb53b8701ae1fe0e50eaa9",
     tuple(SELECTION): "24fb8887c55ca37a506c4197ff694db3fe9551155cbbb230fffb05bea3ba3e4d",
@@ -42,13 +47,16 @@ def require(ok, message):
 
 def verify(root, inspection_path):
     inspection = json.loads(inspection_path.read_bytes())
-    payload, = inspection["payloads"]
-    target, = inspection["targets"]
+    (payload,) = inspection["payloads"]
+    (target,) = inspection["targets"]
     inventory = {entry["coordinate"]: entry for entry in payload["coverage"]}
     selected = tuple(sorted(k for k, e in inventory.items() if e["scope"] == "SELECTED"))
-    require(target["semantic_digest"]["sha256"] == payload_sha256(payload) == INSPECTIONS[selected]
-            and payload["source_id"] == SOURCE and payload["owner_id"] == OWNER,
-            "Different native scientific target")
+    require(
+        target["semantic_digest"]["sha256"] == payload_sha256(payload) == INSPECTIONS[selected]
+        and payload["source_id"] == SOURCE
+        and payload["owner_id"] == OWNER,
+        "Different native scientific target",
+    )
     inputs = dict(inspection["inputs"])
     inputs.update(EXTRA)
     captured = {}
@@ -60,22 +68,46 @@ def verify(root, inspection_path):
     def original(filename):
         return json.loads(captured[".temp/ferrous-source/" + filename])
 
-    catalog, = (entry for entry in original("mediadive-catalog-download.json")["data"] if entry["id"] == 12)
+    (catalog,) = (
+        entry for entry in original("mediadive-catalog-download.json")["data"] if entry["id"] == 12
+    )
     chebi = original("chebi-75836.json")
-    require(catalog["name"] == LABEL and catalog["ChEBI"] == 75836 and catalog["CAS-RN"] == "7782-63-0"
-            and catalog["formula"] == "FeH14O11S" and chebi["is_released"] is True
-            and chebi["chebi_accession"] == TARGET and chebi["name"] == "iron(2+) sulfate heptahydrate"
-            and chebi["chemical_data"]["formula"] == "Fe.7H2O.O4S", "Material authorities differ")
+    require(
+        catalog["name"] == LABEL
+        and catalog["ChEBI"] == 75836
+        and catalog["CAS-RN"] == "7782-63-0"
+        and catalog["formula"] == "FeH14O11S"
+        and chebi["is_released"] is True
+        and chebi["chebi_accession"] == TARGET
+        and chebi["name"] == "iron(2+) sulfate heptahydrate"
+        and chebi["chemical_data"]["formula"] == "Fe.7H2O.O4S",
+        "Material authorities differ",
+    )
     owner = _load_yaml(captured[payload["sources"]["owner"]["path"]].decode())
     twin = _load_yaml(captured["data/ingredients/mapped/Feso4_X_7h2o.yaml"].decode())
-    require(owner["mim_id"] == OWNER and owner["preferred_term"] == LABEL and owner["identifier"] == TARGET
-            and owner["mapping_status"] == "MAPPED" and twin["mim_id"] == "MIM:0001090"
-            and twin["mapping_status"] == "REJECTED"
-            and any(e["action"] == "MERGED_INTO" for e in twin["curation_history"]), "Owner or twin differs")
-    require(payload["final_mapping"]["owner_assertions"] == [{
-        "position": 1213, "predicate": "skos:exactMatch", "object": TARGET, "disposition": "SUPPORTED",
-        "sha256": "2b32692cdf3c24a6413e52bcee804f60a343114057deba3ad330bf4013d8ac05",
-    }], "Released assertion differs")
+    require(
+        owner["mim_id"] == OWNER
+        and owner["preferred_term"] == LABEL
+        and owner["identifier"] == TARGET
+        and owner["mapping_status"] == "MAPPED"
+        and twin["mim_id"] == "MIM:0001090"
+        and twin["mapping_status"] == "REJECTED"
+        and any(e["action"] == "MERGED_INTO" for e in twin["curation_history"]),
+        "Owner or twin differs",
+    )
+    require(
+        payload["final_mapping"]["owner_assertions"]
+        == [
+            {
+                "position": 1213,
+                "predicate": "skos:exactMatch",
+                "object": TARGET,
+                "disposition": "SUPPORTED",
+                "sha256": "2b32692cdf3c24a6413e52bcee804f60a343114057deba3ad330bf4013d8ac05",
+            }
+        ],
+        "Released assertion differs",
+    )
 
     parents = original("solutions.json")
     entries = {}
@@ -83,7 +115,10 @@ def verify(root, inspection_path):
     for key, parent in parents.items():
         for index, item in enumerate(parent.get("recipe", []), start=1):
             if item.get("compound_id") == 12:
-                require(str(parent["id"]) == key and item["compound"] == LABEL, "Original identity differs")
+                require(
+                    str(parent["id"]) == key and item["compound"] == LABEL,
+                    "Original identity differs",
+                )
                 locator = f"mediadive.solution:{key}#recipe/{index}"
                 entries[locator] = (parent, item)
                 parent_ids.add(parent["id"])
@@ -92,55 +127,137 @@ def verify(root, inspection_path):
     for key, medium in original("media_detailed.json").items():
         for embedded in medium.get("solutions", []):
             if embedded["id"] in parent_ids:
-                require(embedded == parents[str(embedded["id"])] and str(medium["medium"]["id"]) == key,
-                        "Embedded parent differs")
+                require(
+                    embedded == parents[str(embedded["id"])] and str(medium["medium"]["id"]) == key,
+                    "Embedded parent differs",
+                )
                 copies[embedded["id"]].append(medium)
 
-    edges = csv.DictReader(io.StringIO(captured[".temp/ferrous-source/edges.tsv"].decode()),
-                           delimiter="\t", quoting=csv.QUOTE_NONE)
+    edges = csv.DictReader(
+        io.StringIO(captured[".temp/ferrous-source/edges.tsv"].decode()),
+        delimiter="\t",
+        quoting=csv.QUOTE_NONE,
+    )
     seen = set()
     for edge in edges:
         locator = edge["source_assertion_id"]
         if locator not in entries:
             continue
         parent, item = entries[locator]
-        require(locator not in seen and edge["subject"] == locator.split("#")[0]
-                and edge["predicate"] == "biolink:has_part" and edge["object"] == TARGET
-                and json.loads(edge["source_record"]) == item, "Different original graph occurrence")
+        require(
+            locator not in seen
+            and edge["subject"] == locator.split("#")[0]
+            and edge["predicate"] == "biolink:has_part"
+            and edge["object"] == TARGET
+            and json.loads(edge["source_record"]) == item,
+            "Different original graph occurrence",
+        )
         seen.add(locator)
     require(seen == set(entries), "Graph omits original positions")
     census = original("census-final.json")
-    cohort, = (r for r in census["curation_rows"] if r["source_id"] == SOURCE)
-    require(cohort["occurrences"] == len(seen) and cohort["endpoint"] == TARGET
-            and cohort["identity_evidence"] == "missing_current_source_identity_review"
-            and census["source_members"]["edges.tsv"]["sha256"] == EXTRA[".temp/ferrous-source/edges.tsv"],
-            "Different graph or prior admission")
+    (cohort,) = (r for r in census["curation_rows"] if r["source_id"] == SOURCE)
+    require(
+        cohort["occurrences"] == len(seen)
+        and cohort["endpoint"] == TARGET
+        and cohort["identity_evidence"] == "missing_current_source_identity_review"
+        and census["source_members"]["edges.tsv"]["sha256"]
+        == EXTRA[".temp/ferrous-source/edges.tsv"],
+        "Different graph or prior admission",
+    )
     results = []
     for locator, (parent, item) in entries.items():
         detail = copies[parent["id"]]
-        require(len(detail) == inventory[locator]["medium_detail_copies"]
-                and payload_sha256(item) == inventory[locator]["source_row_sha256"], "Coordinate evidence differs")
+        require(
+            len(detail) == inventory[locator]["medium_detail_copies"]
+            and payload_sha256(item) == inventory[locator]["source_row_sha256"],
+            "Coordinate evidence differs",
+        )
         if locator not in selected:
             continue
-        medium, = detail
-        require(item.get("unit") == "mg" and item.get("amount", 0) > 0 and item.get("optional") == 0
-                and not item.get("attribute") and not item.get("condition")
-                and not parent.get("steps") and not parent.get("equipment")
-                and len(medium["solutions"]) == 1 and not medium["medium"].get("description")
-                and not any(row.get("solution_id") for row in parent["recipe"]),
-                "Selected position has a different preparation context")
+        (medium,) = detail
+        require(
+            item.get("unit") == "mg"
+            and item.get("amount", 0) > 0
+            and item.get("optional") == 0
+            and not item.get("attribute")
+            and not item.get("condition")
+            and not parent.get("steps")
+            and not parent.get("equipment")
+            and len(medium["solutions"]) == 1
+            and not medium["medium"].get("description")
+            and not any(row.get("solution_id") for row in parent["recipe"]),
+            "Selected position has a different preparation context",
+        )
         results.append(inventory[locator])
-    return {"source": SOURCE, "material": OWNER, "target": TARGET, "native_target": target["semantic_digest"]["sha256"],
-            "prior_census": cohort, "full_original_positions": len(entries), "graph_positions_recovered": len(seen),
-            "embedded_parent_copies": sum(len(v) for v in copies.values()),
-            "positions_with_nonempty_attribute": sum(bool(item.get("attribute")) for _, item in entries.values()),
-            "selected": sorted(results, key=lambda e: e["coordinate"]), "remainder_open": len(entries) - len(results),
-            "additional_evidence_sha256": EXTRA, "release_assertion": payload["final_mapping"]["owner_assertions"][0]}
+    return {
+        "source": SOURCE,
+        "material": OWNER,
+        "target": TARGET,
+        "native_target": target["semantic_digest"]["sha256"],
+        "prior_census": cohort,
+        "full_original_positions": len(entries),
+        "graph_positions_recovered": len(seen),
+        "embedded_parent_copies": sum(len(v) for v in copies.values()),
+        "positions_with_nonempty_attribute": sum(
+            bool(item.get("attribute")) for _, item in entries.values()
+        ),
+        "selected": sorted(results, key=lambda e: e["coordinate"]),
+        "remainder_open": len(entries) - len(results),
+        "additional_evidence_sha256": EXTRA,
+        "release_assertion": payload["final_mapping"]["owner_assertions"][0],
+    }
+
+
+def read_claims(root, review, output, receipt):
+    """Read the ordinary consumer's claims and reconcile their exact original coordinates."""
+    root, review, output = root.resolve(), review.resolve(), output.resolve()
+    claims = source_bindings.consumer_claims(
+        root, review, output, capabilities={source_bindings.coordinates.CAPABILITY}
+    )
+    expected = {item["coordinate"]: item for item in receipt["selected"]}
+    require(
+        len(claims) == len(expected) == 4
+        and {row["coordinate"] for row in claims} == set(expected),
+        "Different consumer scope",
+    )
+    for row in claims:
+        item = expected[row["coordinate"]]
+        require(
+            row["source_id"] == SOURCE
+            and row["owner_id"] == OWNER
+            and row["graph_id"] == source_bindings.graph_id(OWNER)
+            and row["scope"] == "listed_source_coordinate"
+            and row["disposition"] == "SUPPORTED"
+            and all(
+                row[key] == item[key]
+                for key in ("source_row_sha256", "source_context_sha256", "medium_detail_copies")
+            ),
+            "Consumer selected a different material or position",
+        )
+    return {
+        "candidate_status": "reviewed_source_coordinates",
+        "claims": claims,
+        "consumer_claims_sha256": payload_sha256(claims),
+        "source_occurrences": receipt["full_original_positions"],
+        "open": receipt["remainder_open"],
+        "target": receipt["native_target"],
+        "coverage_sha256": hashlib.sha256(
+            (output / "source-coordinate-coverage.json").read_bytes()
+        ).hexdigest(),
+        "external_assertion": receipt["release_assertion"],
+    }
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--inspection", type=Path, required=True)
+    parser.add_argument("--review", type=Path)
+    parser.add_argument("--candidate", type=Path)
     args = parser.parse_args()
-    print(json.dumps(verify(args.root, args.inspection), indent=2, sort_keys=True))
+    if bool(args.review) != bool(args.candidate):
+        parser.error("--review and --candidate must be supplied together")
+    result = verify(args.root, args.inspection)
+    if args.candidate:
+        result = read_claims(args.root, args.review, args.candidate, result)
+    print(json.dumps(result, indent=2, sort_keys=True))
