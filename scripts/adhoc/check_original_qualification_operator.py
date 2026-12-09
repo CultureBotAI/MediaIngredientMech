@@ -24,6 +24,7 @@ def main():
         intake, publisher._CAPTURE, original["executing_module"](intake)
     )
     reference = subject.reference
+    extra_paths = set(corrected_capture.files) - set(publisher._CAPTURE.files)
     current_differs = False
     if args.reopen:
         reference = intake.api.document(args.reopen.read_bytes())
@@ -37,6 +38,7 @@ def main():
                     raise
                 current_differs = True
         inputs = replay.recorded_operator_inputs(publisher, reference)
+        extra_paths = set(inputs.files) - set(reference["captured_original_files"])
         old, check = replay.recorded_qualification(publisher, reference, inputs)
         old_source = old["publication"]._intake_implementation().source
         reopened = old["OriginalOperator"](
@@ -60,9 +62,7 @@ def main():
         ],
         "publisher_files": len(reference["captured_original_files"]),
         "publisher_file_map_sha256": intake.api.digest(reference["captured_original_files"]),
-        "extra_correction_paths": sorted(
-            set(corrected_capture.files) - set(publisher._CAPTURE.files)
-        ),
+        "extra_correction_paths": sorted(extra_paths),
         "runtime": reference["captured_original_runtime"],
         "source_qualification_verified": False,
         "prospective_operator_revision": subject.identity["head"] if args.reopen else None,
