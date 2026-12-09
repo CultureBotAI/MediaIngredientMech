@@ -1,0 +1,17 @@
+# Ardacin B registry identity proposal
+
+KG-Microbe declared `kgmicrobe.compound:ardacin_b` on April 14, 2026. MIM's April 25 import explicitly copied that handle. The December owner still uses it and carries permanent ID `MIM:0000376`. These records support a candidate exact match from the permanent MIM entry to the originating KG record. The proposal concerns only these two identifiers. [KG declaration](https://github.com/Knowledge-Graph-Hub/kg-microbe/blob/78a0234605a5315fb2926ec4fdc61b3cda0345e0/kg_microbe/transform_utils/metatraits/mappings/special_chemical_mappings.tsv#L79) · [Original MIM import](https://github.com/CultureBotAI/MediaIngredientMech/blob/64765dc94ef1e18cbae8042ea9209c5678b2b1c4/data/ingredients/mapped/Ardacin_B.yaml) · [Permanent owner](https://github.com/CultureBotAI/MediaIngredientMech/blob/783620bbf7b891aca8e849891b40f255c98f6e98/data/ingredients/mapped/Ardacin_B.yaml)
+
+The December 9 proposal retains the prior subject, object, labels and predicate. Its mapping date records when the new assertion was prepared. Its source and comment describe the identifier chain. Its confidence is empty because the registry declaration supplies no calibrated probability. The previous comment revision retained the exporter score and evidence about the chemical class. The class relationship has a separate mapping row. December canonical rows 428 and 429 both have disposition `WITHHOLD`. This packet adds zero release decisions or graph bindings. [Candidate row](candidate-row.tsv) · [Provenance and row fingerprints](provenance.json) · [Earlier comment revision](../successor_sssom_20261208/qualified-reviewed-comments/ardacin-canary.json)
+
+## Reproduction
+
+Use checkouts containing the pinned MIM and KG commits, the November native candidate and the December successor withheld table. From the review branch, run the preparation and then repeat the command with `--check` to verify both outputs. The script checks the original file bytes before extracting the material identifiers. M1 and M5 produced identical TSV and JSON bytes. The November generation was copied to the M5 replay directory. M5 used its own retained December withheld table and its own two Git histories.
+
+```sh
+PYTHONPATH=src python scripts/adhoc/prepare_ardacin_registry_row.py \
+  . "$KG_REPO" "$NOVEMBER_CANDIDATE" "$DECEMBER_WITHHELD" \
+  reports/ardacin_registry_identity_20261209 --check
+```
+
+The proposed full-row SHA-256 is `03d0401069c70555750328601788da574a2640214ef25fd347331459f87efcb6`. Its 13-column TSV has SHA-256 `3d9e8488f3eb119248a84ad62ea97d71cbdcf2dff56db0a70c818aa3228dc835`. Scientific reviews must identify the full row they assessed. Inclusion requires the native publisher to reproduce the reviewed row against the release inputs.
