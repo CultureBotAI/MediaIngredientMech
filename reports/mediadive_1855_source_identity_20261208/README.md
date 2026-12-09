@@ -43,7 +43,8 @@ on M5 produced one supported source identity across all eleven occurrences. A
 fresh validate-only run reconstructed the persisted package. The supported
 external table, withheld external table and row dispositions each matched
 the successor release byte for byte. Both external assertions for this
-owner are withheld. [M5 readback](m5-readback.json)
+owner are withheld. Run the following historical commands in a checkout of
+that commit. [M5 readback](m5-readback.json)
 
 ```sh
 REVIEW=reports/mediadive_1855_source_identity_20261208/source-review.json
@@ -59,3 +60,29 @@ provider's pointer in its subject-label field. Its use as a global name is
 held pending a consumer check. Source admission to KG-Microbe and production
 publication remain open. [Source-label issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/1716) ·
 [Provider URL issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/1712)
+
+## Source labels in the version 2 candidate
+
+The v2 selector uses the same original source, owner and two independent
+assessment records. The reviewed provider key is `mediadive.ingredient:1855`.
+The optional source label is empty in the SSSOM table. The native consumer
+returns `MIM.ingredient:0002625` and the qualified name “JCM 403 vitamin
+solution”. The literal provider pointer and original coordinates remain in
+the scientific evidence. [M5 consumer readback](m5-v2-readback.json)
+
+Run this comparison in the producer revision recorded in the v2 readback.
+Set `V1_PACKAGE` to the historical package produced above. Use a fresh
+output directory for the v2 package.
+
+```sh
+REVIEW=reports/mediadive_1855_source_identity_20261208/source-review.json
+V2_PACKAGE=.temp/mediadive-1855-label-policy/package
+PYTHONPATH=src python -B -m mediaingredientmech.export.source_bindings --root . --review "$REVIEW" --output "$V2_PACKAGE"
+PYTHONPATH=src python -B scripts/adhoc/verify_mediadive_1855_source_labels.py . "$REVIEW" "$V1_PACKAGE" "$V2_PACKAGE"
+```
+
+KG-Microbe tracks admission of this source binding and the final graph
+readback separately. The version 2 candidate retains both existing
+withheld external mappings for this owner.
+[KG-Microbe source-binding admission](https://github.com/Knowledge-Graph-Hub/kg-microbe/issues/1986) ·
+[KG-Microbe external release refresh](https://github.com/Knowledge-Graph-Hub/kg-microbe/issues/1979)
