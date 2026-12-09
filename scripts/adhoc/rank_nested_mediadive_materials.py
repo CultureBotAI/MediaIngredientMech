@@ -88,11 +88,12 @@ def provider_uri(value):
         return None
     parts = urlsplit(value)
     path = re.fullmatch(
-        r"/(?:rest/solution|download/solution|solutions?)/([1-9][0-9]*)/?", parts.path
+        r"/(?:(?:rest/solution|solutions?)/([1-9][0-9]*)|download/solution/([1-9][0-9]*)(?:/pdf)?)/?",
+        parts.path,
     )
     if parts.netloc.lower() != "mediadive.dsmz.de" or parts.query or parts.fragment or not path:
         return None
-    return "mediadive.solution:" + path[1]
+    return "mediadive.solution:" + (path[1] or path[2])
 
 
 def provider_inputs(census, ledger, raw_dir):
