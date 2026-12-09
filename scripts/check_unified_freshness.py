@@ -120,6 +120,14 @@ def _git_rev(root: Path) -> str:
     return _rev("rev-parse", "--short", "HEAD")
 
 
+def source_policy(inputs: Path) -> dict[str, str] | None:
+    mappings = inputs.parent.parent / "mappings"
+    decisions = mappings / "unified_source_owner_decisions.json"
+    if not decisions.exists():
+        return None
+    return {path.name: _sha256(path) for path in (decisions, mappings / "unified_mapping_rejections.tsv")}
+
+
 def stamp(artifact: Path, provenance: Path, inputs: Path) -> dict:
     """
     Write the provenance sidecar describing the artifact as it stands now.
@@ -140,6 +148,9 @@ def stamp(artifact: Path, provenance: Path, inputs: Path) -> dict:
         "mim_rev": _git_rev(_REPO),
         "stamped_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
+    policy = source_policy(inputs)
+    if policy is not None:
+        record["source_owner_inputs_sha256"] = policy
     provenance.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     return record
 
@@ -231,6 +242,11 @@ def check(
             f"`just stamp-unified-freshness`."
         ]
     problems: list[str] = []
+    try:
+        if source_policy(inputs) != recorded.get("source_owner_inputs_sha256"):
+            problems.append("The reviewed source-owner decisions or original rejection ledger changed; rebuild.")
+    except OSError as error:
+        problems.append(f"Cannot verify the reviewed source-owner inputs: {error}")
 
     actual_sha = _sha256(artifact)
     if actual_sha != recorded.get("artifact_sha256"):
