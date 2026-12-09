@@ -24,4 +24,4 @@ cmp "$OUTPUT/manifest.json" reports/successor_sssom_20261208/registered-owner-kg
 cmp "$OUTPUT/mim-registered-owner-kgx.tar.gz.sha256" reports/successor_sssom_20261208/registered-owner-kgx/mim-registered-owner-kgx.tar.gz.sha256
 ```
 
-The downloadable companion contains the native nodes, empty edge table, complete registry, manifest and original standalone SSSOM archive. Validation regenerates every member from its frozen inputs and compares the complete physical archive. The source-node canary uses the same command-line module with `--owner MIM:0002957`. [Candidate archive checksum](mim-registered-owner-kgx.tar.gz.sha256)
+The locally generated candidate archive contains the native nodes, empty edge table, complete registry, manifest and original standalone SSSOM archive. Validation regenerates every member from its frozen inputs and compares the complete physical archive. The source-node canary uses the same command-line module with `--owner MIM:0002957`. [Candidate archive checksum](mim-registered-owner-kgx.tar.gz.sha256)
