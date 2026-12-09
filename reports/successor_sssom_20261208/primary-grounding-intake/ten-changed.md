@@ -37,5 +37,46 @@ owner. M5 and a second machine produced the same [trial report](four-source-tria
 SHA-256 `3e5a4629d54bffba75ffab350f309ef4a0d5cd3245738258073ae9dbd62b19f0`.
 The projected owner inventory has SHA-256
 `9b821d4413239f08fcf3b9a3f19c91875ec4a2939c585dad514c20dfa067e8ba`.
-The current native source application, regenerated aggregates and mapping
-review on that exact projected inventory remain outstanding.
+The ordinary aggregate and owner-export commands then ran on an isolated M5
+copy of the composed candidate. Starting the exporter with the original
+filename and per-record preservation context reproduced every field and path
+for all 9,980 projected owners. The two collection files contain 9,761 and
+219 records in the mapped and unmapped directories, respectively. The
+directory counts include records with other mapping statuses. [Ordinary
+round-trip result](four-source-roundtrip.json)
+
+The four-proposal round trip also completed on a second machine. Its result
+matched the M5 report byte for byte, SHA-256
+`df47d9ce42611467ae3c6e60706a0feea1059c605e83407bf402e65c3a65d979`.
+
+The ordinary aggregate command stamps each collection with its generation
+time. The independent single-correction canaries had different timestamps.
+Every byte after the leading timestamp line was identical on both machines
+in both collections. The current source application, installation of the
+projected aggregates and mapping review remain outstanding.
+
+## Reproduce the evidence
+
+Use `scripts/adhoc/review_ten_changed_groundings.py` with the November
+canonical publication directory, its original four-owner source root, the
+December checkout containing the original 523-owner ledger, the pinned KGX
+gap requirements, the Rhea material crosswalk and either of the two pinned
+ChEBI node tables. The source root contains the four physical beforeimages,
+proposals and original review bundles. A mirror must retain those relative
+paths. On M5, `--publication` is the `.temp` directory in the original source
+root. The full output contains ten rows. `--only-owner MIM:0001521` checks
+Levorin and its original alias rejection.
+
+`scripts/adhoc/trial_four_source_corrections.py` takes the December source
+checkout (`--current`), the same historical root (`--historical-owners`) and
+the M5 ten-owner JSON (`--evidence`). It compares the physical tree with the
+original December Git commit before testing the four proposals in memory.
+
+`scripts/adhoc/roundtrip_four_native_proposals.py` additionally takes the
+composed candidate checkout (`--candidate`), the four-source trial JSON
+(`--trial`) and a new directory outside both input trees (`--stage`). It runs
+the normal aggregation and export commands on physical files, then checks
+every returned owner. Per-run SHA-256 values for the literal aggregate bytes
+are saved next to the products in `physical-aggregate-hashes.json`. The
+portable report excludes only the generated timestamp from collection content
+digests.
