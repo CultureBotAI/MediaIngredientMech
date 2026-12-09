@@ -60,6 +60,20 @@ def sha(body):
     return hashlib.sha256(body).hexdigest()
 
 
+def verify_complete_wording(term, wording, summary):
+    """Check every reviewed sentence while keeping the Rifamycin scope note outside the TSV."""
+    suffix = ""
+    if term == "rifamycin":
+        suffix = (
+            " The recommendation excludes source-observation claims and does not reinstate "
+            "the superseded NCIT:C29406 mapping."
+        )
+    require(
+        summary == "Recommended wording for source curation: " + wording + suffix,
+        "Chemical wording differs from the complete scientific assessment",
+    )
+
+
 def prepare(term, generated_path, archive_path):
     subject, pos, genpos, wording = TERMS[term]
     ypath, mpath = REVIEW + ".yaml", REVIEW + ".md"
@@ -81,13 +95,13 @@ def prepare(term, generated_path, archive_path):
         and review["reviewer"]["independence"] == "independent"
         and assessment["outcome"] == "supported"
         and assessment["target_ids"] == [term + "-comment"]
-        and assessment["summary"].startswith("Recommended wording for source curation: " + wording)
         and any(
             item["path"] == SELECTION and item["sha256"] == sha(evidence[SELECTION])
             for item in review["source"]["inputs"]
         ),
         "Unverified scientific wording or selection",
     )
+    verify_complete_wording(term, wording, assessment["summary"])
     (entry,) = (
         e
         for e in selection["all_subject_rows"]

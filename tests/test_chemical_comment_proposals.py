@@ -10,6 +10,7 @@ import pytest
 
 from mediaingredientmech import primary_mapping_methods as methods
 from mediaingredientmech.review_claims import payload_sha256
+from scripts.adhoc.prepare_chemical_comment_proposal import verify_complete_wording
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "reports/successor_sssom_20261208/chemical-comment-proposals"
@@ -46,3 +47,23 @@ def test_unenrolled_chemical_comment_packet(name, subject, position, proposed_sh
     assert methods.propose_chemical_comment(old, proposed["comment"]) == proposed
     assert list(csv.DictReader(io.StringIO(tsv.decode()), delimiter="\t")) == [proposed]
     assert hashlib.sha256(tsv).hexdigest() == packet["proposed_tsv_sha256"]
+
+
+@pytest.mark.parametrize(
+    "name,scope_note",
+    [
+        ("xanthine", ""),
+        (
+            "rifamycin",
+            " The recommendation excludes source-observation claims and does not reinstate the superseded NCIT:C29406 mapping.",
+        ),
+    ],
+)
+def test_reviewed_final_caveat_cannot_be_truncated(name, scope_note):
+    comment = json.loads((FOLDER / f"{name}.json").read_bytes())["proposed_row"]["comment"]
+    summary = "Recommended wording for source curation: " + comment + scope_note
+    verify_complete_wording(name, comment, summary)
+    with pytest.raises(ValueError, match="complete scientific assessment"):
+        verify_complete_wording(name, comment.split(". ")[0] + ".", summary)
+    with pytest.raises(ValueError, match="complete scientific assessment"):
+        verify_complete_wording(name, comment, summary + " Additional text.")
