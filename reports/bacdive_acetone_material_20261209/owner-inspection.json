@@ -1,0 +1,55 @@
+{
+  "status": "inspection_only",
+  "repository": "CultureBotAI/MediaIngredientMech",
+  "source": {
+    "git_revision": "783620bbf7b891aca8e849891b40f255c98f6e98",
+    "state": "working_tree",
+    "inputs": [
+      {
+        "path": "MAPPING_SEMANTICS.md",
+        "sha256": "a65b37f42339e0469aa4f3b6e088a12d08aa30de573babff8f373ea4d5d16c58",
+        "role": "context"
+      },
+      {
+        "path": "data/ids/mim_id_lifecycle.tsv",
+        "sha256": "58a6eea78d16f130cb66a8340970a314bfacee2ab7d2c7e05da38e41398aadb2",
+        "role": "context"
+      },
+      {
+        "path": "data/ids/mim_id_registry.tsv",
+        "sha256": "94e49af49d351825ac47cf2f42cf3104138a1bbcd9d21791b77dd3b1b359dee7",
+        "role": "context"
+      },
+      {
+        "path": "data/ingredients/mapped/Acetone.yaml",
+        "sha256": "33f976bf04cb3d8901583674615dc46392f4ec866f224aafaea3140b0065d973",
+        "role": "target"
+      },
+      {
+        "path": "docs/SOURCE_IDENTITY_CANDIDATES.md",
+        "sha256": "a707e9067333989902bd403f2ef669c2394f167555df0a4c5d9fa9969e7b1f7f",
+        "role": "context"
+      },
+      {
+        "path": "scripts/adhoc/review_bacdive_acetone_source.py",
+        "sha256": "b0f295b70109f760afac88440ac2a83830aa147e10c8e969d3adcfd958a13e6a",
+        "role": "context"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "target_id": "acetone-material",
+      "path": "data/ingredients/mapped/Acetone.yaml",
+      "label": "MIM:0000256 acetone; bounded original BacDive material identity",
+      "kind": "maintained",
+      "owner_paths": [
+        {
+          "repository": "CultureBotAI/MediaIngredientMech",
+          "path": "data/ingredients/mapped/Acetone.yaml",
+          "role": "maintained ingredient owner"
+        }
+      ]
+    }
+  ]
+}
