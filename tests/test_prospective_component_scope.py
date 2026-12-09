@@ -2,6 +2,8 @@
 
 import copy
 import json
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -98,6 +100,81 @@ def test_receipt_reread_cannot_overwrite_prior_or_publish_failed_precheck(tmp_pa
     with pytest.raises(ValueError, match="drift"):
         operation.store(a, operation.APPLICATION, {"state": "COMPLETE"})
     assert not (tmp_path / operation.APPLICATION).exists()
+
+
+@pytest.mark.parametrize(
+    "failure", ["persisted_read", "terminal_source", "replaced", "preexisting"]
+)
+def test_failed_verification_of_published_leaf_preserves_ownership(tmp_path, failure):
+    value = {"state": "COMPLETE"}
+    path = tmp_path / operation.APPLICATION
+    if failure == "preexisting":
+        path.parent.mkdir(parents=True)
+        path.write_bytes(operation.api.encoded(value))
+    calls = []
+
+    def check():
+        calls.append(1)
+        if len(calls) == 2:
+            raise ValueError("terminal validation failed")
+
+    def saved(name, expected):
+        assert path.read_bytes() == operation.api.encoded(expected)
+        if failure == "persisted_read":
+            raise ValueError("persisted read failed")
+        if failure == "replaced":
+            path.unlink()
+            path.write_bytes(b"independent owner")
+
+    with pytest.raises(ValueError):
+        operation.store(
+            SimpleNamespace(root=tmp_path, check=check, saved=saved), operation.APPLICATION, value
+        )
+    if failure == "preexisting":
+        assert path.read_bytes() == operation.api.encoded(value)
+    elif failure == "replaced":
+        assert path.read_bytes() == b"independent owner"
+    else:
+        assert not path.exists()
+
+
+def test_successful_concurrent_retry_outlives_failed_creator(tmp_path, monkeypatch):
+    published, retry_waiting, release = threading.Event(), threading.Event(), threading.Event()
+    path = tmp_path / operation.APPLICATION
+    value = {"state": "COMPLETE"}
+    locked = operation.fcntl.flock
+
+    def observe_lock(fd, flags):
+        if published.is_set():
+            retry_waiting.set()
+        return locked(fd, flags)
+
+    monkeypatch.setattr(operation.fcntl, "flock", observe_lock)
+
+    def verify_leaf(name, expected):
+        assert path.read_bytes() == operation.api.encoded(expected)
+
+    def fail_created_leaf(name, expected):
+        verify_leaf(name, expected)
+        published.set()
+        assert release.wait(3)
+        raise ValueError("initial writer failed")
+
+    original = SimpleNamespace(root=tmp_path, check=lambda: None, saved=fail_created_leaf)
+    retry = SimpleNamespace(root=tmp_path, check=lambda: None, saved=verify_leaf)
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        failed = executor.submit(operation.store, original, operation.APPLICATION, value)
+        assert published.wait(3)
+        retried = executor.submit(operation.store, retry, operation.APPLICATION, value)
+        try:
+            assert retry_waiting.wait(3)
+            assert not retried.done()
+        finally:
+            release.set()
+        with pytest.raises(ValueError, match="initial writer failed"):
+            failed.result(timeout=3)
+        retried.result(timeout=3)
+    verify_leaf(operation.APPLICATION, value)
 
 
 @pytest.mark.parametrize(

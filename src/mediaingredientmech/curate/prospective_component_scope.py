@@ -7,6 +7,7 @@ SSSOM decisions, and source-correction marker remain historical facts.
 
 import argparse
 import copy
+import fcntl
 import os
 import secrets
 from pathlib import Path
@@ -36,8 +37,8 @@ OBSERVATION = "reports/original_cyclopentanol_scope_20261209/observation.json"
 OBSERVATION_SHA = "da2b13a9ce2ceecb6d2ce22e1a63d688aebcbd65909a67129b86727e84724a01"
 DIRECTORY = "reports/prospective_component_scope_20261209"
 PAYLOAD = DIRECTORY + "/payload.json"
-MANIFEST = DIRECTORY + "/prepared.json"
-APPLICATION = DIRECTORY + "/application.json"
+MANIFEST = DIRECTORY + "/prepared-v2.json"
+APPLICATION = DIRECTORY + "/application-v2.json"
 CHECKS = (
     "MAPPING_SEMANTICS.md",
     "src/mediaingredientmech/validation/component_partonomy.py",
@@ -410,36 +411,59 @@ def store(acquisition, name, value):
     raw = api.encoded(value)
     leaf = Path(name).name
     with rr._directory(acquisition.root, DIRECTORY, create=True) as folder:
+        # A retry must not return success for another writer's link while that
+        # writer can still roll it back after its terminal source check.
+        fcntl.flock(folder, fcntl.LOCK_EX)
         temporary = ".stage-" + secrets.token_hex(12)
         rr._write_new(folder, temporary, raw)
+        owned = os.open(temporary, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=folder)
+        installed = False
         try:
-            acquisition.check()
             try:
-                os.link(
-                    temporary, leaf, src_dir_fd=folder, dst_dir_fd=folder, follow_symlinks=False
-                )
-            except FileExistsError:
-                pass  # Idempotent when and only when exact existing bytes verify below.
+                acquisition.check()
+                try:
+                    os.link(
+                        temporary, leaf, src_dir_fd=folder, dst_dir_fd=folder, follow_symlinks=False
+                    )
+                    installed = True
+                except FileExistsError:
+                    pass  # Only complete exact prior bytes may be reused.
+            finally:
+                os.unlink(temporary, dir_fd=folder)
+            os.fsync(folder)
+            acquisition.saved(name, value)
+            acquisition.check()
+        except BaseException:
+            # The final persisted-file or live-source check can still fail. Keep
+            # the original inode open and remove only this invocation's new link.
+            if installed:
+                try:
+                    found = os.stat(leaf, dir_fd=folder, follow_symlinks=False)
+                    if os.path.samestat(found, os.fstat(owned)):
+                        os.unlink(leaf, dir_fd=folder)
+                        os.fsync(folder)
+                except FileNotFoundError:
+                    pass
+            raise
         finally:
-            os.unlink(temporary, dir_fd=folder)
-        os.fsync(folder)
-    acquisition.saved(name, value)
-    acquisition.check()
+            os.close(owned)
 
 
 def verify(root, expected_sha):
     """Reopen and reconstruct the genuinely accepted current component scope."""
     a = Acquisition(root)
-    application = api.document(a.inputs.read(APPLICATION, expected_sha))
-    prepared = a.inputs.ref(application["manifest"])
-    actual = a.complete(
-        prepared["primary"]["path"],
-        prepared["skeptic"]["path"],
-        application["acceptance"]["path"],
-        application["applied_at"],
-    )
-    a.saved(APPLICATION, actual)
-    a.check()
+    with rr._directory(a.root, DIRECTORY) as folder:
+        fcntl.flock(folder, fcntl.LOCK_SH)
+        application = api.document(a.inputs.read(APPLICATION, expected_sha))
+        prepared = a.inputs.ref(application["manifest"])
+        actual = a.complete(
+            prepared["primary"]["path"],
+            prepared["skeptic"]["path"],
+            application["acceptance"]["path"],
+            application["applied_at"],
+        )
+        a.saved(APPLICATION, actual)
+        a.check()
     return actual
 
 
