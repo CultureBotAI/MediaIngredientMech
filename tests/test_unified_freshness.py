@@ -14,7 +14,9 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -72,14 +74,18 @@ def test_a_freshly_stamped_snapshot_passes(snapshot):
     assert gate.check(*snapshot) == []
 
 
-def test_source_epoch_reproduces_the_complete_stamp(snapshot, monkeypatch):
+def test_source_epoch_reproduces_the_complete_stamp(snapshot):
     artifact, provenance, inputs = snapshot
-    monkeypatch.setenv("SOURCE_DATE_EPOCH", "0")
-    assert gate.stamp(artifact, provenance, inputs)["stamped_at"] == "1970-01-01T00:00:00Z"
-    first = provenance.read_bytes()
-    monkeypatch.setenv("TZ", "Pacific/Auckland")
-    gate.stamp(artifact, provenance, inputs)
-    assert provenance.read_bytes() == first
+    outputs = []
+    for zone in ("UTC", "Pacific/Auckland"):
+        subprocess.run(
+            [sys.executable, gate.__file__, "--stamp", "--artifact", str(artifact),
+             "--provenance", str(provenance), "--inputs", str(inputs)],
+            env=dict(os.environ, SOURCE_DATE_EPOCH="0", TZ=zone), check=True,
+        )
+        outputs.append(provenance.read_bytes())
+    assert json.loads(outputs[0])["stamped_at"] == "1970-01-01T00:00:00Z"
+    assert outputs[0] == outputs[1]
 
 
 @pytest.mark.parametrize("value", ["", "01", "1.5", "-1", "１２", "9223372036854775807"])
