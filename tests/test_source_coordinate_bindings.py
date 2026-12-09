@@ -2,6 +2,7 @@
 
 import copy
 import json
+from pathlib import Path
 
 import pytest
 import yaml
@@ -102,7 +103,38 @@ def vote(f, request, role, inspection, template):
     }
 
 
-def test_coordinate_selection_and_complement_survive_ordinary_export(tmp_path):
+def claims_after_replacement(f, name, capability, monkeypatch):
+    # The original file contents are authenticated in the native validation loop.
+    # A later replacement cannot supply the claims returned to the reader.
+    target = f.output / name
+    read_bytes = Path.read_bytes
+    original = read_bytes(target)
+    reads = []
+
+    def replace_after_read(path):
+        content = read_bytes(path)
+        if path == target:
+            reads.append(path)
+            target.write_bytes(b"replacement after valid read")
+        return content
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "read_bytes", replace_after_read)
+        claims = binding.consumer_claims(f.root, f.review_path, f.output, capabilities={capability})
+    assert reads == [target]
+    assert read_bytes(target) != original
+    target.write_bytes(original)
+    return claims
+
+
+def test_whole_source_consumer_uses_validated_claims(tmp_path, monkeypatch):
+    f = Fixture(tmp_path)
+    binding.export_candidate(f.root, f.review_path, f.output)
+    claims = claims_after_replacement(f, "source-decisions.json", binding.CAPABILITY, monkeypatch)
+    assert len(claims) == 4
+
+
+def test_coordinate_selection_and_complement_survive_ordinary_export(tmp_path, monkeypatch):
     f = Fixture(tmp_path)
     request = make_request(f)
     write_json(f.review_path, request)
@@ -128,8 +160,8 @@ def test_coordinate_selection_and_complement_survive_ordinary_export(tmp_path):
     ]
     with pytest.raises(ValueError, match="capability"):
         binding.consumer_claims(f.root, f.review_path, f.output, capabilities={binding.CAPABILITY})
-    claims = binding.consumer_claims(
-        f.root, f.review_path, f.output, capabilities={binding.coordinates.CAPABILITY}
+    claims = claims_after_replacement(
+        f, "source-coordinate-coverage.json", binding.coordinates.CAPABILITY, monkeypatch
     )
     assert (
         len(claims) == 1

@@ -1443,6 +1443,12 @@ def expected_products(root, review_path, *, _generation_receipt=None):
 
 
 def validate_candidate(root, review_path, output):
+    """Verify the complete candidate and return its manifest."""
+    _, manifest = _validated_candidate(root, review_path, output)
+    return manifest
+
+
+def _validated_candidate(root, review_path, output):
     output = Path(output)
     _require(
         not output.is_symlink() and not (output / "producer.json").is_symlink(),
@@ -1462,7 +1468,7 @@ def validate_candidate(root, review_path, output):
         )
     if coordinates.CAPABILITY not in manifest["required_capabilities"]:
         validate_sssom_partitions(output, manifest)
-    return manifest
+    return products, manifest
 
 
 def validate_sssom_partitions(output, manifest):
@@ -1551,13 +1557,13 @@ def consumer_claims(root, review_path, output, *, capabilities):
         CAPABILITY in capabilities or coordinates.CAPABILITY in capabilities,
         "consumer lacks required capability",
     )
-    manifest = validate_candidate(root, review_path, output)
+    products, manifest = _validated_candidate(root, review_path, output)
     _require(
         set(manifest["required_capabilities"]) <= set(capabilities),
         "consumer lacks required integration capability",
     )
     if coordinates.CAPABILITY in manifest["required_capabilities"]:
-        document = json.loads((Path(output) / "source-coordinate-coverage.json").read_bytes())
+        document = json.loads(products["source-coordinate-coverage.json"])
         return [
             {
                 **row,
@@ -1568,7 +1574,7 @@ def consumer_claims(root, review_path, output, *, capabilities):
             for row in document["coverage"]
             if row["disposition"] == "SUPPORTED"
         ]
-    cases = json.loads((Path(output) / "source-decisions.json").read_bytes())
+    cases = json.loads(products["source-decisions.json"])
     claims = []
     for case in cases:
         if case["disposition"] == "SUPPORTED":
