@@ -127,6 +127,10 @@ export-registered-owner-kgx package output:
 qc-registered-owner-kgx package output:
     uv run --frozen python -m mediaingredientmech.export.registered_owner_kgx --package "$1" --output "$2" --validate-only
 
+# Reproduce the two fixed December candidate archives from their original source.
+package-reviewed-candidate output scope="complete":
+    uv run --frozen python -m mediaingredientmech.export.paired_release_candidate --output "$1" --scope "$2"
+
 # Standalone reviewed mappings with complete dispositions and a separate backlog.
 export-reviewed-sssom report="reports/stable_ids_1265_20261108/mapping-review.json" output="output/mim-reviewed-sssom":
     uv run --frozen python -m mediaingredientmech.export.reviewed_sssom_release --root . --review "$1" --output "$2"

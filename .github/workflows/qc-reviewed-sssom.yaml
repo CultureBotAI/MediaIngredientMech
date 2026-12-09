@@ -91,3 +91,12 @@ jobs:
           name: mim-reviewed-sssom-package
           path: output/mim-reviewed-sssom-package/
           if-no-files-found: error
+      - uses: extractions/setup-just@v3
+      - name: Build and verify the fixed SSSOM and registry candidate
+        run: just package-reviewed-candidate output/mim-reviewed-candidate-pair
+      - name: Upload the verified candidate archive pair
+        uses: actions/upload-artifact@v4
+        with:
+          name: mim-reviewed-candidate-pair
+          path: output/mim-reviewed-candidate-pair/
+          if-no-files-found: error
