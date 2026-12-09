@@ -105,3 +105,14 @@ The selected fields, identities, input hashes, runtime and code pins must agree.
 The review records the local source receipt paths rather than embedding the
 complete provider dataset. Historical owner revisions are not advanced to the
 prospective target revision.
+
+## Separate PR review
+
+The read-only adversarial pass over draft PR 1941 found one minor workflow
+issue: the replay helper validates its supplied canary receipt after the cohort
+writer calls. [Issue 1942](https://github.com/CultureBotAI/MediaIngredientMech/issues/1942)
+records the exact ordering and acceptance check for a future helper revision.
+The recorded run explicitly reopened and verified the canary before launching
+the cohort, so this does not change the saved material evidence. The finding is
+left open as follow-up; the helper and native pair captured in this observation
+remain immutable. No additional material-identity finding was identified.
