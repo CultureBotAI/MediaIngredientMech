@@ -42,6 +42,10 @@ def main():
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     for field in ("originals", "archive", "proposal"):
         parser.add_argument("--" + field, required=True, type=Path)
+    for role in ("primary", "skeptic"):
+        parser.add_argument(
+            "--" + role, type=Path, help="An existing native scientific review YAML"
+        )
     parser.add_argument("--coordinate", help="One eligible source position for a canary")
     args = parser.parse_args()
     root = args.repo
@@ -75,6 +79,19 @@ def main():
         ("lifecycle", root / LIFECYCLE_PATH, None),
     ):
         refs[role] = pin(root, name, expected)
+    reviews = {}
+    for role in ("primary", "skeptic"):
+        path = getattr(args, role)
+        reviews[role] = (
+            None
+            if path is None
+            else {
+                **pin(root, path),
+                "markdown_sha256": pin(root, path.with_name("review.md"))["sha256"],
+                "target_id": "coordinate-cohort",
+                "assessment_id": "disposition",
+            }
+        )
     print(
         json.dumps(
             {
@@ -85,8 +102,7 @@ def main():
                 "sources": refs,
                 "selected_coordinates": selected,
                 "remainder": "OPEN",
-                "primary": None,
-                "skeptic": None,
+                **reviews,
             },
             indent=2,
             sort_keys=True,
