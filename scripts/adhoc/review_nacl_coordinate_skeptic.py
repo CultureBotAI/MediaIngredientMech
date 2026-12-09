@@ -1,7 +1,7 @@
 """Review one sodium chloride occurrence in both MediaDive views for MIM #1829, 2026-12-09.
 
-Read the frozen provider inventories, registered owner, competing records and release
-partitions. Optionally save and reopen an independent structured scientific review.
+Replay the original independent scientific review against the provider inventories,
+registered owner, competing records and release partitions. See MIM #1853.
 """
 
 import argparse
@@ -22,6 +22,8 @@ REQUEST = "reports/successor_sssom_20261208/mediadive-nacl-native/proposed-reque
 TARGET = "e61c8636be511f328009ad47205523999a96f3498bd0287451f77ab030dab0b4"
 HOLD = "0c8769ed4b891e7f340c435a7fd0b1dc9b34d7cffefb2be3c69ab82c5ffe16b1"
 REVISION = "f44d85ed0eb0d8a63979a36eccab4f58c293bbb3"
+FINISHED = "2026-12-09T12:40:49Z"
+SAVED_REVIEW = "reviews/structured/20261209T124049Z-nacl-source-coordinate-skeptic/review.yaml"
 OWNER = "MIM:0001837"
 SELECTED = "mediadive.solution:171#recipe/3"
 CATALOGUE = ".temp/mediadive-release-inputs/mediadive-catalog-download.json"
@@ -217,7 +219,7 @@ def inspect():
 
 def review(inspection, refs):
     (target,) = inspection["targets"]
-    finished = rr.utc_now()
+    finished = FINISHED
     facts = {
         "solutions": (
             "primary_source",
@@ -423,36 +425,37 @@ def review(inspection, refs):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--save", action="store_true")
-    args = parser.parse_args()
+    parser.add_argument("--save", action="store_true", help="Legacy invocation of read-only replay.")
+    parser.parse_args()
     inspection, refs = inspect()
     report = review(inspection, refs)
     schema = ROOT / "schema/record_review.yaml"
-    rr.validate_review(report, schema)
-    print(
-        "Read both provider views, the complete 1,654-position inventory and the withheld external assertion."
+    # Compare all freshly inspected bytes and scientific content under the
+    # original author's timestamp and revision. Never mint a new review on replay.
+    report["source"]["git_revision"] = REVISION
+    saved = rr.read_review(ROOT, SAVED_REVIEW, schema)
+    require(saved == report, "saved scientific review or original inputs differ")
+    signed_request = Path(REQUEST).with_name("reviewed-request.json")
+    inputs, request = source_bindings._request_inputs(ROOT, signed_request)
+    ref = request["skeptic"]
+    require(ref["path"] == SAVED_REVIEW, "signed request selects a different scientific vote")
+    payload, target = source_bindings.coordinates.prepare(
+        inputs, request, source_bindings._table, source_bindings._sssom_rows
     )
-    if args.save:
-        path = rr.save_review(ROOT, report, schema).relative_to(ROOT).as_posix()
-        require(rr.read_review(ROOT, path, schema) == report, "saved scientific review differs")
-        inputs, request = source_bindings._request_inputs(ROOT, Path(REQUEST))
-        payload, target = source_bindings.coordinates.prepare(
-            inputs, request, source_bindings._table, source_bindings._sssom_rows
-        )
-        source_bindings._require_capture().bind(inputs)
-        for name in (path, str(Path(path).with_name("review.md"))):
-            inputs.read(name)
-        result = source_bindings._assessment(
-            inputs,
-            source_bindings._native(inputs),
-            {"path": path, "target_id": "coordinate-cohort", "assessment_id": "disposition"},
-            payload,
-            inspection["inputs"],
-            coordinate_target=target,
-        )
-        inputs.recheck()
-        require(
-            result["supported"] and result["reviewer"]["independence"] == "independent",
-            "native skeptical vote refused",
-        )
-        print(path)
+    source_bindings._require_capture().bind(inputs)
+    inputs.read(SAVED_REVIEW, ref["sha256"])
+    inputs.read(str(Path(SAVED_REVIEW).with_name("review.md")), ref["markdown_sha256"])
+    result = source_bindings._assessment(
+        inputs,
+        source_bindings._native(inputs),
+        {key: ref[key] for key in ("path", "target_id", "assessment_id")},
+        payload,
+        inspection["inputs"],
+        coordinate_target=target,
+    )
+    inputs.recheck()
+    require(
+        result["supported"] and result["reviewer"]["independence"] == "independent",
+        "native skeptical vote refused",
+    )
+    print("Replayed the original independent scientific vote:", SAVED_REVIEW)
