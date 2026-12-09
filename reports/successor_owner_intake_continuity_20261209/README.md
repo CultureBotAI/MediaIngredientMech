@@ -22,3 +22,24 @@ python scripts/adhoc/audit_successor_owner_intake_continuity.py \
 ```
 
 The source transition still needs a native endpoint capable of authenticating the intake applications, checking all postimages and the unchanged owners, and replaying both aggregates, ledgers, mapping beforeimages and protected source marker as one consecutive chain. The current single-field assessment supplies present-day evidence for MIM:0000794. The historical application remains a separate obligation. [CAS diagnostic tracker](https://github.com/CultureBotAI/MediaIngredientMech/issues/1726)
+
+## Verified intake evidence
+
+The [native verification receipt](verified-intake-transition.json) binds the eighteen source commits to their complete owner inventories, native aggregate projections and append-only registries. At the final acquisition the verifier used the native inventory reader on all 9,980 physical owner files, checked each file against its Git blob, and rechecked the maintained inputs. It retained thirteen distinct states of the four protected publication paths across the first-parent history, including absent files. The registry receipt coverage is 16/16. Historical owner postimage coverage is 6,774/6,775. The receipt names the individual missing owner, revision and digest. [Coverage finding](https://github.com/CultureBotAI/MediaIngredientMech/issues/1738)
+
+For the original two CAS withdrawals the verifier ran the native publication predicate against the archived owner beforeimages, recorded rejection operations and corresponding after-inventory. It verified the five held owners against the same original source step. The original endpoint uses the twelve-owner application’s own absolute source root. At the current candidate, the native publisher rejects that archival reference with `Curation successor: invalid/foreign successor endpoint`.
+
+The native producer still needs a completed intake-expansion endpoint selected at the current source root. Its source transaction must authenticate the acquisition and every intermediate operation, including the missing historical MIM:0000794 owner-postimage receipt or a separately authorized prospective procedure for that change. The current scoped field review enters the receipt as current evidence, and its historical-application slot remains empty. [Native endpoint tracker](https://github.com/CultureBotAI/MediaIngredientMech/issues/1734)
+
+Run the [bounded verifier](../../scripts/adhoc/verify_successor_intake_transition.py) from a checkout with its implementation and the original eighteen-step report. Supply the live detached acquisition at `783620bbf7b891aca8e849891b40f255c98f6e98`, with the frozen current cyclopentanol review at its recorded repository path. The archive and five early-cohort inputs are those used for the first audit above.
+
+```bash
+python scripts/adhoc/verify_successor_intake_transition.py --canary \
+  --root "$MIM_ACQUISITION" --archive "$MIM_COMPLETED_SOURCE" \
+  --native-readbacks "$MIM_INTAKE_READBACKS" --output .temp/intake-transition-canary.json
+python scripts/adhoc/verify_successor_intake_transition.py --require-generation \
+  --root "$MIM_ACQUISITION" --archive "$MIM_COMPLETED_SOURCE" \
+  --native-readbacks "$MIM_INTAKE_READBACKS" --output .temp/intake-transition-full.json
+```
+
+The M5 canary covered one newly registered owner and its registry append. The complete run wrote and read back the receipt with SHA-256 `b414b26d084da1cf9894232ff4d773e65a4f4050653dfd30dd9b59ab5a91bf7b`. With `--require-generation` it exited 2 after recording the outstanding native endpoint requirement. Omitting that flag selects evidence inspection.

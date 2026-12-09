@@ -288,6 +288,36 @@ def check_step(root, rev, blob, claims, registry_proofs, protected):
     }
 
 
+def receipt_coverage(rows, full_sequence):
+    """Count original receipt coverage independently of Git traversal."""
+    appends = [step for step in rows if step["registry_changed"]]
+    missing_registry = [s["revision"] for s in appends if not s["registry_digest_receipts"]]
+    gaps = [
+        {"revision": s["revision"], **gap}
+        for s in rows
+        for gap in s["owners_without_indexed_postimage"]
+    ]
+    total = sum(s["owners_added"] + s["owners_modified"] for s in rows)
+    matched = sum(s["owners_with_receipt_postimage"] for s in rows)
+    check(total == matched + len(gaps), "owner receipt denominators disagree")
+    return {
+        "complete_commit_sequence": full_sequence,
+        "selected_commits": len(rows),
+        "registry_appends": {
+            "matched": len(appends) - len(missing_registry),
+            "total": len(appends),
+            "complete": not missing_registry,
+            "missing_revisions": missing_registry,
+        },
+        "historical_owner_postimages": {
+            "matched": matched,
+            "total": total,
+            "complete": not gaps,
+            "missing": gaps,
+        },
+    }
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=Path.cwd())
@@ -347,7 +377,10 @@ def main():
             handle.write(raw)
     check(a.output.read_bytes() == raw, "persisted audit differs")
     print(
-        f"{len(rows)} steps; {sum(len(r['owners_without_indexed_postimage']) for r in rows)} postimages without an indexed receipt; {sha(raw)}"
+        json.dumps(
+            {"audit_sha256": sha(raw), "receipt_coverage": receipt_coverage(rows, not a.commit)},
+            sort_keys=True,
+        )
     )
 
 
