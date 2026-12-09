@@ -1,0 +1,27 @@
+topClass is deprecated - use top_class
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-nacl-successor-export-1933/src/mediaingredientmech/export/source_bindings.py", line 1634, in <module>
+    main()
+    ~~~~^^
+  File "/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-nacl-successor-export-1933/src/mediaingredientmech/export/source_bindings.py", line 1610, in main
+    print(json.dumps(operation(args.root, args.review, args.output), sort_keys=True))
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-nacl-successor-export-1933/src/mediaingredientmech/export/source_bindings.py", line 1516, in export_candidate
+    products, manifest = expected_products(root, review_path)
+                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-nacl-successor-export-1933/src/mediaingredientmech/export/source_bindings.py", line 1365, in expected_products
+    return _coordinate_products(request[0], request[1], _generation_receipt)
+  File "/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-nacl-successor-export-1933/src/mediaingredientmech/export/source_bindings.py", line 1286, in _coordinate_products
+    _require(
+    ~~~~~~~~^
+        ref["target_id"] == target["target_id"] and ref["assessment_id"] == "disposition",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "wrong coordinate vote",
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/marcin/Documents/VIMSS/ontology/Mechs/XMechBay/.local/worktrees/mim-nacl-successor-export-1933/src/mediaingredientmech/export/source_bindings.py", line 114, in _require
+    raise ValueError("Source identity candidate: " + message)
+ValueError: Source identity candidate: wrong coordinate vote
