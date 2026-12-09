@@ -61,3 +61,48 @@ The separate read-only review of draft PR 1936 found one minor restoration-doc
 ambiguity, recorded as [issue 1937](https://github.com/CultureBotAI/MediaIngredientMech/issues/1937).
 The clarified input/output distinction above addresses it. No scientific finding
 was identified, and neither native review file was edited during the follow-up.
+
+## Ordinary exporter correction and verification
+
+The first bundle's `source-identity` assessment passed the lower-level native
+reader but was not accepted by the ordinary coordinate wrapper, which requires
+`disposition`. [Issue 1938](https://github.com/CultureBotAI/MediaIngredientMech/issues/1938)
+records the genuine exporter refusal. The first pair remains unchanged.
+
+The independently authored [successor YAML](../reviews/structured/20261209T205214Z-nacl-skeptic-native-vote/review.yaml)
+and [successor Markdown](../reviews/structured/20261209T205214Z-nacl-skeptic-native-vote/review.md)
+use assessment `disposition`. Fresh original-field readback and native target
+reconstruction confirmed all prior physical inputs and the same scientific
+conclusion. The original proposal commit remains `e242e99cbb4697285269e4960db30cc2224527ef`.
+The successor was inspected in review workspace commit
+`a3be5b0a58355c8f2bbc5dd36d0532ecf71746d4`, with the unchanged original source
+explicitly identified in its snapshot metadata.
+
+Successor hashes:
+
+- YAML: `cf968289674b43511eea4cde9d5b5c59a50814e068f9c07cbabcec5c859bbe5e`
+- Markdown: `9f97eaaa178e2e80ec87ddf0a9ce55b4fd4538884346fe63b9e038775113c8d6`
+
+The actual ordinary CLI export and a separate `--validate-only` invocation both
+exited 0 using the genuine primary pair from commit
+`14b7edf0c1935f482b97e57140e5c1e8aa25f339` and the successor skeptical vote.
+The package reports 1,582 supported coordinates, 72 open coordinates and zero
+withheld selected coordinates. Its external assertion remains WITHHOLD and
+`production_authorized` is false. No KG input was enrolled.
+
+The [paired request](../reports/nacl_successor_skeptic_1933/wrapper-paired-request.json)
+and [ordinary validation output](../reports/nacl_successor_skeptic_1933/wrapper-ordinary-validation.json)
+preserve the exact refs and checks. The latter has SHA-256
+`f092cc80549d0ee9e2e3c3afea08bf30b68a5ed99ed1d53d1f29ae692645e88d`.
+The local package manifest hash is
+`df614379bf49db775923817aad8d33fcaf3878b85824ea1dc76166bd5806eaee`;
+the coverage member hash is
+`9df22d14eb4730095ebaeb6c3d54b85244872bb534a50d74cd3ddcad7db58d1e`.
+
+The helper `scripts/adhoc/correct_nacl_skeptic_coordinate_vote_1933.py` retains
+the new readback, authoring and request assembly. Its `wrapper-input-recheck.json`
+receipt is stored in `reports/nacl_successor_skeptic_1933/` and must be restored
+to `.temp/nacl-successor-skeptic-wrapper-check/input-recheck.json` for native
+review verification. The prior review pair and its inputs remain required.
+The primary pair and helper were acquired as local verification inputs only;
+they remain owned by PR 1935 rather than being added to this skeptical PR.
