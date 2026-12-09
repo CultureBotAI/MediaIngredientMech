@@ -28,9 +28,12 @@ def main(args):
     review = record_review.parse_review_bundle(relative, raw, markdown, schema)
     readback = record_review.read_review(ROOT, relative, schema)
     require(readback == review, "Native working-tree reader differs from committed pair")
-    record_review.assert_current_source(ROOT, review)
     verified = []
     for item in review["source"]["inputs"]:
+        # Saving and then committing advances HEAD beyond the attested base.
+        # Keep that original base intact; check the actual local and Git bytes.
+        require(sha((ROOT / item["path"]).read_bytes()) == item["sha256"],
+                f"Working input differs: {item['path']}")
         require(sha(git(ROOT, "show", f"{revision}:{item['path']}")) == item["sha256"],
                 f"Committed input differs: {item['path']}")
         verified.append(item)

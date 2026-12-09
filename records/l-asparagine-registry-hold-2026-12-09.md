@@ -112,3 +112,21 @@ Saved pair SHA-256:
 
 The changes are evidence and review artifacts only. They make no new source
 coordinate claim, source binding, release decision or graph assertion.
+
+## Immutable native pair verification
+
+Scientific commit `d87d2fcac2cb41bb13ac8eee480254cda03d4e67` retains the pair
+and all 15 declared inputs. The native pair parser and reader passed; each
+input's current and committed bytes matched its declared SHA-256.
+[Verification receipt](../reports/l_asparagine_registry_1883/native-verification.json)
+SHA-256: `7b73b1e0d430f7b37130137451da18f310d96822faeef55c006a8e89fef96dcd`.
+The native provenance result remains `working_tree_attestation` against the
+original source base, as authored. The separate 15-input committed-byte check
+adds proof without rewriting that original declaration.
+
+The first verification invocation called `assert_current_source` after the
+commit and correctly refused the advanced working-tree base. The verification
+helper now retains the old source base and compares every local and committed
+input directly, then reports the actual native reader result. No scientific
+bundle or source input was changed. The required historical all-bundle check
+began only after the acetone check had terminated successfully.
