@@ -12,6 +12,7 @@ import os
 import sys
 import tempfile
 from pathlib import Path
+from types import ModuleType
 
 import prepare_five_held_cas_diagnostics as five
 
@@ -137,8 +138,6 @@ def select(acquisition, claw_root, historical, positions):
 
 
 def bind_source(root, head, endpoint_sha, claims):
-    from importlib.util import module_from_spec, spec_from_file_location
-
     five.expect(
         five.git(root, "rev-parse", "HEAD").decode().strip() == head and head == GENERATION_HEAD,
         "wrong ordinary generation target",
@@ -157,9 +156,9 @@ def bind_source(root, head, endpoint_sha, claims):
     loader_path = root / loader_name
     raw = loader_path.read_bytes()
     five.expect(raw == five.git(root, "show", f"{head}:{loader_name}"), "uncaptured publisher")
-    spec = spec_from_file_location("_selected_mim_publication_loader", loader_path)
-    loader = module_from_spec(spec)
-    spec.loader.exec_module(loader)
+    loader = ModuleType("_selected_mim_publication_loader")
+    loader.__file__ = str(loader_path)
+    exec(compile(raw, str(loader_path), "exec", dont_inherit=True), loader.__dict__)
     sys.path.insert(0, str(root / "src"))
     capture, publisher = loader.load(root, raw)
     ref = {"path": APPLICATION, "sha256": endpoint_sha}

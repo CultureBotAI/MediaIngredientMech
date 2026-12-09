@@ -3,7 +3,7 @@
 The December candidate has seven canonical rows with invalid CAS tokens. On
 M5 the complete historical rows, their current ingredient files, and their
 December holds matched the reviewed population from November. Five retain the
-invalid token on an active MIM record. Two historical compound mappings, for
+invalid token on an active MIM record. Two historical CAS-number mappings, for
 MIM:0000862 and MIM:0002227, now have corrected MIM records. Their December
 WITHHOLD decisions still point to the historical owner bytes. The row hold and
 the current record therefore need separate provenance.
