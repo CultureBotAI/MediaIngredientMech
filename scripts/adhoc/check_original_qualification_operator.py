@@ -6,9 +6,59 @@ Emit code and runtime commitments only. An operator canary has no prepared sourc
 import argparse
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 
 from mediaingredientmech.curate import qualified_correction
 from mediaingredientmech.curate import qualified_correction_producer as replay
+
+
+def portable_control(checkout, reference, original):
+    """Reopen physical copies with the same acquisition reader used for qualified semantic publication."""
+    from mediaingredientmech import native_acquisition
+    from mediaingredientmech.validation import current_semantic_release, semantic_transition
+
+    readers = semantic_transition._QualifiedReaders(checkout)
+    api = readers.steps.api
+    with TemporaryDirectory() as temporary:
+        directory = Path(temporary)
+        files = []
+        for name, frozen in sorted(original.files.items()):
+            member = "members/" + name
+            physical = directory / member
+            physical.parent.mkdir(parents=True, exist_ok=True)
+            physical.write_bytes(frozen.content)
+            files.append(
+                {
+                    "root": str(original.root),
+                    "path": name,
+                    "sha256": api.sha(frozen.content),
+                    "member": member,
+                    "acquired_from": str(frozen.path),
+                }
+            )
+        raw = api.encoded(
+            {
+                "schema_version": 1,
+                "capability": native_acquisition.CAPABILITY,
+                "scope": "semantic_reconstruction_not_transaction_reexecution",
+                "files": files,
+                "publication": {},
+                "sources": [],
+                "history": {},
+            }
+        )
+        packet = {"path": "operator-evidence.json", "sha256": api.sha(raw)}
+        (directory / packet["path"]).write_bytes(raw)
+        inputs = current_semantic_release.Inputs(directory)
+        evidence = semantic_transition.Evidence(inputs, packet)
+        checked = readers.steps.original_operator(checkout, evidence.read, reference)
+        inputs.recheck()
+        readers.check()
+        expected = {entry["path"]: entry["sha256"] for entry in files}
+        if checked.pins != expected:
+            raise ValueError("portable operator did not require every physical acquired member")
+        return {"members": len(expected), "file_map_sha256": api.digest(expected)}
 
 
 def main():
@@ -26,6 +76,7 @@ def main():
     reference = subject.reference
     extra_paths = set(corrected_capture.files) - set(publisher._CAPTURE.files)
     current_differs = False
+    portable = None
     if args.reopen:
         reference = intake.api.document(args.reopen.read_bytes())
         if reference != subject.reference:
@@ -37,7 +88,7 @@ def main():
                 if "current producer differs from original qualification" not in str(exc):
                     raise
                 current_differs = True
-        inputs = replay.recorded_operator_inputs(publisher, reference)
+        inputs = replay.recorded_operator_inputs(publisher, reference, SimpleNamespace(**original))
         extra_paths = set(inputs.files) - set(reference["captured_original_files"])
         old, check = replay.recorded_qualification(publisher, reference, inputs)
         old_source = old["publication"]._intake_implementation().source
@@ -46,6 +97,12 @@ def main():
         )
         reopened.check()
         check()
+        portable = {
+            "historical": portable_control(corrected_capture.root, reference, inputs),
+            "same_program": portable_control(
+                corrected_capture.root, subject.reference, subject.inputs
+            ),
+        }
         publisher.require(
             reopened.reference == reference, "replayed historical operator reference differs"
         )
@@ -72,6 +129,7 @@ def main():
         if args.reopen
         else None,
         "original_strict_reconstruction_rejected_prospective_bytes": current_differs,
+        "portable_code_readback": portable,
     }
     subject.check()
     print(json.dumps(result, sort_keys=True, indent=2))

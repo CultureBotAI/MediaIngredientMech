@@ -8,7 +8,7 @@ import pytest
 from mediaingredientmech.curate import expanded_source_qualification, qualified_correction
 from mediaingredientmech.curate import qualified_correction_producer as replay
 from mediaingredientmech.curate import stable_sssom_publication as publication
-from tests.test_stable_id_adoption import commit, initialize
+from tests.test_stable_id_adoption import command, commit, initialize
 
 
 @pytest.fixture
@@ -23,10 +23,12 @@ def operator(tmp_path, monkeypatch):
     native = publication.successor_native()
     pins = {dependency: api.sha((root / dependency).read_bytes())}
     qualifier_sha = api.sha((root / qualifier).read_bytes())
-    monkeypatch.setattr(replay, "QUALIFICATION", qualifier)
-    monkeypatch.setattr(replay, "ORIGINAL_CORRECTION_FILES", {qualifier: qualifier_sha})
-    monkeypatch.setattr(replay, "ORIGINAL_REVISION", head)
-    monkeypatch.setattr(replay, "ORIGINAL_PUBLISHER_FILES", api.digest(pins))
+    monkeypatch.setattr(expanded_source_qualification, "QUALIFICATION_MODULE", qualifier)
+    monkeypatch.setattr(
+        expanded_source_qualification, "ORIGINAL_CORRECTION_FILES", {qualifier: qualifier_sha}
+    )
+    monkeypatch.setattr(expanded_source_qualification, "ORIGINAL_REVISION", head)
+    monkeypatch.setattr(expanded_source_qualification, "ORIGINAL_PUBLISHER_FILES", api.digest(pins))
     capture = SimpleNamespace(root=root, runtime={"python": "test-runtime"})
     publisher = SimpleNamespace(
         require=publication.require,
@@ -62,18 +64,51 @@ def test_refuses_different_selected_operator_before_historical_loading(operator,
     else:
         selected["identity"]["index_sha256"] = "0" * 64
     with pytest.raises(ValueError, match="operator, file map or runtime|Git identity differs"):
-        replay.recorded_operator_inputs(publisher, selected)
+        replay.recorded_operator_inputs(publisher, selected, expanded_source_qualification)
 
 
 def test_checks_the_physical_historical_files_and_rejects_later_edits(operator):
     publisher, selected, root = operator
-    inputs = replay.recorded_operator_inputs(publisher, selected)
+    inputs = replay.recorded_operator_inputs(publisher, selected, expanded_source_qualification)
     assert set(inputs.files) == {"original.py", "publisher.py"}
     (root / "publisher.py").write_text("different source body")
     with pytest.raises(ValueError, match="Captured input changed"):
         inputs.verify()
     with pytest.raises(ValueError, match="input hash differs"):
-        replay.recorded_operator_inputs(publisher, selected)
+        replay.recorded_operator_inputs(publisher, selected, expanded_source_qualification)
+
+
+def test_replacement_only_ancestry_cannot_authorize_the_operator(operator):
+    publisher, selected, root = operator
+    api = publisher.native()
+    original = selected["identity"]["head"]
+    tree = command(root, "rev-parse", original + "^{tree}").decode().strip()
+    orphan = command(root, "commit-tree", tree, "-m", "independent test revision").decode().strip()
+    command(root, "switch", "--detach", orphan)
+    command(root, "replace", "--graft", orphan, original)
+    assert command(root, "merge-base", "--is-ancestor", original, "HEAD") == b""
+    with pytest.raises(ValueError, match="Git command failed"):
+        expanded_source_qualification.verify_operator_members(
+            api, root, original, api.Inputs(root), {}
+        )
+
+
+def test_portable_route_requires_each_additional_original_compiler_file(operator, monkeypatch):
+    from mediaingredientmech.validation import qualified_source_steps as steps
+
+    publisher, selected, root = operator
+    monkeypatch.setattr(steps.history.publication._CAPTURE, "runtime", publisher._CAPTURE.runtime)
+    monkeypatch.setattr(steps.qualification, "QUALIFICATION_MODULE", "original.py")
+
+    def read(path, ref):
+        assert path == str(root)
+        return (root / ref["path"]).read_bytes()
+
+    verified = steps.original_operator(root, read, selected)
+    assert set(verified.pins) == {"original.py", "publisher.py"}
+    (root / "original.py").write_bytes(b"different archived compiler")
+    with pytest.raises(ValueError, match="portable input digest differs"):
+        steps.original_operator(root, read, selected)
 
 
 def test_native_predecessor_rejects_unregistered_historical_compiler(tmp_path):
