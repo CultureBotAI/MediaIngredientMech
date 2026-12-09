@@ -13,7 +13,7 @@ import os
 import re
 import tarfile
 import tempfile
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 
 import yaml
@@ -173,19 +173,21 @@ if __name__ == "__main__":
     args = parser.parse_args()
     require(not args.output.exists(), "Choose a new directory")
     items = check(args.inventory, args.catalogue, args.only_source)
-    counts = Counter(
-        (
+    groups = defaultdict(list)
+    for r in items:
+        group = (
             r["old_owner_sha256"] == r["december_owner_sha256"],
             r["native_primary_matches_target"],
             r["december_exact_disposition"],
             r["supported_exact_mim_owners_of_target"],
         )
-        for r in items
-    )
+        groups[group].append(r["mim_id"])
     summary = {
         "current_revision": CURRENT,
         "original_revision": OLD,
         "sources": len(items),
+        "distinct_mim_owners": len({r["mim_id"] for r in items}),
+        "distinct_chebi_targets": len({r["provider_target"] for r in items}),
         "input_sha256": INPUTS,
         "source_admissions_added": 0,
         "groups": [
@@ -194,9 +196,10 @@ if __name__ == "__main__":
                 "primary_matches": primary,
                 "exact_row": vote,
                 "supported_exact_owners": n_owners,
-                "sources": n,
+                "sources": len(members),
+                "distinct_mim_owners": len(set(members)),
             }
-            for (unchanged, primary, vote, n_owners), n in sorted(counts.items())
+            for (unchanged, primary, vote, n_owners), members in sorted(groups.items())
         ],
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -2,10 +2,12 @@
 
 All 131 previously proposed BacDive source links have an existing permanent MIM owner on the December candidate. For each source, its original catalogue row, native tested-substrate spelling and native ChEBI identifier agree with the proposed owner. That owner still uses the ChEBI identifier as primary and holds the sole supported exact MIM assertion to that target in this candidate. The full BacDive material inventory contains 1,118 keys. These 131 source links still require selection in ordinary KG-Microbe construction. [Source inventory](https://github.com/CultureBotAI/MediaIngredientMech/pull/1696) · [Build integration](https://github.com/Knowledge-Graph-Hub/kg-microbe/issues/2002)
 
-| Owner comparison with the earlier release | Source keys | Next action |
-|---|---:|---|
-| Identical owner bytes | 71 | Enroll the original provider-to-MIM claim after source-level review. |
-| Changed owner bytes | 60 | Verify the inventory category and curation-history delta before enrollment. All other top-level fields agree. |
+The 131 source keys identify 130 distinct MIM owners and 130 ChEBI targets. Two original catalogue spellings, `Salicin` and `salicin`, have separate source keys and both point to MIM:0002232 and CHEBI:17814. Preserve both original source records. [Independent count review](https://github.com/CultureBotAI/MediaIngredientMech/issues/1758)
+
+| Owner comparison with the earlier release | Source keys | Distinct MIM owners | Next action |
+|---|---:|---:|---|
+| Identical owner bytes | 71 | 71 | Enroll the original provider-to-MIM claim after source-level review. |
+| Changed owner bytes | 60 | 59 | Verify the inventory category and curation-history delta before enrollment. All other top-level fields agree. |
 
 For the source canary, the original catalogue and native tested-substrate spelling both identify (-)-quinic acid. The candidate contains permanent MIM:0000002 and supported exact assertion 2 to CHEBI:17521. Existing resolved ChEBI endpoints can retain their native identity. Use a MIM endpoint for a source material when its specific identity is reviewed and mapped external identifiers would lose its material scope. Preserve each original provider key and tested-substrate role in the build evidence.
 
