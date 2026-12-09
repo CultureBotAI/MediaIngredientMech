@@ -17,13 +17,18 @@ import prepare_seven_current_cas_diagnostics as seven
 five = seven.five
 OPERATOR_RECORD = "reports/successor_sssom_20261208/qualified-operator-1871/m5-operator.json"
 OPERATOR_RECORD_SHA = "dbf7c77c081ef79c7f5a5601ab2c521a59ea0e532aa40dfb48587614e1621ac4"
+REPAIRED_OPERATOR_RECORD_SHA = "15891835ed20173cc22be564f6c0c1c02786e2ec28d57d2a7aa45de9014366ab"
 LOADER = "src/mediaingredientmech/curate/qualified_publication_producer.py"
 CLAIMS = "reports/successor_sssom_20261208/qualified-four-owner-seven-cas-claims.json"
 
 
 def operator(root, witness):
     raw = witness.read_bytes()
-    five.expect(five.sha(raw) == OPERATOR_RECORD_SHA, "wrong original qualified operator witness")
+    witness_sha = five.sha(raw)
+    five.expect(
+        witness_sha in {OPERATOR_RECORD_SHA, REPAIRED_OPERATOR_RECORD_SHA},
+        "unrecognized qualified operator witness",
+    )
     expected = json.loads(raw)
     head = five.git(root, "rev-parse", "HEAD").decode().strip()
     five.git(root, "merge-base", "--is-ancestor", expected["operator_revision"], head)
@@ -54,10 +59,10 @@ def operator(root, witness):
         "qualified execution differs from the enrolled M5 operator",
     )
     capture.check_context(root, head)
-    return capture, publication, head
+    return capture, publication, head, witness_sha
 
 
-def preflight(claims, operator_head):
+def preflight(claims, operator_head, witness_sha):
     """Report exactly which original inputs passed review before an endpoint is selected."""
     from kg_microbe_utils import stable_mim as claw
 
@@ -69,7 +74,7 @@ def preflight(claims, operator_head):
         "canonical": claims["canonical"],
         "final_mapping_review_sha256": seven.FINAL_SHA,
         "operator_revision": operator_head,
-        "operator_witness_sha256": OPERATOR_RECORD_SHA,
+        "operator_witness_sha256": witness_sha,
         "diagnostics": [
             {
                 "position": item["row_position"],
@@ -154,7 +159,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--operator", required=True, type=Path)
     parser.add_argument(
-        "--operator-witness", type=Path, help="original M5 operator record from #1874"
+        "--operator-witness", type=Path, help="pinned M5 operator record (defaults to the original #1874 selection)"
     )
     for name in ("acquisition", "claw", "historical"):
         parser.add_argument("--" + name, required=True, type=Path)
@@ -177,7 +182,7 @@ def main():
     )
     args = parser.parse_args()
     operator_root = args.operator.resolve(strict=True)
-    capture, pub, revision = operator(
+    capture, pub, revision, witness_sha = operator(
         operator_root, args.operator_witness or operator_root / OPERATOR_RECORD
     )
     positions = [args.position] if args.mode == "preflight" and args.position else seven.POSITIONS
@@ -193,7 +198,7 @@ def main():
         seven.check_claim_rows(pub, inputs, claims)
         inputs.verify()
         capture.check_context(operator_root, revision)
-        print(json.dumps(preflight(claims, revision), ensure_ascii=False, indent=2))
+        print(json.dumps(preflight(claims, revision, witness_sha), ensure_ascii=False, indent=2))
         return
     target = args.target.resolve(strict=True)
     ref = {"path": args.endpoint, "sha256": args.endpoint_sha256}

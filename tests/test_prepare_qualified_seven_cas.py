@@ -16,8 +16,20 @@ import prepare_qualified_seven_cas as selected  # noqa: E402
 def test_changed_original_operator_record_fails_before_loading_any_program(tmp_path):
     witness = tmp_path / "operator.json"
     witness.write_text("{}")
-    with pytest.raises(ValueError, match="original qualified operator witness"):
+    with pytest.raises(ValueError, match="unrecognized qualified operator witness"):
         selected.operator(tmp_path, witness)
+
+
+def test_preflight_names_the_selected_repaired_m5_capture(monkeypatch):
+    root = Path(__file__).resolve().parents[1]
+    path = root / "reports/successor_sssom_20261208/qualified-seven-cas-1879/m5-repaired-operator.json"
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    assert digest == selected.REPAIRED_OPERATOR_RECORD_SHA
+    monkeypatch.setitem(sys.modules, "kg_microbe_utils", SimpleNamespace(stable_mim=SimpleNamespace()))
+    result = selected.preflight({"canonical": {}, "entries": []}, json.loads(raw)["operator_revision"], digest)
+    assert result["operator_witness_sha256"] == digest != selected.OPERATOR_RECORD_SHA
+    assert result["bound_claims_written"] is result["scientific_approval_added"] is False
 
 
 def test_first_source_read_and_separate_original_row_must_agree_in_every_cell():
