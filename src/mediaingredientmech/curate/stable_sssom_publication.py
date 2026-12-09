@@ -45,6 +45,8 @@ from mediaingredientmech.stable_ids import (
 CAPABILITY = "reviewed-stable-sssom-publication-v1"
 GENERATION = "native-stable-sssom-invocation-v1"
 CANONICAL = "mappings/ingredient_mappings.sssom.tsv"
+PRIMARY_METHOD_INDEX = "mappings/reviewed_primary_mapping_methods.json"
+CLAW_PRIMARY_METHODS = "src/kg_microbe_utils/reviewed_primary_methods.py"
 SUPPRESSIONS = "mappings/suppressed_aliases.tsv"
 PROVENANCE = "mappings/stable_sssom_publication.json"
 DIAGNOSTIC_MANIFEST = "mappings/stable_sssom_generation.json"
@@ -274,7 +276,37 @@ def _producer_paths(claw):
         directory = claw / "src" / package
         no_alias(directory)
         paths.update(directory.rglob("*.py"))
+    if (claw / CLAW_PRIMARY_METHODS) in paths:
+        paths.update(
+            {
+                claw / "src/kg_microbe_governance/artifacts/scripts/record_review.py",
+                claw / "uv.lock",
+            }
+        )
     return tuple(sorted(paths))
+
+
+def _check_primary_method_index(root, revision, claw, captured=None):
+    """A new source revision cannot be published through a pre-enrollment producer."""
+    api = native()
+    if not api.git(root, "ls-tree", revision, "--", PRIMARY_METHOD_INDEX):
+        if captured is None:
+            require(
+                not os.path.lexists(root / PRIMARY_METHOD_INDEX), "unversioned primary method index"
+            )
+        return
+    require((claw / CLAW_PRIMARY_METHODS).is_file(), "Claw cannot consume enrolled primary methods")
+    index = root / PRIMARY_METHOD_INDEX
+    selected = api.git(root, "show", f"{revision}:{PRIMARY_METHOD_INDEX}")
+    require(
+        FrozenFile.capture(index).content == selected,
+        "enrolled primary index differs from revision",
+    )
+    if captured is not None:
+        require(
+            str(index) in captured and captured[str(index)].content == selected,
+            "generation omitted the selected primary method index",
+        )
 
 
 def _generation_check(root, receipt, files, *, before=None):
@@ -420,6 +452,7 @@ def _generation_check(root, receipt, files, *, before=None):
                 api.sha(frozen.content) == item["sha256"], "generation source changed: " + str(path)
             )
             captured[str(path)] = frozen
+    _check_primary_method_index(root, receipt["head"], claw, captured)
     producers = {
         str(path): api.sha(FrozenFile.capture(path).content) for path in _producer_paths(claw)
     }
@@ -635,6 +668,7 @@ def generate(
         for value, role in ((root, "target"), (claw_root, "Claw"), (kg_root, "KG input"))
     )
     _CAPTURE.bind(api.Inputs(root))
+    _check_primary_method_index(root, "HEAD", claw)
     require(
         bool(registry_retirement_proposal) == bool(registry_retirement_proposal_sha256),
         "registry retirement proposal and explicit digest are required together",

@@ -66,6 +66,11 @@ def replay(request):
     has_additional_contract = hasattr(native._STABLE_PRODUCER, "additional_mapping_contract")
     if has_additional_contract:
         expected.add(additional_source)
+    primary_selection = None
+    if hasattr(native, "_PRIMARY_METHODS"):
+        expected.update(native._PRIMARY_METHODS.control_paths(root))
+        primary_selection = native._PRIMARY_METHODS.discover(root, snapshot)
+        expected.update(primary_selection.paths)
     proposal_ref = request.get("registry_retirement_proposal")
     retirement = None
     if proposal_ref is not None:
@@ -92,6 +97,12 @@ def replay(request):
         )
     if set(snapshot) != expected:
         raise ValueError("complete native generation input membership differs")
+    primary_methods = None
+    if primary_selection is not None:
+        primary_methods = primary_selection.load(
+            snapshot,
+            parse_review_bundle=native._load_producer("claw_record_review").parse_review_bundle,
+        )
     row_options = {}
     if has_additional_contract:
         row_options["additional_contract"] = native._STABLE_PRODUCER.additional_mapping_contract(
@@ -148,21 +159,22 @@ def replay(request):
         suppressions: list[Any] = []
         for path in sorted(records):
             record = records[path]
-            rows.extend(
-                native._row_from_yaml(
-                    path,
-                    residual,
-                    kg_sources,
-                    kg_labels,
-                    labels,
-                    record=record,
-                    owners=owners,
-                    suppressions=suppressions,
-                    stable_subject=subjects[path],
-                    registry_objects=compatibility.get(subjects[path], ()),
-                    **row_options,
-                )
+            owner_rows = native._row_from_yaml(
+                path,
+                residual,
+                kg_sources,
+                kg_labels,
+                labels,
+                record=record,
+                owners=owners,
+                suppressions=suppressions,
+                stable_subject=subjects[path],
+                registry_objects=compatibility.get(subjects[path], ()),
+                **row_options,
             )
+            if primary_methods is not None:
+                primary_methods.apply_owner(subjects[path], path, owner_rows)
+            rows.extend(owner_rows)
         # Same native ordering and subject/object dedup as _build_candidate.
         unique = {(row["subject_id"], row["object_id"]): row for row in rows}
         final = list(unique.values())
@@ -178,8 +190,12 @@ def replay(request):
             if hasattr(native._STABLE_PRODUCER, "cas_disposition_inputs")
             else {}
         )
+        if primary_methods is not None:
+            cas_options["reviewed_primary_methods"] = primary_methods
         native._write_sssom(final, tsv, mim_prefix=prefix, **cas_options)
         candidate = tsv.read_bytes()
+        if primary_methods is not None:
+            primary_methods.verify_tsv(candidate, native.COLUMNS)
     sidecar = native.render_suppressed_aliases(suppressions)
     manifest = {
         "scope": "diagnostic candidate; not canonical promotion or scientific approval",
@@ -231,6 +247,8 @@ def replay(request):
         manifest["registry_retirement_proposal"] = retirement
     if hasattr(native._STABLE_PRODUCER, "cas_disposition_inputs"):
         manifest["cas_dispositions"] = cas_proof
+    if primary_methods is not None:
+        manifest["reviewed_primary_methods"] = primary_methods.proof()
     native._check_producer_bindings()
     return {
         name: base64.b64encode(raw).decode("ascii")
