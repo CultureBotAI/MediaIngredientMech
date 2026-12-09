@@ -140,7 +140,7 @@ def project(refresh, name, row, output):
         ),
         "A checked synonym acquired a different lookup predicate or method",
     )
-    return {
+    summary = {
         "source_row_sha256": row_sha,
         "tsv_sha256": digest(raw),
         "rows": len(actual),
@@ -158,6 +158,7 @@ def project(refresh, name, row, output):
             )
         },
     }
+    return summary, lexical
 
 
 def run(repo, trial, output, selection):
@@ -204,10 +205,20 @@ def run(repo, trial, output, selection):
             Path(refresh.__file__).resolve().is_relative_to(code),
             "Imported another KG-Microbe emitter",
         )
-        actual = {
+        projected = {
             name: project(refresh, name, inputs[name], output / (name + ".tsv"))
             for name in selection
         }
+    receipt = describe_projection(projected, input_sha)
+    with (output / "receipt.json").open("x", encoding="utf-8") as stream:
+        json.dump(receipt, stream, ensure_ascii=False, indent=2, sort_keys=True)
+        stream.write("\n")
+    require(
+        json.loads((output / "receipt.json").read_bytes()) == receipt, "Receipt readback differs"
+    )
+
+
+def describe_projection(projected, input_sha):
     receipt = {
         "scope": "Hypothetical single-row lexical and identifier projection; each case has an independent accumulator.",
         "kg_microbe_revision": KG,
@@ -215,13 +226,15 @@ def run(repo, trial, output, selection):
         "source_position": 2108,
         "source_bindings_added": 0,
         "release_admissions_added": 0,
-        "cases": actual,
+        "cases": {name: summary for name, (summary, _) in projected.items()},
     }
-    if selection == [BRAND_SELECTED]:
-        with (output / (BRAND_SELECTED + ".tsv")).open(newline="") as handle:
-            emitted = list(csv.DictReader(handle, delimiter="\t", strict=True))
-        names = [r for r in emitted if r["subject_id"].startswith("kgm.name:")]
+    if set(projected) == {BRAND_SELECTED}:
+        summary, names = projected[BRAND_SELECTED]
         checked_names = {r["subject_label"]: r["predicate_id"] for r in names}
+        require(
+            len(checked_names) == len(names) == summary["lexical_rows"],
+            "Lexical name count differs",
+        )
         require(
             not {"Niacor", "Niaspan", "Nicotinate"}.intersection(checked_names),
             "Excluded alias returned",
@@ -239,12 +252,7 @@ def run(repo, trial, output, selection):
             upstream_release_decisions_added=0,
             lexical_labels_and_predicates=checked_names,
         )
-    with (output / "receipt.json").open("x", encoding="utf-8") as stream:
-        json.dump(receipt, stream, ensure_ascii=False, indent=2, sort_keys=True)
-        stream.write("\n")
-    require(
-        json.loads((output / "receipt.json").read_bytes()) == receipt, "Receipt readback differs"
-    )
+    return receipt
 
 
 if __name__ == "__main__":
