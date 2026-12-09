@@ -11,8 +11,11 @@ both halves of the fix: the column exists, and the gate fails without it.
 import csv
 import importlib.util
 import json
+import os
+import shutil
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -127,7 +130,7 @@ def build(tmp_path, records, csv_rows, header=None):
     ledgers.mkdir()
     (ledgers / "mim_id_registry.tsv").write_text(
         "mim_id\tlabel_at_minting\tminted_on\tstatus\treplaced_by\n"
-        + "".join(f"{i}\t{r['preferred_term']}\t2026-12-01\tactive\t\n" for i, r in zip(ids, records))
+        + "".join(f"{i}\t{r['preferred_term']}\t2026-12-01\tactive\t\n" for i, r in zip(ids, records, strict=True))
     )
     (ledgers / "mim_id_lifecycle.tsv").write_text("mim_id\tstatus\treplaced_by\tchanged_at\treason\n")
     (tmp_path / "docs" / "data" / "mapped_ingredients.csv").write_text(body)
@@ -158,6 +161,8 @@ def build(tmp_path, records, csv_rows, header=None):
     (
         tmp_path / "src" / "mediaingredientmech" / "utils" / "culturemech_occurrences.py"
     ).write_text(OCCURRENCES.read_text())
+    shutil.copy(ROOT / "src/mediaingredientmech/utils/export_time.py",
+                tmp_path / "src/mediaingredientmech/utils")
     # Include the actual new producer dependency; retain all negative gate assertions.
     coverage_module = ROOT / "src" / "mediaingredientmech" / "occurrence_coverage.py"
     (tmp_path / "src" / "mediaingredientmech" / "occurrence_coverage.py").write_text(coverage_module.read_text())
@@ -353,6 +358,112 @@ def test_stale_ingredients_json_names_export_browser_not_export_lists():
     src = (ROOT / "scripts" / "check_flat_export_coverage.py").read_text()
     assert "just export-browser" in src
     assert "browser_export.py, reads data/ingredients/" in src
+
+
+def test_full_gate_rechecks_every_markdown_and_browser_metadata(tmp_path, monkeypatch, capsys):
+    """Regenerate with both real CLIs against a small native source and run the gate."""
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    for name in (EXPORT.name, CHECK.name, "browser_export.py"):
+        shutil.copy(ROOT / "scripts" / name, scripts / name)
+    (tmp_path / "src").symlink_to(ROOT / "src", target_is_directory=True)
+    curated = tmp_path / "data/curated"
+    curated.mkdir(parents=True)
+    for i, status in enumerate(("mapped", "unmapped"), 1):
+        record = {**rec(f"CHEBI:{i}", status.title(), status=status.upper()), "mim_id": f"MIM:{i:07d}"}
+        (curated / f"{status}_ingredients.yaml").write_text(yaml.safe_dump({"ingredients": [record]}))
+        owners = tmp_path / "data/ingredients" / status
+        owners.mkdir(parents=True)
+        (owners / "record.yaml").write_text(yaml.safe_dump(record))
+    checker = _load(scripts / CHECK.name)
+    docs = tmp_path / "docs/data"
+    env = dict(os.environ, SOURCE_DATE_EPOCH="1704067200", TZ="Pacific/Honolulu")
+
+    def build_products(directory, env):
+        subprocess.run([sys.executable, str(scripts / EXPORT.name), "--output-dir", str(directory)],
+                       cwd=tmp_path, env=env, capture_output=True, check=True)
+        subprocess.run([sys.executable, str(scripts / "browser_export.py"), "--output",
+                        str(directory / "ingredients.json")], cwd=tmp_path, env=env,
+                       capture_output=True, check=True)
+
+    build_products(docs, env)
+    for name in checker.MARKDOWN:
+        assert (docs / name).read_text().splitlines()[2] == "Generated: 2024-01-01T00:00:00+00:00"
+    browser = docs / "ingredients.json"
+    document = json.loads(browser.read_bytes())
+    assert document["metadata"]["generated"] == "2024-01-01T00:00:00+00:00"
+    other = tmp_path / "reproduced"
+    build_products(other, dict(env, TZ="Asia/Tokyo"))
+    assert {p.name: p.read_bytes() for p in docs.iterdir()} == {p.name: p.read_bytes() for p in other.iterdir()}
+    monkeypatch.delenv("SOURCE_DATE_EPOCH", raising=False)
+    assert checker.check_freshness() == 0  # ordinary wall-clock regeneration
+    capsys.readouterr()
+
+    for name in checker.MARKDOWN:
+        path = docs / name
+        path.write_text(path.read_text().replace(" | 0 |", " | 9 |"))
+    document["metadata"]["occurrence_count_coverage"]["RECORDED"] += 1
+    browser.write_text(json.dumps(document))
+    assert checker.check_freshness() == 2
+    stale = {line.split()[0] for line in capsys.readouterr().out.splitlines() if "regenerate with" in line}
+    assert stale == {*checker.MARKDOWN, "ingredients.json"}
+
+
+@pytest.mark.parametrize("edit", ["missing-metadata", "missing-stamp", "bad-date", "missing-version",
+                                  "wrong-type", "extra-top-level", "duplicated-metadata", "changed-owner"])
+def test_browser_semantics_rejects_drift_other_than_valid_time(tmp_path, edit):
+    check = _load(CHECK)
+    doc = {"metadata": {"generated": "2026-12-09T04:05:06+00:00", "total": 1, "version": "1"},
+           "ingredients": [{"record_id": "MIM:0000001"}]}
+    before, after = tmp_path / "before", tmp_path / "after"
+    before.write_text(json.dumps(doc))
+    if edit == "missing-metadata":
+        del doc["metadata"]
+    elif edit == "missing-stamp":
+        del doc["metadata"]["generated"]
+    elif edit == "bad-date":
+        doc["metadata"]["generated"] = "2026-02-31T00:00:00+00:00"
+    elif edit == "missing-version":
+        del doc["metadata"]["version"]
+    elif edit == "wrong-type":
+        doc["metadata"]["total"] = True
+    elif edit == "extra-top-level":
+        doc["unexpected"] = []
+    elif edit == "changed-owner":
+        doc["ingredients"][0]["record_id"] = "MIM:0000002"
+    body = json.dumps(doc)
+    if edit == "duplicated-metadata":
+        body = '{"metadata":{},' + body[1:]
+    after.write_text(body)
+    assert not check._matches_generated(before, after, check._browser_payload)
+
+
+@pytest.mark.parametrize("changed", [
+    "Total: 99 ingredients", "Generated: 2025-01-01T00:00:00+00:00", "| Ingredient | 1 |"
+])
+def test_markdown_semantics_preserves_all_content_after_header(tmp_path, changed):
+    check = _load(CHECK)
+    before, after = tmp_path / "before", tmp_path / "after"
+    body = "# All\n\nGenerated: 2026-12-09T00:00:00+00:00\nTotal: 1 ingredients\n"
+    before.write_text(body)
+    after.write_text(body.replace("Total: 1 ingredients", changed))
+    assert not check._matches_generated(before, after, check._markdown_payload)
+    after.write_text(body.replace("2026-12-09T00:00:00+00:00", "unknown"))
+    assert not check._matches_generated(before, after, check._markdown_payload)
+
+
+@pytest.mark.parametrize("value", ["", "-1", "01", "1.5", "１２", "999999999999999999999"])
+def test_export_epoch_refuses_invalid_or_unrepresentable_values(monkeypatch, value):
+    import click
+
+    from mediaingredientmech.utils.export_time import export_time
+
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", value)
+    with pytest.raises(click.BadParameter, match="ASCII Unix seconds|calendar range"):
+        export_time()
+    monkeypatch.delenv("SOURCE_DATE_EPOCH")
+    start = datetime.now(timezone.utc)
+    assert start <= export_time() <= datetime.now(timezone.utc)
 
 
 def test_published_browser_renders_typed_components():

@@ -2,7 +2,8 @@
 """Export lists of mapped and unmapped ingredients from curated YAML files.
 
 Generates JSON, CSV, and Markdown lists for both mapped and unmapped ingredients.
-Uses the curated collection files as source.
+Uses the curated collection files as source. Set SOURCE_DATE_EPOCH (Unix seconds)
+to reproduce the UTC timestamp in the Markdown tables.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ import json
 import re
 import sys
 from collections.abc import Mapping
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 import click
@@ -26,11 +27,16 @@ _src = _project_root / "src"
 if str(_src) not in sys.path:
     sys.path.insert(0, str(_src))
 
+from mediaingredientmech.occurrence_coverage import (  # noqa: E402
+    Coverage,
+    default_coverage,
+    occurrence_view,
+)
 from mediaingredientmech.synonym_policy import is_resolving_synonym  # noqa: E402
-from mediaingredientmech.occurrence_coverage import Coverage, default_coverage, occurrence_view
 from mediaingredientmech.utils.culturemech_occurrences import (  # noqa: E402
     membership_counts,
 )
+from mediaingredientmech.utils.export_time import export_time  # noqa: E402
 
 console = Console()
 
@@ -428,6 +434,8 @@ def export_to_markdown(
     title: str,
     counts_by_id: Mapping[str, tuple[int, int]] | None = None,
     coverage: Coverage | None = None,
+    *,
+    generated: datetime | None = None,
 ):
     """Export ingredients to Markdown table format.
 
@@ -439,7 +447,7 @@ def export_to_markdown(
     lines = [
         f"# {title}",
         "",
-        f"Generated: {datetime.now(timezone.utc).isoformat()}",
+        f"Generated: {(generated or export_time()).isoformat()}",
         f"Total: {len(ingredients)} ingredients",
         "",
         "| Identifier | Ontology ID | Preferred Term | Status | Source | Quality | Occurrences |",
@@ -503,6 +511,7 @@ def main(
     format: str,
 ):
     """Export lists of mapped and unmapped ingredients."""
+    generated = export_time() if format in ("markdown", "all") else None
     console.print("\n[bold]Ingredient List Exporter[/bold]")
 
     # Create output directory
@@ -569,17 +578,17 @@ def main(
         elif fmt == "markdown":
             # Mapped MD
             mapped_md = output_dir / "mapped_ingredients.md"
-            count = export_to_markdown(mapped, mapped_md, "Mapped Ingredients", counts_by_id, coverage)
+            count = export_to_markdown(mapped, mapped_md, "Mapped Ingredients", counts_by_id, coverage, generated=generated)
             console.print(f"  ✓ {mapped_md} ({count} records)")
 
             # Unmapped MD
             unmapped_md = output_dir / "unmapped_ingredients.md"
-            count = export_to_markdown(unmapped, unmapped_md, "Unmapped Ingredients", counts_by_id, coverage)
+            count = export_to_markdown(unmapped, unmapped_md, "Unmapped Ingredients", counts_by_id, coverage, generated=generated)
             console.print(f"  ✓ {unmapped_md} ({count} records)")
 
             # All MD
             all_md = output_dir / "all_ingredients.md"
-            count = export_to_markdown(all_ingredients, all_md, "All Ingredients", counts_by_id, coverage)
+            count = export_to_markdown(all_ingredients, all_md, "All Ingredients", counts_by_id, coverage, generated=generated)
             console.print(f"  ✓ {all_md} ({count} records)")
 
     # Summary
