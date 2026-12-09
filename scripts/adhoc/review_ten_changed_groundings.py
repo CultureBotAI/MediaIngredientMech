@@ -150,13 +150,15 @@ def verified_four_operations(source, publication):
 
     def assessment(ref, scientific):
         path = Path(ref["path"])
-        if str(path) not in reports:
-            reports[str(path)] = yaml.safe_load(checked_bytes(source / path, ref["sha256"]))
+        key = (path, ref["sha256"], ref["markdown_sha256"])
+        if key not in reports:
+            reports[key] = yaml.safe_load(checked_bytes(source / path, ref["sha256"]))
             checked_bytes((source / path).with_name("review.md"), ref["markdown_sha256"])
-        report = reports[str(path)]
+        report = reports[key]
         rows = [a for a in report["assessments"] if a["assessment_id"] == ref["assessment_id"]]
         require(
             report["scientific_review"] is scientific
+            and report["reviewer"]["independence"] == "independent"
             and report["completion"] == "completed"
             and report["verdict"] in {"pass", "pass_with_limitations"}
             and len(rows) == 1
@@ -181,6 +183,7 @@ def verified_four_operations(source, publication):
         require(
             mid not in operations
             and path == before["path"]
+            and item["inherited_holds"] == item["residual_holds"]
             and receipt_before["sha256"] == before["sha256"] == prepared["before_inventory"][path]
             and proposal["sha256"]
             == prepared["after_inventory"][path]
