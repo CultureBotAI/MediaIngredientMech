@@ -51,3 +51,10 @@ under captured-byte execution. Final diagnostic receipt:
 `597c0d34a0d76c0164297f981258c43bd4147e88e5e067e2b19cc2541d729518`.
 It records both the native producer digest and the captured bootstrap digest.
 The earlier boundary-only receipts remain as historical evidence.
+
+Final independent read-only recheck: `pytest_release` accepted the correction at
+`3e3e05da800117aa72e068c986242c40a8fd0404`. The reviewer confirmed that the
+subprocess compares the recorded digest to the exact stdin buffer it compiles,
+preserves the original filename and CLI arguments, and records the bootstrap
+digest. The prior 4178 packet and scientific records remain unchanged. No
+remaining technical finding was identified on the corrected diff.
