@@ -5,6 +5,7 @@ Inputs: native inspection JSON and independently verified trace JSON. Output:
 staged YAML for record_review.py validate/save; no corpus or release mutations.
 The scientific prose below is an authored assessment, not a generated verdict.
 """
+import argparse
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -13,6 +14,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--target-json", action="store_true", help="Append a JSON-targeted native observation without rewriting the TSV review")
+args = parser.parse_args()
 STAGE = ROOT / ".temp/rifamycin-skeptic"
 TRACE = ROOT / "reports/rifamycin_skeptic_20261209/trace.json"
 STAGE.mkdir(parents=True, exist_ok=True)
@@ -204,5 +208,21 @@ review["checks"] = [
 ]
 review = json.loads(json.dumps(review))  # Break shared list identity; native YAML forbids anchors.
 review["assessments"][2]["details"] = "The exact reviewed row is: " + json.dumps(trace["full_row"], sort_keys=True, ensure_ascii=False)
+if args.target_json:
+    json_path = "reports/successor_sssom_20261208/chemical-comment-proposals/rifamycin-no-confidence.json"
+    review["review_id"] = now.strftime("%Y%m%dT%H%M%SZ") + "-skeptical-rifamycin-json-no-confidence"
+    review["title"] = "Independent skeptical review of the exact historical Rifamycin JSON proposal"
+    review["started_at"] = "2026-12-09T19:10:58Z"
+    row_target = next(t for t in review["targets"] if t["target_id"] == "rifamycin-full-row")
+    row_target["path"] = json_path
+    row_target["selector"] = "$.proposed_row; subject_id=MIM:0002202; predicate_id=skos:exactMatch; object_id=CHEBI:26580; full-row sha256=" + trace["row_sha256"]
+    row_target["label"] = "Historical JSON proposal containing the complete 13-field Rifamycin row"
+    row_target["semantic_digest"]["algorithm"] = "sha256"
+    for item in review["source"]["inputs"]:
+        item["role"] = "target" if item["path"] in {json_path, "data/ingredients/mapped/Rifamycin.yaml"} else "context"
+    candidate_evidence = next(e for e in review["evidence"] if e["evidence_id"] == "candidate")
+    candidate_evidence.update(reference=json_path, snapshot_sha256=trace["candidate_sha256"], locator="$.proposed_row; all 13 fields; SHA256 " + trace["row_sha256"])
+    review["related_reviews"] = [dict(repository="CultureBotAI/MediaIngredientMech", review_id="20261209T190545Z-skeptical-rifamycin-no-confidence", relationship="Separate JSON-target observation for the identical full row. Preserves the earlier TSV-target review without amendment, supersession or automatic enrollment.")]
+    review["notes"].append("The native reader at MIM 2763d3296e80a0e27c70a0ed6bfe7e1e01740261, src/mediaingredientmech/primary_mapping_methods.py::_reviewer, requires the proposal JSON path and literal algorithm sha256. That contract was independently read. The JSON bytes and all 13 fields were independently reassessed against the existing exact trace and hash-bound owner. The same SUPPORT decision applies, with the same scientific and release limits. No prospective primary-review content was used.")
 (STAGE / "completed-review.yaml").write_text(yaml.safe_dump(review, sort_keys=False, allow_unicode=True), encoding="utf-8")
-print(review_id)
+print(review["review_id"])

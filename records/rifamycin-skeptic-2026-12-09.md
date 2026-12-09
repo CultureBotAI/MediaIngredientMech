@@ -84,3 +84,17 @@ materialized for native checking. None of these steps changed scientific inputs.
 
 The final review's limits exclude source bindings, biological guidance,
 scientific status changes, release permission and automatic enrollment.
+
+At 19:10 UTC the coordinator reported that the ordinary native reader requires
+the pinned proposal JSON as its `snapshot_row` target and the literal digest
+algorithm name `sha256`. I independently read
+`src/mediaingredientmech/primary_mapping_methods.py::_reviewer` at `2763d329`.
+The JSON had already been read and compared across all 13 fields with the TSV.
+I reassessed that exact JSON and appended
+`reviews/structured/20261209T191115Z-skeptical-rifamycin-json-no-confidence/`
+with SUPPORT, preserving the earlier TSV bundle unchanged. The new report
+names the same row and owner hashes. The canonical JSON digest procedure is
+documented in its digest description. Its native validation and save both
+passed. Recreate this explicit target form with the assembly helper's
+`--target-json` option. This additional report retains all scientific and
+release boundaries, including no automatic enrollment.
