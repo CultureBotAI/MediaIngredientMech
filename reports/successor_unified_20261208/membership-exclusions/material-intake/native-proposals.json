@@ -154,7 +154,7 @@
       "historical_disposition": "WITHHOLD",
       "native_source_case_for_inspection": {
         "holds": [
-          "The source spells out the active owner's systematic chemical name. The retired duplicate record was rejected and the broader source ChEBI class is retained separately."
+          "The source spells out the systematic chemical name of the selected owner. MIM:0000247 is a rejected duplicate record with an active registry ID and no lifecycle redirect. The broader source ChEBI class is retained separately."
         ],
         "owner_record": "data/ingredients/mapped/N-_2-acetamido-2-aminoethanesulfonic_Acid.yaml",
         "primary": null,
@@ -166,7 +166,7 @@
         "a18c16244b469ba2105fb727914617d8a41ac82de095fea24ce7eab8b59a06d5"
       ],
       "proposed_action": "existing_owner_proposal",
-      "reason": "The source spells out the active owner's systematic chemical name. The retired duplicate record was rejected and the broader source ChEBI class is retained separately.",
+      "reason": "The source spells out the systematic chemical name of the selected owner. MIM:0000247 is a rejected duplicate record with an active registry ID and no lifecycle redirect. The broader source ChEBI class is retained separately.",
       "scope_owners": [
         {
           "canonical_rows": [
@@ -287,7 +287,7 @@
       "historical_disposition": "WITHHOLD",
       "native_source_case_for_inspection": {
         "holds": [
-          "The source names the methoxyacetate anion. A counterion and the supplied salt are unspecified."
+          "The archived DSMZ excerpt retained in CultureMech names methoxyacetate. The supplied form and counterion are unspecified. This source-named material proposal does not assert an external chemical identity."
         ],
         "owner_record": null,
         "primary": null,
@@ -302,11 +302,11 @@
       "proposed_record_fields": {
         "ingredient_type": "SINGLE_INGREDIENT",
         "mapping_status": "UNMAPPED",
-        "notes": "CultureMech source-material proposal. The source names the methoxyacetate anion. A counterion and the supplied salt are unspecified.",
+        "notes": "CultureMech source-material proposal. The archived DSMZ excerpt retained in CultureMech names methoxyacetate. The supplied form and counterion are unspecified. This source-named material proposal does not assert an external chemical identity.",
         "preferred_term": "Methoxyacetate"
       },
       "proposed_record_path": "data/ingredients/unmapped/Methoxyacetate.yaml",
-      "reason": "The source names the methoxyacetate anion. A counterion and the supplied salt are unspecified.",
+      "reason": "The archived DSMZ excerpt retained in CultureMech names methoxyacetate. The supplied form and counterion are unspecified. This source-named material proposal does not assert an external chemical identity.",
       "scope_owners": [],
       "source_id": "MIMCMREFv1:d160bd27bf29afd7b08e3ed1e2dc76d902f62a1faaaca69b9aadd228919a9fd1",
       "source_label": "Methoxyacetate",
@@ -599,6 +599,14 @@
         "preferred_term": "Deferoxamine mesylate salt"
       },
       "proposed_record_path": "data/ingredients/unmapped/Deferoxamine_mesylate_salt.yaml",
+      "provider_material_evidence": {
+        "material_wording": "Deferoxamine mesylate salt",
+        "provider": "NBRC",
+        "provider_url": "https://www.nite.go.jp/nbrc/catalogue/NBRCMediumDetailServlet?NO=1265",
+        "scope": "named_mesylate_salt",
+        "source_note_sha256": "1cef31ed6ef79995f6252cf20dc3322b385bb267e011ea3839638b9f2e6023ba",
+        "source_record": "Medium 1265"
+      },
       "reason": "The source explicitly names the mesylate. The free parent and the desferrioxamine class have different scopes.",
       "scope_owners": [
         {
@@ -706,7 +714,7 @@
     },
     {
       "all_historical_case_occurrences": 1,
-      "candidate_owner": null,
+      "candidate_owner": "MIM:0002901",
       "chemical_authorities": [
         {
           "cas": [
@@ -721,28 +729,22 @@
           "url": "https://www.ebi.ac.uk/chebi/CHEBI:18170"
         }
       ],
-      "current_source_holds": [],
-      "duplicate_screen": {
-        "examined_keys": [
-          "7783-08-6",
-          "CHEBI:18170",
-          "H2SeO4",
-          "InChI=1S/H2O4Se/c1-5(2,3)4/h(H2,1,2,3,4)",
-          "QYHFIVBSNOWOCQ-UHFFFAOYSA-N",
-          "Selenic acid",
-          "dihydrogen selenate",
-          "selenic acid"
-        ],
-        "hits": {}
+      "constituent_comparison": {
+        "aggregate_receipt_sha256": "5cbf7d88d50ae76d1c8501f4430c96ad1b8336a624c67220ab00d3cb11fbd011",
+        "evidence_pr": "https://github.com/CultureBotAI/MediaIngredientMech/pull/1814",
+        "operator_commit": "138a19509acb3ed66f7c2f1e8af8d4b994d1c09a",
+        "provider_ingredient": "mediadive.ingredient:914",
+        "scope": "selected_constituent_only"
       },
+      "current_source_holds": [],
       "historical_case_id": "c9895aa51ecef31942dc44ceef7048401b7575b322ca3872b33f0cbe312d68ce",
       "historical_decision_sha256": "1c60de37dcfc0cbfcc29c85dff80cd88b34a0bebe1ee53737eaacf5457781a3c",
       "historical_disposition": "WITHHOLD",
       "native_source_case_for_inspection": {
         "holds": [
-          "The source names selenic acid. The existing selenate anion and disodium selenate forms have different material scope."
+          "KOMODO names Se-acid. CultureMech normalized it to selenic acid. In the corresponding source context DSMZ uses the same literal constituent and points to ingredient 914, the original provider ID in UNMAPPED MIM:0002901. Review the source-material link to this existing owner. Preserve its UNMAPPED state and all historical holds."
         ],
-        "owner_record": null,
+        "owner_record": "data/ingredients/unmapped/Se-acid.yaml",
         "primary": null,
         "skeptic": null,
         "source_position": 3924
@@ -751,16 +753,27 @@
       "original_components_sha256": [
         "aaef4b360368a38bad3fd43cddf7af848492e8bb91f408b8705c60f28eaa68ef"
       ],
-      "proposed_action": "new_owner_proposal",
-      "proposed_record_fields": {
-        "ingredient_type": "SINGLE_INGREDIENT",
-        "mapping_status": "UNMAPPED",
-        "notes": "CultureMech source-material proposal. The source names selenic acid. The existing selenate anion and disodium selenate forms have different material scope.",
-        "preferred_term": "Selenic acid"
+      "proposed_action": "existing_owner_proposal",
+      "provider_material_evidence": {
+        "material_wording": "Se-acid",
+        "normalized_label": "Selenic acid",
+        "provider": "KOMODO",
+        "scope": "oxidation_state_unspecified",
+        "source_note_sha256": "3e5ade4428c4819bf5c35222ab48cc8fc0b9083374085a5248c04a3844b77e57",
+        "source_record": "Medium 2075"
       },
-      "proposed_record_path": "data/ingredients/unmapped/Selenic_acid.yaml",
-      "reason": "The source names selenic acid. The existing selenate anion and disodium selenate forms have different material scope.",
+      "reason": "KOMODO names Se-acid. CultureMech normalized it to selenic acid. In the corresponding source context DSMZ uses the same literal constituent and points to ingredient 914, the original provider ID in UNMAPPED MIM:0002901. Review the source-material link to this existing owner. Preserve its UNMAPPED state and all historical holds.",
       "scope_owners": [
+        {
+          "canonical_rows": [],
+          "id": "MIM:0002901",
+          "identifier": "UNMAPPED_0517",
+          "label": "Se-acid",
+          "mapping_status": "UNMAPPED",
+          "owner_sha256": "938ec4d7b736977173d45a175d6bb2d6908241ade03d86a0d6884a57a387cacc",
+          "record": "data/ingredients/unmapped/Se-acid.yaml",
+          "registry_state": "active"
+        },
         {
           "canonical_rows": [
             {
@@ -911,14 +924,14 @@
       "upstream_chemical_id": "CHEBI:48828"
     }
   ],
-  "current_input_sha256": "658dbc0dff25f86817417a0c59a0872b21d131cd5e758e7b93140c64bfd73e8b",
+  "current_input_sha256": "60eebb99a38ae748cb6c166b88fa5124374d2a71c3e0a6feb322d058ee06f469",
   "ledger_inputs": {
     "data/ids/mim_id_lifecycle.tsv": "58a6eea78d16f130cb66a8340970a314bfacee2ab7d2c7e05da38e41398aadb2",
     "data/ids/mim_id_registry.tsv": "94e49af49d351825ac47cf2f42cf3104138a1bbcd9d21791b77dd3b1b359dee7"
   },
   "native_owner_count": 9980,
   "native_record_inventory_sha256": "ed8e04991f92a133f3008eca134918be44e6f40bb25fbb0809aa43740fc7c73b",
-  "new_records_passing_native_in_memory_validation": 3,
+  "new_records_passing_native_in_memory_validation": 2,
   "original_case_rejoin_sha256": "335731546811603521f88dd9043d8cfd0763e68bd08faf6929a197e611b7c57e",
   "persisted_ids": 0,
   "status": "proposed_for_review"

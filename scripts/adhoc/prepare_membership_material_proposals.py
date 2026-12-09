@@ -29,7 +29,7 @@ CASES = {
     "Methoxyacetate": (
         "new_owner_proposal",
         None,
-        "The source names the methoxyacetate anion. A counterion and the supplied salt are unspecified.",
+        "The archived DSMZ excerpt retained in CultureMech names methoxyacetate. The supplied form and counterion are unspecified. This source-named material proposal does not assert an external chemical identity.",
     ),
     "ATP": (
         "hold_supplied_form",
@@ -37,9 +37,9 @@ CASES = {
         "The source names ATP. Its provider-supplied counterion and protonation state are unspecified.",
     ),
     "Selenic acid": (
-        "new_owner_proposal",
-        None,
-        "The source names selenic acid. The existing selenate anion and disodium selenate forms have different material scope.",
+        "existing_owner_proposal",
+        "MIM:0002901",
+        "KOMODO names Se-acid. CultureMech normalized it to selenic acid. In the corresponding source context DSMZ uses the same literal constituent and points to ingredient 914, the original provider ID in UNMAPPED MIM:0002901. Review the source-material link to this existing owner. Preserve its UNMAPPED state and all historical holds.",
     ),
     "Zinc": (
         "hold_supplied_form",
@@ -59,7 +59,7 @@ CASES = {
     "ACES (N-(2-Acetamido)-2-aminoethanesulfonic acid)": (
         "existing_owner_proposal",
         "MIM:0001745",
-        "The source spells out the active owner's systematic chemical name. The retired duplicate record was rejected and the broader source ChEBI class is retained separately.",
+        "The source spells out the systematic chemical name of the selected owner. MIM:0000247 is a rejected duplicate record with an active registry ID and no lifecycle redirect. The broader source ChEBI class is retained separately.",
     ),
     "ACES buffer": (
         "hold_supplied_form",
@@ -93,7 +93,7 @@ CASES = {
     ),
 }
 BOUNDARIES = {
-    "CHEBI:18170": ["MIM:0002251"],
+    "CHEBI:18170": ["MIM:0002901", "MIM:0002251"],
     "CHEBI:3507": ["MIM:0000641"],
     "CHEBI:39061": ["MIM:0001745", "MIM:0000247"],
     "CHEBI:4356": ["MIM:0000920"],
@@ -124,10 +124,6 @@ NEW = {
     "Methoxyacetate": (
         "Methoxyacetate",
         ["methoxyacetate", "2-methoxyacetate", "2-methoxyacetate(1-)"],
-    ),
-    "Selenic acid": (
-        "Selenic_acid",
-        ["selenic acid", "dihydrogen selenate", "H2SeO4", "7783-08-6"],
     ),
     "Deferoxamine mesylate salt": (
         "Deferoxamine_mesylate_salt",
@@ -223,26 +219,26 @@ def canonical(by_id):
     return owners, index
 
 
+def pinned_document(path, expected):
+    raw = path.read_bytes()
+    observed = prior.sha(raw)
+    prior.verify(observed == expected, "unexpected original evidence: " + str(path))
+    return json.loads(raw), observed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("current", "historical", "authority", "output"):
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--only", help="inspect one current source identifier")
     args = parser.parse_args()
-    current_raw = args.current.read_bytes()
-    history_raw = args.historical.read_bytes()
-    prior.verify(
-        prior.sha(current_raw)
-        == "658dbc0dff25f86817417a0c59a0872b21d131cd5e758e7b93140c64bfd73e8b",
-        "unknown current material evidence",
+    current, current_sha = pinned_document(
+        args.current, "60eebb99a38ae748cb6c166b88fa5124374d2a71c3e0a6feb322d058ee06f469"
     )
-    prior.verify(
-        prior.sha(history_raw)
-        == "335731546811603521f88dd9043d8cfd0763e68bd08faf6929a197e611b7c57e",
-        "unknown M5 historical case rejoin",
+    history, history_sha = pinned_document(
+        args.historical,
+        "335731546811603521f88dd9043d8cfd0763e68bd08faf6929a197e611b7c57e",
     )
-    current = json.loads(current_raw)
-    history = json.loads(history_raw)
     selection = (
         current["cases"] if not args.only else {args.only: current["cases"][args.only]}
     )
@@ -327,6 +323,10 @@ def main():
                     for n in AUTHORITY.get(sid, [])
                 ],
             }
+            if "provider_material_evidence" in case:
+                result["provider_material_evidence"] = case[
+                    "provider_material_evidence"
+                ]
             for mid in BOUNDARIES.get(sid, []):
                 path = by_id[mid]
                 record = records[path]
@@ -343,11 +343,26 @@ def main():
                     }
                 )
             if selected:
+                owner_record = records[by_id[selected]]
+                expected_status = "UNMAPPED" if selected == "MIM:0002901" else "MAPPED"
                 prior.verify(
-                    records[by_id[selected]]["mapping_status"] == "MAPPED"
+                    owner_record["mapping_status"] == expected_status
                     and registry.states[selected][0] == "active",
-                    "proposed owner inactive",
+                    "proposed owner status or registry state differs",
                 )
+                if selected == "MIM:0002901":
+                    prior.verify(
+                        owner_record["preferred_term"] == "Se-acid"
+                        and "(source_id=mediadive.ingredient:914)" in owner_record["notes"],
+                        "existing owner lacks the original provider identity",
+                    )
+                    result["constituent_comparison"] = {
+                        "evidence_pr": "https://github.com/CultureBotAI/MediaIngredientMech/pull/1814",
+                        "operator_commit": "138a19509acb3ed66f7c2f1e8af8d4b994d1c09a",
+                        "aggregate_receipt_sha256": "5cbf7d88d50ae76d1c8501f4430c96ad1b8336a624c67220ab00d3cb11fbd011",
+                        "provider_ingredient": "mediadive.ingredient:914",
+                        "scope": "selected_constituent_only",
+                    }
             if action == "new_owner_proposal":
                 slug, names = NEW[label]
                 keys = [*names, label]
@@ -420,8 +435,8 @@ def main():
         "native_record_inventory_sha256": prior.CATALOG,
         "canonical_review_sha256": prior.REVIEW_SHA,
         "ledger_inputs": {k: prior.sha(v) for k, v in rr.items()},
-        "current_input_sha256": prior.sha(args.current.read_bytes()),
-        "original_case_rejoin_sha256": prior.sha(args.historical.read_bytes()),
+        "current_input_sha256": current_sha,
+        "original_case_rejoin_sha256": history_sha,
         "new_records_passing_native_in_memory_validation": len(proposed),
         "persisted_ids": 0,
         "admitted_bindings": 0,

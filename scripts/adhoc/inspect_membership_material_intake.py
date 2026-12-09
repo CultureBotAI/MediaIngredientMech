@@ -170,6 +170,37 @@ def inspect(args):
                 for r in source_holds
             ],
         }
+        if sid == "CHEBI:18170":
+            (descriptor,) = originals
+            note = descriptor["notes"]
+            prior.verify(
+                "Se-acid" in note and "normalized here as Selenic acid" in note,
+                "upstream and normalized selenium names require reassessment",
+            )
+            proof["provider_material_evidence"] = {
+                "provider": "KOMODO",
+                "source_record": "Medium 2075",
+                "material_wording": "Se-acid",
+                "normalized_label": descriptor["preferred_term"],
+                "scope": "oxidation_state_unspecified",
+                "source_note_sha256": prior.sha(note.encode()),
+            }
+        if sid == "CHEBI:4356":
+            (descriptor,) = originals
+            note = descriptor["notes"]
+            prior.verify(
+                "NBRC Medium 1265 specifies" in note
+                and "Deferoxamine mesylate salt" in note,
+                "NBRC salt evidence differs",
+            )
+            proof["provider_material_evidence"] = {
+                "provider": "NBRC",
+                "source_record": "Medium 1265",
+                "material_wording": "Deferoxamine mesylate salt",
+                "provider_url": "https://www.nite.go.jp/nbrc/catalogue/NBRCMediumDetailServlet?NO=1265",
+                "scope": "named_mesylate_salt",
+                "source_note_sha256": prior.sha(note.encode()),
+            }
         if sid == "CHEBI:46760":
             owner_path = "data/ingredients/mapped/Tricine.yaml"
             raw_owner = snapshot(ROOT, prior.MIM, owner_path)
