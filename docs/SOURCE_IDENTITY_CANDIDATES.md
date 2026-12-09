@@ -63,12 +63,12 @@ ordinary release/consumer gates still follow separately.
 
 ## Input contract
 
-The closed top-level JSON object has these fields (version 1):
+The closed top-level JSON object has these fields:
 
 | Field | Value |
 | --- | --- |
-| `schema_version` | Integer `1` |
-| `capability` | `reviewed-source-bindings-v1` |
+| `schema_version` | Integer `2` for new source selections, or `1` to replay a historical selection |
+| `capability` | `reviewed-source-bindings-v2` for version 2, `reviewed-source-bindings-v1` for version 1 |
 | `source` | Table paths/hashes, column selectors and explicit source CURIE prefixes, below |
 | `record_inputs` | Exact repository-relative path → SHA256 for **all** current mapped and unmapped ingredient YAML records |
 | `ledger_inputs` | Exact paths/hashes for `data/ids/mim_id_registry.tsv` and `data/ids/mim_id_lifecycle.tsv` |
@@ -212,7 +212,17 @@ Conversely, a supported external mapping never rescues an unsupported source
 identity. No source row is appended to the canonical external table or admitted
 through `identity-projection-v1`.
 
-Consumers must explicitly accept `reviewed-source-bindings-v1` and run
+Version 2 consults the current proposed owner's explicitly rejected synonym
+entries before writing the two source SSSOM tables. A matching provider
+label has an empty `subject_label` cell, and the native consumer claim
+omits that field. The original source row, all occurrences and the reviewed
+identity digest remain in `source-decisions.json`. Other source labels and
+the owner's preferred label retain their original roles. The [SSSOM
+subject-label field](https://mapping-commons.github.io/sssom/subject_label/)
+is recommended and optional. A version 1 selection reproduces its original
+source labels.
+
+Consumers must explicitly accept the selected version's capability and run
 `validate_candidate(root, review_path, output)` against the actual maintained
 root and exact review. Hash-checking an output manifest alone is insufficient:
 validation reconstructs all products from source and evidence. The helper
