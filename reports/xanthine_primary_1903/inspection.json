@@ -1,0 +1,162 @@
+{
+  "aggregate_owner_equal": true,
+  "alias_checks": [
+    {
+      "source": "NIST Chemistry WebBook",
+      "token": "2,6-dihydroxypurine",
+      "type": "SYNONYM"
+    },
+    {
+      "source": "ChemIDplus",
+      "token": "2,6-dioxo-1,2,3,6-tetrahydropurine",
+      "type": "SYNONYM"
+    },
+    {
+      "source": "IUPAC",
+      "token": "3,9-dihydro-1H-purine-2,6-dione",
+      "type": "IUPAC NAME"
+    },
+    {
+      "source": "ChemIDplus",
+      "token": "9H-purine-2,6-(1H,3H)-dione",
+      "type": "SYNONYM"
+    },
+    {
+      "source": "IUBMB",
+      "token": "Xan",
+      "type": "SYNONYM"
+    },
+    {
+      "source": "ChemIDplus",
+      "token": "purine-2(3H),6(1H)-dione",
+      "type": "SYNONYM"
+    },
+    {
+      "source": "ChEBI 17712 and 48517 CAS cross-references",
+      "token": "CAS:69-89-6",
+      "type": "shared display registry annotation"
+    }
+  ],
+  "candidate_confidence": "0.9",
+  "changed_fields": [
+    "comment"
+  ],
+  "chebi_captures": [
+    {
+      "id": "CHEBI:17712",
+      "sha256": "2aa1bf444738308831318e577ae7e6a0fed981702348d6ccc35ae3eb06f44e60",
+      "stars": 3,
+      "url": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/17712/"
+    },
+    {
+      "id": "CHEBI:48517",
+      "sha256": "b6c12c0f7b903706701f57b7291e6dd4fc3e7f886127d77ee8092729f45e0cc5",
+      "stars": 3,
+      "url": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/48517/"
+    },
+    {
+      "id": "CHEBI:15318",
+      "sha256": "ebfd4d3083325632f86320f5e553629153c6a7214211f036981e897ebf6ec537",
+      "stars": 3,
+      "url": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/15318/"
+    }
+  ],
+  "chemistry": {
+    "cas_shared_by_both_tautomers": true,
+    "charge": 0,
+    "formula": "C5H4N4O2",
+    "generic_parent": "CHEBI:15318",
+    "standard_inchi": "InChI=1S/C5H4N4O2/c10-4-2-3(7-1-6-2)8-5(11)9-4/h1H,(H3,6,7,8,9,10,11)",
+    "standard_inchi_key": "LRFVTYWOQMYALW-UHFFFAOYSA-N",
+    "standard_inchi_shared_by_both_tautomers": true
+  },
+  "code_inputs": [
+    {
+      "path": "kg_microbe/utils/ingredient_identity.py",
+      "revision": "5adb47dc8cd1f711c1c25d43c77affe19e4fe024",
+      "sha256": "c637cc181b68984ddc15014b61acc0c6f7731b47381fb3bb3dc24552bb786c1a"
+    },
+    {
+      "path": "mappings/ingredient_name_scopes.tsv",
+      "revision": "5adb47dc8cd1f711c1c25d43c77affe19e4fe024",
+      "sha256": "683c5410418f2d33a41985a1d168c8f86e47b7fa2a91ea8c97bc9f029f4d3f8a"
+    },
+    {
+      "path": "tests/test_chemical_scope_contract.py",
+      "revision": "5adb47dc8cd1f711c1c25d43c77affe19e4fe024",
+      "sha256": "6fe60146d0f809424873409122567b7829f2e728aefacd9f586da0df931f1edb"
+    },
+    {
+      "path": "scripts/build_mim_ingredient_sssom.py",
+      "revision": "54054de9b7b5cd60650dc65939a4f87edf542867",
+      "sha256": "e5571d3bf5b29003324559dbe33abadc08978a6db8140a880ffa05f201b28462"
+    }
+  ],
+  "confidence_origin": "MANUAL_CURATION deterministic native fallback grade; not a measured probability",
+  "december_archive_sha256": "1e5357160774064ae652e6494dbc20cc3906a70117019b8be526053847c16ea9",
+  "december_decision": {
+    "disposition": "WITHHOLD",
+    "evidence_key": "2961",
+    "object_id": "CHEBI:17712",
+    "owner_record": "data/ingredients/mapped/Xanthine.yaml",
+    "owner_record_sha256": "b69f45727c5b23b93828370a437fca038a3e1c7a356172e247ef5d3357a70291",
+    "predicate_id": "skos:exactMatch",
+    "review_evidence": "reports/successor_sssom_20261208/evidence/rows-029.json",
+    "review_reason": "The native owner expressly corrects the asserted grounding method from CAS lookup to manual scope review. The published comment still describes the ingredient as CAS-grounded.",
+    "row_sha256": "f411fced45a95702d0d844dc45bb02f766f03284054d634acaf3e1c2ffa71b9e",
+    "source_position": "2961",
+    "subject_id": "MIM:0002647"
+  },
+  "december_held_row": {
+    "comment": "Retain the existing CAS-grounded ingredient representation CHEBI:17712 and CAS 69-89-6. Generic trait observations named xanthine use CHEBI:15318. Preserve the native child-to-parent relation, not global exact equivalence. Standard InChI agreement does not establish a tautomer-pure reagent. Existing recipe references are retained; unqualified source observations do not acquire 9H specificity.",
+    "confidence": "0.8",
+    "mapping_date": "2026-09-23",
+    "mapping_justification": "semapv:ManualMappingCuration",
+    "object_id": "CHEBI:17712",
+    "object_label": "9H-xanthine",
+    "object_source": "obo:chebi.owl",
+    "other": "2,6-dihydroxypurine|2,6-dioxo-1,2,3,6-tetrahydropurine|3,9-dihydro-1H-purine-2,6-dione|9H-purine-2,6-(1H,3H)-dione|Xan|purine-2(3H),6(1H)-dione|CAS:69-89-6",
+    "predicate_id": "skos:exactMatch",
+    "source": "MIM:PubChem|MIM:curator=refresh_occurrence_statistics|kgm:chebi_xrefs|kgm:mediaingredientmech_reviewed|kgm:mediaingredientmech_reviewed[curator=auto_classify_ingredient_type]|kgm:mediaingredientmech_reviewed[curator=cbclaw_kg_microbe_sweep]|kgm:primary_mappings[kegg_compound]|MIM:curator=kgmicrobe_scope_review",
+    "subject_id": "MIM:0002647",
+    "subject_label": "Xanthine",
+    "validation_method": "manual:kgmicrobe_scope_review|SCOPE_REVIEW|2026-09-23"
+  },
+  "december_manifest_sha256": "9948440dff7f71e883689d5521186b0cf021de36b53755fff745effbeb00c86a",
+  "field_count": 13,
+  "generated_position": 3334,
+  "generated_row_sha256": "9dc9e9af9f7bcc9069adcbcb5893f6b591de972df39cd34fb03975b5b27816b6",
+  "historical_generation_sha256": "a8928a885c5dd9f0cd3620c28bd502bdf41ae2e826e5aa83b0767f27f25de670",
+  "old_kg_confidence": "0.8",
+  "old_kg_manifest_sha256": "b02a92446e8a613fd0d96b0dd8147d439733fcf73e731b363a6388e95d616703",
+  "old_kg_row": {
+    "comment": "Retain the existing CAS-grounded ingredient representation CHEBI:17712 and CAS 69-89-6. Generic trait observations named xanthine use CHEBI:15318. Preserve the native child-to-parent relation, not global exact equivalence. Standard InChI agreement does not establish a tautomer-pure reagent. Existing recipe references are retained; unqualified source observations do not acquire 9H specificity.",
+    "confidence": "0.8",
+    "mapping_date": "2026-09-23",
+    "mapping_justification": "semapv:ManualMappingCuration",
+    "object_id": "CHEBI:17712",
+    "object_label": "9H-xanthine",
+    "object_source": "obo:chebi.owl",
+    "other": "2,6-dihydroxypurine|2,6-dioxo-1,2,3,6-tetrahydropurine|3,9-dihydro-1H-purine-2,6-dione|9H-purine-2,6-(1H,3H)-dione|Xan|purine-2(3H),6(1H)-dione|CAS:69-89-6",
+    "predicate_id": "skos:exactMatch",
+    "source": "MIM:PubChem|MIM:curator=refresh_occurrence_statistics|kgm:chebi_xrefs|kgm:mediaingredientmech_reviewed|kgm:mediaingredientmech_reviewed[curator=auto_classify_ingredient_type]|kgm:mediaingredientmech_reviewed[curator=cbclaw_kg_microbe_sweep]|kgm:primary_mappings[kegg_compound]|MIM:curator=kgmicrobe_scope_review",
+    "subject_id": "MIM:Xanthine",
+    "subject_label": "Xanthine",
+    "validation_method": "manual:kgmicrobe_scope_review|SCOPE_REVIEW|2026-09-23"
+  },
+  "old_kg_row_sha256": "2b3a032395eaa06a18220a6badf7b901867d182a57509b408b8757842884923c",
+  "owner_sha256": "b69f45727c5b23b93828370a437fca038a3e1c7a356172e247ef5d3357a70291",
+  "proposal_sha256": "9bcd0673169f585529047a5e5ee03a35afa176d5012cc7834a4b196c446c3d22",
+  "proposed_row_sha256": "167ef3718e53e93048c743566666f5349cf17dd4b373846afb332159db884991",
+  "proposed_tsv_sha256": "4c6bfb897bb280f963701e986e2c1a4007cdfe82ebe84eaf0b752f7b43f95bd6",
+  "review_scope": "One complete historical candidate; chemical identity, aliases, grading and provenance only",
+  "scientific_or_release_dispositions_written": 0,
+  "source_tokens": [
+    "MIM:PubChem",
+    "MIM:reports/sssom_completion_20260921/mapping_review/chemical-scope-review.md",
+    "MIM:https://github.com/CultureBotAI/MediaIngredientMech/issues/1258",
+    "MIM:curator=stable_id_adoption",
+    "kgm:mediaingredientmech_reviewed[manifest=b02a92446e8a613fd0d96b0dd8147d439733fcf73e731b363a6388e95d616703]",
+    "kgm:native_ontology:chebi"
+  ]
+}
