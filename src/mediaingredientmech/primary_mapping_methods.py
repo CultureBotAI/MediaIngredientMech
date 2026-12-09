@@ -1,4 +1,4 @@
-"""Apply reviewed method and confidence to an exact generated primary SSSOM row.
+"""Apply an explicitly bounded correction to an exact generated primary SSSOM row.
 
 The stable generator supplies its captured input bytes and the native structured
 review parser. This operation grants no release disposition.
@@ -26,12 +26,15 @@ ROLES = {
     "primary": r"reviews/structured/[^/]+/review\.yaml",
     "skeptic": r"reviews/structured/[^/]+/review\.yaml",
 }
+METHOD_SCOPE = "mapping_method"
+COMMENT_SCOPE = "chemical_scope_comment"
 
 
 class ReviewedPrimary(NamedTuple):
     owner_path: str
     generated_sha256: str
     reviewed_items: tuple[tuple[str, str], ...]
+    correction_scope: str = METHOD_SCOPE
 
     @property
     def reviewed_row(self):
@@ -72,15 +75,22 @@ def _entries(index_bytes):
         isinstance(index, dict)
         and set(index) == {"schema_version", "entries"}
         and type(index["schema_version"]) is int
-        and index["schema_version"] == 1
+        and index["schema_version"] in (1, 2)
         and isinstance(index["entries"], list),
         "invalid index",
     )
     seen = set()
+    fields = {"subject_id", "generated_row_sha256", *ROLES}
+    if index["schema_version"] == 2:
+        fields.add("correction_scope")
     for item in index["entries"]:
         _require(
-            isinstance(item, dict) and set(item) == {"subject_id", "generated_row_sha256", *ROLES},
+            isinstance(item, dict) and set(item) == fields,
             "incomplete index entry",
+        )
+        _require(
+            item.get("correction_scope", METHOD_SCOPE) in (METHOD_SCOPE, COMMENT_SCOPE),
+            "unknown correction scope",
         )
         subject = item["subject_id"]
         _require(
@@ -94,15 +104,15 @@ def _entries(index_bytes):
         for role, pattern in ROLES.items():
             ref = item[role]
             paired = role in {"primary", "skeptic"}
-            fields = {"path", "sha256", "markdown_sha256"} if paired else {"path", "sha256"}
-            _require(isinstance(ref, dict) and set(ref) == fields, f"invalid {role} reference")
+            ref_fields = {"path", "sha256", "markdown_sha256"} if paired else {"path", "sha256"}
+            _require(isinstance(ref, dict) and set(ref) == ref_fields, f"invalid {role} reference")
             path = ref["path"]
             _require(
                 isinstance(path, str)
                 and re.fullmatch(pattern, path)
                 and all(part not in {"", ".", ".."} for part in path.split("/"))
                 and not any(ord(char) < 32 or char == "\\" for char in path)
-                and all(_sha(ref[key]) for key in fields - {"path"}),
+                and all(_sha(ref[key]) for key in ref_fields - {"path"}),
                 f"unsafe {role} path or digest",
             )
         _require(item["primary"]["path"] != item["skeptic"]["path"], "review bundles must differ")
@@ -187,6 +197,10 @@ def _load_entry(item, captured, parse_review_bundle, schema):
     proposal = json.loads(
         _verified(captured, proposal_ref["path"], proposal_ref["sha256"]), object_pairs_hook=_unique
     )
+    scope = item.get("correction_scope", METHOD_SCOPE)
+    _require(
+        proposal.get("correction_scope", METHOD_SCOPE) == scope, "proposal correction scope differs"
+    )
     row = proposal["proposed_row"]
     _require(
         isinstance(row, dict)
@@ -228,7 +242,9 @@ def _load_entry(item, captured, parse_review_bundle, schema):
         )
         identities.append(_reviewer(report, role, item, row_hash))
     _require(identities[0] != identities[1], "both scientific assessments have the same reviewer")
-    return ReviewedPrimary(owner_ref["path"], item["generated_row_sha256"], tuple(row.items()))
+    return ReviewedPrimary(
+        owner_ref["path"], item["generated_row_sha256"], tuple(row.items()), scope
+    )
 
 
 def load_reviewed(index_bytes, captured, *, parse_review_bundle):
@@ -248,6 +264,22 @@ def load_reviewed(index_bytes, captured, *, parse_review_bundle):
         }
 
 
+def propose_chemical_comment(generated_row, comment):
+    """Render a comment-only candidate for full-row review, without enrolling it."""
+    _require(
+        set(generated_row) == FIELDS and all(isinstance(v, str) for v in generated_row.values()),
+        "incomplete generated primary row",
+    )
+    _require(
+        generated_row["comment"] == ""
+        and isinstance(comment, str)
+        and bool(comment.strip())
+        and not any(c in comment for c in "\t\r\n"),
+        "comment correction requires an empty original and single-line wording",
+    )
+    return dict(generated_row, comment=comment)
+
+
 def apply_reviewed(entry, generated_primary_row, owner_relative_path):
     """Require the exact generated input and preserve every field outside the reviewed change."""
     _require(str(owner_relative_path) == entry.owner_path, "generator selected another owner")
@@ -257,7 +289,11 @@ def apply_reviewed(entry, generated_primary_row, owner_relative_path):
     )
     result = dict(generated_primary_row)
     reviewed = entry.reviewed_row
-    for field in ("mapping_justification", "confidence"):
-        result[field] = reviewed[field]
+    if entry.correction_scope == COMMENT_SCOPE:
+        result = propose_chemical_comment(generated_primary_row, reviewed["comment"])
+    else:
+        _require(entry.correction_scope == METHOD_SCOPE, "unknown correction scope")
+        for field in ("mapping_justification", "confidence"):
+            result[field] = reviewed[field]
     _require(result == reviewed, "review would change another field")
     return result

@@ -116,3 +116,53 @@ def test_generator_cannot_modify_approved_scientific_row(captured):
         payload_sha256(entry.reviewed_row)
         == "196848688d7a16bcf53dbfccbf45d39e55769891639f1628a2908096ad136a84"
     )
+
+
+def test_v2_preserves_the_original_method_proposal_and_reviews(captured):
+    index = json.loads(INDEX)
+    index["schema_version"] = 2
+    index["entries"][0]["correction_scope"] = methods.METHOD_SCOPE
+    assert load(json.dumps(index).encode(), captured) == load(INDEX, captured)
+    index["entries"][0]["correction_scope"] = methods.COMMENT_SCOPE
+    with pytest.raises(ValueError, match="proposal correction scope differs"):
+        load(json.dumps(index).encode(), captured)
+
+
+@pytest.mark.parametrize("version,scope", [(1, "chemical_scope_comment"), (2, None), (2, "any")])
+def test_scope_is_strictly_versioned(version, scope):
+    index = json.loads(INDEX)
+    index["schema_version"] = version
+    if scope is not None:
+        index["entries"][0]["correction_scope"] = scope
+    with pytest.raises(ValueError, match="incomplete index entry|unknown correction scope"):
+        methods.required_inputs(json.dumps(index).encode())
+
+
+def test_comment_scope_applies_only_to_the_exact_empty_comment():
+    source = dict.fromkeys(methods.FIELDS, "")
+    source.update(subject_id="MIM:0012345", object_id="CHEBI:1", other="old alias")
+    reviewed = methods.propose_chemical_comment(source, "Reviewed representation.")
+    entry = methods.ReviewedPrimary(
+        "data/ingredients/mapped/Example.yaml",
+        payload_sha256(source),
+        tuple(reviewed.items()),
+        methods.COMMENT_SCOPE,
+    )
+    assert methods.apply_reviewed(entry, source, entry.owner_path) == reviewed
+    for field in set(source) - {"comment"}:
+        changed = dict(reviewed, **{field: "other"})
+        with pytest.raises(ValueError, match="change another field"):
+            methods.apply_reviewed(
+                entry._replace(reviewed_items=tuple(changed.items())), source, entry.owner_path
+            )
+    with pytest.raises(ValueError, match="primary row differs"):
+        methods.apply_reviewed(entry, dict(source, confidence="0.9"), entry.owner_path)
+    with pytest.raises(ValueError, match="change another field"):
+        methods.apply_reviewed(
+            entry._replace(correction_scope=methods.METHOD_SCOPE), source, entry.owner_path
+        )
+    for comment in ("", "  ", "another\tfield", "second\nrow"):
+        with pytest.raises(ValueError, match="empty original"):
+            methods.propose_chemical_comment(source, comment)
+    with pytest.raises(ValueError, match="empty original"):
+        methods.propose_chemical_comment(reviewed, "A replacement.")
