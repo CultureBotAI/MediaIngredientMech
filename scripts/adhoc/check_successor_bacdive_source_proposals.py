@@ -34,7 +34,7 @@ INPUTS = {
 
 def owners_at(revision, selected):
     result = {}
-    archive = git(ROOT, "archive", revision, "data/ingredients")
+    archive = git(ROOT, "archive", "--prefix=data/ingredients/", revision + ":data/ingredients")
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
         for item in tar:
             if not item.isfile() or not item.name.endswith(".yaml"):
