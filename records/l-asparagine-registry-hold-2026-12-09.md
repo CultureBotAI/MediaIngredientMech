@@ -130,3 +130,15 @@ helper now retains the old source base and compares every local and committed
 input directly, then reports the actual native reader result. No scientific
 bundle or source input was changed. The required historical all-bundle check
 began only after the acetone check had terminated successfully.
+
+## Separate PR review
+
+[Draft PR 1945](https://github.com/CultureBotAI/MediaIngredientMech/pull/1945)
+was reviewed read-only at `a0de4f96ea0c539269c6abaa50f3c34750675e1f`.
+The actual GitHub file list contains only the 15 new evidence, review and helper
+files relative to the pinned comparison branch. The pass checked full-row
+scope, the four-input original receipt, six-table search bounds, dependent KG
+provenance, NCIT synonym semantics, inherited confidence, unchanged sibling
+holds, truthful primary attribution and native verification claims. No further
+finding was identified beyond open issues 1883 and 1944. No files or outputs
+were edited during that review pass.
