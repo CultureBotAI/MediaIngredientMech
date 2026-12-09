@@ -1,6 +1,6 @@
 # Five duplicate-identifier groups in the December successor
 
-All 13 original records still have the same permanent MIM accession and preferred name. Six acquired a different native identifier. For each of those six, the former identifier is present in the native legacy list, the accession adoption is recorded in its curation history, and the exact assertion about the old target is withheld. The successor contains no exact assertion for any of their six replacement identifiers. The original and current decisions for each material are in [the owner inventory](owners.tsv).
+All 13 original records still have the same permanent MIM accession and preferred name. Six acquired a different native identifier. For each of those six, the former identifier is present in the native legacy list, the accession adoption is recorded in its curation history, and the exact assertion about the old target is withheld. The successor contains no exact assertion for any of their six replacement identifiers. Both decision columns in [the owner inventory](owners.tsv) come from the successor review. The first looks up the previous target and the second looks up the current target.
 
 | Previous identifier | Previous records | Current records with that identifier |
 |---|---:|---:|
@@ -15,8 +15,7 @@ The native duplicate audit compares identifiers within the curated collection. I
 The trace compares native records before accession adoption (`91b7384e136e146350426b96648a3eb1e06cb899`) with the complete candidate (`fc845f3d7e3de7ca2b6bfbea70b8dfbff7e2feba`). Extract `mapping-dispositions.tsv` from the reviewed successor package and run the trace from this checkout.
 
 ```sh
-python scripts/adhoc/trace_successor_duplicate_families.py /path/to/mapping-dispositions.tsv > .temp/traced-duplicate-owners.tsv
-diff reports/successor_sssom_20261208/duplicate_families/owners.tsv .temp/traced-duplicate-owners.tsv
+python scripts/adhoc/trace_successor_duplicate_families.py /path/to/mapping-dispositions.tsv | diff reports/successor_sssom_20261208/duplicate_families/owners.tsv -
 python scripts/audit_duplicate_identifiers.py --check
 ```
 
