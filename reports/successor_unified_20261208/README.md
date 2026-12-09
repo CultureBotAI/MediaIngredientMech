@@ -1,5 +1,21 @@
 # Unified comparison rebuild for the December MIM candidate
 
+## Source checks for the sulfate hydrates
+
+The M5 occurrence table and the original CultureMech records at `13c710defa9eddf17dab531f40b915e449f68663` agree on 78 complete component descriptors across five source spellings. The three historical ledger labels account for 74 of them. Of the 78 original descriptors, 48 carry ChEBI identifiers for the anhydrous parents and 30 carry MediaDive source identifiers. The local lookup column gives the anhydrous ChEBI identifier in all 78 rows. [Counts by source spelling and original term](hydrate-source-counts.json)
+
+Four original descriptors use the compact or middle-dot spelling of magnesium sulfate hexahydrate. Each names the hexahydrate and carries anhydrous `CHEBI:32599` as its original term. The added label-specific vetoes cover those two spellings even if the positive owner changes. The earlier checker accepted the anhydrous ID on both spellings when the owner was blank. The current checker rejects both and accepts the same ID on the unqualified magnesium sulfate control. [Magnesium form review](https://github.com/CultureBotAI/MediaIngredientMech/issues/663)
+
+To reproduce the readback, pass the pinned M5 occurrence table and a CultureMech checkout containing the revision above.
+
+```sh
+python scripts/adhoc/verify_successor_hydrate_source_rows.py "$CULTUREMECH/output/ingredient_occurrences.tsv" "$CULTUREMECH"
+```
+
+The pinned Claw producer accepts 90 of the 93 rejection rules independently, including both new exclusions. The ordinary rebuild still stops on the first of the three historical owner pins. Chromium has three occurrences. Magnesium has 36 across its three spellings. Ferric sulfate has 39 for the historical ledger spelling and a competing unresolved owner. The current canonical SSSOM positions listed below remain withheld. [Chromium and magnesium routing](https://github.com/CultureBotAI/MediaIngredientMech/issues/1245) · [Ferric sulfate owner review](https://github.com/CultureBotAI/MediaIngredientMech/issues/873)
+
+## Earlier comparison against the 91-rule ledger
+
 Claw read all 9,980 MIM records and stopped on line 20 of the rejection ledger. Cumulative replay found 88 passing rejection checks and three conflicts among 91 rules. The ordinary producer exited before writing an artifact with either label index. The committed comparison and its freshness stamp still describe the earlier 4,170-row export.
 
 | Source label | Required comparison identifier | Native identifier with regenerated index | Permanent record | Rejected parent ID |
