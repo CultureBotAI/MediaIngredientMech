@@ -8,6 +8,8 @@ The inherited December canonical table has zero rows for this subject or target,
 
 ## Reproduction
 
+The M5 rerun used its original release checkout and KG-Microbe build artifacts. Its complete readback matched the committed JSON byte for byte (SHA-256 `5dca6af21956b501bda14ba68f429007198e9ba8f6becfe02a29b72d5f4b4f2a`). The comparison captures the bytes used by each parser. Altering the provider HTML by one byte caused the checker to refuse the input before writing a readback. Use `--mim-root` to select the release checkout when the review helper lives elsewhere. [Reproduction finding](https://github.com/CultureBotAI/MediaIngredientMech/issues/1826)
+
 Check out MIM candidate `3d44f8229e58e9d35783473b71ba2435095e088a` plus this review and Claw `5669421db46a6e6142479caecd761dc57928ac78`. Use the original unified KG-Microbe SSSOM from the M5 successor run at `5d731c0c55fb0061a9a3c3fe7d4a0648f2e15c66` and the M5 UPA/GO/ChEBI scoped ontology archive. Their compressed byte digests are fixed in the comparison script. Read the original public ChEBI JSON and NBRC HTML at the content digests recorded in the readback. The local evidence catalog identifiers are `source:chebi:16469-json` and `source:nbrc:medium-1181-html`. [KG-Microbe successor integration](https://github.com/Knowledge-Graph-Hub/kg-microbe/issues/1979) · [Native ChEBI API record](https://www.ebi.ac.uk/chebi/backend/api/public/compound/16469/)
 
 ```sh
