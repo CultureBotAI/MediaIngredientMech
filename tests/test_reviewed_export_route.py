@@ -21,9 +21,11 @@ from tests.test_reviewed_sssom import reviewed_fixture, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 # The independently checked original #1325 endpoint, before campaign adoption.
-# Full repository history is already supplied by the ordinary pytest workflow.
+# The proof needs these two complete snapshots, not unrelated branch history.
 HISTORICAL_REVISION = "4f57a1f3a9ed6b20d2c103c4e7f46d14c6b571f5"
 HISTORICAL_TREE = "dbbe9d1e891ad818666db9ecb6018c3c0ea4b555"
+HISTORICAL_BASELINE = "0dac278466699129a083343a921c2e0ca18a9ab4"
+HISTORICAL_BASELINE_TREE = "bfe02e8123a1ab63d5ba6ac4d96a4c10b6dbfa5f"
 
 
 def git(root, *args):
@@ -372,34 +374,74 @@ def test_late_historical_drift_is_refused(current, history, monkeypatch):
 def assert_historical_fixture(root):
     assert git(root, "rev-parse", "HEAD") == HISTORICAL_REVISION, "wrong historical endpoint"
     assert git(root, "rev-parse", "HEAD^{tree}") == HISTORICAL_TREE
-    assert git(root, "cat-file", "-t", projection.BASE_COMMIT) == "commit"
-    assert not (root / ".git/objects/info/alternates").exists()
+    assert projection.BASE_COMMIT == HISTORICAL_BASELINE
+    assert git(root, "cat-file", "-t", HISTORICAL_BASELINE) == "commit"
+    assert (
+        git(root, "rev-parse", HISTORICAL_BASELINE + "^{tree}")
+        == HISTORICAL_BASELINE_TREE
+    )
+    assert git(root, "rev-parse", "--is-shallow-repository") == "true"
+    assert set(git(root, "rev-list", "--all").splitlines()) == {
+        HISTORICAL_REVISION,
+        HISTORICAL_BASELINE,
+    }
+    metadata = root / ".git"
+    objects = metadata / "objects"
+    assert metadata.is_dir() and not metadata.is_symlink()
+    assert Path(git(root, "rev-parse", "--absolute-git-dir")) == metadata.resolve()
+    assert (root / git(root, "rev-parse", "--git-common-dir")).resolve() == metadata.resolve()
+    assert (
+        root / git(root, "rev-parse", "--git-path", "objects")
+    ).resolve() == objects.resolve()
+    assert objects.is_dir() and not objects.is_symlink()
+    assert not (metadata / "commondir").exists()
+    assert not (objects / "info/alternates").exists()
+    assert not any(
+        line.startswith("alternate:")
+        for line in git(root, "count-objects", "-v").splitlines()
+    )
+    for path in objects.rglob("*"):
+        assert not path.is_symlink(), "aliased historical object database"
+        if path.is_file():
+            assert path.stat().st_nlink == 1, "shared historical object file"
+    # Shallow boundaries intentionally omit parents; both complete trees and
+    # their blobs must nevertheless be present without an external object store.
+    git(root, "fsck", "--connectivity-only", "--no-dangling")
 
 
 def clone_historical_fixture(source, destination):
     # Fail explicitly in an incomplete clone; never replace the endpoint with
     # current HEAD, fetch a moving ref, or skip the real historical proof.
-    for revision in (HISTORICAL_REVISION, projection.BASE_COMMIT):
+    assert projection.BASE_COMMIT == HISTORICAL_BASELINE
+    for revision in (HISTORICAL_REVISION, HISTORICAL_BASELINE):
         try:
             git(source, "cat-file", "-e", revision + "^{commit}")
         except subprocess.CalledProcessError as error:
             raise AssertionError(
-                "Historical routing fixture requires full Git history containing " + revision
+                "Historical routing fixture requires selected snapshot " + revision
             ) from error
     subprocess.run(
-        [
-            "git",
-            "clone",
-            "--no-hardlinks",
-            "--dissociate",
-            "--no-checkout",
-            str(source),
-            str(destination),
-        ],
+        ["git", "init", "--quiet", "--template=", "--object-format=sha1", str(destination)],
         check=True,
         capture_output=True,
     )
-    git(destination, "checkout", "--detach", HISTORICAL_REVISION)
+    # file:// forces transport instead of copying the common repository's pack
+    # files. Two explicit depth-one refs retain all needed data independently.
+    git(
+        destination,
+        "-c",
+        "protocol.file.allow=always",
+        "fetch",
+        "--quiet",
+        "--depth=1",
+        "--no-tags",
+        "--no-write-fetch-head",
+        "--no-recurse-submodules",
+        source.resolve().as_uri(),
+        HISTORICAL_REVISION + ":refs/heads/fixture-historical",
+        HISTORICAL_BASELINE + ":refs/heads/fixture-baseline",
+    )
+    git(destination, "checkout", "--quiet", "--detach", HISTORICAL_REVISION)
     assert_historical_fixture(destination)
     return destination, HISTORICAL_REVISION
 
@@ -420,9 +462,9 @@ def test_historical_fixture_refuses_another_committed_endpoint(history):
         assert_historical_fixture(history[0])
 
 
-def test_historical_fixture_requires_the_missing_endpoint_before_cloning(tmp_path, history):
+def test_historical_fixture_requires_the_missing_endpoint_before_acquisition(tmp_path, history):
     destination = tmp_path / "missing-history"
-    with pytest.raises(AssertionError, match="full Git history containing " + HISTORICAL_REVISION):
+    with pytest.raises(AssertionError, match="selected snapshot " + HISTORICAL_REVISION):
         clone_historical_fixture(history[0], destination)
     assert not destination.exists()
 
@@ -443,19 +485,23 @@ def test_real_native_history_and_different_current_science(current, real_history
 
 
 def test_real_native_checker_rejects_a_committed_scientific_change(tmp_path, real_history):
-    destination = tmp_path / "corrupted-historical-checkout"
-    subprocess.run(
-        ["git", "clone", "--no-hardlinks", "--dissociate", str(real_history[0]), str(destination)],
-        check=True,
-        capture_output=True,
+    destination, _ = clone_historical_fixture(
+        real_history[0], tmp_path / "corrupted-historical-checkout"
     )
     owner = next((destination / "data/ingredients/mapped").glob("*.yaml"))
-    owner.write_bytes(owner.read_bytes() + b"\nsynthetic_scientific_corruption: true\n")
+    original_owner = real_history[0] / owner.relative_to(destination)
+    original_bytes = original_owner.read_bytes()
+    assert owner.read_bytes() == original_bytes
+    owner.write_bytes(original_bytes + b"\nsynthetic_scientific_corruption: true\n")
     revision = commit(destination)
+    assert revision != HISTORICAL_REVISION
+    assert git(destination, "rev-parse", "HEAD^") == HISTORICAL_REVISION
     # An authentic new Git commit is still not the fixed historical proof.
     assert route._historical_checkout(destination, revision)["revision"] == revision
     with pytest.raises(ValueError, match="native historical projection failed"):
         route._projection_check(destination)
+    assert original_owner.read_bytes() == original_bytes
+    assert_historical_fixture(real_history[0])
 
 
 def test_frozen_default_route_remains_a_separate_proof():
@@ -469,11 +515,17 @@ def test_frozen_default_route_remains_a_separate_proof():
     checks = [command for command in commands if "--export-companion" not in command]
     assert len(checks) == 1
     assert "--historical-root" not in checks[0]
-    assert checks[0][checks[0].index("--review") + 1] == route.DEFAULT_REVIEW
-    assert checks[0][checks[0].index("--companion-review") + 1] == route.DEFAULT_COMPANION
+    assert checks[0][checks[0].index("--review") + 1] == route.DEFAULT_REVIEW.as_posix()
+    assert (
+        checks[0][checks[0].index("--companion-review") + 1]
+        == route.DEFAULT_COMPANION.as_posix()
+    )
     companions = [command for command in commands if "--export-companion" in command]
     assert len(companions) == 1
-    assert companions[0][companions[0].index("--companion-review") + 1] == route.DEFAULT_COMPANION
+    assert (
+        companions[0][companions[0].index("--companion-review") + 1]
+        == route.DEFAULT_COMPANION.as_posix()
+    )
 
 
 def test_successor_route_selectors_match_native_export_commands():
