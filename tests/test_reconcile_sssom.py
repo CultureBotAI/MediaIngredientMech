@@ -13,6 +13,8 @@ CI-safe — no chebi.db / network.
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 _spec = importlib.util.spec_from_file_location(
     "reconcile_sssom",
     Path(__file__).parent.parent / "scripts" / "reconcile_sssom.py",
@@ -242,3 +244,29 @@ def test_apply_repairs_predicate_only_drift(tmp_path, monkeypatch):
     assert onto["mapping_date"] == "2026-09-10"
     assert onto["validation_method"] == "manual:reconcile_sssom|PREDICATE|2026-09-10"
     assert onto["comment"] == "keep this. [predicate reconciled to curated mapping 2026-09-10]"
+
+
+@pytest.mark.parametrize("when", ["after_check", "during_legacy_repair"])
+def test_apply_cli_preserves_a_later_source(tmp_path, monkeypatch, when):
+    source = _mesh_parent_fixture(tmp_path)
+    original = source.read_bytes()
+    replacement = original.replace(b"MIM:Foo", b"MIM:0001416")
+    curated = _curated("Foo", "CHEBI:28874", "phosphatidylinositol", "CHEBI", "BROAD_MATCH")
+    monkeypatch.setattr(mod, "SSSOM", source)
+    monkeypatch.setattr("sys.argv", ["reconcile_sssom.py", "--apply", "--date", "2026-12-10"])
+
+    def load_curated(_rows):
+        if when == "after_check":
+            source.write_bytes(replacement)
+        return curated
+
+    def resolve_label(_identifier):
+        if when == "during_legacy_repair":
+            source.write_bytes(replacement)
+        return "phosphatidylinositol"
+
+    monkeypatch.setattr(mod, "load_curated", load_curated)
+    monkeypatch.setattr(mod, "_canonical_label_resolver", lambda: resolve_label)
+    with pytest.raises(ValueError, match="SSSOM input changed"):
+        mod.main()
+    assert source.read_bytes() == replacement
