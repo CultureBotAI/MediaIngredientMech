@@ -131,7 +131,9 @@ def main():
                 "schema_version": 1,
                 "mim_source_commit": "b477a726ad5a190290484da543be465c08a75387",
                 "kg_microbe_source_commit": "a91475679b95cfaf73927b28279b761a078320b8",
-                "audit_script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                "observed_script_file_sha256": hashlib.sha256(
+                    Path(__file__).read_bytes()
+                ).hexdigest(),
                 "inputs": {
                     name: {"bytes": size, "sha256": sha}
                     for name, (size, sha) in PINNED_INPUTS.items()

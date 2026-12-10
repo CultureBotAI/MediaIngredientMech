@@ -75,7 +75,7 @@ The successor at `b477a726ad5a190290484da543be465c08a75387` has 1,308 withheld a
 
 The comparison resolves legacy CURIEs through the 2,956-row migration table and permanent CURIEs or project IRIs through the registered numeric prefix. The quarantine retains its historical filename namespace. The legacy crosswalk supplies the comparison with current MIM IDs. External identifiers retain their original spelling. The result covers direct pairs in those two mapping products. Transitive relationships, alias usage and the final graph require separate checks.
 
-Run the comparison against the unpacked MIM package and the two compressed outputs of the KG-Microbe refresh. For each input the checker captures its bytes once, verifies their size and SHA-256 and reads the rows from that capture. The JSON records both source revisions and the file and checker digests. The canary selects the owner of MediaDive ingredient 1855. Its two withheld pairs have zero matches in the candidate and one historical match in quarantine. Those two input directories must be supplied separately.
+Run the comparison against the unpacked MIM package and the two compressed outputs of the KG-Microbe refresh. For each input the checker captures its bytes once, verifies their size and SHA-256 and reads the rows from that capture. The JSON records both source revisions and the four input digests. The `observed_script_file_sha256` field identifies the script file present when the report was written. The canary selects the owner of MediaDive ingredient 1855. Its two withheld pairs have zero matches in the candidate and one historical match in quarantine. Those two input directories must be supplied separately.
 
 ```sh
 python scripts/adhoc/audit_kgm_withheld_direct_pairs.py \
