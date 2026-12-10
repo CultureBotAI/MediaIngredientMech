@@ -191,7 +191,12 @@ def membership_key(record, counts):
     """Select the edge endpoint used by this version of the source-membership product."""
     scientific = str(record.get("identifier") or "").strip()
     permanent = str(record.get("mim_id") or "").strip()
-    if permanent == "MIM:0001680" and scientific == "cas:17830-18-1" and counts and permanent in counts:
+    if (
+        permanent == "MIM:0001680"
+        and scientific == "cas:17830-18-1"
+        and counts
+        and permanent in counts
+    ):
         if scientific in counts:
             raise ValueError(f"Membership for {permanent} is split across two endpoint keys")
         return permanent

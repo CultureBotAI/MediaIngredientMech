@@ -23,7 +23,10 @@ from typing import TYPE_CHECKING, Any
 import yaml  # type: ignore[import-untyped]
 
 from mediaingredientmech.mapping_scope import _load_yaml
-from mediaingredientmech.utils.culturemech_occurrences import effective_occurrence_statistics, membership_key
+from mediaingredientmech.utils.culturemech_occurrences import (
+    effective_occurrence_statistics,
+    membership_key,
+)
 
 if TYPE_CHECKING:
     from linkml.validator import Validator  # type: ignore[import-untyped]
