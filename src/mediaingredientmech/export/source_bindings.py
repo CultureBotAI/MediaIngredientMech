@@ -253,7 +253,47 @@ def _required_checks_pass(report: dict[str, Any], target_id: str) -> None:
     )
 
 
-def _assessment(inputs, native, reference, payload, required_inputs):
+def _mapping_review_value(payload):
+    """Native attestation for reviewing this already selected mapping (#1990)."""
+    return json.dumps(
+        {
+            "activity": "review_of_preselected_pair",
+            "subject_id": payload["source_id"],
+            "predicate_id": "skos:exactMatch",
+            "object_id": payload["mim_id"],
+            "mapping_justification": "semapv:MappingReview",
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+
+
+def _mapping_review_assessment(report, assessment, source_inputs, payload):
+    """Require an explicit, evidence-bound activity claim in each native review."""
+    dimensions = [
+        item for item in assessment.get("dimensions", []) if item["name"] == "source_mapping_review"
+    ]
+    _require(
+        len(dimensions) == 1 and dimensions[0]["value"] == _mapping_review_value(payload),
+        "native assessment must bind MappingReview to the preselected mapping",
+    )
+    evidence = {item["evidence_id"]: item for item in report["evidence"]}
+    method_evidence = dimensions[0].get("evidence_ids", [])
+    _require(
+        bool(method_evidence)
+        and set(method_evidence) <= set(assessment["evidence_ids"])
+        and all(
+            evidence[key]["kind"] in {"primary_source", "database", "authority"}
+            and evidence[key]["support"] == "supports"
+            and evidence[key]["reference"] in source_inputs
+            and evidence[key].get("snapshot_sha256") == source_inputs[evidence[key]["reference"]]
+            for key in method_evidence
+        ),
+        "MappingReview requires captured supporting method evidence",
+    )
+
+
+def _assessment(inputs, native, reference, payload, required_inputs, *, mapping_review=False):
     _keys(reference, {"path", "target_id", "assessment_id"})
     path = reference["path"]
     markdown = str(Path(path).with_name("review.md"))
@@ -321,6 +361,8 @@ def _assessment(inputs, native, reference, payload, required_inputs):
     _require(
         conclusion in {"same_material", "withhold"}, "missing explicit source identity disposition"
     )
+    if mapping_review:
+        _mapping_review_assessment(report, assessment, source_inputs, payload)
     supported = conclusion == "same_material"
     if supported:
         _required_checks_pass(report, reference["target_id"])
@@ -1071,7 +1113,18 @@ def _prepare(root, review_path):
     )
     payloads = []
     for position, (row, case) in enumerate(zip(rows, cases, strict=True), 1):
-        _keys(case, {"source_position", "owner_record", "holds", "primary", "skeptic"})
+        _keys(
+            case,
+            {"source_position", "owner_record", "holds", "primary", "skeptic"}
+            | ({"mapping_justification"} if "mapping_justification" in case else set()),
+        )
+        if "mapping_justification" in case:
+            _require(
+                version == 2
+                and case["mapping_justification"] == "semapv:MappingReview"
+                and case["owner_record"] is not None,
+                "explicit source method requires v2 MappingReview with a preselected owner",
+            )
         _require(
             type(case["source_position"]) is int and case["source_position"] == position,
             "cases must retain complete source order",
@@ -1132,7 +1185,7 @@ def inspect_candidates(root, review_path):
         for payload in payloads
     ]
     inputs.recheck()
-    return {
+    result = {
         "status": "inspection_only",
         "targets": targets,
         "payloads": payloads,
@@ -1145,6 +1198,17 @@ def inspect_candidates(root, review_path):
             or name in {review["source"]["nodes"], review["source"]["occurrences"]}
         },
     }
+    if any("mapping_justification" in case for case in review["cases"]):
+        result["mapping_review_requirements"] = [
+            {
+                "target_id": "source-" + str(payload["source_position"]),
+                "dimension_name": "source_mapping_review",
+                "dimension_value": _mapping_review_value(payload),
+            }
+            for payload, case in zip(payloads, review["cases"], strict=True)
+            if "mapping_justification" in case
+        ]
+    return result
 
 
 def _source_label_fields(label, record, version):
@@ -1177,8 +1241,13 @@ def _load(root, review_path):
         }
         if owner:
             required[owner] = review["record_inputs"][owner]
-        primary = _assessment(inputs, native, case["primary"], payload, required)
-        skeptic = _assessment(inputs, native, case["skeptic"], payload, required)
+        method_requested = "mapping_justification" in case
+        primary = _assessment(
+            inputs, native, case["primary"], payload, required, mapping_review=method_requested
+        )
+        skeptic = _assessment(
+            inputs, native, case["skeptic"], payload, required, mapping_review=method_requested
+        )
         _require(
             primary["reviewer"]["identity"] != skeptic["reviewer"]["identity"]
             and case["primary"]["path"] != case["skeptic"]["path"]
@@ -1217,7 +1286,9 @@ def _load(root, review_path):
                     "predicate_id": "skos:exactMatch",
                     "object_id": record.get("mim_id", ""),
                     "object_label": record.get("preferred_term", ""),
-                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "mapping_justification": case.get(
+                        "mapping_justification", "semapv:ManualMappingCuration"
+                    ),
                     "comment": "Candidate only; payload sha256="
                     + payload_sha256(payload)
                     + "; primary="
