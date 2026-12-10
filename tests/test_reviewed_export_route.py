@@ -420,6 +420,8 @@ def clone_historical_fixture(source, destination):
             raise AssertionError(
                 "Historical routing fixture requires selected snapshot " + revision
             ) from error
+    # Reserve a fresh destination before Git can initialize or fetch into it.
+    destination.mkdir()
     subprocess.run(
         ["git", "init", "--quiet", "--template=", "--object-format=sha1", str(destination)],
         check=True,
@@ -467,6 +469,32 @@ def test_historical_fixture_requires_the_missing_endpoint_before_acquisition(tmp
     with pytest.raises(AssertionError, match="selected snapshot " + HISTORICAL_REVISION):
         clone_historical_fixture(history[0], destination)
     assert not destination.exists()
+
+
+@pytest.mark.parametrize("initialized", [False, True], ids=["plain", "git"])
+def test_historical_fixture_refuses_occupied_destination_without_mutation(tmp_path, initialized):
+    destination = tmp_path / "occupied-history"
+    destination.mkdir()
+    (destination / "sentinel.txt").write_bytes(b"Retain this existing destination.\n")
+    if initialized:
+        git(destination, "init", "--quiet")
+        commit(destination)
+
+    def snapshot():
+        result = {}
+        for path in [destination, *destination.rglob("*")]:
+            state = path.lstat()
+            result[path.relative_to(destination).as_posix()] = (
+                state.st_mode,
+                state.st_mtime_ns,
+                path.read_bytes() if path.is_file() else None,
+            )
+        return result
+
+    before = snapshot()
+    with pytest.raises(FileExistsError):
+        clone_historical_fixture(ROOT, destination)
+    assert snapshot() == before
 
 
 def test_real_native_projected_default_keeps_complete_proof(real_history):
