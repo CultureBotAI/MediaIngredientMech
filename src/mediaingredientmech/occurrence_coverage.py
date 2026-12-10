@@ -23,7 +23,10 @@ from typing import TYPE_CHECKING, Any
 import yaml  # type: ignore[import-untyped]
 
 from mediaingredientmech.mapping_scope import _load_yaml
-from mediaingredientmech.utils.culturemech_occurrences import effective_occurrence_statistics
+from mediaingredientmech.utils.culturemech_occurrences import (
+    effective_occurrence_statistics,
+    membership_key,
+)
 
 if TYPE_CHECKING:
     from linkml.validator import Validator  # type: ignore[import-untyped]
@@ -468,7 +471,7 @@ def occurrence_view(
     derived = (
         record.get("mapping_status") != "REJECTED"
         and counts_by_id
-        and str(record.get("identifier") or "").strip() in counts_by_id
+        and membership_key(record, counts_by_id) in counts_by_id
     )
     return {
         "media_count": media,

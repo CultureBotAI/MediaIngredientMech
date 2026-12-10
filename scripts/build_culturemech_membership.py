@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import subprocess
 import sys
 from collections import defaultdict
@@ -45,10 +46,9 @@ import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
+sys.path.insert(0, str(REPO_ROOT))
 
-from mediaingredientmech.utils.culturemech_occurrences import (  # noqa: E402
-    mim_identifier_for_occurrence,
-)
+from scripts import reviewed_recipe_membership as reviewed  # noqa: E402
 
 CURATED = REPO_ROOT / "data" / "curated" / "mapped_ingredients.yaml"
 OUTPUT = REPO_ROOT / "mappings" / "culturemech_recipe_membership.tsv"
@@ -56,10 +56,6 @@ OUTPUT = REPO_ROOT / "mappings" / "culturemech_recipe_membership.tsv"
 # edges are in the artifact and the counts are in the records, but an identifier
 # CultureMech grounded that MIM has no record for exists nowhere else (#498).
 UNKNOWN_REPORT = REPO_ROOT / "reports" / "culturemech_membership_unknown_ids.tsv"
-
-# `ingredient_json` carries a whole serialized component.
-csv.field_size_limit(1 << 30)
-
 
 def provenance(occurrences: Path, edges: int, recipes: int, records: int) -> str:
     """Which CultureMech tree these edges came from (#486).
@@ -80,8 +76,14 @@ def provenance(occurrences: Path, edges: int, recipes: int, records: int) -> str
             f"edges={edges} recipes={recipes} mim_records={records}")
 
 
-def mim_identifiers() -> set[str]:
-    data = yaml.safe_load(CURATED.read_text(encoding="utf-8"))
+def mim_identifiers(scope=None) -> set[str]:
+    raw = CURATED.read_bytes()
+    if scope is not None:
+        reviewed.check(hashlib.sha256(raw).hexdigest() == reviewed.MAPPED_SHA,
+                       "native mapped aggregate changed")
+    data = yaml.safe_load(raw)
+    if scope is not None:
+        reviewed.check_aggregate(REPO_ROOT, data["ingredients"])
     return {
         str(r.get("identifier") or "")
         for r in data["ingredients"]
@@ -89,30 +91,18 @@ def mim_identifiers() -> set[str]:
     } - {""}
 
 
-def collect(occurrences: Path, known: set[str]) -> tuple[dict, dict[str, int]]:
+def collect(occurrences: Path, known: set[str], scope=None) -> tuple[dict, dict[str, int]]:
     """(edge -> occurrence count, absent identifier -> recipes it would have had)."""
     edges: dict[tuple[str, str], int] = defaultdict(int)
     unknown: dict[str, set[str]] = defaultdict(set)
-    with occurrences.open(newline="", encoding="utf-8") as fh:
-        reader = csv.DictReader(fh, delimiter="\t")
-        for field in ("resolved_identifier", "recipe_id"):
-            if field not in (reader.fieldnames or []):
-                raise SystemExit(
-                    f"error: {occurrences} has no {field!r} column; this needs the "
-                    "CultureMech#337 occurrence table."
-                )
-        for row in reader:
-            identifier = mim_identifier_for_occurrence(row)
-            recipe_id = (row.get("recipe_id") or "").strip()
-            if not identifier or not recipe_id:
-                continue
-            if identifier not in known:
-                # Reported, not dropped silently: an id CultureMech resolved to
-                # that MIM does not hold is a gap in one of the two, and which
-                # one is a curation question.
-                unknown[identifier].add(recipe_id)
-                continue
-            edges[(identifier, recipe_id)] += 1
+    for row, identifier, selected in reviewed.occurrences(occurrences, scope):
+        recipe_id = (row.get("recipe_id") or "").strip()
+        if not identifier or not recipe_id:
+            continue
+        if not selected and identifier not in known:
+            unknown[identifier].add(recipe_id)
+            continue
+        edges[(identifier, recipe_id)] += 1
     return edges, {k: len(v) for k, v in sorted(unknown.items())}
 
 
@@ -145,11 +135,14 @@ def main(argv: list[str] | None = None) -> int:
                         help="CultureMech output/ingredient_occurrences.tsv (#337)")
     args = parser.parse_args(argv)
 
-    known = mim_identifiers()
-    edges, unknown = collect(args.occurrences, known)
+    scope = reviewed.load_scope(REPO_ROOT)
+    known = mim_identifiers(scope)
+    edges, unknown = collect(args.occurrences, known, scope)
     recipes = {recipe_id for _, recipe_id in edges}
     records = {identifier for identifier, _ in edges}
     header = provenance(args.occurrences, len(edges), len(recipes), len(records))
+    if scope:
+        header += " reviewed_source_receipt_sha256=" + reviewed.RECEIPT_SHA
     write(edges, header)
 
     multi = sum(1 for v in edges.values() if v > 1)

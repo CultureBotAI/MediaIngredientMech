@@ -2,14 +2,15 @@
 """Browser data exporter for MediaIngredientMech.
 
 Transforms ingredient YAML files into JSON for web browser interface.
-Generates searchable, filterable ingredient catalog with statistics.
+Generates searchable, filterable ingredient catalog with statistics. Set
+SOURCE_DATE_EPOCH (Unix seconds) to reproduce the UTC generation timestamp.
 """
 
 from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime, timezone
+from collections.abc import Mapping
 from pathlib import Path
 
 import click
@@ -22,14 +23,18 @@ _src = _project_root / "src"
 if str(_src) not in sys.path:
     sys.path.insert(0, str(_src))
 
-from collections.abc import Mapping
-from mediaingredientmech.render_ingredient_pages import slug_for
+from mediaingredientmech.occurrence_coverage import (  # noqa: E402
+    Coverage,
+    default_coverage,
+    occurrence_view,
+)
+from mediaingredientmech.render_ingredient_pages import slug_for  # noqa: E402
 from mediaingredientmech.stable_ids import resolver_url  # noqa: E402
 from mediaingredientmech.synonym_policy import is_resolving_synonym  # noqa: E402
-from mediaingredientmech.occurrence_coverage import Coverage, default_coverage, occurrence_view
 from mediaingredientmech.utils.culturemech_occurrences import (  # noqa: E402
     membership_counts,
 )
+from mediaingredientmech.utils.export_time import export_time  # noqa: E402
 from mediaingredientmech.utils.yaml_handler import load_yaml  # noqa: E402
 
 console = Console()
@@ -148,6 +153,7 @@ def export_ingredients_to_json(
     Returns:
         Export statistics.
     """
+    generated = export_time().isoformat()
     stats = {'total': 0, 'mapped': 0, 'unmapped': 0}
     resolved_membership = (
         membership_path
@@ -214,7 +220,7 @@ def export_ingredients_to_json(
     export_data = {
         'metadata': {
             'occurrence_count_coverage': {state: sum(r['occurrence_statistics_state'] == state for r in all_ingredients) for state in ('RECORDED', 'MEMBERSHIP', 'UNKNOWN', 'MISSING')},
-            'generated': datetime.now(timezone.utc).isoformat(),
+            'generated': generated,
             'total_ingredients': stats['total'],
             'mapped_count': stats['mapped'],
             'unmapped_count': stats['unmapped'],
