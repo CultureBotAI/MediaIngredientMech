@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "mim_source_commit": "b477a726ad5a190290484da543be465c08a75387",
+  "kg_microbe_source_commit": "a91475679b95cfaf73927b28279b761a078320b8",
+  "observed_script_file_sha256": "965b9cff0d7307a30c510117c51591957aa4a22ae3d5e95f8b2252b7a4924c1f",
+  "inputs": {
+    "subject-id-migration.tsv": {
+      "bytes": 233092,
+      "sha256": "176456535a350e72617d5223ce05d6f3338a19844f5269d49d364cc696b90ca9"
+    },
+    "withheld_mappings.sssom.tsv": {
+      "bytes": 848405,
+      "sha256": "7e10084d3bc7bf6df85afe34da7a89a9de778ccfaa0d2fb723765064ef99154e"
+    },
+    "candidate.sssom.tsv.gz": {
+      "bytes": 13514661,
+      "sha256": "da54d6dbc483f42594567f9d52e7a705ed8a87ca824e763bb03222709c24e8e7"
+    },
+    "quarantine.sssom.tsv.gz": {
+      "bytes": 859292,
+      "sha256": "48660b1b065283edd65ef32e930ca038154bf5090a81cb8ecbf4588457d95c0f"
+    }
+  },
+  "comparison_scope": "Direct pairs in both directions. Compare exact legacy CURIE migrations and permanent ID spellings. Preserve external CURIE spelling.",
+  "held_triples": 1308,
+  "distinct_directed_pairs": 1308,
+  "held_owners": 1025,
+  "selected_owner": null,
+  "products": {
+    "candidate": {
+      "product_rows": 591599,
+      "literal_triple_rows": 0,
+      "same_direction_rows": 0,
+      "reverse_direction_rows": 0,
+      "normalized_triple_rows": 0,
+      "distinct_same_direction_pairs": 0,
+      "distinct_reverse_direction_pairs": 0,
+      "distinct_normalized_triples": 0,
+      "matched_owners": 0,
+      "matched_predicates": {},
+      "quarantine_reasons": {}
+    },
+    "quarantine": {
+      "product_rows": 48487,
+      "literal_triple_rows": 0,
+      "same_direction_rows": 32,
+      "reverse_direction_rows": 0,
+      "normalized_triple_rows": 32,
+      "distinct_same_direction_pairs": 32,
+      "distinct_reverse_direction_pairs": 0,
+      "distinct_normalized_triples": 32,
+      "matched_owners": 31,
+      "matched_predicates": {
+        "skos:exactMatch": 32
+      },
+      "quarantine_reasons": {
+        "historical_entity_provenance_or_identity_component": 32
+      }
+    }
+  }
+}
