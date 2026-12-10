@@ -153,3 +153,52 @@ def test_empty_mapped_collection_uses_actual_permanent_source_subject(captured, 
     assert "NON-MAPPED OWNER: 1" in output and "MIM:0001438" in output
     assert source.read_bytes() == original
     assert mod.load_curated([dict(rows[0], subject_id="MIM:Legacy_name")]) == {"ingredients": []}
+
+
+def test_apply_cli_preserves_held_permanent_row(captured, tmp_path, monkeypatch):
+    curated, rows = case(captured, "MIM:0001416")
+    mapped = tmp_path / "mapped_ingredients.yaml"
+    mapped.write_text(yaml.safe_dump(curated))
+    source = tmp_path / "source.tsv"
+    _write_sssom(source, [_row(**row) for row in rows])
+    original = source.read_bytes()
+    monkeypatch.setattr(mod, "SSSOM", source)
+    monkeypatch.setattr(mod, "CURATED", mapped)
+    monkeypatch.setattr(mod, "_canonical_label_resolver", lambda: lambda _: None)
+    monkeypatch.setattr("sys.argv", ["reconcile_sssom.py", "--apply", "--date", "2026-12-10"])
+    with pytest.raises(ValueError, match="Refusing --apply"):
+        mod.main()
+    assert source.read_bytes() == original
+
+
+@pytest.mark.parametrize("change", ["preedited_row", "duplicate_occurrence", "changed_ontology_target"])
+def test_permanent_apply_preserves_existing_occurrences(captured, tmp_path, monkeypatch, change):
+    curated, rows = case(captured, "MIM:0001416")
+    if change == "preedited_row":
+        rows[0]["other"] += "|unreviewed alias"
+    elif change == "duplicate_occurrence":
+        rows.append(dict(rows[0]))
+    else:
+        # A legacy repair would also change this registry sibling's comment.
+        curated["ingredients"][0]["ontology_mapping"]["ontology_id"] = "CHEBI:1"
+        rows[1]["comment"] = "Registry row alongside parent CHEBI:91248."
+    source = tmp_path / "source.tsv"
+    _write_sssom(source, [_row(**row) for row in rows])
+    original = source.read_bytes()
+    monkeypatch.setattr(mod, "SSSOM", source)
+    with pytest.raises(ValueError, match="Refusing --apply"):
+        mod.apply_reconcile(curated, "2026-12-10")
+    assert source.read_bytes() == original
+
+
+def test_permanent_noop_preserves_header_and_line_endings(captured, tmp_path, monkeypatch):
+    curated, rows = case(captured, "MIM:0001416")
+    predicate, justification, confidence = mod.expected_grade("NARROW_MATCH")
+    rows[0].update(predicate_id=predicate, mapping_justification=justification, confidence=confidence)
+    source = tmp_path / "source.tsv"
+    _write_sssom(source, [_row(**row) for row in rows])
+    original = source.read_bytes().replace(b"\n", b"\r\n")
+    source.write_bytes(original)
+    monkeypatch.setattr(mod, "SSSOM", source)
+    assert mod.apply_reconcile(curated, "2026-12-10") == (0, 0, 0, 0)
+    assert source.read_bytes() == original
