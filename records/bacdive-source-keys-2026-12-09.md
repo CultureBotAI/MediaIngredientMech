@@ -28,3 +28,24 @@ PYTHONPATH=src python scripts/adhoc/prepare_bacdive_quinic_source_review.py \
 PYTHONPATH=src python -m mediaingredientmech.export.source_bindings --root . \
   --review reports/bacdive_quinic_source_review_20261209/source-review.json --inspect
 ```
+
+The M1 checkout regenerated the external mapping products from the successor review at SHA-256 `6374af91fe7d9243923b0b46e6b4c6d3328682826766b07d22b27bdbeb6adea2`. The supported SSSOM table (8,312 rows), withheld SSSOM table (1,308 rows) and dispositions table (9,620 rows) each matched the corresponding file saved from the M5 release candidate byte for byte. These counts describe external mappings. BacDive spelling-to-MIM decisions have their own source-binding tables.
+
+| Regenerated product | SHA-256 |
+| --- | --- |
+| `ingredient_mappings.sssom.tsv` | `7700a8fca989c00997ee1de7923953a0ed6c795b2ac3e4dc13af29b89d0ff429` |
+| `withheld_mappings.sssom.tsv` | `7e10084d3bc7bf6df85afe34da7a89a9de778ccfaa0d2fb723765064ef99154e` |
+| `mapping-dispositions.tsv` | `0f6c2307610609902551d9c1982c8eae592819b44e50c5801728fc36b85a5b61` |
+
+The [primary assessment](../reviews/structured/20261210T005911Z-bacdive-quinic-primary/review.md) and [independent assessment](../reviews/structured/20261210T010241Z-bacdive-quinic-skeptic/review.md) both support the proposed identity. Each reopened all 96 original fields across 95 source records and compared the stereochemical structure to the current owner. The reviewed request has SHA-256 `cb2dcc6ee0cc1cff8bb1b25cee5fc9998d27c8de9345fab43bc38cc9e41beb7e`. The historical v1 exporter assigns human manual curation to every source binding. That attribution has no human judgment behind it in this case. Hold this row from release and KG adoption until its mapping method is represented accurately. [Source-binding publisher finding](https://github.com/CultureBotAI/MediaIngredientMech/issues/1990)
+
+To regenerate the reviewed request from the saved assessments and exercise the historical candidate export, run the following commands from the MIM checkout. Use a fresh output directory.
+
+```sh
+PYTHONPATH=src python scripts/adhoc/bind_bacdive_quinic_reviews.py \
+  --primary reviews/structured/20261210T005911Z-bacdive-quinic-primary/review.yaml source-1 identity-1 \
+  --skeptic reviews/structured/20261210T010241Z-bacdive-quinic-skeptic/review.yaml source-1 disposition
+PYTHONPATH=src python -m mediaingredientmech.export.source_bindings --root . \
+  --review reports/bacdive_quinic_source_review_20261209/reviewed-source-review.json \
+  --output "$CANDIDATE_OUTPUT"
+```

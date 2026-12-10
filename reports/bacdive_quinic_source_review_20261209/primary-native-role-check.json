@@ -1,0 +1,78 @@
+{
+  "assessment": {
+    "area": "identity",
+    "assessment_id": "identity-1",
+    "details": "Preserve the negative optical-rotation qualifier and stereochemical layers. Do not broaden to unspecified quinic acid, the positive enantiomer, quinate, a salt, a mixture or a preparation. The two non-emitting source fields remain chemically identifiable and in the complete96-field target; identity does not assert an eligible biological predicate for them.",
+    "dimensions": [
+      {
+        "definition": "All96 physical typed fields captured for this exact frozen source entity, including two without a writer predicate.",
+        "evidence_ids": [
+          "original-fields",
+          "context-readback"
+        ],
+        "name": "source_identity_scope",
+        "value": "all_source_occurrences"
+      },
+      {
+        "definition": "Positive scientific source identity at the declared material scope; separate from external release and graph admission.",
+        "evidence_ids": [
+          "original-fields",
+          "chebi-structure",
+          "owner"
+        ],
+        "name": "source_identity_disposition",
+        "value": "same_material"
+      },
+      {
+        "definition": "Full stereochemical InChI and isomeric SMILES equality to CHEBI:17521; formulaC7H12O6 and formal charge0 also agree.",
+        "evidence_ids": [
+          "chebi-structure",
+          "context-readback"
+        ],
+        "name": "chemical_triage_status",
+        "value": "CHEBI_EXACT_MATCH"
+      },
+      {
+        "definition": "Reviewed matching material scope; no inference of owl:sameAs, generic-parent equivalence or subclass relations.",
+        "evidence_ids": [
+          "owner",
+          "external-chemistry"
+        ],
+        "name": "predicate_semantics",
+        "value": "skos"
+      }
+    ],
+    "evidence_ids": [
+      "original-fields",
+      "chebi-structure",
+      "context-readback",
+      "owner",
+      "external-chemistry",
+      "registry",
+      "lifecycle"
+    ],
+    "outcome": "supported",
+    "summary": "The entire declared entity denotes neutral (-)-quinic acid at the same stereochemical specificity as MIM:0000002. Support is grounded in actual original label/identifier pairs, complete coordinate reconciliation and independent structural agreement, with no residual conflict in this scope.",
+    "target_ids": [
+      "source-1"
+    ],
+    "topic": "Complete frozen source entity to current material owner"
+  },
+  "provenance": {
+    "reason": "Git base exists; dirty input hashes are a reviewer attestation, not committed-byte proof.",
+    "status": "working_tree_attestation"
+  },
+  "reference": {
+    "assessment_id": "identity-1",
+    "path": "reviews/structured/20261210T005911Z-bacdive-quinic-primary/review.yaml",
+    "target_id": "source-1"
+  },
+  "reviewer": {
+    "identity": "GPT-Rosalind primary agent /root/xanthine_primary",
+    "independence": "independent",
+    "independence_basis": "Separate from the unsigned packet author and skeptical reviewer. I independently read the original material fields, current owner and official chemical record; no skeptical review was read or copied. Prior computational coverage inspection supplies no vote.",
+    "kind": "agent",
+    "model": "GPT-Rosalind"
+  },
+  "supported": true
+}
