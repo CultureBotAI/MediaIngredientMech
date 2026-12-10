@@ -12,8 +12,6 @@ import importlib.util
 import sys
 from pathlib import Path
 
-import yaml
-
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
@@ -30,13 +28,11 @@ def _load_reconciler():
 
 def test_sssom_in_sync_with_curated():
     rec = _load_reconciler()
-    curated = yaml.safe_load((ROOT / "data" / "curated" / "mapped_ingredients.yaml").read_text())
+    curated = rec.load_curated()
     _, _, _, rows = rec._read_sssom()
     drift = rec.find_drift(curated, rows)
-    assert drift == {"gaps": [], "orphans": [], "stale": [], "predicate": [], "grade": []}, (
-        "SSSOM has drifted from the curated data. Reconcile with "
-        "`python scripts/reconcile_sssom.py --apply --date <YYYY-MM-DD>`.\n"
-        f"  gaps={drift['gaps']}\n  orphans={drift['orphans']}\n"
-        f"  stale={drift['stale']}\n  predicate={drift['predicate']}\n"
-        f"  grade={drift['grade']}"
+    assert not any(drift.values()), (
+        "SSSOM has drifted from its current owners. Run the ordinary read-only "
+        "checker and review the exact discrepancies; do not drop historical rows.\n"
+        f"{drift}"
     )
