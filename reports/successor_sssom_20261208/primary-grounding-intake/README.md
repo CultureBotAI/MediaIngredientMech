@@ -23,6 +23,25 @@ All 76 individual outcomes also reproduced against [the separately finalized M5 
 
 The 17β-estradiol canary (MIM:0002957) recovered the historical ChEBI:16469 exact row from original candidate and applied position 43. M5 and the second checkout produced byte-identical 523-owner ledgers, summaries and complete 513-row review inputs. The extraction adds zero current release approvals or recipe bindings.
 
+## Which historical reviews apply to the 476 owners without a candidate row?
+
+All 476 permanent IDs and owner digests in the no-row portion of the intake match the candidate at `b477a726ad5a190290484da543be465c08a75387`. The [owner-by-owner comparison](b477-rowless-owner-targets.tsv) gives both identifiers from each original YAML and the historical installation decision for its primary identifier. A blank decision identifies a changed owner for which this intake did not carry forward the historical assertion. [Source reconciliation issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/2006)
+
+| Primary identifier compared with the ontology target | Supported for historical installation | Held at historical installation | Changed owner | Owners |
+| --- | ---: | ---: | ---: | ---: |
+| Same identifier | 415 | 6 | 9 | 430 |
+| Different identifiers | 46 | 0 | 0 | 46 |
+| Total | 461 | 6 | 9 | 476 |
+
+For the 46 with different identifiers, the historical exact review applies to a KG-Microbe-local primary identifier in 27 cases and a CAS identifier in 19. All 46 owner records describe the separate ontology target with `mapping_quality: NARROW_MATCH`. Review the complete assertion for each target with its original direction. For the nine changed owners, the subsequent review locates six reaction-input records and three preparation records and gives their original evidence. All 476 retain their permanent MIM IDs. A verified recipe occurrence still requires a source-to-owner binding. [Changed-owner review](https://github.com/CultureBotAI/MediaIngredientMech/blob/3e09e1529f1f1d87a09093e1152a0ed36506ff06/reports/successor_sssom_20261208/primary-grounding-intake/ten-changed.md)
+
+Run from the project checkout with both Git commits available. The first command checks the cerium(III) nitrate hexahydrate record, whose primary identifier is CAS 10294-41-4 and whose separate ontology target is MeSH M0319657.
+
+```sh
+python scripts/adhoc/compare_rowless_owner_targets.py --owner MIM:0002742
+python scripts/adhoc/compare_rowless_owner_targets.py | diff reports/successor_sssom_20261208/primary-grounding-intake/b477-rowless-owner-targets.tsv -
+```
+
 ## Reproduce on the frozen sources
 
 Use the `owner-requirements.tsv` emitted by the [December owner preflight](https://github.com/CultureBotAI/MediaIngredientMech/pull/1730) and the original November integration checkout's `.temp` directory. The commands check the completed application, generated and installed rows, December source and decisions, and each selected physical owner. The output directory must be new.
