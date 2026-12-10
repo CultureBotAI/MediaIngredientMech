@@ -17,14 +17,15 @@ Drift kinds (curated MAPPED records with an ontology_id supply expectations):
   PREDICATE — the current non-identity ontology row has a predicate other than
               the one implied by the record's mapping_quality
 
-Permanent subjects are joined by exact mim_id. Historical labels and non-mapped
-owners remain separate findings; neither permits deleting or promoting a row.
-Missing/ambiguous owners and historical labels make --apply refuse before writes.
+Permanent subjects are joined by exact mim_id. Their assertion payloads belong
+to the guarded stable publication workflow (docs/STABLE_SSSOM_PUBLICATION.md).
+For these sources --apply can report a validated no-op; actionable changes
+require the reviewed workflow. The legacy writer handles pre-MIM source only.
 
 Modes:
   --check (default)  read-only; print drift; exit 1 if any (use as a CI gate)
-  --apply --date D   reconcile STALE rows, sync PREDICATE-only drift, and drop
-                     ORPHAN rows; GAPs are reported for manual handling
+  --apply --date D   on legacy sources, reconcile STALE rows, sync grade drift,
+                     and drop ORPHAN rows; GAPs are reported for manual handling
 
 Usage:
     python scripts/reconcile_sssom.py
@@ -104,8 +105,10 @@ def expected_identifiers(curated: dict) -> dict[str, str]:
     return out
 
 
-def _read_sssom():
-    lines = SSSOM.read_text().splitlines(keepends=True)
+def _read_sssom(source: bytes | None = None):
+    if source is None:
+        source = SSSOM.read_bytes()
+    lines = io.StringIO(source.decode("utf-8"), newline=None).readlines()
     header = [ln for ln in lines if ln.startswith("#")]
     body = [ln for ln in lines if not ln.startswith("#")]
     rows = list(csv.DictReader(io.StringIO("".join(body)), delimiter="\t"))
@@ -357,16 +360,31 @@ def _additional_rows(curated, rows):
     return extra
 
 
-def apply_reconcile(curated: dict, date: str) -> tuple[int, int, int, int]:
-    header, col_line, data_lines, rows = _read_sssom()
+def _require_unchanged_source(source: bytes) -> None:
+    if SSSOM.read_bytes() != source:
+        raise ValueError("Refusing --apply: SSSOM input changed during reconciliation")
+
+
+def apply_reconcile(
+    curated: dict, date: str, *, source: bytes | None = None
+) -> tuple[int, int, int, int]:
+    if source is None:
+        source = SSSOM.read_bytes()
+    else:
+        _require_unchanged_source(source)
+    header, col_line, data_lines, rows = _read_sssom(source)
     if _permanent_mode(curated, rows):
         drift = find_drift(curated, rows)
         labels = [record["preferred_term"] for record in curated["ingredients"]]
-        if any(drift.get(key) for key in ("historical_labels", "non_mapped", "ownership", "orphans")) or len(labels) != len(set(labels)):
+        changed_or_unresolved = any(findings for kind, findings in drift.items() if kind != "gaps")
+        if changed_or_unresolved or len(labels) != len(set(labels)):
             raise ValueError(
-                "Refusing --apply: permanent ownership or historical-label discrepancies "
-                "require explicit reviewed changes; no rows were changed"
+                "Refusing --apply: permanent-subject changes require guarded stable publication"
             )
+        # Gaps have always been reported for manual handling. A clean or gap-only
+        # permanent invocation leaves original rows, comments and header bytes intact.
+        _require_unchanged_source(source)
+        return 0, 0, 0, 0
     validate_stable_subjects(curated, rows)
     extra = _additional_rows(curated, rows)
     cols = col_line.rstrip("\n").split("\t")
@@ -475,6 +493,7 @@ def apply_reconcile(curated: dict, date: str) -> tuple[int, int, int, int]:
         elif ln.startswith("# mapping_date:"):
             ln = f'# mapping_date: "{date}"\n'
         new_header.append(ln)
+    _require_unchanged_source(source)
     SSSOM.write_text("".join(new_header) + col_line + "".join(out))
     return n_stale, n_orphan, n_predicate, n_grade
 
@@ -485,7 +504,8 @@ def main() -> int:
     parser.add_argument("--date", help="Run date for --apply, e.g. 2026-06-05")
     args = parser.parse_args()
 
-    _, _, _, rows = _read_sssom()
+    source = SSSOM.read_bytes()
+    _, _, _, rows = _read_sssom(source)
     curated = load_curated(rows)
     drift = find_drift(curated, rows)
     total = sum(len(v) for v in drift.values())
@@ -535,7 +555,7 @@ def main() -> int:
     if drift["gaps"]:
         print(f"\nNOTE: {len(drift['gaps'])} GAP(s) need new rows with full provenance — "
               "not auto-added; handle manually.")
-    n_stale, n_orphan, n_predicate, n_grade = apply_reconcile(curated, args.date)
+    n_stale, n_orphan, n_predicate, n_grade = apply_reconcile(curated, args.date, source=source)
     print(
         f"\nApplied: synced {n_stale} stale row(s), removed {n_orphan} "
         f"orphan row(s), fixed {n_predicate} predicate row(s) and "

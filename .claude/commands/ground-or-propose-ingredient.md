@@ -115,8 +115,10 @@ Never assert a CHEBI primary that isn't the same compound just to raise coverage
   `MIM:<slug> skos:exactMatch kgmicrobe.compound:<slug>` registry sibling row that
   `validate_sssom_invariants.py` Rule B1 requires. The `build-unified-mapping` skill
   regenerates the SSSOM from the collections.
-- **Reconcile + round-trip:** `python scripts/reconcile_sssom.py --apply --date YYYY-MM-DD`,
-  then **`just sync-curated`** to keep per-record files and collections in sync.
+- Run `python scripts/reconcile_sssom.py` to check currency. For permanent MIM
+  subjects, route assertion changes through [guarded stable publication](../../docs/STABLE_SSSOM_PUBLICATION.md).
+  Isolated pre-MIM inputs can use `python scripts/reconcile_sssom.py --apply --date YYYY-MM-DD`
+  for mechanical repairs. Run **`just sync-curated`** to keep per-record files and collections in sync.
   Do NOT use `just export-individual` for this: it projects the collection OVER
   the per-record tree, reverting edits made there. (`just aggregate-collections`
   was removed in #169 — it wrote `data/collections/`, which nothing reads. That
