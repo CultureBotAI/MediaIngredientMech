@@ -28,8 +28,8 @@ def _load_reconciler():
 
 def test_sssom_in_sync_with_curated():
     rec = _load_reconciler()
-    curated = rec.load_curated()
     _, _, _, rows = rec._read_sssom()
+    curated = rec.load_curated(rows)
     drift = rec.find_drift(curated, rows)
     assert not any(drift.values()), (
         "SSSOM has drifted from its current owners. Run the ordinary read-only "
