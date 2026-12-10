@@ -248,7 +248,7 @@ def _permanent_drift(curated, rows):
     return drift
 
 
-def load_curated():
+def load_curated(rows=None):
     """Read both current collections so non-mapped permanent owners stay visible.
 
     Legacy callers with no permanent IDs retain their original mapped-only
@@ -257,7 +257,7 @@ def load_curated():
     """
     curated = yaml.safe_load(CURATED.read_text())
     supplemental = CURATED.with_name("unmapped_ingredients.yaml")
-    if _permanent_mode(curated, []) and supplemental != CURATED and supplemental.is_file():
+    if _permanent_mode(curated, rows or []) and supplemental != CURATED and supplemental.is_file():
         other = yaml.safe_load(supplemental.read_text())
         curated = dict(curated, ingredients=[*curated["ingredients"], *other["ingredients"]])
     return curated
@@ -485,8 +485,8 @@ def main() -> int:
     parser.add_argument("--date", help="Run date for --apply, e.g. 2026-06-05")
     args = parser.parse_args()
 
-    curated = load_curated()
     _, _, _, rows = _read_sssom()
+    curated = load_curated(rows)
     drift = find_drift(curated, rows)
     total = sum(len(v) for v in drift.values())
 

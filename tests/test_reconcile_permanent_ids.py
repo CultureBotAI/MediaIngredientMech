@@ -134,3 +134,22 @@ def test_current_collection_loader_includes_nonmapped_owners(captured, tmp_path,
     assert len(mod.load_curated()["ingredients"]) == len(curated["ingredients"])
     path.write_text(yaml.safe_dump({"ingredients": [{"preferred_term": "Pre-MIM"}]}))
     assert mod.load_curated() == {"ingredients": [{"preferred_term": "Pre-MIM"}]}
+
+
+def test_empty_mapped_collection_uses_actual_permanent_source_subject(captured, tmp_path, monkeypatch, capsys):
+    curated, rows = case(captured, "MIM:0001438")
+    mapped = tmp_path / "mapped_ingredients.yaml"
+    mapped.write_text(yaml.safe_dump({"ingredients": []}))
+    mapped.with_name("unmapped_ingredients.yaml").write_text(yaml.safe_dump(curated))
+    source = tmp_path / "source.tsv"
+    _write_sssom(source, [_row(**row) for row in rows])
+    original = source.read_bytes()
+    monkeypatch.setattr(mod, "CURATED", mapped)
+    monkeypatch.setattr(mod, "SSSOM", source)
+    monkeypatch.setattr("sys.argv", ["reconcile_sssom.py"])
+    assert mod.main() == 1
+    output = capsys.readouterr().out
+    assert "ORPHAN (SSSOM subject, no eligible owner): 0" in output
+    assert "NON-MAPPED OWNER: 1" in output and "MIM:0001438" in output
+    assert source.read_bytes() == original
+    assert mod.load_curated([dict(rows[0], subject_id="MIM:Legacy_name")]) == {"ingredients": []}
