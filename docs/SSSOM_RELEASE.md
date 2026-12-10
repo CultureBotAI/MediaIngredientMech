@@ -51,8 +51,9 @@ The review corrects 46 activity phrases that had been published as ingredient
 synonyms, retaining them as rejected provenance. It separates mapping evidence
 from unrelated role/component findings and withdraws earlier approvals that
 overstated source scope. The supported selection includes reviewed `skos:exactMatch` and form-specific
-`skos:broadMatch` rows. Its generated README lists the actual asymmetric
-selection; preserve each predicate and direction. Other relations remain
+`skos:broadMatch` rows. To find the asymmetric mappings in a release, filter
+`ingredient_mappings.sssom.tsv` for `predicate_id = skos:broadMatch`. Preserve
+the direction from the MIM subject to the broader external concept. Other relations remain
 withheld unless their exact current rows have explicit review support. A withheld decision can reflect missing evidence rather
 than a false assertion.
 

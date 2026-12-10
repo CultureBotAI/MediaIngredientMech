@@ -114,22 +114,60 @@ def test_fresh_squash_clone_requires_archives_and_preserves_all_sixteen_files(
     assert all((clone / p).read_bytes() == body for p, body in before.items())
 
 
-def test_actual_manifest_matches_original_review_revisions_and_sixteen_hashes(history):
+def test_actual_manifest_matches_twelve_original_reviews_and_twenty_four_files(history, reviews):
+    expected = {
+        "fda3e6db69f4f379983d99d923192b171de1f390": (
+            "refs/tags/review-source/20261117-fda3e6db",
+            "working_tree",
+            {
+                "20261117T012215Z-culturemech-intake-first-source-bindings",
+            },
+        ),
+        "557d2bd45347ccc87e1daf49119524f82c9743ed": (
+            "refs/tags/review-source/20261117-557d2bd4",
+            "working_tree",
+            {
+                "20261117T013017Z-culturemech-intake-bounded-cross-review",
+                "20261117T013247Z-culturemech-intake-middle-source-bindings",
+                "20261117T013351Z-culturemech-intake-second-source-bindings",
+                "20261117T013559Z-culturemech-intake-second-source-bindings",
+                "20261117T013626Z-culturemech-intake-second-cross-review",
+                "20261117T013734Z-culturemech-second-provenance-followup",
+                "20261117T013904Z-culturemech-intake-root-source-bindings",
+            },
+        ),
+        "d557de2d66fe8fed5b0a37bcca9d5cc9cb533958": (
+            "refs/tags/review-source/20261114-d557de2d",
+            "working_tree",
+            {
+                "20261114T065701Z-full-successor12-current-primary",
+                "20261114T070130Z-full-twelve-source-deltas-independent-skeptic",
+                "20261114T091258Z-full-twelve-source-prepared-independent-technical",
+            },
+        ),
+        "1aadd0e69040c2a331b8e1e6c009fcdd921b36c0": (
+            "refs/tags/review-source/20261209-1aadd0e6",
+            "git_commit",
+            {
+                "20261209T010112Z-successor-changed-owners",
+            },
+        ),
+    }
     bases = history.read_manifest(ROOT)
-    assert [(b["git_revision"], len(b["reviews"])) for b in bases] == [
-        ("fda3e6db69f4f379983d99d923192b171de1f390", 1),
-        ("557d2bd45347ccc87e1daf49119524f82c9743ed", 7),
-    ]
+    assert {base["git_revision"] for base in bases} == set(expected)
     for base in bases:
+        ref, state, review_ids = expected[base["git_revision"]]
+        assert base["retained_ref"] == ref
+        assert {entry["review_id"] for entry in base["reviews"]} == review_ids
         for entry in base["reviews"]:
             path = ROOT / "reviews/structured" / entry["review_id"] / "review.yaml"
-            review = yaml.safe_load(path.read_bytes())
+            review = reviews.read_review(ROOT, path.relative_to(ROOT).as_posix())
             assert review["review_id"] == entry["review_id"]
             assert review["source"]["git_revision"] == base["git_revision"]
-            assert review["source"]["state"] == "working_tree"
+            assert review["source"]["state"] == state
             for leaf in (path, path.with_name("review.md")):
                 assert leaf.read_bytes() == subprocess.check_output([
-                    "git", "-C", str(ROOT), "show", "HEAD:" + str(leaf.relative_to(ROOT))
+                    "git", "--no-replace-objects", "-C", str(ROOT), "show", "HEAD:" + str(leaf.relative_to(ROOT))
                 ])
 
 
@@ -185,8 +223,9 @@ def test_git_probes_are_bounded_and_timeout_is_not_success(history, tmp_path, mo
         assert seen[-1][1]["env"]["GIT_TERMINAL_PROMPT"] == "0"
 
 
-def test_unavailable_archive_reports_the_exact_ref_without_fallback(history, tmp_path, monkeypatch):
-    base = json.loads((ROOT / history.MANIFEST).read_bytes())["bases"][0]
+@pytest.mark.parametrize("base_index", range(4))
+def test_unavailable_archive_reports_the_exact_ref_without_fallback(history, tmp_path, monkeypatch, base_index):
+    base = json.loads((ROOT / history.MANIFEST).read_bytes())["bases"][base_index]
     calls = []
     def unavailable(root, *args):
         calls.append(args)

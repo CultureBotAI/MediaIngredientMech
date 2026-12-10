@@ -94,14 +94,16 @@ def current(original, frozen):
         name: {"path": "history/" + name, "sha256": native.content_sha256(raw)}
         for name, raw in old_sources.items()
     }
-    # Complete real mint inventory and current records are fixture inputs, never
-    # changed on disk. Only this test's explicit current claim/table is synthetic.
+    # The dated mint inventory and owners remain historical fixture inputs.
+    # Only this test's explicit current claim/table is synthetic.
     for path in sorted((frozen / "data/ingredients").glob("*/*.yaml")):
         sources[path.relative_to(frozen).as_posix()] = path.read_bytes()
     for name in [REGISTRY_PATH.as_posix(), LIFECYCLE_PATH.as_posix(), MANIFEST, INVENTORY]:
         sources[name] = (frozen / name).read_bytes()
+    # This fixture exercises the current captured producer. Its selected code
+    # and runtime inputs must match the implementation actually executing.
     for name in PATHS:
-        sources[name] = (frozen / name).read_bytes()
+        sources[name] = (ROOT / name).read_bytes()
     owner_paths = {c["owner_record"] for c in claims}
     owners = {name: yaml.safe_load(sources[name]) for name in owner_paths}
     records = {name: native.content_sha256(sources[name]) for name in owner_paths}
