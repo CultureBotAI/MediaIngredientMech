@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from mediaingredientmech.export import reviewed_sssom_release as release
 from mediaingredientmech.export import sssom_release_package as package
 
 
@@ -95,7 +96,9 @@ def test_package_member_changes_and_existing_output_refused(tmp_path, monkeypatc
     files = package.package_products(
         files, manifest, "a" * 40, b"Notes\n", b"old\tnew\n", b"CC-BY-4.0\n"
     )
-    monkeypatch.setattr(package, "expected", lambda root: (files, manifest, {"input_snapshot": {}}))
+    monkeypatch.setattr(
+        package, "expected", lambda root, review: (files, manifest, {"input_snapshot": {}})
+    )
     monkeypatch.setattr(package, "clean_head", lambda root: "a" * 40)
     output = tmp_path / "new"
     result = package.build(tmp_path, output)
@@ -111,6 +114,99 @@ def test_package_member_changes_and_existing_output_refused(tmp_path, monkeypatc
         package.validate(tmp_path, output)
 
 
+@pytest.fixture(params=["standalone", "package"])
+def release_writer(request, tmp_path, monkeypatch):
+    files, manifest = fixture_products()
+    loaded = {"input_snapshot": {}}
+    review = Path("mapping-review.json")
+    if request.param == "standalone":
+        monkeypatch.setattr(release, "load_release_review", lambda *args: loaded)
+        monkeypatch.setattr(release, "products", lambda data: (files, manifest))
+
+        def write(output):
+            return release.export_reviewed(tmp_path, review, output)
+
+        return write, release, "validate_reviewed"
+    monkeypatch.setattr(package, "expected", lambda *args: (files, manifest, loaded))
+    monkeypatch.setattr(package, "clean_head", lambda root: "a" * 40)
+
+    def write(output):
+        return package.build(tmp_path, output, review=review)
+
+    return write, package, "validate"
+
+
+def test_release_to_relative_parent_directory(tmp_path, monkeypatch, release_writer):
+    write, _, _ = release_writer
+    working = tmp_path / "working"
+    working.mkdir()
+    monkeypatch.chdir(working)
+    write(Path("../result"))
+    assert (tmp_path / "result" / "manifest.json").read_bytes() == b"manifest.json\n"
+
+
+def test_release_rejects_relative_path_through_symlink(tmp_path, monkeypatch, release_writer):
+    write, _, _ = release_writer
+    real = tmp_path / "real" / "child"
+    real.mkdir(parents=True)
+    (tmp_path / "link").symlink_to(real, target_is_directory=True)
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(ValueError, match="alias refused"):
+        write(Path("link/../result"))
+    assert not (real.parent / "result").exists()
+    assert not (tmp_path / "result").exists()
+
+
+def test_interrupted_release_never_exposes_partial_output_and_can_retry(
+    tmp_path, monkeypatch, release_writer
+):
+    write, _, _ = release_writer
+    output = tmp_path / "result"
+    original = Path.open
+
+    def fail_mid_write(path, mode="r", *args, **kwargs):
+        if path.name == "withheld_mappings.sssom.tsv" and mode == "xb":
+            assert (path.parent / "ingredient_mappings.sssom.tsv").is_file()
+            assert not output.exists()
+            raise OSError("simulated partial write")
+        return original(path, mode, *args, **kwargs)
+
+    with monkeypatch.context() as m:
+        m.setattr(Path, "open", fail_mid_write)
+        with pytest.raises(OSError, match="simulated partial write"):
+            write(output)
+    assert list(tmp_path.iterdir()) == []
+    write(output)
+    assert (output / "manifest.json").is_file()
+
+
+@pytest.mark.parametrize("competing_directory", [False, True])
+def test_release_validates_before_publication_and_preserves_concurrent_winner(
+    tmp_path, monkeypatch, release_writer, competing_directory
+):
+    write, module, name = release_writer
+    output = tmp_path / "result"
+    original = getattr(module, name)
+
+    def validate_then_race(*args, **kwargs):
+        stage = args[-1]
+        assert stage != output and not output.exists()
+        if competing_directory:
+            # An ordinary directory rename silently replaces an empty directory.
+            output.mkdir()
+            return original(*args, **kwargs)
+        (stage / "manifest.json").write_bytes(b"corrupted stage")
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(module, name, validate_then_race)
+    with pytest.raises(ValueError, match="must be new" if competing_directory else "differs"):
+        write(output)
+    if competing_directory:
+        assert list(output.iterdir()) == []
+    else:
+        assert not output.exists()
+
+
 def test_notes_keep_five_alias_only_rows_explicit():
     notes = (Path(__file__).resolve().parents[1] / package.NOTES).read_text()
     for position in (1082, 1122, 1196, 1822, 2108):
@@ -122,8 +218,9 @@ def test_notes_keep_five_alias_only_rows_explicit():
 
 def test_subject_migration_preserves_all_frozen_owner_addresses():
     import csv
-    from mediaingredientmech.validation.frozen_release_proof import frozen_root
+
     from mediaingredientmech import identity_projection as ip
+    from mediaingredientmech.validation.frozen_release_proof import frozen_root
 
     root = Path(__file__).resolve().parents[1]
     rows = list(

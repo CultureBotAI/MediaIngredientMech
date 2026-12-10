@@ -48,6 +48,9 @@ from pathlib import Path
 import yaml
 
 _REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_REPO / "src"))
+from mediaingredientmech.utils.wide_tsv import wide_tsv_reader  # noqa: E402
+
 PUBLISHED = _REPO / "mappings" / "ingredient_mappings.sssom.tsv"
 CURATOR = "claude_sssom_surface_form_backfill"
 SOURCE = "sssom_other_backfill"
@@ -116,14 +119,13 @@ def kgm_node_synonyms(nodes_dir: Path) -> dict[str, set[str]]:
             "Without them every token looks unique and the backfill would copy ChEBI "
             "wholesale into the records. Run kg-microbe's `just transform` first."
         )
-    csv.field_size_limit(10_000_000)
     out: dict[str, set[str]] = defaultdict(set)
     files = sorted(glob.glob(str(nodes_dir / "*_nodes.tsv")))
     if not files:
         raise SystemExit(f"no *_nodes.tsv under {nodes_dir}")
     for path in files:
         with open(path, encoding="utf-8") as handle:
-            for row in csv.DictReader(handle, delimiter="\t"):
+            for row in wide_tsv_reader(handle, 10_000_000):
                 curie = (row.get("id") or "").strip()
                 if not curie:
                     continue

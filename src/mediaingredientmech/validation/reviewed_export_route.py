@@ -179,9 +179,12 @@ def _ordinary_evidence(review: dict, sources: dict[str, bytes]) -> None:
     itself must be ordinary; explicit inherited projection always needs replay.
     """
     _require(not _has_projection(review), "projected review cannot use the ordinary route")
+    documents = {}
     for decision in review.get("decisions", []):
         name = decision["review_evidence"]
-        document = read_json(sources[name])
+        if name not in documents:
+            documents[name] = read_json(sources[name])
+        document = documents[name]
         entry = document.get("entries", {}).get(decision["evidence_key"])
         _require(
             "identity_projection" not in document and not _has_projection(entry),

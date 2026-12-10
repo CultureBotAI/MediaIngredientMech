@@ -47,18 +47,15 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from mediaingredientmech.curate.curation_event import record_curation_event
 from mediaingredientmech.curation.ingredient_curator import IngredientCurator
-from mediaingredientmech.utils.culturemech_occurrences import mim_identifier_for_occurrence
+from mediaingredientmech.utils.culturemech_occurrences import membership_key
+from scripts import reviewed_recipe_membership as reviewed
 
 DATA = Path("data/curated/mapped_ingredients.yaml")
 REPORT = Path("reports/occurrence_statistics_refresh.tsv")
-
-# `ingredient_json` carries a whole serialized component, so rows blow past the
-# default 128 KiB field cap.
-csv.field_size_limit(1 << 30)
-
 
 def source_provenance(path: Path, rows: int, recipes: int) -> str:
     """Where these numbers came from, in one line (#486).
@@ -83,7 +80,7 @@ def source_provenance(path: Path, rows: int, recipes: int) -> str:
             f"rows={rows} distinct_recipes={recipes}")
 
 
-def read_occurrences(path: Path) -> tuple[dict[str, tuple[int, int]], int, int]:
+def read_occurrences(path: Path, scope=None) -> tuple[dict[str, tuple[int, int]], int, int]:
     """(identifier -> (distinct recipes, rows), total rows, total distinct recipes).
 
     The two totals are corpus-wide, not sums of the per-identifier figures --
@@ -95,22 +92,13 @@ def read_occurrences(path: Path) -> tuple[dict[str, tuple[int, int]], int, int]:
     rows: dict[str, int] = defaultdict(int)
     all_recipes: set[str] = set()
     total_rows = 0
-    with path.open(newline="", encoding="utf-8") as fh:
-        reader = csv.DictReader(fh, delimiter="\t")
-        for field in ("resolved_identifier", "recipe_id"):
-            if field not in (reader.fieldnames or []):
-                raise SystemExit(
-                    f"error: {path} has no {field!r} column; this needs the "
-                    "CultureMech#337 occurrence table, not the pre-#337 aggregate."
-                )
-        for row in reader:
-            identifier = mim_identifier_for_occurrence(row)
-            if not identifier:
-                continue
-            recipes[identifier].add(row["recipe_id"])
-            rows[identifier] += 1
-            all_recipes.add(row["recipe_id"])
-            total_rows += 1
+    for row, identifier, _ in reviewed.occurrences(path, scope):
+        if not identifier:
+            continue
+        recipes[identifier].add(row["recipe_id"])
+        rows[identifier] += 1
+        all_recipes.add(row["recipe_id"])
+        total_rows += 1
     return ({k: (len(v), rows[k]) for k, v in recipes.items()},
             total_rows, len(all_recipes))
 
@@ -135,7 +123,6 @@ def plan(records: list[dict], fresh: dict[str, tuple[int, int]]) -> tuple[list, 
     """(changes, unmatched-but-non-zero) without mutating anything."""
     changes, stranded, rejected = [], [], []
     for record in records:
-        identifier = str(record.get("identifier") or "")
         if record.get("mapping_status") == "REJECTED":
             # A REJECTED record was merged into a representative and its counts
             # deliberately transferred there; `audit_occurrence_stats` calls a
@@ -145,6 +132,7 @@ def plan(records: list[dict], fresh: dict[str, tuple[int, int]]) -> tuple[list, 
             # the importer in #453. Skipped, and reported.
             rejected.append(record)
             continue
+        identifier = membership_key(record, fresh)
         stats = record.get("occurrence_statistics")
         stats = stats if isinstance(stats, dict) else {}
         old = (stats.get("media_count") or 0, stats.get("total_occurrences") or 0)
@@ -219,11 +207,14 @@ def main() -> int:
                         help="write the refreshed counts (default: report only)")
     args = parser.parse_args()
 
-    fresh, total_rows, total_recipes = read_occurrences(args.occurrences)
+    scope = reviewed.load_scope(Path(__file__).resolve().parents[1])
+    fresh, total_rows, total_recipes = read_occurrences(args.occurrences, scope)
     provenance = source_provenance(args.occurrences, total_rows, total_recipes)
     print(provenance)
     curator = IngredientCurator(data_path=DATA, curator_name="refresh_occurrence_statistics")
     curator.load()
+    if scope is not None:
+        reviewed.check_aggregate(Path(__file__).resolve().parents[1], curator.records)
     changes, stranded, rejected = plan(curator.records, fresh)
     shared = shared_identifiers(curator.records)
 

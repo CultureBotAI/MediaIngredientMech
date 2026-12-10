@@ -3,6 +3,7 @@
 import json
 import shlex
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -52,6 +53,64 @@ def test_reviewed_sssom_checkout_retains_native_review_history():
     ]
     assert len(checkouts) == 1
     assert str(checkouts[0].get("with", {}).get("fetch-depth")) == "0"
+
+
+def test_successor_ci_replays_december_and_validates_candidate_artifacts():
+    workflow = ".github/workflows/qc-reviewed-sssom.yaml"
+    job = "reviewed-sssom"
+    steps = yaml.safe_load((ROOT / workflow).read_text())["jobs"][job]["steps"]
+    runs = [step.get("run", "") for step in steps]
+    acquisition = (
+        "scripts/fetch_native_proof_history.py --manifest conf/frozen-release-proof-history.json"
+    )
+    acquire = next(i for i, run in enumerate(runs) if acquisition in run)
+    # Even --help imports the native history helper in the workflow's script mode.
+    acquire_command = shlex.split(runs[acquire])
+    acquisition_script = acquire_command[acquire_command.index("python") + 1]
+    subprocess.run(
+        [sys.executable, acquisition_script, "--help"], cwd=ROOT, check=True, capture_output=True
+    )
+    frozen = workflow_commands(workflow, job, "mediaingredientmech.validation.frozen_release_proof")
+    historical = "reports/stable_ids_1265_20261108"
+    assert len(frozen) == 2
+    assert frozen[0][frozen[0].index("--review") + 1] == historical + "/mapping-review.json"
+    for command in frozen:
+        assert (
+            command[command.index("--companion-review") + 1]
+            == historical + "/companion-review.json"
+        )
+    assert (
+        frozen[1][frozen[1].index("--export-companion") + 1]
+        == "output/mim-historical-ingredient-proof"
+    )
+    assert all(
+        i > acquire for i, run in enumerate(runs) if "validation.frozen_release_proof" in run
+    )
+
+    mapping = "reports/successor_sssom_20261208/mapping-review.json"
+    for module, output in [
+        ("reviewed_sssom_release", "output/mim-reviewed-sssom"),
+        ("sssom_release_package", "output/mim-reviewed-sssom-package"),
+    ]:
+        produce, validate = workflow_commands(workflow, job, "mediaingredientmech.export." + module)
+        assert produce[produce.index("--review") + 1] == mapping
+        assert produce[produce.index("--output") + 1] == output
+        assert "--validate-only" not in produce
+        assert validate == [*produce, "--validate-only"]
+    assert any(
+        "scripts/validate_reviewed_sssom_schema.py output/mim-reviewed-sssom" in r for r in runs
+    )
+    uploads = [s["with"] for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
+    expected = {
+        "mim-reviewed-sssom",
+        "mim-reviewed-sssom-package",
+        "mim-reviewed-ingredient-bundle",
+        "mim-historical-ingredient-proof",
+    }
+    assert {upload["name"] for upload in uploads} == expected
+    for upload in uploads:
+        assert upload["path"] == "output/" + upload["name"] + "/"
+        assert upload["if-no-files-found"] == "error"
 
 
 def test_native_review_refuses_shallow_missing_base_then_accepts_fetched_base(

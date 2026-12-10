@@ -17,6 +17,9 @@ was built. So `--stamp` records a digest of those inputs beside the artifact and
     just stamp-unified-freshness    # after a rebuild
     just check-unified-freshness    # CI, and before publishing
 
+Set SOURCE_DATE_EPOCH to the source revision's Unix time for a reproducible
+`stamped_at`. An ordinary stamp uses the current UTC time when it is unset.
+
 The check is a drift *budget*, not absolute freshness. #359's complaint is that
 the snapshot went three weeks and forty PRs stale -- unbounded drift, not any
 drift. A snapshot one curation batch behind is normal; failing on that would
@@ -120,6 +123,27 @@ def _git_rev(root: Path) -> str:
     return _rev("rev-parse", "--short", "HEAD")
 
 
+def source_policy(inputs: Path) -> dict[str, str] | None:
+    mappings = inputs.parent.parent / "mappings"
+    decisions = mappings / "unified_source_owner_decisions.json"
+    if not decisions.exists():
+        return None
+    return {path.name: _sha256(path) for path in (decisions, mappings / "unified_mapping_rejections.tsv")}
+
+
+def _stamp_time() -> str:
+    value = os.environ.get("SOURCE_DATE_EPOCH")
+    if value is None:
+        return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    if not value.isascii() or not value.isdecimal() or (len(value) > 1 and value.startswith("0")):
+        raise ValueError("SOURCE_DATE_EPOCH must contain non-negative ASCII Unix seconds")
+    try:
+        instant = datetime.fromtimestamp(int(value), tz=timezone.utc)
+    except (OverflowError, OSError, ValueError) as error:
+        raise ValueError("SOURCE_DATE_EPOCH is outside the supported UTC calendar range") from error
+    return instant.isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
 def stamp(artifact: Path, provenance: Path, inputs: Path) -> dict:
     """
     Write the provenance sidecar describing the artifact as it stands now.
@@ -129,6 +153,7 @@ def stamp(artifact: Path, provenance: Path, inputs: Path) -> dict:
     :param inputs: The `data/ingredients` tree the builder read.
     :return: The recorded provenance.
     """
+    stamped_at = _stamp_time()
     digest, count = inputs_digest(inputs)
     rows = sum(1 for _ in artifact.open(encoding="utf-8")) - 1
     record = {
@@ -138,8 +163,11 @@ def stamp(artifact: Path, provenance: Path, inputs: Path) -> dict:
         "mim_inputs_digest": digest,
         "mim_record_count": count,
         "mim_rev": _git_rev(_REPO),
-        "stamped_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "stamped_at": stamped_at,
     }
+    policy = source_policy(inputs)
+    if policy is not None:
+        record["source_owner_inputs_sha256"] = policy
     provenance.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     return record
 
@@ -231,6 +259,11 @@ def check(
             f"`just stamp-unified-freshness`."
         ]
     problems: list[str] = []
+    try:
+        if source_policy(inputs) != recorded.get("source_owner_inputs_sha256"):
+            problems.append("The reviewed source-owner decisions or original rejection ledger changed; rebuild.")
+    except OSError as error:
+        problems.append(f"Cannot verify the reviewed source-owner inputs: {error}")
 
     actual_sha = _sha256(artifact)
     if actual_sha != recorded.get("artifact_sha256"):
@@ -286,7 +319,10 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv)
 
     if args.stamp:
-        record = stamp(args.artifact, args.provenance, args.inputs)
+        try:
+            record = stamp(args.artifact, args.provenance, args.inputs)
+        except ValueError as error:
+            parser.error(str(error))
         print(f"Stamped {args.provenance.name}:")
         for key in ("artifact_rows", "mim_record_count", "mim_rev"):
             print(f"  {key}: {record[key]}")
