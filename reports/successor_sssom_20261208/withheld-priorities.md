@@ -68,3 +68,19 @@ python scripts/adhoc/summarize_withheld_source_overlap.py /path/to/material-sour
 ```
 
 For production coverage, count original ingredient IDs and recipe occurrences with a verified external endpoint or a reviewed source-to-MIM fallback. The native registry counts and the SSSOM decision counts answer different questions. [KG-Microbe endpoint requirement](https://github.com/Knowledge-Graph-Hub/kg-microbe/issues/1985)
+
+## Check the KG-Microbe mapping products for withheld pairs
+
+The successor at `b477a726ad5a190290484da543be465c08a75387` has 1,308 withheld assertions spanning 1,025 permanent MIM IDs. Each assertion has a distinct owner–target pair. The KG-Microbe import produced a candidate with 591,599 rows and a historical quarantine with 48,487 rows. Comparing both directions under every predicate found zero withheld pairs in the candidate. The quarantine retained 32 direct pairs across 31 owners, all under their original exact-match predicate. The old subject spelling conceals each of the 32 in a literal-string comparison. [Aggregate results](kgm-withheld-direct-pairs.json) · [MIM release candidate](https://github.com/CultureBotAI/MediaIngredientMech/pull/1999) · [KG-Microbe importer at the tested revision](https://github.com/Knowledge-Graph-Hub/kg-microbe/blob/a91475679b95cfaf73927b28279b761a078320b8/scripts/mim_conservative_refresh.py)
+
+The comparison resolves legacy CURIEs through the 2,956-row migration table and permanent CURIEs or project IRIs through the registered numeric prefix. The quarantine retains its historical filename namespace. The legacy crosswalk supplies the comparison with current MIM IDs. External identifiers retain their original spelling. The result covers direct pairs in those two mapping products. Transitive relationships, alias usage and the final graph require separate checks.
+
+Run the comparison against the unpacked MIM package and the two compressed outputs of the KG-Microbe refresh. For each input the checker captures its bytes once, verifies their size and SHA-256 and reads the rows from that capture. The JSON records both source revisions and the file and checker digests. The canary selects the owner of MediaDive ingredient 1855. Its two withheld pairs have zero matches in the candidate and one historical match in quarantine. Those two input directories must be supplied separately.
+
+```sh
+python scripts/adhoc/audit_kgm_withheld_direct_pairs.py \
+  --package "$mim_package" --products "$kgm_output" --owner MIM:0002625
+python scripts/adhoc/audit_kgm_withheld_direct_pairs.py \
+  --package "$mim_package" --products "$kgm_output" \
+  | diff reports/successor_sssom_20261208/kgm-withheld-direct-pairs.json -
+```
