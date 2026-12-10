@@ -12,13 +12,11 @@ successor. [CultureMech intake](https://github.com/CultureBotAI/MediaIngredientM
 | `d557de2d66fe8fed5b0a37bcca9d5cc9cb533958` | `review-source/20261114-d557de2d` | Primary, skeptical and technical reviews of twelve source corrections |
 | `1aadd0e69040c2a331b8e1e6c009fcdd921b36c0` | `review-source/20261209-1aadd0e6` | Mapping review covering 217 changed owners |
 
-The two November 17 tags are published. The November 14 and December 9 tags
-are proposed lightweight refs requiring separate owner authorization and
-publication at the exact commits shown. The integration commit and CI
-acquisition do not publish remote refs. Both bases are present in the original
-successor history at `13f0ce2b03a56a227da4f863a10abb56326c448d`. The
-manifest gives each base its own public ref so acquisition can verify it
-independently after a squash.
+All four archival tags are published. The November 14 and December 9 tags
+are lightweight refs pointing directly to the commits shown. Both commits
+also occur in the original successor history at
+`13f0ce2b03a56a227da4f863a10abb56326c448d`. CI verifies each base against
+its own advertised ref after a squash.
 
 This follows the archival policy in [#862](https://github.com/CultureBotAI/MediaIngredientMech/issues/862)
 and the original CultureMech acquisition in [#1549](https://github.com/CultureBotAI/MediaIngredientMech/issues/1549).
