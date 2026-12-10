@@ -42,6 +42,17 @@ python scripts/adhoc/compare_rowless_owner_targets.py --owner MIM:0002742
 python scripts/adhoc/compare_rowless_owner_targets.py | diff reports/successor_sssom_20261208/primary-grounding-intake/b477-rowless-owner-targets.tsv -
 ```
 
+The [separate ontology-assertion readback](b477-rowless-historical-ontology.json) recovers one assessed `skos:broadMatch` for each of the 46 owners, covering 37 external targets. All 13 installed fields matched the corresponding reviewed proposal. Four proposals differed from their generated input rows. The historical installation supported 45 broader assertions and withheld one. For `MIM:0002967`, the original decision supported the exact primary CAS identifier and withheld the broader assertion to `CHEBI:47704` because its aliases included a malformed formula. Use the complete installed row and its own decision when reviewing these assertions for the successor. The 476 owners still have zero rows in the candidate.
+
+For this readback, run the helper from the revision containing the audit. It uses the historical verification code from `1be78cb4b17194ba5c298697fda14286af79270a`. Supply the original November publication evidence directory or its checksum-identical mirror with `--evidence-dir`. The canary checks the historical hold.
+
+```sh
+PYTHONPATH=src python scripts/adhoc/audit_rowless_historical_ontology.py \
+  --evidence-dir "$ARCHIVE" --owner MIM:0002967
+PYTHONPATH=src python scripts/adhoc/audit_rowless_historical_ontology.py \
+  --evidence-dir "$ARCHIVE" | diff reports/successor_sssom_20261208/primary-grounding-intake/b477-rowless-historical-ontology.json -
+```
+
 ## Reproduce on the frozen sources
 
 Use the `owner-requirements.tsv` emitted by the [December owner preflight](https://github.com/CultureBotAI/MediaIngredientMech/pull/1730) and the original November integration checkout's `.temp` directory. The commands check the completed application, generated and installed rows, December source and decisions, and each selected physical owner. The output directory must be new.
