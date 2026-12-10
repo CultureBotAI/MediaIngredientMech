@@ -120,6 +120,15 @@ Each case has exactly:
 }
 ```
 
+Version 2 also permits the optional case field
+`"mapping_justification": "semapv:MappingReview"` (#1990). This is a
+prospective request to describe checking an already specified
+subject–predicate–object mapping. It requires a preselected owner and the
+method evidence below. Other explicit methods, ownerless requests, and use
+of this option in version 1 are refused. Omitting the field preserves the
+existing v1/v2 behavior, including its historical method value. This replay
+compatibility is not a fresh scientific endorsement of that value.
+
 An unresolved case can have `owner_record: null`. For inspection only, the
 two report references can be null; author and pin the actual reports before
 export. `holds` is an explicit list of unresolved scientific obligations and
@@ -177,6 +186,42 @@ target's failed check can remain in a `needs_curation` report while other target
 are supported. A WITHHOLD case retains the failure and disposition unchanged.
 The exporter never silently changes a check's requirement, scope or status.
 
+### Explicit mapping-review activity
+
+For an opted-in case, inspection additionally returns
+`mapping_review_requirements` with the exact native dimension name and value.
+Each of the two referenced identity assessments must independently include
+exactly one `source_mapping_review` dimension. Its value is compact, sorted
+JSON identifying the activity, method and complete preselected mapping:
+
+```json
+{"activity":"review_of_preselected_pair","mapping_justification":"semapv:MappingReview","object_id":"MIM:0000001","predicate_id":"skos:exactMatch","subject_id":"SOURCE:1"}
+```
+
+Use the actual inspection value, not the example. Its target still binds the
+complete source row, every occurrence, current owner and holds through the
+unchanged `mim-source-identity-sha256-v1` payload. The authoritative native
+YAML/Markdown hashes bind the additional method attestation. Every evidence ID
+on this dimension must also occur on its assessment and identify supporting
+primary-source, database or authority evidence captured in that report's
+`source.inputs`, with a matching `snapshot_sha256`. Evidence must document
+the activity performed and why the selected method applies. A positive
+identity verdict, reviewer kind or method name alone supplies no such evidence.
+
+This option follows [SEMAPV](https://mapping-commons.github.io/semantic-mapping-vocabulary/)
+and [SSSOM 1.0 mapping-review guidance](https://mapping-commons.github.io/sssom/1.0/mapping-justifications/#mapping-review).
+It describes checking a given mapping; it is not a blanket classification of
+agent work, alternative discovery or human curation. A reviewed mapping can
+still be WITHHOLD. The method option clears no identity hold and changes no
+external assertion, owner, confidence or production permission.
+
+Keep historical review bundles, request files, producer bytes and generated
+directories unchanged. A report that pins an old producer path cannot be used
+against different bytes at that path. Save a new native bundle for a prospective
+producer when needed, retaining the historical report as evidence; do not
+rewrite the old input hash or omit it to make validation pass. The captured
+producer checks and ordinary export/validate-only workflow remain mandatory.
+
 ## Outputs and consumer contract
 
 `manifest.json` declares `REVIEWED_CANDIDATE_ONLY`, `production_authorized:
@@ -197,8 +242,10 @@ and separate source/occurrence/external counts. The products are:
 
 Ownerless cases have no SSSOM row because no object identity exists to assert;
 `withheld_without_owner` and the full JSON ledger account for every such case.
-The two identity SSSOM partitions carry explicit manual-curation justification,
-candidate scope, payload digests and native report locators. Validation uses
+The two identity SSSOM partitions retain the legacy manual-curation value by
+default. An explicitly requested and independently evidenced v2 mapping-review
+activity carries `semapv:MappingReview`. Both retain candidate scope, payload
+digests and native report locators. Validation uses
 the maintained SSSOM parser/schema and checks that no identities or rows vanish.
 
 An arbitrary smaller external TSV is refused: the external partition must cover
