@@ -109,24 +109,30 @@ def collect(occurrences: Path, known: set[str], scope=None) -> tuple[dict, dict[
 def write(edges: dict, header: str) -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     with OUTPUT.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.writer(fh, delimiter="\t", lineterminator="\n")
-        writer.writerow([f"# {header}"])
-        writer.writerow(["mim_identifier", "recipe_id", "occurrences"])
-        # Sorted so re-running is deterministic and the diff is reviewable --
-        # dict order would make every rebuild look like a rewrite.
-        for (identifier, recipe_id), count in sorted(edges.items()):
-            writer.writerow([identifier, recipe_id, count])
+        write_edges_stream(fh, edges, header)
+
+
+def write_edges_stream(fh, edges: dict, header: str) -> None:
+    writer = csv.writer(fh, delimiter="\t", lineterminator="\n")
+    writer.writerow([f"# {header}"])
+    writer.writerow(["mim_identifier", "recipe_id", "occurrences"])
+    for (identifier, recipe_id), count in sorted(edges.items()):
+        writer.writerow([identifier, recipe_id, count])
 
 
 def write_unknown(unknown: dict[str, int], header: str) -> None:
     """Persist the gap so it is inspectable and diffable, not just counted."""
     UNKNOWN_REPORT.parent.mkdir(parents=True, exist_ok=True)
     with UNKNOWN_REPORT.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.writer(fh, delimiter="\t", lineterminator="\n")
-        writer.writerow([f"# {header}"])
-        writer.writerow(["upstream_identifier", "recipes_it_would_have_contributed"])
-        for identifier, recipes in sorted(unknown.items()):
-            writer.writerow([identifier, recipes])
+        write_unknown_stream(fh, unknown, header)
+
+
+def write_unknown_stream(fh, unknown: dict[str, int], header: str) -> None:
+    writer = csv.writer(fh, delimiter="\t", lineterminator="\n")
+    writer.writerow([f"# {header}"])
+    writer.writerow(["upstream_identifier", "recipes_it_would_have_contributed"])
+    for identifier, recipes in sorted(unknown.items()):
+        writer.writerow([identifier, recipes])
 
 
 def main(argv: list[str] | None = None) -> int:
