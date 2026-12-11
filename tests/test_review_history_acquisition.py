@@ -36,6 +36,26 @@ def bundle_entry(path):
     }
 
 
+def test_archiving_an_existing_ancestor_preserves_full_history(history, sample, tmp_path, monkeypatch):
+    source, _ = sample
+    git(source, "commit", "--allow-empty", "-qm", "Archival review base")
+    revision = git(source, "rev-parse", "HEAD")
+    ref = "refs/tags/review-source/20260101-" + revision[:8]
+    git(source, "update-ref", ref, revision)
+    git(source, "commit", "--allow-empty", "-qm", "Release descendant")
+
+    clone = tmp_path / "full-consumer"
+    git(tmp_path, "clone", "--quiet", "--no-tags", source.as_uri(), str(clone))
+    original_history = git(clone, "rev-list", "HEAD")
+    monkeypatch.setattr(history, "PUBLIC_REPOSITORY", source.as_uri())
+
+    history.acquire_base(clone, {"git_revision": revision, "retained_ref": ref})
+
+    assert git(clone, "rev-parse", ref) == revision
+    assert git(clone, "rev-list", "HEAD") == original_history
+    assert git(clone, "rev-parse", "--is-shallow-repository") == "false"
+
+
 def test_fresh_squash_clone_requires_archives_and_preserves_all_sixteen_files(
     history, reviews, sample, tmp_path, monkeypatch
 ):

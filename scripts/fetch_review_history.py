@@ -92,9 +92,9 @@ def acquire_base(root: Path, base: dict) -> None:
         if existing != [ref] or git(root, "rev-parse", "--verify", ref + "^{commit}") != revision:
             raise HistoryError(f"local archival tag disagrees: {ref}")
         return
-    # Fetch the advertised exact commit, not a movable branch or untrusted URL.
-    # Do not change FETCH_HEAD, HEAD, the index, worktree, or an existing tag.
-    git(root, "fetch", "--no-tags", "--no-write-fetch-head", "--depth=1",
+    # The review base can already be a release ancestor. Fetching it with a
+    # depth limit would truncate the parent chain used by native verification.
+    git(root, "fetch", "--no-tags", "--no-write-fetch-head",
         PUBLIC_REPOSITORY, revision, timeout=180)
     if git(root, "rev-parse", "--verify", revision + "^{commit}") != revision:
         raise HistoryError(f"fetched review base is not the declared commit: {revision}")
