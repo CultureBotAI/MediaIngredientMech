@@ -1,6 +1,7 @@
 """Regression checks for material-only coverage on the paired December profiles (#2034)."""
 
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -12,10 +13,38 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_complete_material_coverage_counts_match_the_independent_readback():
     result = coverage.verify(ROOT)
+    assert result == json.loads(
+        (ROOT / "reports/culturemech_membership_2034/full.json").read_bytes()
+    )
     assert result["published_material_ids"] == result["native_identifiers"] == 948
     assert result["missing_active_owners"] == 0
     assert result["reviewed_hydrate_ids"] == ["MIM:0001827", "MIM:0002928"]
     assert result["recipe_products_built"] is False
+
+
+def test_redistributing_one_withdrawal_preserves_grand_totals_but_fails_native_projection():
+    before_pairs = Counter({"CHEBI:53258": 21, "CHEBI:86477": 12})
+    before_counts = Counter({"CHEBI:53258": 26, "CHEBI:86477": 15})
+    actual = Counter({"CHEBI:53258": 4, "CHEBI:86477": 2})
+    redistributed = Counter({"CHEBI:53258": 3, "CHEBI:86477": 3})
+    expected_pairs, expected_counts = before_pairs - actual, before_counts - actual
+    other_pairs, other_counts = before_pairs - redistributed, before_counts - redistributed
+    assert (len(other_pairs), other_pairs.total(), other_counts.total()) == (
+        len(expected_pairs),
+        expected_pairs.total(),
+        expected_counts.total(),
+    )
+    expected = coverage.material_digest(expected_pairs, expected_counts)
+    with pytest.raises(ValueError, match="per-material projection differs"):
+        coverage.reconcile_withdrawals(before_pairs, before_counts, redistributed, expected)
+
+
+def test_changed_withdrawal_line_fails_the_original_native_bytes():
+    archive = coverage.checked_json(ROOT / coverage.WITHDRAWALS, coverage.WITHDRAWALS_SHA)
+    fingerprints = list(archive["withdrawn_row_sha256"])
+    fingerprints[0] = "0" * 64
+    with pytest.raises(ValueError, match="both original and native product bytes"):
+        coverage.native_material_digest(ROOT, fingerprints)
 
 
 @pytest.mark.parametrize("historical_ledger", [False, True])

@@ -46,15 +46,82 @@ HYDRATES = {
     "Trisodium citrate x 3 H2O": ("MIM:0002928", "kgmicrobe.compound:trisodium_citrate_trihydrate"),
     "Trisodium citrate・3H2O": ("MIM:0002928", "kgmicrobe.compound:trisodium_citrate_trihydrate"),
 }
-# The pinned full native readback proved that only seven single-occurrence
-# memberships were removed. Group that delta by material without reading recipe IDs.
-WITHDRAWN_COUNTS = {"CHEBI:86360": 1, "CHEBI:86477": 2, "CHEBI:53258": 4}
+WITHDRAWALS = "reports/culturemech_membership_2034/withdrawal-fingerprints.json"
+WITHDRAWALS_SHA = "0cbb08a111da59e7da07c91a8dd5ba558bce7de47cc7cfd4bcc7cb2548a77d0c"
 
 
 def checked_json(path, expected):
     data = path.read_bytes()
     reviewed.check(hashlib.sha256(data).hexdigest() == expected, f"digest changed for {path.name}")
     return json.loads(data)
+
+
+def material_digest(identifiers, occurrences):
+    """Canonical UTF-8 TSV of material ID, membership count and occurrence count."""
+    digest = hashlib.sha256()
+    for identifier in sorted(identifiers):
+        digest.update(
+            f"{identifier}\t{identifiers[identifier]}\t{occurrences[identifier]}\n".encode()
+        )
+    return digest.hexdigest()
+
+
+def native_material_digest(root, fingerprints):
+    """Reduce original bytes in one pass, verifying both end-to-end product digests."""
+    result = checked_json(
+        root / "reports/culturemech_membership_2029/membership-full.json", RECEIPTS["full"][1]
+    )["mim"]
+    expected = result["native_membership"]
+    header = (
+        f"# source=ingredient_occurrences.tsv culturemech_rev={result['producer_commit']} "
+        f"edges={expected['rows']} recipes={result['recipes']} mim_records={result['mim_identifiers']} "
+        f"reviewed_source_receipt_sha256={result['reviewed_source_receipt_sha256']} "
+        f"producer_receipt_sha256={result['producer_receipt_sha256']} "
+        f"base_occurrences_sha256={result['base_projection_sha256']}\n"
+    ).encode()
+    name = "mappings/culturemech_recipe_membership.tsv"
+    native = hashlib.sha256(header)
+    size = len(header)
+    materials, counts = Counter(), Counter()
+    remaining = set(fingerprints)
+    with (root / name).open("rb") as stream:
+        predecessor = hashlib.sha256(stream.readline())
+        columns = stream.readline()
+        predecessor.update(columns)
+        native.update(columns)
+        size += len(columns)
+        for line in stream:
+            predecessor.update(line)
+            fingerprint = hashlib.sha256(line).hexdigest()
+            if fingerprint in remaining:
+                remaining.remove(fingerprint)
+                continue
+            native.update(line)
+            size += len(line)
+            identifier = line.partition(b"\t")[0].decode("utf-8")
+            materials[identifier] += 1
+            counts[identifier] += int(line.rsplit(b"\t", 1)[1])
+    reviewed.check(
+        not remaining
+        and predecessor.hexdigest() == result["predecessor_products"][name]
+        and native.hexdigest() == expected["sha256"]
+        and size == expected["bytes"],
+        "material projection does not match both original and native product bytes",
+    )
+    return material_digest(materials, counts)
+
+
+def reconcile_withdrawals(identifiers, occurrences, withdrawals, expected):
+    for identifier, count in withdrawals.items():
+        reviewed.check(
+            identifiers[identifier] > count and occurrences[identifier] > count,
+            "withdrawal would remove a material ID",
+        )
+        identifiers[identifier] -= count
+        occurrences[identifier] -= count
+    actual = material_digest(identifiers, occurrences)
+    reviewed.check(actual == expected, "per-material projection differs from native readback")
+    return actual
 
 
 def reviewed_groups(root, canary=False):
@@ -194,13 +261,14 @@ def verify(root, canary=False):
             identifiers[identifier] += 1
             occurrences[identifier] += int(row["occurrences"])
     if evidence["catalog"] == "revised":
-        for identifier, count in WITHDRAWN_COUNTS.items():
-            reviewed.check(
-                identifiers[identifier] > count and occurrences[identifier] > count,
-                "withdrawal would remove a material ID",
-            )
-            identifiers[identifier] -= count
-            occurrences[identifier] -= count
+        archive = checked_json(root / WITHDRAWALS, WITHDRAWALS_SHA)
+        report["predecessor_material_projection_sha256"] = material_digest(identifiers, occurrences)
+        report["material_projection_sha256"] = reconcile_withdrawals(
+            identifiers,
+            occurrences,
+            archive["withdrawals_per_material"],
+            native_material_digest(root, archive["withdrawn_row_sha256"]),
+        )
         reviewed.check(
             (len(identifiers), sum(identifiers.values()), sum(occurrences.values()))
             == (
