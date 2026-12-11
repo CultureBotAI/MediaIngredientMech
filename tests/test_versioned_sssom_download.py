@@ -82,33 +82,14 @@ def test_documented_new_version_tag_preserves_existing_refs(tmp_path):
 
     git("init", "-q")
     git("init", "--bare", "-q", "remote.git")
-    git(
-        "-c",
-        "user.name=Fixture",
-        "-c",
-        "user.email=fixture@example.invalid",
-        "-c",
-        "commit.gpgsign=false",
-        "commit",
-        "-q",
-        "--allow-empty",
-        "-m",
-        "first",
-    )
+    git("config", "user.name", "Fixture")
+    git("config", "user.email", "fixture@example.invalid")
+    git("config", "commit.gpgsign", "false")
+    git("config", "push.followTags", "true")
+    git("commit", "-q", "--allow-empty", "-m", "first")
     first = git("rev-parse", "HEAD")
-    git(
-        "-c",
-        "user.name=Fixture",
-        "-c",
-        "user.email=fixture@example.invalid",
-        "-c",
-        "commit.gpgsign=false",
-        "commit",
-        "-q",
-        "--allow-empty",
-        "-m",
-        "second",
-    )
+    git("tag", "--no-sign", "-a", "unrelated-annotation", "-m", "local only")
+    git("commit", "-q", "--allow-empty", "-m", "second")
     second = git("rev-parse", "HEAD")
     doc = (ROOT / "docs/SSSOM_RELEASE.md").read_text()
     block = doc[
@@ -129,3 +110,4 @@ gh() { git --git-dir=remote.git rev-parse "$ref^{commit}"; }
         result = subprocess.run(["bash", "-c", script, "fixture", expected, TAG], cwd=tmp_path)
         assert result.returncode == status
         assert git("--git-dir=remote.git", "rev-parse", f"refs/tags/{TAG}") == first
+        assert git("--git-dir=remote.git", "tag", "--list") == TAG

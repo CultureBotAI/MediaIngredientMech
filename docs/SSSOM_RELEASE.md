@@ -255,7 +255,7 @@ if git ls-remote --exit-code --refs "$remote" "$ref"; then
 else
     status=$?
     test "$status" -eq 2
-    git push "$remote" "$APPROVED_MAIN:$ref"
+    git push --no-follow-tags "$remote" "$APPROVED_MAIN:$ref"
 fi
 test "$(gh api "repos/$repo/commits/refs%2Ftags%2F$RELEASE_TAG" --jq .sha)" = "$APPROVED_MAIN"
 gh release create "$RELEASE_TAG" --repo "$repo" --verify-tag --draft \
