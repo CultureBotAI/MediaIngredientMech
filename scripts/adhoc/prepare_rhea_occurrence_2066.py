@@ -161,15 +161,15 @@ def declare(owner, record, row, group, artifacts, rows_scanned):
         "reason": "Rhea identifies the chemical material. The retained membership table has no row under either current key. Complete media usage is unknown.",
         "evidence": evidence,
         "source_coverage": [
-            dict(
-                source=name,
-                revision=rev,
-                evidence_path=ev["path"],
-                source_sha256=ev["sha256"],
-                scanned_at=TIMESTAMP,
-                row_count=count,
-                scope=scope,
-            )
+            {
+                "source": name,
+                "revision": rev,
+                "evidence_path": ev["path"],
+                "source_sha256": ev["sha256"],
+                "scanned_at": TIMESTAMP,
+                "row_count": count,
+                "scope": scope,
+            }
             for ev, (name, rev, count, scope) in zip(evidence, sources, strict=True)
         ],
         "observations": [],
@@ -263,9 +263,11 @@ def prepare(materials, output, only):
         declarations.append(declare(owner, record, row, group, artifacts, keys.total()))
         counts[GROUPS[group]] += 1
     raw = yaml.dump(
-        dict(
-            contract="mim-occurrence-coverage-v1", created_at=TIMESTAMP, declarations=declarations
-        ),
+        {
+            "contract": "mim-occurrence-coverage-v1",
+            "created_at": TIMESTAMP,
+            "declarations": declarations,
+        },
         Dumper=yaml.CSafeDumper,
         sort_keys=False,
         allow_unicode=True,
