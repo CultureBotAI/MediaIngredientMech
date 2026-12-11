@@ -145,6 +145,57 @@ To reproduce the December successor, pass its mapping review explicitly to
 both the build and validation commands. The one-argument recipe selects the
 historical review. [Successor package commands](CURRENT_REVIEWED_EXPORTS.md#explicit-december-successor-selection)
 
+### Land and verify the qualified December release
+
+The four-ingredient publication needs the original intake and qualification
+operator in the ancestry of the final release checkout. Check the merge method
+on the active queue for `main` before enqueueing. Its December 11 configuration
+uses `SQUASH`. When the required commits exist only on the incoming branch, a
+squash leaves them outside the landed commit's ancestry even if the reviewed
+and landed trees are identical. An owner-coordinated queue landing using
+`MERGE` can retain the original parents and the required CI checks. Once those
+commits are ancestors of `main`, later squashes preserve that ancestry.
+[Queue rules](https://github.com/CultureBotAI/MediaIngredientMech/rules/22994916) · [Landing decision](https://github.com/CultureBotAI/MediaIngredientMech/issues/2059)
+
+After owner approval and landing, use a clean checkout at the release PR's
+actual merge commit. Set `APPROVED_MAIN` to its recorded full SHA. Run these
+checks on that checkout. The first-parent check also works if `main` has advanced.
+
+```bash
+set -euo pipefail
+: "${APPROVED_MAIN:?Set the approved landed main commit}"
+git fetch --no-tags origin refs/heads/main
+test "$(git rev-parse --verify HEAD)" = "$APPROVED_MAIN"
+git --no-replace-objects rev-list --first-parent FETCH_HEAD | grep -Fx "$APPROVED_MAIN" >/dev/null
+git --no-replace-objects merge-base --is-ancestor 783620bbf7b891aca8e849891b40f255c98f6e98 HEAD
+git --no-replace-objects merge-base --is-ancestor e16099f31eeea8d902698e677a66a8ace5deb7ff HEAD
+```
+
+Then verify the qualified transition, current paired review and full graph on
+that checkout with the original evidence. The post-push merge-integrity checker
+skips multi-parent commits. Its exit status alone cannot establish these results.
+[Qualified transition](QUALIFIED_SEMANTIC_RELEASE.md) · [Current graph](CURRENT_SEMANTIC_GRAPH.md)
+
+For the two final builds, set `ARTIFACTS` to a durable absolute output directory
+outside the checkout with fresh `first` and `second` destinations. Use the
+successor review that was assessed against the corrected source. Validate both
+packages and compare every file, including the archive, before publishing.
+
+```bash
+set -euo pipefail
+: "${APPROVED_MAIN:?Set the approved landed main commit}"
+: "${ARTIFACTS:?Set a durable release output directory}"
+review=reports/successor_sssom_20261208/mapping-review.json
+for build in first second; do
+    test "$(git rev-parse --verify HEAD)" = "$APPROVED_MAIN"
+    just package-reviewed-sssom "$ARTIFACTS/$build" "$review"
+    uv run --frozen python -m mediaingredientmech.export.sssom_release_package \
+        --output "$ARTIFACTS/$build" --review "$review" --validate-only
+done
+test "$(git rev-parse --verify HEAD)" = "$APPROVED_MAIN"
+diff -qr "$ARTIFACTS/first" "$ARTIFACTS/second"
+```
+
 ### Historical proof retention after squash
 
 `conf/review-history.json` continues to bind the existing structured-review
