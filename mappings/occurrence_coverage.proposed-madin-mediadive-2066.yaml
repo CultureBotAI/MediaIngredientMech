@@ -1,0 +1,72 @@
+contract: mim-occurrence-coverage-v1
+created_at: '2026-12-11T15:55:15Z'
+declarations:
+- mim_id: MIM:0003370
+  owner_sha256: abcc1862101b872bc3b9189ef440df17cc1e22e96663ef1e1d7c69c25c1180f1
+  owner_content_sha256: 8fbf2cc0af69f6e09e4e9ef0e90a8399f0e5823253bd86e826354b472489af6d
+  state: UNKNOWN
+  reason_code: INCOMPLETE_SOURCE_COVERAGE
+  reason: The Madin row identifies the pure chemical. A separate MIM mixture lists
+    it as a component. Neither establishes the pure chemical's complete media-use
+    counts.
+  evidence:
+  - path: occurrence-evidence/madin-mediadive-2066/0003370.json
+    sha256: a1433521fb9c4524bbacff6334093db2a6a42652d23accfe2eb8ff4cf4263d25
+    description: Madin material vocabulary
+  - path: culturemech_recipe_membership.tsv
+    sha256: e17d1fe0e4b82e026cdbb08e193e0a425b312f1cfafe1e86e1655111def3308d
+    description: CultureMech recipe membership
+  source_coverage:
+  - source: Madin material vocabulary
+    revision: 38398c131d4b0918103a6c7e63e09ba740f6c1d140127a2a4695d3f169f6c784
+    evidence_path: occurrence-evidence/madin-mediadive-2066/0003370.json
+    source_sha256: a1433521fb9c4524bbacff6334093db2a6a42652d23accfe2eb8ff4cf4263d25
+    scanned_at: '2026-12-11T15:55:15Z'
+    row_count: 1
+    scope: One selected material. The Madin row identifies the pure chemical. A separate
+      MIM mixture lists it as a component. Neither establishes the pure chemical's
+      complete media-use counts.
+  - source: CultureMech recipe membership
+    revision: 13c710defa
+    evidence_path: culturemech_recipe_membership.tsv
+    source_sha256: e17d1fe0e4b82e026cdbb08e193e0a425b312f1cfafe1e86e1655111def3308d
+    scanned_at: '2026-12-11T15:55:15Z'
+    row_count: 201486
+    scope: Scanned the material column for MIM:0003370, CHEBI:16133 in this table.
+  observations: []
+- mim_id: MIM:0003443
+  owner_sha256: 1899f67397d68dddf3031aac363548d02362172a54972986d09a5d67eb0b9f91
+  owner_content_sha256: fd1ae62269c1379cc5a2668e0f219c3576f96353b2adf741cb47502a71826fb4
+  state: UNKNOWN
+  reason_code: SOURCE_REVIEW_PENDING
+  reason: The pinned KG-Microbe census reports one occurrence under the provider key
+    for kinetin. Its external endpoint is CHEBI:27407. The MIM intake receipt leaves
+    the provider binding undecided. A reviewed owner-specific quantity and complete
+    media-use coverage are pending.
+  evidence:
+  - path: occurrence-evidence/madin-mediadive-2066/0003443.json
+    sha256: ff3beb3e6dcc8a5ed2bdbe4022b203a276d628ff5bdd3f4d70188018c2792352
+    description: MediaDive ingredient and KG-Microbe source census
+  - path: culturemech_recipe_membership.tsv
+    sha256: e17d1fe0e4b82e026cdbb08e193e0a425b312f1cfafe1e86e1655111def3308d
+    description: CultureMech recipe membership
+  source_coverage:
+  - source: MediaDive ingredient and KG-Microbe source census
+    revision: 904fec173117196625edfbf1531f5b84a0dc89cac9f6284b227d17e99825518b
+    evidence_path: occurrence-evidence/madin-mediadive-2066/0003443.json
+    source_sha256: ff3beb3e6dcc8a5ed2bdbe4022b203a276d628ff5bdd3f4d70188018c2792352
+    scanned_at: '2026-12-11T15:55:15Z'
+    row_count: 1
+    scope: One selected material. The pinned KG-Microbe census reports one occurrence
+      under the provider key for kinetin. Its external endpoint is CHEBI:27407. The
+      MIM intake receipt leaves the provider binding undecided. A reviewed owner-specific
+      quantity and complete media-use coverage are pending.
+  - source: CultureMech recipe membership
+    revision: 13c710defa
+    evidence_path: culturemech_recipe_membership.tsv
+    source_sha256: e17d1fe0e4b82e026cdbb08e193e0a425b312f1cfafe1e86e1655111def3308d
+    scanned_at: '2026-12-11T15:55:15Z'
+    row_count: 201486
+    scope: Scanned the material column for MIM:0003443, CHEBI:27407, mediadive.ingredient:2437
+      in this table.
+  observations: []
