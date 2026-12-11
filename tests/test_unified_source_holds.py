@@ -2,6 +2,7 @@
 
 import csv
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -149,8 +150,8 @@ def test_identity_wide_and_exact_label_scopes_coexist(export):
     assert any("lost its curated identity CHEBI:10" in problem for problem in problems)
 
 
-def test_reviewed_source_hold_cohort_is_unmapped_without_borrowed_metadata():
-    """These 33 reviewed labels had no independent MIM owner before ID lookup."""
+def test_reviewed_source_hold_cohort_keeps_vetoes_and_independent_label_owners():
+    """The label lookup preserves source counts, even for occurrence-level holds."""
     with gate.LEDGER.open() as stream:
         holds = [row for row in csv.DictReader(stream, delimiter="\t") if not row["mim_id"]]
     assert len(REVIEWED_PAIRS) == 33
@@ -159,24 +160,64 @@ def test_reviewed_source_hold_cohort_is_unmapped_without_borrowed_metadata():
     assert len(holds) == len(expected)
     with gate.ARTIFACT.open() as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
-    for name in REVIEWED_PAIRS:
+    # These native owners establish label identity. JCM1503 retains an
+    # occurrence-specific exception under #1241 for the middle-dot Mn spelling.
+    independent_owners = {
+        "Cyanocobalamin (Vitamin B12)": ("CHEBI:17439", "68-19-9"),
+        "Cyanocobalamin (B12)": ("CHEBI:17439", "68-19-9"),
+        "MnSO4·xH2O": ("cas:15244-36-7", "15244-36-7"),
+        "MnSO4.xH2O": ("cas:15244-36-7", "15244-36-7"),
+    }
+    for name, rejected in REVIEWED_PAIRS.items():
         matches = [row for row in rows if row["ingredient_name"] == name]
         assert len(matches) == 1, name
         row = matches[0]
-        assert row["mapping_status"] == "UNMAPPED", name
-        assert all(row[field] == "" for field in (*gate.IDENTITY_COLUMNS, "synonyms")), name
         assert int(row["occurrence_count"]) > 0 and row["example_media"], name
+        assert all(row[field] != rejected for field in gate.IDENTITY_COLUMNS), name
+        if name in independent_owners:
+            owner, cas = independent_owners[name]
+            assert row["mapping_status"] == "MAPPED", name
+            assert (row["mim_id"], row["cas_rn"]) == (owner, cas), name
+            expected_chebi = owner if owner.startswith("CHEBI:") else ""
+            assert row["chebi_id"] == row["kg_microbe_node_id"] == expected_chebi, name
+            assert row["culturemech_term_id"] == "", name
+            assert name in row["synonyms"].split("|"), name
+        else:
+            assert row["mapping_status"] == "UNMAPPED", name
+            assert all(row[field] == "" for field in (*gate.IDENTITY_COLUMNS, "synonyms")), name
 
 
 @pytest.mark.parametrize("column", gate.IDENTITY_COLUMNS)
-def test_hexahydrate_alias_veto_survives_owner_changes_without_blocking_the_parent(export, column):
-    bad = [
-        {"ingredient_name": label, column: parent}
-        for label, parent in sorted(HEXAHYDRATE_SOURCE_PAIRS)
-    ]
-    good = {"ingredient_name": "Magnesium sulfate", column: "CHEBI:32599"}
-    artifact, _ = export(*bad, good)
+def test_hexahydrate_alias_veto_survives_owner_changes_without_blocking_the_parent(tmp_path, column):
+    decisions = gate.LEDGER.with_name("unified_source_owner_decisions.json")
+    labels = {d["source_label"] for d in json.loads(decisions.read_text())["decisions"]}
+    labels.add("Magnesium sulfate")
+    with gate.ARTIFACT.open(newline="") as source:
+        reader = csv.DictReader(source, delimiter="\t")
+        fields = reader.fieldnames
+        rows = [row for row in reader if row["ingredient_name"] in labels]
+    assert {row["ingredient_name"] for row in rows} == labels
+    aliases = dict(HEXAHYDRATE_SOURCE_PAIRS)
+    assert aliases.keys() <= labels
+    artifact = tmp_path / "unified.tsv"
+    for row in rows:
+        if row["ingredient_name"] == "Magnesium sulfate":
+            row[column] = "CHEBI:32599"
+        elif row["ingredient_name"] in aliases:
+            row[column] = aliases[row["ingredient_name"]]
+    with artifact.open("w", newline="") as output:
+        writer = csv.DictWriter(output, fieldnames=fields, delimiter="\t")
+        writer.writeheader()
+        writer.writerows(rows)
     problems = gate.check(artifact, gate.LEDGER)
-    assert len(problems) == len(bad)
-    for row in bad:
-        assert any(f"{row['ingredient_name']} republishes rejected CHEBI:32599 in {column}" in p for p in problems)
+    # Both exact-label and owner-scoped rejection entries may report the same
+    # ID. Check the full set of substantive findings, including the positive parent.
+    expected = {
+        message
+        for name, rejected in aliases.items()
+        for message in (
+            f"violates reviewed source decision for {name}",
+            f"{name} republishes rejected {rejected} in {column}",
+        )
+    }
+    assert {p.split(": ", 1)[-1] for p in problems} == expected
