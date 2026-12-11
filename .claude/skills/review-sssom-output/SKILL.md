@@ -179,8 +179,12 @@ Fix the source of truth whenever the final SSSOM reflects bad curation data:
 - Regenerate the final SSSOM from the sibling CultureBotAI builder after YAML
   repairs so the committed TSV remains a product of curated records.
 
-Use the reconcile script only for mechanical drift where curated YAML is already
-authoritative:
+For permanent MIM subjects, check drift with `python scripts/reconcile_sssom.py`.
+Use the [guarded stable publication workflow](../../../docs/STABLE_SSSOM_PUBLICATION.md)
+for changes to those assertions.
+
+For mechanical drift in isolated pre-MIM inputs, use the existing curated YAML
+and run the legacy repair command.
 
 ```bash
 python scripts/reconcile_sssom.py --apply --date YYYY-MM-DD
