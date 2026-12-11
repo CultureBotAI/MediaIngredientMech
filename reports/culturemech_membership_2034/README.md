@@ -9,3 +9,16 @@ The [withdrawal fingerprint reader](../../scripts/adhoc/derive_material_withdraw
 All 948 published material identifiers have an active registered owner. The native readback reported 56 additional unknown identifiers. Its complete source projection covers 209,330 base positions. The two revised hydrate owners are `MIM:0001827` and `MIM:0002928`. The checked-in results are the [one-material canary](canary.json) and [full material-coverage report](full.json).
 
 This check produces identifier coverage and aggregate counts. The frozen recipe-membership builder continues to authenticate its own occurrence input separately. Its ordinary generation on the revised lookup still requires separate source admission. [Tracked integration boundary](https://github.com/CultureBotAI/MediaIngredientMech/issues/2034).
+
+## Verify the archived withdrawal decisions
+
+The historical source commit for the optional fingerprint check is outside the release branch. In a clean single-branch checkout, run the following from the repository root. The command retrieves one source file from its immutable #2031 commit. The helper verifies SHA256 `64f374ef24c33ccffbc90d78f1cbffd2475bde6254e4f1ed33ad9e800b381805` before parsing the two archived declarations. `cmp` verifies the regenerated JSON byte-for-byte against the tracked artifact, whose SHA256 is `0cbb08a111da59e7da07c91a8dd5ba558bce7de47cc7cfd4bcc7cb2548a77d0c`.
+
+```sh
+curl --fail --silent --show-error --location \
+  https://raw.githubusercontent.com/CultureBotAI/MediaIngredientMech/2c9d93869bfe6de6364d2154f189d0f5ac330549/scripts/adhoc/rehearse_jcm1503_membership.py |
+  python3 scripts/adhoc/derive_material_withdrawal_fingerprints.py --archived-source-stdin |
+  cmp - reports/culturemech_membership_2034/withdrawal-fingerprints.json
+```
+
+When the original commit is already installed, running the helper with no arguments reads the same bytes from Git. The ordinary `just check-membership-identifiers` command uses the tracked fingerprints offline.

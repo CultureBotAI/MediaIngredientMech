@@ -4,10 +4,12 @@ Read the seven archived #2031 decisions from its immutable, hashed Git blob.
 Print only ordered row fingerprints and grouped material counts.
 """
 
+import argparse
 import ast
 import hashlib
 import json
 import subprocess
+import sys
 from collections import Counter
 
 COMMIT = "2c9d93869bfe6de6364d2154f189d0f5ac330549"
@@ -15,8 +17,9 @@ PATH = "scripts/adhoc/rehearse_jcm1503_membership.py"
 BLOB = "64f374ef24c33ccffbc90d78f1cbffd2475bde6254e4f1ed33ad9e800b381805"
 
 
-def derive():
-    data = subprocess.check_output(["git", "show", f"{COMMIT}:{PATH}"])
+def derive(data=None):
+    if data is None:
+        data = subprocess.check_output(["git", "show", f"{COMMIT}:{PATH}"])
     if hashlib.sha256(data).hexdigest() != BLOB:
         raise ValueError("Unexpected archived native reader")
     profiles = {
@@ -45,4 +48,12 @@ def derive():
 
 
 if __name__ == "__main__":
-    print(json.dumps(derive(), indent=2, sort_keys=True))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--archived-source-stdin",
+        action="store_true",
+        help="Read the pinned historical source bytes from standard input.",
+    )
+    args = parser.parse_args()
+    data = sys.stdin.buffer.read() if args.archived_source_stdin else None
+    print(json.dumps(derive(data), indent=2, sort_keys=True))
