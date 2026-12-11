@@ -23,6 +23,8 @@ python -B -m mediaingredientmech.curate.post_four_redirect_reader check-operator
 
 A clean restoration checkout suffices for this preflight. The output identifies the 53 source-provider files and 28 restoration-provider files. It also records that the endpoint has yet to be reopened and that the command added no scientific approval.
 
+To repeat the two-record fixture, set `MIM_1587_RESTORATION_ROOT` to that same checkout and run `pytest tests/test_post_four_redirect_reader.py` in the adapter environment. This exercises the original restoration validator on the two rejected records, their reciprocal targets, and the native registry. The test's proposed curation events exist only in memory.
+
 ## Inspect a real completed source
 
 1. Retain the actual [four-owner correction](https://github.com/CultureBotAI/MediaIngredientMech/pull/1940), its completed source endpoint reference, manifest, application receipt, input roots and native Claw checkout. The endpoint reference must sit underneath that source checkout so the original publication reader can verify its relative path and digest.
@@ -34,6 +36,6 @@ python -B -m mediaingredientmech.curate.post_four_redirect_reader inspect \
   --root "$RESTORATION_TARGET" --request "$UNSIGNED_REQUEST"
 ```
 
-The original publication reader reopens the completed correction and checks the whole after-inventory, four installed corrections, seven protected CAS owners and the intake's native ancestry. The restoration reader compares both rejected records and their live targets to their earlier source bytes. The original restoration inspector verifies the current target registry, unique live representatives, reciprocal events, history, holds and proposed deltas. Standard output holds `context`, the two `payloads`, digest-bound `targets` and `scientific_approval_added: false`.
+The adapter starts each inspection in a fresh namespace from its committed bytes and binds their SHA-256 and revision into the payloads. The original publication reader reopens the completed correction and checks the whole after-inventory, four installed corrections, seven protected CAS owners and the intake's native ancestry. The restoration reader compares both rejected records and their live targets to their earlier source bytes. The original restoration inspector verifies the current target registry, unique live representatives, reciprocal events, history, holds and proposed deltas. Standard output holds `context`, the two `payloads`, digest-bound `targets` and `scientific_approval_added: false`.
 
 The operator and two-record fixtures can run on M1. A live inspection still requires the actual completed M5 endpoint and a qualified restoration target. Each resulting payload needs a primary and an independent scientific review on those exact bytes. Preparation and application of any eventual correction require separate native writer qualification. The four-owner correction keeps its own original scope and receipts.

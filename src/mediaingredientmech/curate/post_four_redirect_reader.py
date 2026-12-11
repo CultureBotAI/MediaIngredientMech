@@ -6,6 +6,7 @@ A separate private capture of the #1592 operator validates both proposed records
 
 import argparse
 import copy
+import types
 from pathlib import Path
 
 from mediaingredientmech.curate import curation_successor as ordinary
@@ -243,15 +244,17 @@ class FourPredecessor:
             item.verify()
 
 
-def inspect(root, request):
+def _inspect_captured(root, request, frozen, revision):
     """Run the unmodified native #1592 inspector in a fresh private capture."""
     api = ordinary.native()
     root = api.root_path(root, "redirect checkout")
-    frozen = ordinary.FrozenFile.capture(Path(__file__).absolute())
     inputs = api.Inputs(root)
     path = ordinary._path(root, request).relative_to(root).as_posix()
     req = api.document(inputs.read(path))
-    check(req["capability"] == CAPABILITY, "wrong redirect inspection capability")
+    check(
+        isinstance(req, dict) and req.get("capability") == CAPABILITY,
+        "wrong redirect inspection capability",
+    )
     predecessor = FourPredecessor(root, req["predecessor"])
     predecessor.bind(req["operations"])
     claw = predecessor.endpoint.loaded.claw
@@ -273,6 +276,7 @@ def inspect(root, request):
                 "source_provider_revision": SOURCE,
                 "restoration_provider_revision": RESTORATION,
                 "adapter_sha256": api.sha(frozen.content),
+                "adapter_revision": revision,
                 "current_canonical_obligations": predecessor.canonical_holds,
                 "source_closure_sha256": engine.native().digest(predecessor.endpoint.closure()),
             }
@@ -299,6 +303,31 @@ def inspect(root, request):
     capture.verify()
     inputs.verify()
     frozen.verify()
+    return result
+
+
+def inspect(root, request):
+    """Run the installed adapter's committed bytes in a fresh namespace for each inspection."""
+    api = ordinary.native()
+    path = Path(__file__).absolute()
+    repository = path.parents[3]
+    name = path.relative_to(repository).as_posix()
+    frozen = ordinary.FrozenFile.capture(path)
+    revision = api.git(repository, "--no-replace-objects", "rev-parse", "HEAD").decode().strip()
+    committed = api.git(
+        repository, "--no-replace-objects", "cat-file", "blob", f"{revision}:{name}"
+    )
+    check(frozen.content == committed, "installed redirect adapter differs from its commit")
+    implementation = types.ModuleType("_captured_post_four_redirect_reader")
+    implementation.__file__ = str(path)
+    exec(compile(committed, str(path), "exec", dont_inherit=True), implementation.__dict__)
+    result = implementation._inspect_captured(root, request, frozen, revision)
+    frozen.verify()
+    check(
+        api.git(repository, "--no-replace-objects", "rev-parse", "HEAD").decode().strip()
+        == revision,
+        "installed redirect adapter revision changed",
+    )
     return result
 
 

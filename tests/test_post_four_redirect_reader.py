@@ -3,6 +3,7 @@
 import copy
 import hashlib
 import os
+import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -129,6 +130,46 @@ def test_reject_predecessor_kind_before_any_source_replay(tmp_path):
                 "historical_reviews": [],
             },
         )
+
+
+def test_inspection_runs_committed_adapter_and_refuses_a_later_worktree_edit(tmp_path, monkeypatch):
+    """Exercise the import-to-inspection boundary with a small local Git-only adapter fixture."""
+    name = "src/mediaingredientmech/curate/post_four_redirect_reader.py"
+    path = tmp_path / name
+    path.parent.mkdir(parents=True)
+    path.write_text(
+        "def _inspect_captured(root, request, frozen, revision):\n"
+        "    return ('committed fixture', root, request, revision)\n"
+    )
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True).stdout
+
+    git("init", "-q")
+    git("add", name)
+    git(
+        "-c",
+        "user.name=fixture",
+        "-c",
+        "user.email=fixture@example.invalid",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "-qm",
+        "inspection fixture",
+    )
+    revision = git("rev-parse", "HEAD").decode().strip()
+    monkeypatch.setattr(reader, "__file__", str(path))
+    monkeypatch.setattr(reader, "_inspect_captured", lambda *args: "stale imported implementation")
+    assert reader.inspect("fixture-root", "fixture-request") == (
+        "committed fixture",
+        "fixture-root",
+        "fixture-request",
+        revision,
+    )
+    path.write_text("raise RuntimeError('uncommitted fixture must never execute')\n")
+    with pytest.raises(ValueError, match="installed redirect adapter differs from its commit"):
+        reader.inspect("fixture-root", "fixture-request")
 
 
 @pytest.mark.skipif(
