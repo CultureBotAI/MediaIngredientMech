@@ -44,7 +44,10 @@ from mediaingredientmech.stable_ids import (
 
 CAPABILITY = "reviewed-stable-sssom-publication-v1"
 GENERATION = "native-stable-sssom-invocation-v1"
+GENERATION_TIMEOUT_SECONDS = 1800
 CANONICAL = "mappings/ingredient_mappings.sssom.tsv"
+PRIMARY_METHOD_INDEX = "mappings/reviewed_primary_mapping_methods.json"
+CLAW_PRIMARY_METHODS = "src/kg_microbe_utils/reviewed_primary_methods.py"
 SUPPRESSIONS = "mappings/suppressed_aliases.tsv"
 PROVENANCE = "mappings/stable_sssom_publication.json"
 DIAGNOSTIC_MANIFEST = "mappings/stable_sssom_generation.json"
@@ -114,10 +117,58 @@ def successor_native():
     return implementation
 
 
-def _successor(root, reference, files, *, before=None, publication_receipt=None):
+INTAKE_GENERATION = "reviewed-source-inventory-for-generation-v1"
+
+
+def _intake_implementation(source_root=None):
+    """Execute each bounded operator from captured bytes with its qualified predecessor.
+
+    The prospective review was performed by the original successor closure.
+    Replacing it with the publisher's larger closure would change the scientific
+    manifest, even when both closures happen to contain the same source module.
+    """
+
+    def qualified(name, dependency, implementation):
+        path = "src/mediaingredientmech/curate/" + name + ".py"
+        module = types.ModuleType("_qualified_" + name)
+        module.__file__ = str(_CAPTURE.root / path)
+
+        def imported(package, globals=None, locals=None, fromlist=(), level=0):
+            if level == 0 and package == "mediaingredientmech.curate" and fromlist == (dependency,):
+                return types.SimpleNamespace(**{dependency: implementation})
+            return _CAPTURE.imported(package, globals, locals, fromlist, level)
+
+        module.__dict__["__builtins__"] = {**vars(builtins), "__import__": imported}
+        exec(compile(_CAPTURE.files[path][0], module.__file__, "exec"), module.__dict__)
+        return module
+
+    successor = successor_native()
+    if source_root is not None:
+        from mediaingredientmech.curate import intake_source_producer
+
+        successor = intake_source_producer.reopen(successor, source_root)
+    field = qualified("prospective_component_scope", "curation_successor", successor)
+    intake = qualified("intake_source_expansion", "prospective_component_scope", field)
+    return qualified("intake_generation_endpoint", "intake_source_expansion", intake)
+
+
+def _successor(root, reference, files, *, before=None, publication_receipt=None, generation=False):
+    value = native().document(_read_ref(files, reference))
+    if value.get("capability") == INTAKE_GENERATION:
+        require(
+            generation and before is None and publication_receipt is None,
+            "whole-source intake acceptance authorizes generation only; separate canonical publication handoff required",
+        )
+        require(
+            reference["path"] == "reports/native_expanded_intake_20261209/application.json"
+            and value.get("state") == "COMPLETE"
+            and value.get("root"),
+            "select the actual complete source application",
+        )
+        return _intake_implementation(value["root"]).Endpoint(root, reference, value)
     endpoint = successor_native().Endpoint(
         root,
-        native().document(_read_ref(files, reference)),
+        value,
         publication=before if publication_receipt is not None else None,
         publication_receipt=publication_receipt,
     )
@@ -274,10 +325,48 @@ def _producer_paths(claw):
         directory = claw / "src" / package
         no_alias(directory)
         paths.update(directory.rglob("*.py"))
+    if (claw / CLAW_PRIMARY_METHODS) in paths:
+        paths.update(
+            {
+                claw / "src/kg_microbe_governance/artifacts/scripts/record_review.py",
+                claw / "uv.lock",
+            }
+        )
     return tuple(sorted(paths))
 
 
-def _generation_check(root, receipt, files, *, before=None):
+def _check_primary_method_index(root, revision, claw, captured=None, *, historical=False):
+    """A new source revision cannot be published through a pre-enrollment producer."""
+    api = native()
+    index = root / PRIMARY_METHOD_INDEX
+    entry = api.git(root, "ls-tree", revision, "--", PRIMARY_METHOD_INDEX)
+    if not historical and revision != "HEAD":
+        require(
+            entry == api.git(root, "ls-tree", "HEAD", "--", PRIMARY_METHOD_INDEX),
+            "generation and publication select different primary method indexes",
+        )
+    if not entry:
+        if not historical:
+            require(not os.path.lexists(index), "unversioned primary method index")
+        require(
+            captured is None or str(index) not in captured,
+            "unversioned generated primary method index",
+        )
+        return
+    require((claw / CLAW_PRIMARY_METHODS).is_file(), "Claw cannot consume enrolled primary methods")
+    selected = api.git(root, "show", f"{revision}:{PRIMARY_METHOD_INDEX}")
+    require(
+        FrozenFile.capture(index).content == selected,
+        "enrolled primary index differs from revision",
+    )
+    if captured is not None:
+        require(
+            str(index) in captured and captured[str(index)].content == selected,
+            "generation omitted the selected primary method index",
+        )
+
+
+def _generation_check(root, receipt, files, *, before=None, historical=False):
     """Bind a real maintained invocation, not a plausible standalone manifest."""
     api = native()
     api.keys(
@@ -420,6 +509,7 @@ def _generation_check(root, receipt, files, *, before=None):
                 api.sha(frozen.content) == item["sha256"], "generation source changed: " + str(path)
             )
             captured[str(path)] = frozen
+    _check_primary_method_index(root, receipt["head"], claw, captured, historical=historical)
     producers = {
         str(path): api.sha(FrozenFile.capture(path).content) for path in _producer_paths(claw)
     }
@@ -471,6 +561,9 @@ def _generation_check(root, receipt, files, *, before=None):
     _replay_generation(
         root, claw, kg, receipt, manifest, manifest_raw, candidate, sidecar, captured, absent
     )
+    index = root / PRIMARY_METHOD_INDEX
+    if not historical and str(index) not in captured and index not in absent:
+        absent.append(index)
     return manifest, candidate, sidecar, captured, absent, owners, records
 
 
@@ -510,14 +603,19 @@ def _replay_generation(
         "import sys; exec(compile(sys.argv[1], sys.argv[2], 'exec'), "
         "{'__name__': '__main__', '__file__': sys.argv[2]})"
     )
-    process = subprocess.run(
-        [sys.executable, "-c", bootstrap, raw.decode("utf-8"), str(_CAPTURE.root / name)],
-        input=native().encoded(payload),
-        cwd=root,
-        env={**os.environ, **_environment(root, claw, kg)},
-        capture_output=True,
-        timeout=180,
-    )
+    try:
+        process = subprocess.run(
+            [sys.executable, "-c", bootstrap, raw.decode("utf-8"), str(_CAPTURE.root / name)],
+            input=native().encoded(payload),
+            cwd=root,
+            env={**os.environ, **_environment(root, claw, kg)},
+            capture_output=True,
+            timeout=GENERATION_TIMEOUT_SECONDS,
+        )
+    except subprocess.TimeoutExpired:
+        raise ValueError(
+            f"Independent native SSSOM generation replay timed out after {GENERATION_TIMEOUT_SECONDS} seconds"
+        ) from None
     # #1342: retain native diagnostics on the diagnostic channel, never in
     # the replay/CLI JSON. Genuine generation stdout/stderr are already held.
     if process.stderr:
@@ -635,6 +733,7 @@ def generate(
         for value, role in ((root, "target"), (claw_root, "Claw"), (kg_root, "KG input"))
     )
     _CAPTURE.bind(api.Inputs(root))
+    _check_primary_method_index(root, "HEAD", claw)
     require(
         bool(registry_retirement_proposal) == bool(registry_retirement_proposal_sha256),
         "registry retirement proposal and explicit digest are required together",
@@ -673,7 +772,7 @@ def generate(
             "path": str(_path(root, curation_successor).relative_to(root)),
             "sha256": curation_successor_sha256,
         }
-        endpoint = _successor(root, endpoint_ref, endpoint_inputs)
+        endpoint = _successor(root, endpoint_ref, endpoint_inputs, generation=True)
         adopted, adoption_files = endpoint, list(endpoint_inputs.files.values())
         adoption = None
     else:
@@ -731,7 +830,7 @@ def generate(
             cwd=root,
             env={**os.environ, **receipt["environment"]},
             capture_output=True,
-            timeout=1800,
+            timeout=GENERATION_TIMEOUT_SECONDS,
         )
         tree.put("stdout.txt", process.stdout)
         tree.put("stderr.txt", process.stderr)
@@ -871,6 +970,33 @@ def _cas_correction_steps(endpoint):
     reference or copied receipt can introduce another source correction.
     """
     api = native()
+    if getattr(endpoint, "reference", {}).get("capability") == INTAKE_GENERATION:
+        # Preserve the authentic corrective operations and do not manufacture
+        # a new correction for an existing token on the intake transition.
+        endpoint.check()
+        intake = endpoint.acquisition
+        original = _cas_correction_steps(intake.predecessor.endpoint)
+        require(
+            original[-1]["after"] == intake.prior_owners,
+            "intake predecessor differs from actual terminal source corrections",
+        )
+        require(
+            all(
+                intake.prior_owners.get(p) == intake.owners.get(p) == pin
+                for p, pin in intake.lineage["protected_cas_owner_sha256"].items()
+            ),
+            "protected CAS owner changed during source intake",
+        )
+        return [
+            *original,
+            {
+                "root": str(endpoint.root),
+                "operations": [],
+                "before": intake.prior_owners,
+                "after": intake.owners,
+                "selected_before": {},
+            },
+        ]
     steps: list[dict] = []
     roots: list[Path] = []
     limit = successor_native().MAX_SUCCESSOR_ANCESTRY + 1
@@ -951,6 +1077,65 @@ def _cas_source_correction(manifest, endpoint, endpoint_ref):
     claims = _cas_source_claims(manifest, endpoint_ref if endpoint is not None else None)
     if claims is not None and endpoint is not None:
         _cas_source_withdrawals(claims, _cas_correction_steps(endpoint))
+
+
+def comment_input_sha256(entry):
+    """Bind a comment choice to its complete original, generated and merged rows at these positions."""
+    fields = (
+        "owner",
+        "owner_sha256",
+        "before_rows",
+        "candidate_position",
+        "candidate_row",
+        "proposed_row",
+    )
+    return native().digest({field: entry[field] for field in fields})
+
+
+def _select_generated_comments(request, items):
+    """Use the complete generated comment only for expressly identified changed rows."""
+    if "generated_comments" not in request:
+        return
+    api = native()
+    choices = request["generated_comments"]
+    require(isinstance(choices, dict) and choices, "nonempty generated comment selection required")
+    pending = dict(choices)
+    for entry in items:
+        key = entry["entry_id"]
+        if key not in pending:
+            continue
+        choice = pending.pop(key)
+        api.keys(choice, {"input_sha256", "reason"})
+        require(
+            isinstance(choice["reason"], str) and choice["reason"].strip(),
+            "comment selection needs a rationale",
+        )
+        require(
+            entry["before_rows"] and entry["candidate_row"] is not None,
+            "comment selection requires a matched row",
+        )
+        require(
+            choice["input_sha256"] == comment_input_sha256(entry), "comment selection input differs"
+        )
+        proposed = entry["proposed_row"]
+        generated = entry["candidate_row"]["comment"]
+        require(proposed["comment"] != generated, "comment selection would change nothing")
+        entry["generated_comment_selection"] = {
+            **choice,
+            "prior_proposed_row_sha256": api.digest(proposed),
+        }
+        proposed["comment"] = generated
+    require(not pending, "unknown generated comment selection")
+
+
+def _retention_policy(request):
+    if "generated_comments" in request:
+        return (
+            "Matched rows retain prior source tokens and comments except at identified positions with an explicit "
+            "generated-comment selection. All prior rows, stamps and suppressions remain in selection history. "
+            "No validation stamp is inherited."
+        )
+    return "Matched rows retain prior source tokens and comments; all prior rows/stamps/suppressions remain in selection history. No validation stamp is inherited."
 
 
 def _selection(loaded):
@@ -1056,6 +1241,7 @@ def _selection(loaded):
                 "reason": None,
             }
         )
+    _select_generated_comments(loaded.request, items)
     rows = [entry["proposed_row"] for entry in items if entry["proposed_row"] is not None]
     # Preserve the complete previous suppression payload, including its exact
     # vocabulary, while resolving endpoint aliases through the native registry.
@@ -1221,20 +1407,20 @@ class Loaded:
         self.root = self.inputs.root
         self.path = str(_path(self.root, request_path).relative_to(self.root))
         self.request = api.document(self.inputs.read(self.path))
-        api.keys(
-            self.request,
-            {
-                "schema_version",
-                "capability",
-                "head",
-                "generation",
-                "selection",
-                "reviews",
-                "review_inputs",
-                "operational_policy",
-                "historical_reviews",
-            },
-        )
+        fields = {
+            "schema_version",
+            "capability",
+            "head",
+            "generation",
+            "selection",
+            "reviews",
+            "review_inputs",
+            "operational_policy",
+            "historical_reviews",
+        }
+        if isinstance(self.request, dict) and "generated_comments" in self.request:
+            fields.add("generated_comments")
+        api.keys(self.request, fields)
         require(
             self.request["schema_version"] == 1 and self.request["capability"] == CAPABILITY,
             "unsupported publication contract",
@@ -1264,7 +1450,9 @@ class Loaded:
         self.inputs.files.update(
             {name: frozen for name, frozen in self.before.items() if frozen is not None}
         )
-        generation = _generation_check(self.root, self.generation, self.inputs, before=self.before)
+        generation = _generation_check(
+            self.root, self.generation, self.inputs, before=self.before, historical=historical
+        )
         (
             self.manifest,
             self.candidate,
@@ -1602,7 +1790,7 @@ def _outputs(loaded):
         "reviews": loaded.request["reviews"],
         "review_inputs": loaded.request["review_inputs"],
         "historical_publication": history,
-        "retention_policy": "Matched rows retain prior source tokens and comments; all prior rows/stamps/suppressions remain in selection history. No validation stamp is inherited.",
+        "retention_policy": _retention_policy(loaded.request),
         "artifacts": {
             CANONICAL: api.sha(tsv),
             SUPPRESSIONS: api.sha(_tsv(SIDECAR_FIELDS, selection["suppression"]["proposed"])),
