@@ -1,0 +1,193 @@
+"""MIM #1587. Test pinned source evidence and native proposal validation without votes."""
+
+import copy
+import hashlib
+import os
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from mediaingredientmech.curate import post_four_redirect_reader as reader
+
+ROOT = Path(__file__).resolve().parents[1]
+CASES = [
+    ("Na2s2o4", "Sodium_Dithionite", 9, 9),
+    ("Niso4_X_6_H2o", "Nickel_II_sulfate_hexahydrate", 9, 7),
+]
+
+
+def fixture_routes(root):
+    api = reader.ordinary.native()
+    operations, inventory, records = [], {}, {}
+    for source, target, source_event, reciprocal in CASES:
+        src, dst = [f"data/ingredients/mapped/{name}.yaml" for name in (source, target)]
+        for path in (src, dst):
+            raw = (root / path).read_bytes()
+            inventory[path] = hashlib.sha256(raw).hexdigest()
+            records[path] = api.load_yaml(raw)
+        before, after = records[src], records[dst]
+        operations.append(
+            {
+                "mim_id": before["mim_id"],
+                "before": {"path": src, "sha256": inventory[src]},
+                "after_path": src,
+                "issues": [reader.ISSUE],
+                "inherited_holds": [],
+                "residual_holds": [],
+                "rejected_identifiers": [],
+                "rejected_labels": [],
+                "representative_restoration": {
+                    "scope": "historical_name_record_route_only",
+                    "target": {
+                        "mim_id": after["mim_id"],
+                        "identifier": after["identifier"],
+                        "path": dst,
+                        "sha256": inventory[dst],
+                    },
+                    "source_merge_event": {
+                        "index": source_event,
+                        "sha256": api.digest(before["curation_history"][source_event]),
+                    },
+                    "target_merge_event": {
+                        "index": reciprocal,
+                        "sha256": api.digest(after["curation_history"][reciprocal]),
+                    },
+                },
+            }
+        )
+    return operations, inventory, records
+
+
+def test_exact_routes_bind_two_rejected_records_and_two_live_targets():
+    operations, inventory, records = fixture_routes(ROOT)
+    reader.bind_routes(operations, inventory, inventory.copy())
+    assert len(inventory) == 4
+    for op in operations:
+        source = records[op["before"]["path"]]
+        target = records[op["representative_restoration"]["target"]["path"]]
+        assert source["mapping_status"] == "REJECTED" and "representative" not in source
+        assert target["mapping_status"] == "MAPPED"
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "extra",
+        "duplicate",
+        "missing",
+        "issue",
+        "target",
+        "hydrate",
+        "reclassify",
+        "move",
+        "before",
+        "old_drift",
+        "current_drift",
+    ],
+)
+def test_changed_or_broader_routes_refused(mutation):
+    ops, older, _ = fixture_routes(ROOT)
+    current = older.copy()
+    op = ops[1]
+    proof = op["representative_restoration"]
+    if mutation == "extra":
+        ops.append(copy.deepcopy(op))
+    elif mutation == "duplicate":
+        ops[0] = copy.deepcopy(op)
+    elif mutation == "missing":
+        ops.pop()
+    elif mutation == "issue":
+        op["issues"] = []
+    elif mutation == "target":
+        proof["target"]["mim_id"] = ops[0]["mim_id"]
+    elif mutation == "hydrate":
+        proof["target"]["identifier"] = "CHEBI:53504"
+    elif mutation == "reclassify":
+        proof["scope"] = "source_occurrence"
+    elif mutation == "move":
+        op["after_path"] = proof["target"]["path"]
+    elif mutation == "before":
+        op["before"]["sha256"] = "0" * 64
+    elif mutation == "old_drift":
+        older[op["before"]["path"]] = "0" * 64
+    else:
+        current[proof["target"]["path"]] = "0" * 64
+    with pytest.raises(ValueError, match="Post-four redirect inspection"):
+        reader.bind_routes(ops, older, current)
+
+
+def test_reject_predecessor_kind_before_any_source_replay(tmp_path):
+    with pytest.raises(ValueError, match="unknown predecessor"):
+        reader.FourPredecessor(
+            tmp_path,
+            {
+                "kind": "successor",
+                "identity": {},
+                "endpoint": {},
+                "publication_beforeimages": {},
+                "historical_reviews": [],
+            },
+        )
+
+
+@pytest.mark.skipif(
+    "MIM_1587_RESTORATION_ROOT" not in os.environ,
+    reason="requires upstream #1592 checkout for cross-revision canary",
+)
+def test_original_native_providers_and_both_real_reciprocal_events(tmp_path):
+    """The only synthetic inputs here are ephemeral unsigned proposals, never a four-owner receipt."""
+    root = Path(os.environ["MIM_1587_RESTORATION_ROOT"])
+    original, publisher = reader.source_reader()
+    unsupported = tmp_path / "unqualified-fixture.json"
+    unsupported.write_bytes(b"{}\n")
+    with pytest.raises(ValueError, match="select the completed qualified correction"):
+        publisher._successor(
+            tmp_path,
+            {
+                "path": unsupported.name,
+                "sha256": hashlib.sha256(unsupported.read_bytes()).hexdigest(),
+            },
+            publisher.native().Inputs(tmp_path),
+        )
+    guard, capture, engine = reader.restoration_reader(root)
+    assert (len(original.files), len(capture.files)) == (53, 28)
+    ops, inventory, records = fixture_routes(root)
+    reader.bind_routes(ops, inventory, inventory)
+    api = engine.native()
+    stamp = "2026-12-11T00:00:00Z"
+    loaded = SimpleNamespace(
+        root=root,
+        original_records=records,
+        owners={p: engine.FrozenFile.capture(root / p) for p in records},
+        inputs=api.Inputs(root),
+        request={"timestamp": stamp, "operations": ops},
+    )
+    for op in ops:
+        before = records[op["before"]["path"]]
+        after = copy.deepcopy(before)
+        after["representative"] = op["representative_restoration"]["target"]["identifier"]
+        engine.record_curation_event(
+            after,
+            curator="synthetic-fixture",
+            timestamp=stamp,
+            action="RESTORED_HISTORICAL_REPRESENTATIVE",
+            changes="Test of historical route only.",
+            previous_status="REJECTED",
+            new_status="REJECTED",
+            llm_assisted=True,
+            llm_model="synthetic-fixture",
+        )
+        op["delta"] = engine._delta(before, after)
+        assert engine._validate_change(loaded, op, before, after) == op["delta"]
+        altered = copy.deepcopy(op)
+        altered["representative_restoration"]["source_merge_event"]["index"] -= 1
+        with pytest.raises(ValueError, match="historical merge event differs"):
+            engine._validate_change(loaded, altered, before, after)
+        changed = copy.deepcopy(after)
+        changed["identifier"] = "FIXTURE:unrelated-change"
+        with pytest.raises(ValueError, match="unsupported or no-op"):
+            engine._validate_change(loaded, op, before, changed)
+    capture.verify()
+    guard.verify()
+    original.verify()
