@@ -6,11 +6,16 @@ The semantic reader checks the original adoption and correction chain through it
 
 The mapping file changed twelve times over the intake interval. Original source drafts identify eleven changes. The final mapping-review selection identifies the twelfth, including all 9,620 row positions and full-row hashes. The 8,312 supported and 1,308 withheld decisions describe that reviewed input. A later publication requires its own row selection and review.
 
-To replay just the original intake interval, set `ORIGINALS` to the directory containing the 17 original dry-run/application pairs, in the layout in the prepared intake selector. Use a MIM checkout with the full historical Git objects.
+To verify the original intake interval, set `RELEASE_ROOT` to the absolute path of the release checkout being tested. For the final release, use the checkout at the approved landed commit. Set `ORIGINAL_INTAKE` to the separate original intake checkout whose Git HEAD contains `reports/native_expanded_intake_20261209/prepared-guarded.json`. Set `ORIGINALS` to the private directory containing the 17 original dry-run and application pairs in the layout declared by that manifest.
 
 ```sh
-PYTHONPATH=src python scripts/adhoc/replay_portable_intake_history.py --root . --originals "$ORIGINALS" --canary
-PYTHONPATH=src python scripts/adhoc/replay_portable_intake_history.py --root . --originals "$ORIGINALS"
+set -eu
+cd "${RELEASE_ROOT:?Set RELEASE_ROOT to the release checkout}"
+PYTHONPATH=src uv run --frozen python scripts/adhoc/replay_portable_intake_history.py \
+  --root "${ORIGINAL_INTAKE:?Set ORIGINAL_INTAKE to the prepared intake checkout}" \
+  --consumer-root "$PWD" --originals "${ORIGINALS:?Set ORIGINALS to the private receipts}" --canary
+PYTHONPATH=src uv run --frozen python scripts/adhoc/replay_portable_intake_history.py \
+  --root "$ORIGINAL_INTAKE" --consumer-root "$PWD" --originals "$ORIGINALS"
 ```
 
-The canary reopens the original pair for commit `020bf5288414b045ff85ec7a1780827262aad1b4` and checks its one changed owner. The full command verifies the original receipt coverage and twelve mapping changes, and writes a JSON summary to standard output. Its SHA-256 for the selected inputs is `2e3b5249bf060302aa8c7ad6a192c6561e59dcafe5a051f4ec8e0feb7d5167c3`. This replay can run before the current four-owner correction is complete.
+The canary reopens the original pair for commit `020bf5288414b045ff85ec7a1780827262aad1b4` and checks its one changed owner. The full command also checks the intake ancestry in the release checkout and verifies the original receipt coverage and twelve mapping changes. It writes a JSON summary to standard output. Its SHA-256 for the selected inputs is `2e3b5249bf060302aa8c7ad6a192c6561e59dcafe5a051f4ec8e0feb7d5167c3`. This replay can run before the current four-owner correction is complete.
