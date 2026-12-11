@@ -111,6 +111,22 @@ def test_rule_l_rejects_a_flipped_set_with_no_declaration():
     assert list(validator.evaluate_rule_l(["# predicate_semantics: skos\n"], rows)) == []
 
 
+def _contains_legacy_predicate(source, node):
+    if not isinstance(node, ast.Constant) or not isinstance(node.value, (str, bytes)):
+        return False
+    # Latin-1 preserves every byte, including an ASCII predicate in binary JSON.
+    value = node.value.decode("latin-1") if isinstance(node.value, bytes) else node.value
+    predicate = "skos:narrowMatch"
+    if predicate not in value:
+        return False
+    quoted = f'"{predicate}"'
+    return (
+        value == predicate
+        or quoted in value
+        or quoted in (ast.get_source_segment(source, node) or "")
+    )
+
+
 def _additional_mapping_legacy_literals(source):
     """Only the closed PREDICATES set used for membership may contain this literal."""
     tree = ast.parse(source)
@@ -124,9 +140,7 @@ def _additional_mapping_legacy_literals(source):
                 comparators=[ast.Name(id="PREDICATES") as name],
             ):
                 membership_uses.add(name)
-    literals = {
-        node for node in nodes if isinstance(node, ast.Constant) and node.value == "skos:narrowMatch"
-    }
+    literals = {node for node in nodes if _contains_legacy_predicate(source, node)}
     predicates = {"skos:exactMatch", "skos:closeMatch", "skos:broadMatch", "skos:narrowMatch"}
     for statement in tree.body:
         match statement:
@@ -196,6 +210,20 @@ CONTRACT_SET_SOURCE = '{"skos:exactMatch", "skos:closeMatch", "skos:broadMatch",
         ("; emit('skos:narrowMatch')", "", [1]),
         ("", '\nrow["predicate_id"] = "skos:narrowMatch"', [3]),
         ("", '; emit("skos:narrowMatch")', [2]),
+        pytest.param("", "\nwriter.write('{\"predicate_id\":\"skos:narrowMatch\"}')", [3], id="serialized-json"),
+        pytest.param("", "\nwriter.write(b'{\"predicate_id\":\"skos:narrowMatch\"}')", [3], id="serialized-json-bytes"),
+        pytest.param(
+            "", "\n" + r'writer.write("{\"predicate_id\":\"skos:narrowMatch\"}")',
+            [3], id="escaped-json",
+        ),
+        pytest.param(
+            "", "\n" + r'writer.write(b"{\"predicate_id\":\"skos:narrowMatch\"}")',
+            [3], id="escaped-json-bytes",
+        ),
+        pytest.param(
+            "", "\n" + r"""writer.write('{"predicate_id":"skos:' 'narrowMatch"}')""",
+            [3], id="adjacent-json",
+        ),
         ("", '\nemit(("skos:narrowMatch", "skos:broadMatch")[0])', [3]),
         ("", "\nemit(next(iter(PREDICATES)))", [1]),
         ("", "\nselected = PREDICATES", [1]),
