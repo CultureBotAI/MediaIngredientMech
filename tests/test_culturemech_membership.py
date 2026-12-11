@@ -110,6 +110,7 @@ def test_the_counts_are_reproducible_from_the_edges(edges, records):
             assert public_counts == (None, None), owner
         else:
             assert entry["occurrence_statistics_state"] == "MEMBERSHIP", owner
+            assert all(type(value) is int for value in public_counts), owner
             assert public_counts == tuple(by_id[identifier]), owner
 
 
