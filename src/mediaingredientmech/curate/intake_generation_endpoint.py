@@ -80,8 +80,14 @@ class Endpoint:
             "formerly absent publication file appeared at the generation target",
         )
 
+    def _accepted_predecessor(self):
+        predecessor = self.acquisition.predecessor
+        if predecessor is None:
+            raise ValueError("Intake source expansion: accepted predecessor is missing")
+        return predecessor
+
     def verify_native(self):
-        self.acquisition.predecessor.verify_native()
+        self._accepted_predecessor().verify_native()
         self.check()
 
     def closure(self):
@@ -91,7 +97,7 @@ class Endpoint:
             "source_inventory_sha256": source.scope.CATALOG,
             "source_manifest": self.reference["manifest"],
             "source_application_sha256": source.api.sha(self.held.read(source.APPLICATION)),
-            "predecessor": self.acquisition.predecessor.closure(),
+            "predecessor": self._accepted_predecessor().closure(),
             "protected_cas_owner_sha256": self.acquisition.lineage["protected_cas_owner_sha256"],
             "generation_input_only": True,
         }

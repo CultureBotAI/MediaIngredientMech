@@ -6,15 +6,20 @@ This module reads evidence; it does not create a completed curation endpoint.
 import hashlib
 import json
 
-import yaml
+import yaml  # type: ignore[import-untyped]
 
 from mediaingredientmech.curate import stable_sssom_publication as publication
 from mediaingredientmech.mapping_scope import _unique_mapping
 from mediaingredientmech.stable_ids import build_record_index, parse_registry, validate_records
 from mediaingredientmech.validation.semantic_owner_transition import check_aggregate_members
 
+try:
+    from yaml import CSafeLoader as _YamlBase
+except ImportError:
+    from yaml import SafeLoader as _YamlBase
 
-class UniqueLoader(getattr(yaml, "CSafeLoader", yaml.SafeLoader)):
+
+class UniqueLoader(_YamlBase):
     """Use native duplicate-key rejection while streaming historical data through libyaml."""
 
 
