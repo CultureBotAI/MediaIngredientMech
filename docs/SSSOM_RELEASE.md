@@ -208,11 +208,75 @@ for build in first second; do
     test "$(git rev-parse --verify HEAD)" = "$APPROVED_MAIN"
     just package-reviewed-sssom "$ARTIFACTS/$build" "$review"
     uv run --frozen python -m mediaingredientmech.export.sssom_release_package \
-        --output "$ARTIFACTS/$build" --review "$review" --validate-only
+        --output "$ARTIFACTS/$build" --review "$review" --validate-only \
+        > "$ARTIFACTS/$build-validation.json"
 done
 test "$(git rev-parse --verify HEAD)" = "$APPROVED_MAIN"
 diff -qr "$ARTIFACTS/first" "$ARTIFACTS/second"
+cmp "$ARTIFACTS/first-validation.json" "$ARTIFACTS/second-validation.json"
 ```
+
+Before attaching assets, compare the source and successor review digests with
+the values recorded in the approval of the corrected selection. Both builds can
+reproduce the same older selection. Use the digests from that approval.
+
+```bash
+set -euo pipefail
+jq -e --arg source "${APPROVED_SOURCE_SHA256:?}" --arg review "${APPROVED_REVIEW_SHA256:?}" \
+    '.source_sha256 == $source and .review_sha256 == $review
+     and .successor_selection.mapping_review_sha256 == $review' \
+    "$ARTIFACTS/first/manifest.json" >/dev/null
+```
+
+### Publish the versioned downloads
+
+After publication approval, use the approved new `mim-sssom-YYYY-MM-DD` tag
+at `APPROVED_MAIN` and the reviewed release notes. Create the release as a draft
+against that tag and attach every file from the first validated build. The
+package includes the supported and withheld tables, dispositions, ID migration,
+manifest, licence, README, both checksum files and the archive.
+
+```bash
+set -euo pipefail
+repo=CultureBotAI/MediaIngredientMech
+: "${RELEASE_TAG:?Set the approved version tag}"
+: "${RELEASE_NOTES:?Set the path to reviewed release notes}"
+[[ "$RELEASE_TAG" =~ ^mim-sssom-[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
+test -s "$RELEASE_NOTES"
+receipt="$ARTIFACTS/first-validation.json"
+verifier=scripts/adhoc/verify_versioned_sssom_download.py
+python3 "$verifier" "$receipt" "$APPROVED_MAIN" local "$ARTIFACTS/first"
+
+# Create this one approved tag if absent. A conflicting ref requires investigation.
+remote="https://github.com/$repo.git"
+ref="refs/tags/$RELEASE_TAG"
+if git ls-remote --exit-code --refs "$remote" "$ref"; then
+    echo "Checking existing version tag"
+else
+    status=$?
+    test "$status" -eq 2
+    git push --no-follow-tags "$remote" "$APPROVED_MAIN:$ref"
+fi
+test "$(gh api "repos/$repo/commits/refs%2Ftags%2F$RELEASE_TAG" --jq .sha)" = "$APPROVED_MAIN"
+gh release create "$RELEASE_TAG" --repo "$repo" --verify-tag --draft \
+    --target "$APPROVED_MAIN" --title "$RELEASE_TAG" --notes-file "$RELEASE_NOTES" \
+    "$ARTIFACTS/first/"*
+release_id=$(gh release view "$RELEASE_TAG" --repo "$repo" --json databaseId --jq .databaseId)
+python3 "$verifier" "$receipt" "$APPROVED_MAIN" download "$RELEASE_TAG" "$release_id" \
+    draft "$ARTIFACTS/draft-download"
+gh api --method PATCH "repos/$repo/releases/$release_id" -F draft=false -f make_latest=true
+python3 "$verifier" "$receipt" "$APPROVED_MAIN" download "$RELEASE_TAG" "$release_id" \
+    public "$ARTIFACTS/public-download"
+```
+
+For an interrupted upload, inspect the existing draft and its attachments at
+the approved tag. Upload any missing files individually from the validated
+build. A conflicting file needs investigation before publication. Use a fresh
+download directory for each retry and retain the earlier evidence. Record the
+public release URL, landed commit and verified archive SHA-256 for KG-Microbe.
+Coordinate a single publisher for the interval between draft verification and
+publication. The API checks and publication are separate requests. The final
+public download verifies what consumers can retrieve after the state change.
 
 ### Historical proof retention after squash
 
