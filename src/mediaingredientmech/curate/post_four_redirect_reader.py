@@ -477,6 +477,7 @@ def main():
         original, _ = source_reader(args.prospective_operator)
         root = ordinary.native().root_path(args.restoration_root, "restoration checkout")
         if args.prospective_operator is not None:
+            ordinary._disjoint(Path(__file__).resolve().parents[3], root)
             ordinary._disjoint(original.root, root)
             operator_identity = ordinary._identity(original.root)
             restoration_identity = ordinary._identity(root)

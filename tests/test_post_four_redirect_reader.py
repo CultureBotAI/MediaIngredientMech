@@ -5,6 +5,7 @@ import copy
 import hashlib
 import os
 import subprocess
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -360,6 +361,39 @@ def test_prospective_selector_refuses_the_original_adapter_checkout_before_sourc
     )
     with pytest.raises(ValueError, match="exact prospective operator"):
         reader.source_reader(ROOT)
+
+
+def test_prospective_preflight_refuses_a_restoration_checkout_under_adapter(tmp_path, monkeypatch):
+    operator, adapter = tmp_path / "source", tmp_path / "adapter"
+    restoration = adapter / "nested-restoration"
+    for checkout in (operator, restoration):
+        checkout.mkdir(parents=True)
+        subprocess.run(["git", "init", "-q", str(checkout)], check=True)
+    module = adapter / "src/mediaingredientmech/curate/post_four_redirect_reader.py"
+    monkeypatch.setattr(reader, "__file__", str(module))
+    monkeypatch.setattr(
+        reader, "source_reader", lambda selected: (SimpleNamespace(root=operator), None)
+    )
+    monkeypatch.setattr(
+        reader.ordinary, "_identity", lambda *a: pytest.fail("unexpected acquisition")
+    )
+    monkeypatch.setattr(
+        reader, "restoration_reader", lambda *a: pytest.fail("unexpected acquisition")
+    )
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "redirect",
+            "check-operators",
+            "--prospective-operator",
+            str(operator),
+            "--restoration-root",
+            str(restoration),
+        ],
+    )
+    with pytest.raises(ValueError, match="roots overlap"):
+        reader.main()
 
 
 @pytest.mark.skipif(
