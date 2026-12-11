@@ -158,8 +158,10 @@ commits are ancestors of `main`, later squashes preserve that ancestry.
 [Queue rules](https://github.com/CultureBotAI/MediaIngredientMech/rules/22994916) · [Landing decision](https://github.com/CultureBotAI/MediaIngredientMech/issues/2059)
 
 After owner approval and landing, use a clean, full-history checkout at the
-release PR's actual merge commit. Set `APPROVED_MAIN` to its recorded full SHA. Run these
-checks on that checkout. The first-parent check also works if `main` has advanced.
+release PR's actual merge commit. If an earlier acquisition left a checkout
+shallow, retain its evidence and start from a fresh full-history checkout.
+Set `APPROVED_MAIN` to its recorded full SHA. The first-parent check also
+works if `main` has advanced.
 
 ```bash
 set -euo pipefail
@@ -181,6 +183,7 @@ set -euo pipefail
 uv run --frozen python scripts/fetch_native_proof_history.py --manifest conf/frozen-release-proof-history.json
 uv run --frozen python scripts/fetch_native_proof_history.py
 uv run --frozen python scripts/fetch_review_history.py
+test "$(git rev-parse --is-shallow-repository)" = false
 ```
 
 Then verify the qualified transition, current paired review and full graph on
