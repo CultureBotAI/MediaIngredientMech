@@ -36,6 +36,9 @@ from collections import defaultdict
 from pathlib import Path
 
 _REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_REPO / "src"))
+from mediaingredientmech.utils.wide_tsv import wide_tsv_reader  # noqa: E402
+
 LABEL_INDEX = _REPO / "docs" / "data" / "label_index.csv"
 
 # Hydration state is identity, not decoration: `CaCl2 (anhydrous)` and `CaCl2 x 2 H2O`
@@ -156,9 +159,8 @@ def load_unresolved(path: Path) -> dict[str, dict[str, object]]:
             "Generate it in CultureMech with `just ingredient-occurrences`."
         )
     terms: dict[str, dict[str, object]] = {}
-    csv.field_size_limit(10_000_000)
     with path.open(encoding="utf-8", newline="") as handle:
-        for row in csv.DictReader(handle, delimiter="\t"):
+        for row in wide_tsv_reader(handle, 10_000_000):
             if (row.get("resolved_identifier") or "").strip() not in ("", "NA"):
                 continue
             label = (row.get("preferred_term") or "").strip()

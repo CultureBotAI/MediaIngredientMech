@@ -51,8 +51,9 @@ The review corrects 46 activity phrases that had been published as ingredient
 synonyms, retaining them as rejected provenance. It separates mapping evidence
 from unrelated role/component findings and withdraws earlier approvals that
 overstated source scope. The supported selection includes reviewed `skos:exactMatch` and form-specific
-`skos:broadMatch` rows. Its generated README lists the actual asymmetric
-selection; preserve each predicate and direction. Other relations remain
+`skos:broadMatch` rows. To find the asymmetric mappings in a release, filter
+`ingredient_mappings.sssom.tsv` for `predicate_id = skos:broadMatch`. Preserve
+the direction from the MIM subject to the broader external concept. Other relations remain
 withheld unless their exact current rows have explicit review support. A withheld decision can reflect missing evidence rather
 than a false assertion.
 
@@ -115,10 +116,10 @@ again before and after output. Ordinary invalid-file/security/schema guards
 remain in force. Changed bytes during an export are refused as a race, not
 treated as a new curation decision.
 
-The recurring CI companion step and regression fixtures replay only the pinned
-historical corpus. The resulting companion artifact is labelled historical proof
-and is not a current consumer release. This standalone SSSOM path does not
-certify a current graph or companion bundle.
+CI replays the pinned historical mapping and companion reviews. It also checks the
+current successor review, builds the candidate SSSOM package, and checks the
+scoped ingredient cohort. Each artifact has its own review scope. KG-Microbe
+integration requires a separate consumer check.
 
 `just package-reviewed-sssom <new-directory>` builds a local candidate from a
 clean producer commit: the four native products, old-to-new subject-ID table,
@@ -129,14 +130,17 @@ timestamps, modes and owners; it does not hash itself or the archive.
 This does not publish a release. Two clean builds must agree byte for byte, and
 an eventual publication must be rebuilt from the approved merged main commit.
 
+To reproduce the December successor, pass its mapping review explicitly to
+both the build and validation commands. The one-argument recipe selects the
+historical review. [Successor package commands](CURRENT_REVIEWED_EXPORTS.md#explicit-december-successor-selection)
+
 ### Historical proof retention after squash
 
 `conf/review-history.json` continues to bind the existing structured-review
 archives. The native graph regression has an additional exact historical
-consumer, declared in `conf/native-proof-history.json`. It proposes the
-**lightweight** archival tag `review-source/20261110-4f57a1f3`, pointing at
-`4f57a1f3a9ed6b20d2c103c4e7f46d14c6b571f5`. This tag has not been created by this
-change; its publication needs separate owner approval before remote CI.
+consumer, declared in `conf/native-proof-history.json`. The published lightweight
+archival tag `review-source/20261110-4f57a1f3` points at
+`4f57a1f3a9ed6b20d2c103c4e7f46d14c6b571f5`.
 `python scripts/fetch_native_proof_history.py` verifies the exact public
 advertisement, refuses conflicting refs, and acquires only that tag without
 force or changes to HEAD, the index or FETCH_HEAD. It verifies the historical
@@ -144,12 +148,11 @@ native files and the current test consumer against their declared hashes.
 CI runs it before pytest so the graph-history test retains its exact source
 even after a squash. A local-only branch is not sufficient for a fresh CI clone.
 
-The immutable release capture additionally requires the proposed lightweight
+The immutable release capture additionally requires the published lightweight
 tag `review-source/20261203-f1040cf7` at the full commit above, declared in
-`conf/frozen-release-proof-history.json`. It has not been created. Acquisition
+`conf/frozen-release-proof-history.json`. Acquisition
 uses the same exact-ref checks without a shallow fetch, preserving ancestry.
-Both archival tags require separate owner approval before remote CI. Private
-negative observations in `withdrawal-evidence.json` explicitly identify their
+Private negative observations in `withdrawal-evidence.json` explicitly identify their
 unpublished source revision; embedded observations do not make it public.
 
 

@@ -47,6 +47,21 @@ curation_history:
   changes: '#1265: assigned permanent MIM:0002048; retained mapping identifier and
     legacy aliases.'
   llm_assisted: true
+- timestamp: '2026-12-08T06:13:33.916216+00:00'
+  curator: codex_reviewed_chemical_inventory
+  action: RECORDED_REACTION_INPUT_CATEGORY
+  changes: Rhea biochemical reaction input material. Source SHA-256 22a09a6c85cf6629112248e775ecd626dd40288a561c28035dc35a1c55f426fa.
+    Reviewed chemical identity SHA-256 2ff7260664d42db1a3169f70b5b87a2b8c854b1c499ffdafd69efd77ab36b5e3.
+  new_status: MAPPED
+  llm_assisted: true
+  llm_model: GPT-6
+  inventory_category_evidence:
+    category: BIOCHEMICAL_REACTION_SUBSTRATE
+    source: Rhea
+    source_role: reaction_input
+    source_material_id: CHEBI:38167
+    source_evidence_sha256: 22a09a6c85cf6629112248e775ecd626dd40288a561c28035dc35a1c55f426fa
+    identity_evidence_sha256: 2ff7260664d42db1a3169f70b5b87a2b8c854b1c499ffdafd69efd77ab36b5e3
 chemical_properties:
   cas_rn: 521-61-9
   data_source: CultureBotHT compounds_to_cas.csv
@@ -59,3 +74,5 @@ mim_id: MIM:0002048
 legacy_identifiers:
 - MIM:Physcion
 - CHEBI:38167
+inventory_categories:
+- BIOCHEMICAL_REACTION_SUBSTRATE

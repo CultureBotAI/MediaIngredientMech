@@ -6,6 +6,84 @@ replays adoption into that checkout nor edits the original receipt. The original
 root, HEAD, origin, captured producer, scientific inputs and native endpoint are
 verified through their own native producer before and after the correction.
 
+An additional correction can select `predecessor.kind: successor` with the same
+closed predecessor fields: actual `identity`, `stage`, `manifest`, `receipt`,
+`producer`, four `publication_beforeimages`, `publication_proof`, and qualified
+`historical_reviews`. The selected successor is reconstructed through **its own
+recorded successor producer**, including producers captured before chain support.
+Every completed hop remains at its actual root, with its original application,
+manifest, inputs, reports and outputs unchanged. The new target is a different
+real checkout; its complete starting owners, aggregates, ledgers and occupied
+lineage marker must equal that verified immediate predecessor. The native writer
+archives and replaces that marker as part of the newly accepted transition.
+
+The chain must end in an actual adoption and may contain at most eight successor
+ancestors. A structural precheck rejects repeated or overlapping roots and
+inconsistent request/manifest/receipt/marker links before recursive native
+execution. Each ancestor then passes its own full native verification; hashing a
+copied receipt, supplying matching owner bytes, or omitting an intermediate hop
+does not supply authority. Original qualified reviews remain exact, and later
+native publication obligations may extend that history. Current selected-owner
+holds must retain the most recent ancestor's exact residual holds, including
+when another owner was corrected in an intervening hop. All complete qualified
+ancestor evidence enters the new scientific context and technical closure.
+
+A prior native publication still requires its actual manifest, receipt and
+producer. Only its verified native mapping archives can authenticate a source
+endpoint whose four mapping paths have since been installed. A source-chain
+reference alone never authorizes different mapping bytes.
+
+Before executing a historical loader, the successor authenticates every file in
+the recorded producer closure, with initial file and ancestor identities. Its
+private compiler/executor passes the authenticated captured buffers through the
+unchanged loader, helper namespaces, native imports and dynamic exporter scripts
+(#1420). An unchecked reread cannot become executable input; missing pins,
+wrong bytes, aliases and late replacement fail before that dependency executes.
+The original native reconstruction and terminal verification still run, including
+their runtime, source, scientific, lease and output checks.
+The recorded publication replay also retains this boundary in its fresh Python
+child: the child checks all initial file/ancestor identities and receives the
+authenticated buffers before importing any recorded dependency. The captured
+historical replay script and Claw transformations stay byte-for-byte unchanged;
+their complete input membership and output comparisons remain mandatory.
+
+Replay children use `-I -S -B`, including when an authenticated older guard
+constructs the replay envelope (#1448). The current shared launch boundary
+recognizes only the two exact recorded bootstrap bodies and preserves every
+non-runtime envelope field. It selects installed roots from the fixed PyYAML,
+python-dotenv, jsonschema, LinkML and LinkML-runtime dependencies, following
+their declared requirements, markers and extras. Each selected module anchor
+must belong to its own distribution's hashed RECORD and qualified interpreter
+environment; another distribution cannot supply that association. Namespace
+parents retain their separately recorded ownership.
+
+The parent and child check runtime metadata, module origins, file identities and
+ancestor identities. Only qualified installed library roots are appended in the
+child; arbitrary project/PYTHONPATH entries and Python startup hooks are not
+enabled. Installed package-manager hardlinks remain valid runtime inputs, while
+captured producer files retain the stricter original alias rules. Third-party
+packages remain trusted runtime dependencies: these checks do not claim to
+authenticate every transitive module byte or sandbox arbitrary package code.
+
+Canonical publication has an explicit counterpart for the original source
+implementation and this repaired source (#1423). It records the actual selected
+source hash and still requires exact captured closure and runtime equality.
+An unknown source revision, even with consistently rehashed producer metadata,
+requires a separately reviewed counterpart. Further combined implementation
+changes require qualification and native correction-to-publication testing;
+an existing supported hash never grants approval to future source bytes.
+
+To keep an existing delivery branch while preserving a historical endpoint,
+first finish every live invocation in that root. Native identities bind the
+actual path, origin, resolved HEAD, index entries and protected bytes; they do
+not bind a symbolic branch name. Detaching the historical checkout at its exact
+resolved HEAD can therefore free the branch for a distinct successor worktree,
+provided an immediate identity/byte comparison and native verification pass.
+Keep all historical paths and receipts where they were. Integrate reviewed code
+in the new target, verify its complete predecessor baseline, and acquire fresh
+request identity, science, preparation, fit and technical acceptance there. No
+live inspection or application may be moved or repointed during this operation.
+
 The successor starts with the complete adopted owner/aggregate/ID-ledger bytes
 and all four maintained mapping beforeimages, including explicit absences.
 Original records, reviews and qualified historical evidence remain immutable.
@@ -29,6 +107,15 @@ A false raw label remains as native `REJECTED_LABEL` evidence, not a searchable
 alias. A genuine historical placeholder may be restored as the selected primary
 identifier, with collision checks and separate current scientific support.
 These decisions are owner-scoped, never global deletion of the external term.
+
+The rejection check uses structured active targets, not substrings in retained
+evidence or notes (#1435). A rejected resolving alias cannot remain the primary
+`ontology_id` or a `SUPPORTED` additional `skos:exactMatch`. Its original evidence
+may remain verbatim, and separately assessed broad, narrow or close assertions
+retain their typed meaning. A `WITHHOLD` exact hypothesis also remains withheld;
+neither retaining it nor mentioning the old identifier clears a hold or grants
+publication approval. Every proposed event still needs its genuine author, time
+and LLM model attribution; assembly must not manufacture missing attribution.
 
 ## Explicit inputs and native commands
 

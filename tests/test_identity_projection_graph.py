@@ -65,24 +65,26 @@ def test_current_semantic_successor_preserves_full_negative_verdict_and_holds():
 
 
 def test_complete_graph_and_negative_review_replay_against_fixed_baseline(tmp_path):
-    # #1281 (2026-11-08): CI has no ignored output/mim-kgx-710-full bundle.
-    # Share only immutable Git objects, then copy the declared current inputs.
-    # Native generation and all proof/path/recheck calls run without mocks.
+    # Replay the same reviewed post-mint inputs and exporter that signed the
+    # graph manifest. The current verifier checks the resulting historical bundle.
+    import os
     import subprocess
+    import sys
 
-    from mediaingredientmech.export.kgx import export_graph
     from mediaingredientmech.validation.frozen_release_proof import frozen_root
+    from tests.test_identity_projection_bundle import PROJECTED_FIXTURE_REVISION
 
     historical = frozen_root(ROOT)
-
     root = tmp_path / "repository"
     subprocess.run(
         ["git", "clone", "--shared", "--no-checkout", "--quiet", str(historical), str(root)],
         check=True, capture_output=True,
     )
-    original = ip.document((historical / graph.OLD_REVIEW).read_bytes())
+    original_raw = (historical / graph.OLD_REVIEW).read_bytes()
+    assert ip.sha(original_raw) == graph.OLD_REVIEW_SHA
+    original = ip.document(original_raw)
     inputs = {
-        *ip.record_paths(historical), ip.MANIFEST, ip.SOURCE, ip.REGISTRY, ip.LIFECYCLE,
+        ip.MANIFEST, ip.SOURCE, ip.REGISTRY, ip.LIFECYCLE,
         graph.OLD_REVIEW,
         *(f"data/curated/{group}_ingredients.yaml" for group in ("mapped", "unmapped")),
         *(graph.ARCHIVE + name + ".gz" for name in graph.GRAPH_FILES),
@@ -90,22 +92,27 @@ def test_complete_graph_and_negative_review_replay_against_fixed_baseline(tmp_pa
         *(name for name in original["record_inputs"] if name.startswith("reports/")),
     }
 
-    def copy_input(name):
-        target = ip.safe_path(root, name)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(ip.safe_path(historical, name).read_bytes())
-
-    for name in sorted(inputs):
-        copy_input(name)
+    subprocess.run(
+        ["git", "restore", "--source=" + PROJECTED_FIXTURE_REVISION, "--worktree", "--",
+         "data/ingredients", "src/mediaingredientmech", *sorted(inputs)],
+        cwd=root, check=True,
+    )
     isolated_bundle = root / graph.BUNDLE
     assert not isolated_bundle.exists()
-    manifest = export_graph(root, isolated_bundle)
-    assert set(manifest["inputs"]) <= inputs
-    for name in manifest["implementation"]:
-        copy_input("src/mediaingredientmech/" + name)
+    subprocess.run(
+        [sys.executable, "-m", "mediaingredientmech.export.kgx", "--repo-root", str(root),
+         "--output", str(isolated_bundle)],
+        cwd=root, env={**os.environ, "PYTHONPATH": str(root / "src")}, check=True,
+    )
+    manifest_raw = (isolated_bundle / "manifest.json").read_bytes()
+    reviewed = ip.document((ROOT / graph.REVIEW).read_bytes())
+    assert ip.sha(manifest_raw) == reviewed["inputs"][graph.BUNDLE + "/manifest.json"]
+    assert set(ip.document(manifest_raw)["inputs"]) <= inputs | set(ip.record_paths(root, historical=True))
 
     proof = ip.prove_identity_migration(root)
     outputs = graph.products(proof)
-    assert outputs[graph.REVIEW] == (historical / graph.REVIEW).read_bytes()
-    assert outputs[graph.DISPOSITIONS] == (historical / graph.DISPOSITIONS).read_bytes()
-    assert len(outputs) == 6
+    assert set(outputs) == {
+        graph.REVIEW, graph.DISPOSITIONS, *(graph.ARCHIVE + name + ".gz" for name in graph.GRAPH_FILES),
+    }
+    for name, content in outputs.items():
+        assert content == ip.safe_path(historical, name).read_bytes() == ip.safe_path(ROOT, name).read_bytes()

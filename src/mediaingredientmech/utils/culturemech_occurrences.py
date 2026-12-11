@@ -187,6 +187,22 @@ def membership_counts(
     return {k: (v[0], v[1]) for k, v in counts.items()}
 
 
+def membership_key(record, counts):
+    """Select the edge endpoint used by this version of the source-membership product."""
+    scientific = str(record.get("identifier") or "").strip()
+    permanent = str(record.get("mim_id") or "").strip()
+    if (
+        permanent == "MIM:0001680"
+        and scientific == "cas:17830-18-1"
+        and counts
+        and permanent in counts
+    ):
+        if scientific in counts:
+            raise ValueError(f"Membership for {permanent} is split across two endpoint keys")
+        return permanent
+    return scientific
+
+
 def effective_occurrence_statistics(
     record: Mapping[str, Any],
     counts_by_id: Mapping[str, tuple[int, int]] | None = None,
@@ -204,7 +220,7 @@ def effective_occurrence_statistics(
     stored_total = int(stats_map.get("total_occurrences", 0) or 0)
     if record.get("mapping_status") == "REJECTED":
         return stored_media, stored_total
-    identifier = str(record.get("identifier") or "").strip()
+    identifier = membership_key(record, counts_by_id)
     if counts_by_id and identifier in counts_by_id:
         return counts_by_id[identifier]
     return stored_media, stored_total

@@ -6,11 +6,9 @@ its complete original proof and science. An ordinary current mapping/companion
 review covers the actual endpoint, including every current external row and its
 exact owner and evidence. Neither check confers new scientific approval.
 
-The default `just qc-reviewed-sssom` and CI route remain `projected`; their
-selectors and all original native projection assertions are unchanged. The new
-entry point is `mediaingredientmech.validation.reviewed_export_route`. It only
-reads and checks inputs. It does not prepare checkouts, export products, rewrite
-reviews, promote data or alter the source identity product.
+The default release recipe checks the frozen December selection. Candidate CI
+also checks the explicitly selected December 8 mapping and companion reviews.
+The current route is `mediaingredientmech.validation.reviewed_export_route`.
 
 After authentic ordinary mapping and companion reviews have been saved, and the
 external products exported through their existing native producer, run:
@@ -22,8 +20,7 @@ just qc-current-reviewed-sssom \
   output/current-reviewed-sssom
 ```
 
-These are required future bindings, not supplied campaign approvals. The
-historical root must be a distinct, disjoint, genuine Git checkout at that exact
+The historical root must be a distinct, disjoint Git checkout at that exact
 full commit. Prepare it explicitly using ordinary Git clone/checkout in owned
 persistent storage, retaining complete history for the original proof. Do not
 fabricate a `.git`, relabel another working tree, use `--last`, copy dirty inputs,
@@ -47,14 +44,10 @@ ordinary science. Historical context may remain evidence context, but a selected
 decision that declares projection still needs the projection route. Rehashing
 payloads or choosing `ordinary` is not scientific approval.
 
-The ordinary companion producer/validator and external SSSOM schema validator
-remain unchanged. Export and validate companion products separately through
-`mediaingredientmech.export.ingredient_bundle`; the routing check itself emits
-no product. No future current review exists in this code change, so CI retains
-its existing projected selectors. A real data PR must supply its genuine
-ordinary reviews, reviewed historical checkout preparation/pin and paired
-workflow/test selectors before selecting the ordinary route. Other required QC,
-graph, freshness, source identity and consumer gates still apply.
+Export companion products through `mediaingredientmech.export.ingredient_bundle`.
+The standalone SSSOM exporter checks the paired companion before packaging the
+supported mappings and their separate backlog. Graph, freshness, source identity
+and consumer checks apply to their respective products.
 
 ## Native review currentness
 
@@ -75,3 +68,45 @@ rules nor transfers scientific approval to changed bytes.
 KG-Microbe's stable/source candidate adapter remains a separate prerequisite.
 An older consumer's capability refusal is expected safety behavior, not proof of
 compatibility. No KG rebuild or production promotion is authorized here.
+
+## Explicit December successor selection
+
+The default release recipe still selects the frozen December review. A candidate
+can select `reports/successor_sssom_20261208/mapping-review.json` explicitly.
+The producer verifies the historical release and its withdrawals, the native
+ordinary review of the complete current canonical source, and the paired
+`companion-review.json`. A plain companion must retain the original claim
+identities. When a scoped mapping is held, use the native retained-obligations
+contract to account for its original dependent claims.
+
+For a historical canonical payload whose owner changed status or preferred
+label, an ordinary review can declare
+`"owner_resolution": "registered-permanent-withholds/v1"`. It must pin both
+ID ledgers and every current ingredient file through its inputs and record
+inputs. The full registry must validate. A withheld row then resolves by its
+permanent subject. Every supported row requires the current MAPPED owner and
+its exact preferred label. All rows still require complete payload and owner
+evidence and current input hashes.
+
+Place `policy-review.json` in the review directory and declare it and
+`MAPPING_SEMANTICS.md` in the mapping review's inputs. Its
+`previous_policy_sha256`, `current_policy_sha256`, `reviewer` and
+`assessment` record the actual policy review. Only after the independent
+current and companion assessments, add `release-selection.json` in the same
+directory. Its object has five fields, `kind` (`mim-reviewed-successor/v1`),
+`source_sha256`, `mapping_review_sha256`, `companion_review_sha256` and
+`policy_review_sha256`. Review the binding and ordinary decisions in the same
+publication workflow. The pins establish which reviewed bytes to use.
+
+Run the ordinary native export and current paired QC above, then validate the
+standalone candidate package from its clean composed commit:
+
+```bash
+just package-reviewed-sssom output/successor-sssom reports/successor_sssom_20261208/mapping-review.json
+uv run --frozen python -m mediaingredientmech.export.sssom_release_package \
+  --output output/successor-sssom --review reports/successor_sssom_20261208/mapping-review.json --validate-only
+```
+
+The package preserves the historical alias-to-permanent-ID lookup. Its manifest
+records the current review and policy bindings, as well as the supported-key
+comparison with December. The package has its own review selection scope.

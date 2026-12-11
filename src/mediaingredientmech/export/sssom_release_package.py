@@ -18,6 +18,7 @@ from mediaingredientmech import identity_projection as ip
 from mediaingredientmech.curie import mim_curie_for_stem
 from mediaingredientmech.export import reviewed_sssom as native
 from mediaingredientmech.export import reviewed_sssom_release as release
+from mediaingredientmech.export.release_directory import staged_release
 from mediaingredientmech.export.sssom_withdrawals import require
 from mediaingredientmech.identity_projection import MAPPING_REVIEW
 from mediaingredientmech.validation.frozen_release_proof import frozen_root
@@ -75,11 +76,11 @@ def package_products(
     readme = f"""# MediaIngredientMech reviewed SSSOM
 
 Producer commit: `{head}`.
-Source SSSOM SHA256: `{manifest['source_sha256']}`.
-Frozen review SHA256: `{manifest['review_sha256']}`.
-Withdrawal manifest SHA256: `{manifest['withdrawals']['manifest_sha256']}`.
+Source SSSOM SHA256: `{manifest["source_sha256"]}`.
+Frozen review SHA256: `{manifest["review_sha256"]}`.
+Withdrawal manifest SHA256: `{manifest["withdrawals"]["manifest_sha256"]}`.
 
-Source rows: {counts['source']}; supported: {counts['supported']}; withheld: {counts['withhold']}.
+Source rows: {counts["source"]}; supported: {counts["supported"]}; withheld: {counts["withhold"]}.
 The complete original row payloads occur exactly once across the two tables.
 Use only `ingredient_mappings.sssom.tsv` as supported mappings.
 `withheld_mappings.sssom.tsv` is an unapproved review backlog.
@@ -106,6 +107,30 @@ Reproduce from this clean producer commit using:
 `just package-reviewed-sssom <new-output-directory>`.
 
 """.encode() + rendered_notes
+    if "successor_selection" in manifest:
+        successor = manifest["successor_selection"]
+        readme = f"""# MediaIngredientMech reviewed SSSOM
+
+Producer commit: `{head}`.
+Current mapping review: `{successor["mapping_review"]}` at SHA-256 `{manifest["review_sha256"]}`.
+Canonical SSSOM SHA-256: `{manifest["source_sha256"]}`.
+
+The supported table has {counts["supported"]} of {counts["source"]} rows. The other
+{counts["withhold"]} rows are available for curation in `withheld_mappings.sssom.tsv`.
+`mapping-dispositions.tsv` gives each original position, owner, evidence and decision.
+Compared with the December release, {successor["kept"]} supported mapping keys
+remain supported, {successor["new"]} are newly supported and {successor["withdrawn_from_supported"]}
+are no longer supported. This comparison uses subject, predicate and object.
+
+`manifest.json` binds the policy assessment, current companion review and December
+withdrawals. `subject-id-migration.tsv` retains the historical migration of legacy
+ingredient IDs to permanent MIM IDs. KG-Microbe source bindings and graph publication
+have their own review and selection.
+
+See `LICENSE-DATA` for the CC BY 4.0 terms on project-authored data.
+Verify all payloads with `shasum -a 256 -c SHA256SUMS`. Reproduce in a clean
+checkout with `just package-reviewed-sssom <new-output-directory> {successor["mapping_review"]}`.
+""".encode()
     result = {
         **files,
         "README.md": readme,
@@ -205,25 +230,33 @@ def previous_release_comparison(root: Path, files: dict[str, bytes], subject_ids
     }
 
 
-def expected(root: Path) -> tuple[dict[str, bytes], dict, dict]:
+def expected(
+    root: Path, review: Path = Path(MAPPING_REVIEW)
+) -> tuple[dict[str, bytes], dict, dict]:
     root = root.resolve()
     head = clean_head(root)
-    loaded = release.load_release_review(root, Path(MAPPING_REVIEW))
+    loaded = release.load_release_review(root, review)
     files, manifest = release.products(loaded)
-    notes = (root / NOTES).read_bytes()
-    loaded["input_snapshot"][root / NOTES] = hashlib.sha256(notes).hexdigest()
+    notes = b""
+    if "successor_selection" not in manifest:
+        notes = (root / NOTES).read_bytes()
+        loaded["input_snapshot"][root / NOTES] = hashlib.sha256(notes).hexdigest()
     license_data = (root / "LICENSE-DATA").read_bytes()
     loaded["input_snapshot"][root / "LICENSE-DATA"] = hashlib.sha256(license_data).hexdigest()
     subject_ids = subject_migration(root)
-    comparison = previous_release_comparison(root, files, subject_ids)
+    comparison = (
+        None
+        if "successor_selection" in manifest
+        else previous_release_comparison(root, files, subject_ids)
+    )
     result = package_products(files, manifest, head, notes, subject_ids, license_data, comparison)
     native._check_snapshot(loaded)
     require(clean_head(root) == head, "producer changed during packaging")
     return result, manifest, loaded
 
 
-def validate(root: Path, output: Path) -> dict:
-    files, manifest, loaded = expected(root)
+def validate(root: Path, output: Path, *, review: Path = Path(MAPPING_REVIEW)) -> dict:
+    files, manifest, loaded = expected(root, review)
     require(not output.is_symlink() and output.is_dir(), "package must be a regular directory")
     require(
         {p.name for p in output.iterdir()} == set(files), "unexpected or missing package member"
@@ -246,26 +279,23 @@ def validate(root: Path, output: Path) -> dict:
     }
 
 
-def build(root: Path, output: Path) -> dict:
-    files, _, loaded = expected(root)
-    require(not any(p.is_symlink() for p in (output, *output.parents)), "aliased package output")
-    require(not output.exists(), "package output must be new")
+def build(root: Path, output: Path, *, review: Path = Path(MAPPING_REVIEW)) -> dict:
+    files, _, loaded = expected(root, review)
     native._check_snapshot(loaded)
-    output.mkdir(parents=True, exist_ok=False)
-    for name, raw in files.items():
-        with (output / name).open("xb") as stream:
-            stream.write(raw)
-    native._check_snapshot(loaded)
-    return validate(root, output)
+    with staged_release(output, files) as stage:
+        receipt = validate(root, stage, review=review)
+        native._check_snapshot(loaded)
+    return receipt
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--review", type=Path, default=Path(MAPPING_REVIEW))
     parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args()
-    result = (validate if args.validate_only else build)(args.root, args.output)
+    result = (validate if args.validate_only else build)(args.root, args.output, review=args.review)
     print(json.dumps(result, indent=2, sort_keys=True))
 
 
