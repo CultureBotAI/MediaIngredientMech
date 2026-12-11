@@ -132,6 +132,107 @@ def test_reject_predecessor_kind_before_any_source_replay(tmp_path):
         )
 
 
+def older_fixture(operations):
+    """Use the original native lookup on fixture history nodes, with no application receipt."""
+    adoption = object.__new__(reader.ordinary.Predecessor)
+    adoption.successor = False
+    latest = object.__new__(reader.ordinary.Predecessor)
+    latest.successor = True
+    latest.loaded = SimpleNamespace(operations=operations, predecessor=adoption)
+    return latest
+
+
+def test_original_operation_holds_preserve_the_complete_collection():
+    ops, inventory, _ = fixture_routes(ROOT)
+    first = ops[0]["mim_id"]
+    holds = [{"issue_key": "retained-quantity", "metadata": {"value": 1}}, {"issue_key": "second"}]
+    selected = older_fixture({first: {"residual_holds": holds}})
+    older = older_fixture({})
+    older.loaded.predecessor = selected
+    older.owners = {p: reader.ordinary.FrozenFile.capture(ROOT / p) for p in inventory}
+    predecessor = object.__new__(reader.FourPredecessor)
+    predecessor.older, predecessor.owners = older, older.owners
+    assert older.inherited_holds(ops[1]["mim_id"]) is None
+    assert predecessor.inherited_holds(ops[1]["mim_id"]) == []
+    for key in ("inherited_holds", "residual_holds"):
+        ops[0][key] = copy.deepcopy(holds)
+    predecessor.bind(ops)
+    for index, wrong in (
+        (1, "unverified fixture text"),
+        (1, [{"issue_key": "invented"}]),
+        (1, None),
+        (0, holds[:1]),
+        (0, list(reversed(holds))),
+        (0, [{"issue_key": "retained-quantity", "metadata": {"value": True}}, holds[1]]),
+    ):
+        changed = copy.deepcopy(ops)
+        changed[index]["inherited_holds"] = changed[index]["residual_holds"] = wrong
+        with pytest.raises(ValueError, match="complete authenticated old operation holds"):
+            predecessor.bind(changed)
+    for wrong in (None, "invalid old entry", [1]):
+        selected.loaded.operations[first]["residual_holds"] = wrong
+        with pytest.raises(ValueError, match="authenticated structured list"):
+            predecessor.inherited_holds(first)
+
+
+def test_authenticated_physical_proposal_changes_the_native_review_target(tmp_path, monkeypatch):
+    api = reader.ordinary.native()
+    ops, _, records = fixture_routes(ROOT)
+    op = ops[0]
+    after = copy.deepcopy(records[op["before"]["path"]])
+    after["representative"] = op["representative_restoration"]["target"]["identifier"]
+    reader.ordinary.record_curation_event(
+        after,
+        curator="synthetic-fixture",
+        timestamp="2026-12-11T00:00:00Z",
+        action="RESTORED_HISTORICAL_REPRESENTATIVE",
+        changes="Test of historical route only.",
+        previous_status="REJECTED",
+        new_status="REJECTED",
+        llm_assisted=True,
+        llm_model="synthetic-fixture",
+    )
+    original = api.encoded(after)
+    versions = [
+        ("proposal.yaml", original),
+        ("proposal.yaml", original + b"# retained fixture note\n"),
+        ("other.yaml", original),
+    ]
+    targets = []
+    for filename, raw in versions:
+        (tmp_path / filename).write_bytes(raw)
+        inputs = api.Inputs(tmp_path)
+        reference = {"path": filename, "sha256": api.sha(raw)}
+        payload = {
+            "mim_id": op["mim_id"],
+            "after": api.load_yaml(inputs.read(filename, reference["sha256"])),
+        }
+        assert payload["after"] == after
+        loaded = SimpleNamespace(operations={op["mim_id"]: {"proposal": reference}}, inputs=inputs)
+        payload["proposal"] = reader.reviewed_proposal(api, loaded, payload)
+        assert payload["proposal"] == reference
+        # Run the original target constructor with this one in-memory, already-read row.
+        # Predecessor replay is an independent production gate, never fabricated here.
+        fixture = SimpleNamespace(context={}, payloads=[payload], check=inputs.verify)
+        monkeypatch.setitem(
+            reader.ordinary.inspect.__globals__, "Loaded", lambda *_, row=fixture: row
+        )
+        result = reader.ordinary.inspect(tmp_path, "fixture")
+        assert result["scientific_approval_added"] is False
+        targets.append(result["targets"][0]["semantic_digest"]["sha256"])
+    assert len(set(targets)) == 3
+    loaded.operations[op["mim_id"]]["proposal"]["sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="needs the actual SHA-256"):
+        reader.reviewed_proposal(api, loaded, payload)
+    loaded.operations[op["mim_id"]]["proposal"]["sha256"] = None
+    with pytest.raises(ValueError, match="needs the actual SHA-256"):
+        reader.reviewed_proposal(api, loaded, payload)
+    loaded.operations[op["mim_id"]]["proposal"]["sha256"] = api.sha(original)
+    payload["after"] = records[op["before"]["path"]]
+    with pytest.raises(ValueError, match="frozen proposal differs"):
+        reader.reviewed_proposal(api, loaded, payload)
+
+
 def test_inspection_runs_committed_adapter_and_refuses_a_later_worktree_edit(tmp_path, monkeypatch):
     """Exercise the import-to-inspection boundary with a small local Git-only adapter fixture."""
     name = "src/mediaingredientmech/curate/post_four_redirect_reader.py"

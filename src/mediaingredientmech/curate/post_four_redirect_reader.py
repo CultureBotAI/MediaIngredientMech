@@ -125,6 +125,47 @@ def bind_routes(operations, older, current):
             )
 
 
+def old_operation_holds(older, identifier):
+    """Distinguish a terminal adoption from a selected operation with malformed holds."""
+    api = ordinary.native()
+    reported = older.inherited_holds(identifier)
+    current = older
+    for _ in range(ordinary.MAX_SUCCESSOR_ANCESTRY + 2):
+        if current.successor is False:
+            check(reported is None, "old hold report differs from the adoption boundary")
+            return []
+        check(current.successor is True, "unsupported old predecessor")
+        if identifier in current.loaded.operations:
+            holds = current.loaded.operations[identifier]["residual_holds"]
+            check(
+                isinstance(holds, list)
+                and all(isinstance(item, dict) for item in holds)
+                and api.digest(holds) == api.digest(reported),
+                "old operation holds differ from the authenticated structured list",
+            )
+            return copy.deepcopy(holds)
+        current = current.loaded.predecessor
+    raise ValueError("Post-four redirect inspection: old hold ancestry exceeds native limit")
+
+
+def reviewed_proposal(api, loaded, payload):
+    """Bind the physical proposal that supplied the native row's parsed afterimage."""
+    reference = loaded.operations[payload["mim_id"]]["proposal"]
+    api.keys(reference, {"path", "sha256"})
+    name = reference["path"]
+    frozen = loaded.inputs.files.get(name)
+    check(frozen is not None, "native row has no frozen proposal input")
+    raw = frozen.content
+    digest = api.sha(raw)
+    check(reference["sha256"] == digest, "proposal reference needs the actual SHA-256")
+    check(
+        api.digest(api.load_yaml(raw)) == api.digest(payload["after"]),
+        "frozen proposal differs from the native row's afterimage",
+    )
+    frozen.verify()
+    return {"path": name, "sha256": digest}
+
+
 def read_four(root, endpoint_ref):
     """Select the actual endpoint using the original native publication reader."""
     root = ordinary.native().root_path(root, "completed four-owner checkout")
@@ -224,11 +265,20 @@ class FourPredecessor:
         # The four-only predecessor rejects other owners. The native older
         # chain supplies their actual last known residuals. bind() separately
         # proves these source and target bytes survived every later interval.
-        return self.older.inherited_holds(identifier)
+        return old_operation_holds(self.older, identifier)
 
     def bind(self, operations):
         api = ordinary.native()
         bind_routes(operations, api.hashes(self.older.owners), api.hashes(self.owners))
+        for op in operations:
+            expected = api.digest(self.inherited_holds(op["mim_id"]))
+            check(
+                all(
+                    api.digest(op[field]) == expected
+                    for field in ("inherited_holds", "residual_holds")
+                ),
+                "requested holds differ from the complete authenticated old operation holds",
+            )
 
     def check(self):
         check(
@@ -282,6 +332,7 @@ def _inspect_captured(root, request, frozen, revision):
             }
             self.context["qualified_predecessor_obligations"] = continuity
             for payload in self.payloads:
+                payload["proposal"] = reviewed_proposal(engine.native(), self, payload)
                 payload["qualified_predecessor_obligations"] = copy.deepcopy(continuity)
                 payload["historical_redirect_scope"] = {
                     **HISTORICAL_SCOPE[payload["mim_id"]],
