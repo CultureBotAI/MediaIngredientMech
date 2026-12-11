@@ -32,6 +32,22 @@ def test_receipt_fails_before_opening_source(tmp_path):
         replay.rehearse(tmp_path / "absent.tsv", receipt, canary=False)
 
 
+def test_sulfite_successor_keeps_historical_canary_separate(tmp_path):
+    held = ("CHEBI:86477", "CultureMech:000812")
+    candidate, unknown = replay.expected_products(replay.HYDRATES, 24)
+    assert len(candidate) == sum(candidate.values()) == 23
+    assert held not in candidate and unknown == {}
+    historical, unknown = replay.expected_products(replay.JCM, 15)
+    assert len(historical) == 12 and sum(historical.values()) == 14 and unknown == {}
+    with pytest.raises(ValueError, match="Unexpected SHA256"):
+        replay.rehearse(
+            tmp_path / "absent",
+            replay.ROOT / "reports/culturemech_membership_2020/producer-canary.json",
+            canary=True,
+            profile=replay.HYDRATES,
+        )
+
+
 def test_header_and_canonical_sort_order_are_part_of_native_readback():
     header = "# wrong source\n" + "\t".join(replay.UNKNOWN_COLUMNS) + "\n"
     rows = "CHEBI:2\t1\nCHEBI:1\t3\n"
