@@ -21,6 +21,7 @@ from mediaingredientmech.export import reviewed_sssom_release as release
 from mediaingredientmech.export.release_directory import staged_release
 from mediaingredientmech.export.sssom_withdrawals import require
 from mediaingredientmech.identity_projection import MAPPING_REVIEW
+from mediaingredientmech.stable_ids import LIFECYCLE_PATH, REGISTRY_PATH
 from mediaingredientmech.validation.frozen_release_proof import frozen_root
 
 NOTES = "docs/sssom-release-20261203-notes.md"
@@ -109,6 +110,7 @@ Reproduce from this clean producer commit using:
 """.encode() + rendered_notes
     if "successor_selection" in manifest:
         successor = manifest["successor_selection"]
+        source_url = f"https://raw.githubusercontent.com/CultureBotAI/MediaIngredientMech/{head}"
         readme = f"""# MediaIngredientMech reviewed SSSOM
 
 Producer commit: `{head}`.
@@ -123,9 +125,15 @@ remain supported, {successor["new"]} are newly supported and {successor["withdra
 are no longer supported. This comparison uses subject, predicate and object.
 
 `manifest.json` binds the policy assessment, current companion review and December
-withdrawals. `subject-id-migration.tsv` retains the historical migration of legacy
-ingredient IDs to permanent MIM IDs. KG-Microbe source bindings and graph publication
-have their own review and selection.
+withdrawals. `subject-id-migration.tsv` translates legacy ingredient IDs.
+
+The complete mint registry includes ingredients with no SSSOM row. Read it with
+the lifecycle ledger to identify retirements and replacements. Verify both files
+against their SHA-256 entries under `inputs` in this producer's mapping review.
+[Mint registry]({source_url}/{REGISTRY_PATH.as_posix()}) · [Lifecycle ledger]({source_url}/{LIFECYCLE_PATH.as_posix()}) · [Mapping review]({source_url}/{successor["mapping_review"]})
+
+A permanent ID can persist on a rejected ingredient record. Before using it as a
+KG-Microbe endpoint, check the current record and its reviewed source-to-material binding.
 
 See `LICENSE-DATA` for the CC BY 4.0 terms on project-authored data.
 Verify all payloads with `shasum -a 256 -c SHA256SUMS`. Reproduce in a clean
