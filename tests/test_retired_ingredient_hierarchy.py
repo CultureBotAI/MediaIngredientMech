@@ -7,6 +7,7 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
+import pytest
 import yaml
 
 from mediaingredientmech.validation.write_validated import validate_ingredient
@@ -70,7 +71,7 @@ def test_index_exports_do_not_restore_legacy_hierarchy(tmp_path):
     record = {
         **BASE_RECORD,
         **RETIRED_FIELDS,
-        "occurrence_statistics": {"total_occurrences": 1},
+        "occurrence_statistics": {"total_occurrences": 1, "media_count": 1},
     }
     csv_path = tmp_path / "index.csv"
     json_path = tmp_path / "index.json"
@@ -94,6 +95,30 @@ def test_index_record_loader_reads_aggregate_ingredients(tmp_path):
     path.write_text(yaml.safe_dump({"ingredients": [BASE_RECORD]}), encoding="utf-8")
 
     assert load_records(path) == [BASE_RECORD]
+
+
+@pytest.mark.parametrize(
+    "statistics",
+    [
+        {"total_occurrences": 1},
+        {"total_occurrences": 1, "media_count": 2},
+        {"total_occurrences": 1, "media_count": True},
+    ],
+)
+@pytest.mark.parametrize("output_format", ["csv", "json", "markdown"])
+def test_index_exports_still_refuse_invalid_occurrence_counts(
+    tmp_path, statistics, output_format
+):
+    record = {**BASE_RECORD, "occurrence_statistics": statistics}
+    output = tmp_path / f"index.{output_format}"
+    exporters = {
+        "csv": generate_csv_index,
+        "json": generate_json_index,
+        "markdown": generate_markdown_index,
+    }
+    args = ([record], output, "Test index") if output_format == "markdown" else ([record], output)
+    with pytest.raises(ValueError, match="media_count"):
+        exporters[output_format](*args)
 
 
 def test_index_record_loader_rejects_malformed_collections(tmp_path):
