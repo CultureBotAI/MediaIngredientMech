@@ -1,0 +1,34 @@
+contract: mim-occurrence-coverage-v1
+created_at: '2026-12-11T15:42:16Z'
+declarations:
+- mim_id: MIM:0003369
+  owner_sha256: 6278b3dc496cf0fed27086410e50dee0b1697703a6bb058412fa34940753b149
+  owner_content_sha256: 1d66af9ae47f5d1bf181af7990c393182e1dcc1b6a51cc2b81e53a07e045970d
+  state: UNKNOWN
+  reason_code: INCOMPLETE_SOURCE_COVERAGE
+  reason: BacDive identifies the tested material. The retained recipe table has no
+    row under either current identifier. Complete media use is unknown.
+  evidence:
+  - path: occurrence-evidence/december-2066/assay-catalog-268.json
+    sha256: 7ac6aeaba250ff12d33a63331bf1dc1f0670acf8b1bb3b4f37a656bf80333845
+    description: Identity fields and field names from the pinned BacDive catalog row.
+  - path: culturemech_recipe_membership.tsv
+    sha256: e17d1fe0e4b82e026cdbb08e193e0a425b312f1cfafe1e86e1655111def3308d
+    description: Maintained CultureMech recipe membership table.
+  source_coverage:
+  - source: BacDive metabolite catalog, one-row projection
+    revision: bcbbae81696b41691da740f78ec292204f6551675ba01e8d95217a62699e7205
+    evidence_path: occurrence-evidence/december-2066/assay-catalog-268.json
+    source_sha256: 7ac6aeaba250ff12d33a63331bf1dc1f0670acf8b1bb3b4f37a656bf80333845
+    scanned_at: '2026-12-11T15:42:16Z'
+    row_count: 1
+    scope: Position 268 identifies methylmalonic acid. The catalog row has no recipe
+      identifier or complete media-use count.
+  - source: CultureMech recipe membership
+    revision: 13c710defa
+    evidence_path: culturemech_recipe_membership.tsv
+    source_sha256: e17d1fe0e4b82e026cdbb08e193e0a425b312f1cfafe1e86e1655111def3308d
+    scanned_at: '2026-12-11T15:42:16Z'
+    row_count: 201486
+    scope: Scanned mim_identifier for CHEBI:30860 and MIM:0003369 in this table revision.
+  observations: []
