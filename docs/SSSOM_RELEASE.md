@@ -157,13 +157,14 @@ and landed trees are identical. An owner-coordinated queue landing using
 commits are ancestors of `main`, later squashes preserve that ancestry.
 [Queue rules](https://github.com/CultureBotAI/MediaIngredientMech/rules/22994916) · [Landing decision](https://github.com/CultureBotAI/MediaIngredientMech/issues/2059)
 
-After owner approval and landing, use a clean checkout at the release PR's
-actual merge commit. Set `APPROVED_MAIN` to its recorded full SHA. Run these
+After owner approval and landing, use a clean, full-history checkout at the
+release PR's actual merge commit. Set `APPROVED_MAIN` to its recorded full SHA. Run these
 checks on that checkout. The first-parent check also works if `main` has advanced.
 
 ```bash
 set -euo pipefail
 : "${APPROVED_MAIN:?Set the approved landed main commit}"
+test "$(git rev-parse --is-shallow-repository)" = false
 git fetch --no-tags origin refs/heads/main
 test "$(git rev-parse --verify HEAD)" = "$APPROVED_MAIN"
 git --no-replace-objects rev-list --first-parent FETCH_HEAD | grep -Fx "$APPROVED_MAIN" >/dev/null
@@ -171,10 +172,24 @@ git --no-replace-objects merge-base --is-ancestor 783620bbf7b891aca8e849891b40f2
 git --no-replace-objects merge-base --is-ancestor e16099f31eeea8d902698e677a66a8ace5deb7ff HEAD
 ```
 
+Acquire the separately tagged historical inputs in the release checkout. The
+first command authenticates the frozen December package proof. The next two
+acquire the historical graph proof and the structured-review bases.
+
+```bash
+set -euo pipefail
+uv run --frozen python scripts/fetch_native_proof_history.py --manifest conf/frozen-release-proof-history.json
+uv run --frozen python scripts/fetch_native_proof_history.py
+uv run --frozen python scripts/fetch_review_history.py
+```
+
 Then verify the qualified transition, current paired review and full graph on
-that checkout with the original evidence. The post-push merge-integrity checker
-skips multi-parent commits. Its exit status alone cannot establish these results.
-[Qualified transition](QUALIFIED_SEMANTIC_RELEASE.md) · [Current graph](CURRENT_SEMANTIC_GRAPH.md)
+that checkout. Use the pinned, disjoint historical checkout required by the
+paired review, the private original transition evidence, and the authenticated
+private Git object store available to the verifier. The post-push merge-integrity
+checker skips multi-parent commits. Its exit status alone cannot establish these
+results. [Historical checkout and paired review](CURRENT_REVIEWED_EXPORTS.md) ·
+[Qualified transition](QUALIFIED_SEMANTIC_RELEASE.md) · [Private historical acquisition](https://github.com/CultureBotAI/MediaIngredientMech/issues/2054) · [Current graph](CURRENT_SEMANTIC_GRAPH.md)
 
 For the two final builds, set `ARTIFACTS` to a durable absolute output directory
 outside the checkout with fresh `first` and `second` destinations. Use the
