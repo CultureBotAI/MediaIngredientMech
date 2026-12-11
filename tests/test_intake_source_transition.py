@@ -64,6 +64,17 @@ def test_current_review_cannot_substitute_for_historical_receipt():
         native.validate_current_scope_review(review, pin, changed, report["candidate"])
 
 
+def test_pure_python_loader_preserves_nested_duplicate_key_rejection(monkeypatch):
+    monkeypatch.delattr(yaml, "CSafeLoader", raising=False)
+    spec = importlib.util.spec_from_file_location("intake_python_loader", native.__file__)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert issubclass(module.UniqueLoader, yaml.SafeLoader)
+    assert module.load_record(b"owner: {id: first}") == {"owner": {"id": "first"}}
+    with pytest.raises(ValueError, match="Duplicate"):
+        module.load_record(b"owner: {id: first, id: second}")
+
+
 def test_reject_duplicate_yaml_keys_and_a_wrong_unchanged_aggregate_member():
     with pytest.raises(ValueError, match="Duplicate"):
         native.load_record(b"mim_id: MIM:0000001\nmim_id: MIM:0000002\n")

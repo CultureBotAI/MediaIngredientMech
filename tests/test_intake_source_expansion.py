@@ -1,7 +1,7 @@
 """December intake source guards for the original pairing and immutable evidence boundary."""
 
-from concurrent.futures import ThreadPoolExecutor
 import threading
+from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 
 import pytest
@@ -123,6 +123,33 @@ def test_generation_only_selection_refuses_canonical_or_unaccepted_preparation(
     monkeypatch.setattr(module.source.successor, "_identity", lambda root: {"head": op.scope.HEAD})
     with pytest.raises(ValueError, match="actual complete source application"):
         module.Endpoint(root, ref, op.api.document(raw))
+
+
+def test_generation_verification_and_closure_recheck_the_live_predecessor():
+    from mediaingredientmech.curate import stable_sssom_publication as publication
+
+    endpoint_type = publication._intake_implementation().Endpoint
+    endpoint = object.__new__(endpoint_type)
+    calls = []
+    endpoint.acquisition = SimpleNamespace(
+        predecessor=SimpleNamespace(
+            verify_native=lambda: calls.append("verify"), closure=lambda: {"selected": True}
+        ),
+        lineage={"protected_cas_owner_sha256": {}},
+    )
+    endpoint.held = SimpleNamespace(read=lambda path: b"test application")
+    endpoint.reference = {"manifest": {}}
+    endpoint.target_identity = {}
+    endpoint.check = lambda: calls.append("check")
+    endpoint.verify_native()
+    assert calls == ["verify", "check"]
+    assert endpoint.closure()["predecessor"] == {"selected": True}
+
+    endpoint.acquisition.predecessor = None
+    for read in (endpoint.verify_native, endpoint.closure):
+        with pytest.raises(ValueError, match="accepted predecessor is missing"):
+            read()
+    assert calls == ["verify", "check"]
 
 
 def test_original_cas_correction_is_required_under_expanded_source():
