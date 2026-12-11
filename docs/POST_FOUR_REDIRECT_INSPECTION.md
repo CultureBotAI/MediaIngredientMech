@@ -25,6 +25,19 @@ python -B -m mediaingredientmech.curate.post_four_redirect_reader check-operator
 
 A clean restoration checkout suffices for this preflight. The output identifies the 53 source-provider files and 28 restoration-provider files. It also records that the endpoint has yet to be reopened and that the command added no scientific approval.
 
+### Select the prospective correction producer
+
+For a correction originally produced at `18177bf08a69784be9f5f575c5c91da8c5968d8b`, select the trusted checkout for that exact program and the CPython 3.13.2 environment recorded in [the #2081 capture](https://github.com/CultureBotAI/MediaIngredientMech/blob/eb1570bd80139b3902b453c34dfddc2683bded50/reports/successor_sssom_20261208/prospective-correction-validator-2072/native-capture.json). Keep the adapter, prospective program, restoration target and completed source in separate checkouts. The adapter needs the #1592 revision above and the evidence commit `eb1570bd80139b3902b453c34dfddc2683bded50` in its Git object store.
+
+```bash
+git -C "$ADAPTER" fetch origin eb1570bd80139b3902b453c34dfddc2683bded50
+PYTHONPATH="$PROSPECTIVE/src" "$PYTHON" -B \
+  "$ADAPTER/src/mediaingredientmech/curate/post_four_redirect_reader.py" check-operators \
+  --prospective-operator "$PROSPECTIVE" --restoration-root "$RESTORATION_CHECKOUT"
+```
+
+The preflight verifies the original 50 correction and 53 publication files, runtime and the unchanged 28 restoration files. It reports both physical checkout identities. Once the real four-owner transaction has completed, use the same interpreter, adapter and `--prospective-operator` selection with `inspect --root "$RESTORATION_TARGET" --request "$UNSIGNED_REQUEST"`. The native source verifier then authenticates the endpoint; the adapter checks its original producer and pre-application target revisions before emitting the two review payloads.
+
 To repeat the two-record fixture, set `MIM_1587_RESTORATION_ROOT` to that same checkout and run `pytest tests/test_post_four_redirect_reader.py` in the adapter environment. This exercises the original restoration validator on the two rejected records, their reciprocal targets, and the native registry. The test's proposed curation events exist only in memory. A separate fixture reads the original predecessor class from `1118cc679d1f5ccb292f2fa1a91e24c58f70ad01`, an ancestor of #1592. That historical adoption exposes the authenticated reference kind and predates the later successor flag.
 
 ## Inspect a real completed source
