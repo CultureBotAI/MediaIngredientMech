@@ -1,6 +1,7 @@
 """Exercise native candidate readback and the input gates for MIM #2020."""
 
 import io
+from dataclasses import replace
 
 import pytest
 
@@ -30,6 +31,14 @@ def test_receipt_fails_before_opening_source(tmp_path):
         replay.rehearse(tmp_path / "absent.tsv", receipt, canary=True)
     with pytest.raises(ValueError, match="Unexpected SHA256"):
         replay.rehearse(tmp_path / "absent.tsv", receipt, canary=False)
+
+
+@pytest.mark.parametrize(
+    "profile", [replace(replay.HYDRATES), replace(replay.JCM, producer="other")]
+)
+def test_only_frozen_profiles_can_select_owner_and_source_gates(tmp_path, profile):
+    with pytest.raises(ValueError, match="Unknown reviewed membership source profile"):
+        replay.rehearse(tmp_path / "absent", tmp_path / "absent", canary=True, profile=profile)
 
 
 def test_sulfite_successor_keeps_historical_canary_separate(tmp_path):

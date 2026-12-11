@@ -26,7 +26,7 @@ from scripts import reviewed_recipe_membership as reviewed  # noqa: E402
 class SourceProfile:
     producer: str
     canary_receipt: str
-    full_receipt: str | None
+    full_receipt: str
     canary_recipe: str
     canary_scope: str
     excluded: tuple[tuple[str, str], ...]
@@ -43,7 +43,7 @@ JCM = SourceProfile(
 HYDRATES = SourceProfile(
     "c3ffb80b39c67ae913eaa417210dcc9b05415909",
     "8b780e2766ee4aceb0fd791a6ad2754632364e75276e8e8a396d11a7943a4c10",
-    None,  # Bound after the complete upstream source comparison passes.
+    "964970b10c66afbe3b8b00bfa46b92bde4673606b36bdbba457f93b65a2dd575",
     "CultureMech:000812",
     "single sulfite-pentahydrate source",
     JCM.excluded
@@ -147,9 +147,9 @@ def readback(write, product, header, columns, expected):
 
 
 def rehearse(source, receipt_path, canary, profile=JCM):
+    if profile is not JCM and profile is not HYDRATES:
+        raise ValueError("Unknown reviewed membership source profile")
     pin = profile.canary_receipt if canary else profile.full_receipt
-    if pin is None:
-        raise ValueError("Awaiting complete upstream source qualification")
     receipt = json.loads(checked_bytes(receipt_path, pin))
     if receipt["producer_commit"] != profile.producer or receipt["corpus"] != (
         "subset" if canary else "full"
