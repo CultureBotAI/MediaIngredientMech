@@ -12,7 +12,7 @@ import json
 from hashlib import sha256
 from pathlib import Path
 
-import yaml
+import yaml  # type: ignore[import-untyped]
 from prepare_methylmalonic_occurrence_2066 import (
     ROOT,
     TABLE,
