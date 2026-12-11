@@ -802,7 +802,10 @@ lint:
 
 # Type check maintained package code with mypy.
 typecheck:
-    uv run --frozen --extra dev mypy src/mediaingredientmech
+    # Claw hashes this module's source. Read the locked PyYAML implementation
+    # for its types so the scientific contract keeps its original bytes.
+    uv run --frozen --extra dev mypy --follow-untyped-imports src/mediaingredientmech/primary_mapping_methods.py
+    uv run --frozen --extra dev mypy --exclude '^src/mediaingredientmech/primary_mapping_methods\.py$' src/mediaingredientmech
 
 # Run all quality checks
 check: lint format-check typecheck test
