@@ -422,6 +422,104 @@ def test_registered_owner_requires_unique_current_file(stable_fixture, monkeypat
         module._yaml_path_for_subject(row["subject_id"])
 
 
+def test_direct_rule_calls_observe_later_owner_status_and_evidence(stable_fixture, monkeypatch):
+    root, _, relative, record, row, _ = stable_fixture
+    module = invariant()
+    path = root / relative
+    monkeypatch.setattr(module, "INGREDIENTS_DIR", path.parent)
+    record["chemical_properties"] = {"pubchem_cid": 123}
+    path.write_text(yaml.safe_dump(record))
+    claim = dict(row, predicate_id="skos:closeMatch", object_id=record["identifier"],
+                 object_label="unrelated", source="MIM:curator=backfill_parent_terms",
+                 confidence="0.1", other=record["synonyms"][0]["synonym_text"])
+
+    def findings():
+        return [len(list(rule(iter([claim])))) for rule in
+                (module.evaluate_rule_a, module.evaluate_rule_d, module.evaluate_rule_e)]
+
+    assert findings() == [0, 1, 1]
+    record.update(mapping_status="AMBIGUOUS", identifier="CHEBI:1", synonyms=[])
+    path.write_text(yaml.safe_dump(record))
+    assert findings() == [1, 0, 0]
+
+
+def test_cli_checks_one_snapshot_before_replacing_diagnostics(stable_fixture, monkeypatch, tmp_path):
+    root, _, relative, record, _, _ = stable_fixture
+    make_review(stable_fixture)
+    module = invariant()
+    path = root / relative
+    monkeypatch.setattr(module, "INGREDIENTS_DIR", path.parent)
+    captured = []
+    def capture(*args):
+        result = capture_permanent_identity(*args)
+        captured.append(result)
+        return result
+    monkeypatch.setattr(module, "capture_permanent_identity", capture)
+    original = module.evaluate_rule_e
+    def change_before_label_check(rows, *, identity):
+        assert identity is captured[0]
+        record["synonyms"] = []
+        path.write_text(yaml.safe_dump(record))
+        assert module.rejected_labels(record["mim_id"], identity)
+        yield from original(rows, identity=identity)
+    monkeypatch.setattr(module, "evaluate_rule_e", change_before_label_check)
+    diagnostic = tmp_path / "rejects.tsv"
+    diagnostic.write_bytes(b"previous validated diagnostic\n")
+    assert module.main(["validator", str(root / "source.sssom.tsv"),
+                        "--reject-tsv", str(diagnostic)]) == 1
+    assert len(captured) == 1
+    assert diagnostic.read_bytes() == b"previous validated diagnostic\n"
+
+
+@pytest.mark.parametrize("pinned", [False, True])
+@pytest.mark.parametrize("destination", [
+    REGISTRY_PATH, LIFECYCLE_PATH, Path("data/ingredients/mapped/CeNO33_X_6_H2O.yaml"),
+    Path("data/ingredients/unmapped/New.yaml"),
+])
+def test_diagnostics_preserve_registered_inputs(stable_fixture, monkeypatch, destination, pinned):
+    root, _, relative, _, _, _ = stable_fixture
+    make_review(stable_fixture)
+    module = invariant()
+    monkeypatch.setattr(module, "INGREDIENTS_DIR", (root / relative).parent)
+    output = root / destination
+    before = output.read_bytes() if output.is_file() else None
+    args = ["validator", str(root / "source.sssom.tsv"), "--reject-tsv", str(output)]
+    if pinned:
+        manifest = root / "nodes.sha256"
+        manifest.write_bytes(b"")
+        args.extend(["--pinned-ontologies", str(root), str(manifest)])
+    assert module.main(args) == 1
+    assert (output.read_bytes() if output.is_file() else None) == before
+
+
+@pytest.mark.parametrize("pinned", [False, True])
+def test_owner_change_during_diagnostic_serialization_preserves_prior_report(stable_fixture, monkeypatch, pinned):
+    root, _, relative, record, _, _ = stable_fixture
+    make_review(stable_fixture)
+    module = invariant()
+    path = root / relative
+    monkeypatch.setattr(module, "INGREDIENTS_DIR", path.parent)
+    diagnostic = root / "diagnostic.tsv"
+    diagnostic.write_bytes(b"previous result\n")
+    serialize = module._write_reject_tsv
+
+    def serialize_then_change(staged, *args):
+        serialize(staged, *args)
+        assert staged.is_file() and staged != diagnostic
+        record["preferred_term"] = "Later name"
+        path.write_text(yaml.safe_dump(record))
+
+    monkeypatch.setattr(module, "_write_reject_tsv", serialize_then_change)
+    args = ["validator", str(root / "source.sssom.tsv"), "--reject-tsv", str(diagnostic)]
+    if pinned:
+        manifest = root / "nodes.sha256"
+        manifest.write_bytes(b"")
+        args.extend(["--pinned-ontologies", str(root), str(manifest)])
+    assert module.main(args) == 1
+    assert yaml.safe_load(path.read_bytes())["preferred_term"] == "Later name"
+    assert diagnostic.read_bytes() == b"previous result\n"
+
+
 @pytest.mark.parametrize("predicate", ["skos:narrowMatch", "skos:closeMatch", "skos:exactMatch"])
 def test_reviewed_predicates_are_preserved_without_identity_or_subclass_inference(
     stable_fixture, predicate

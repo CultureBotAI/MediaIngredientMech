@@ -90,7 +90,6 @@ def test_rule_e_fires_on_a_synthetic_rejected_label_leak(tmp_path, monkeypatch):
     )
     monkeypatch.setattr(validator, "INGREDIENTS_DIR", ingredients)
     validator._subject_to_path.cache_clear()
-    validator.rejected_labels.cache_clear()
     rows = [
         {
             "subject_id": "MIM:Reviewed",
@@ -103,7 +102,6 @@ def test_rule_e_fires_on_a_synthetic_rejected_label_leak(tmp_path, monkeypatch):
     assert len(violations) == 1
     assert "false upstream alias" in violations[0][2]
     validator._subject_to_path.cache_clear()
-    validator.rejected_labels.cache_clear()
 
 
 def test_published_sssom_contains_no_curator_rejected_label():
