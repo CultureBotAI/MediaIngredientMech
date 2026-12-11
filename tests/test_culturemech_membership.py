@@ -24,6 +24,7 @@ from mediaingredientmech.utils.culturemech_occurrences import (
     membership_key,
 )
 from scripts import reviewed_recipe_membership as reviewed
+from scripts.check_membership_identifier_coverage import reviewed_groups
 
 ROOT = Path(__file__).parent.parent
 SCRIPT = ROOT / "scripts" / "build_culturemech_membership.py"
@@ -166,10 +167,10 @@ def test_every_published_identifier_is_held_by_active_record(edges, records):
         for record in records
         if record.get("mapping_status") != "REJECTED"
     } - {""}
-    scope = reviewed.load_scope(ROOT)
-    if scope is not None:
+    groups, _ = reviewed_groups(ROOT)
+    if groups:
         reviewed.check_aggregate(ROOT, records)
-        permanent = {item["endpoint"] for item in scope["checked_groups"] if item["endpoint"]}
+        permanent = {item["endpoint"] for item in groups if item["endpoint"]}
         assert permanent == {"MIM:0001680"}
         selected = [row for row in edges if row["mim_identifier"] in permanent]
         assert len(selected) == sum(int(r["occurrences"]) for r in selected) == 36
