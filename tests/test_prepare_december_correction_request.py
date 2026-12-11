@@ -11,6 +11,11 @@ import prepare_december_correction_request as request
 from mediaingredientmech.stable_ids import build_record_index
 
 
+def test_prospective_input_check_cannot_create_a_correction_request():
+    with pytest.raises(ValueError, match="restricted to the input check"):
+        request.run(SimpleNamespace(command="draft", prospective_validator=True))
+
+
 def test_unsigned_operation_preserves_original_votes():
     old = {"mim_id": "MIM:0001521", "primary": {"old": 1}, "skeptic": {"old": 2}}
     assert request.unsigned_operations([old]) == [
