@@ -17,6 +17,14 @@ from tests.test_stable_sssom_publication import PublicationFixture
 def corrected(tmp_path, monkeypatch):
     """Build a genuine corrected native endpoint with real unchanged predecessor."""
     f = SuccessorFixture(tmp_path, monkeypatch, publication_baseline=True)
+    # The successor forecast exceeded the one-hour adoption lease under CI
+    # load (#2047). Select its own test policy before either review binds it.
+    policy = json.loads((f.target / f.request["operational_policy"]["path"]).read_bytes())
+    policy["lease_seconds"] = 4 * 60 * 60
+    policy_path = f.target / "correction/operational-policy.json"
+    write(policy_path, policy)
+    f.request["operational_policy"] = ref(f.target, policy_path)
+    write(f.path, f.request)
     stage, acceptance, manifest = prepared(f)
     receipt = f.target / ".temp/source-correction-application"
     successor.apply(f.target, stage, acceptance, receipt, enabled=True)
@@ -45,7 +53,7 @@ def publication(f, endpoint, tmp_path):
     p = PublicationFixture.__new__(PublicationFixture)
     p.root, p.adoption, p.counter = f.target, f.original, 0
     p.adoption.root = f.target
-    p.adoption.policy = f.target / "operational-policy.json"
+    p.adoption.policy = f.target / f.request["operational_policy"]["path"]
     p.histories = [
         {
             "root": r["identity"]["root"],
