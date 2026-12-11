@@ -129,10 +129,10 @@ import csv
 import hashlib
 import re
 import sys
-from tempfile import TemporaryDirectory
 from collections.abc import Iterable, Iterator
-from functools import cache, lru_cache
+from functools import lru_cache
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import yaml
 
@@ -142,11 +142,19 @@ if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
 from mediaingredientmech.export.reviewed_sssom import (  # noqa: E402
-    capture_permanent_identity, permanent_subject,
+    PermanentIdentity,
+    capture_permanent_identity,
+    permanent_subject,
 )
-
+from mediaingredientmech.stable_ids import (  # noqa: E402
+    LIFECYCLE_PATH,
+    MIM_PREFIX,
+    REGISTRY_PATH,
+    validate_id,
+)
 from mediaingredientmech.synonym_policy import (  # noqa: E402
-    is_resolving_synonym_text, preferred_term_owners,
+    is_resolving_synonym_text,
+    preferred_term_owners,
 )
 
 DEFAULT_SSSOM = REPO_ROOT / "mappings" / "ingredient_mappings.sssom.tsv"
@@ -241,12 +249,44 @@ def _subject_to_path() -> dict[str, Path]:
     return index
 
 
-def _yaml_path_for_subject(subject_id: str) -> Path:
-    """Map ``MIM:<slug>`` -> ``data/ingredients/mapped/<slug>.yaml``.
+def _current_identity() -> PermanentIdentity:
+    return capture_permanent_identity(INGREDIENTS_DIR.parents[2], {"curie_map": {"MIM": MIM_PREFIX}})
 
-    Returns the literal-stem path when the subject is not in the index, so
-    callers keep their existing "missing file" behaviour rather than raising.
+
+def _registered_owner(subject_id: str, identity: PermanentIdentity | None) -> tuple[Path, dict]:
+    identifier = validate_id(subject_id)
+    if identity is None:
+        identity = _current_identity()
+    owner = identity.owners.get(identifier)
+    if owner is None:
+        raise ValueError(f"No active permanent owner: {identifier}")
+    relative, record = owner
+    return identity.root / relative, record
+
+
+def _rows_with_identity(
+    rows: Iterable[dict[str, str]], identity: PermanentIdentity | None,
+) -> Iterator[tuple[int, dict[str, str], PermanentIdentity | None]]:
+    """A direct rule invocation captures once, including for streamed rows."""
+    capture = None
+    try:
+        for position, row in enumerate(rows, start=1):
+            if identity is None and permanent_subject((row.get("subject_id") or "").strip()):
+                capture = _current_identity()
+                identity = capture
+            yield position, row, identity
+    finally:
+        if capture is not None:
+            capture.verify()
+
+
+def _yaml_path_for_subject(subject_id: str, identity: PermanentIdentity | None = None) -> Path:
+    """Find the current registered owner or resolve a legacy mapped-file spelling.
+
+    Only historical, nonnumeric subjects may fall back to a literal stem.
     """
+    if permanent_subject(subject_id):
+        return _registered_owner(subject_id, identity)[0]
     hit = _subject_to_path().get(subject_id)
     if hit is not None:
         return hit
@@ -255,12 +295,26 @@ def _yaml_path_for_subject(subject_id: str) -> Path:
     return INGREDIENTS_DIR / f"{subject_id[4:]}.yaml"
 
 
-def has_registry_chemistry(subject_id: str) -> bool:
+def has_registry_chemistry(subject_id: str, identity: PermanentIdentity | None = None) -> bool:
     """True iff the subject's YAML carries a non-empty ``cas_rn`` or
     ``pubchem_cid`` (a.k.a. ``pubchem``) under ``chemical_properties:``.
 
     Intentionally tolerant: returns False on missing-file / parse-error.
     """
+    if permanent_subject(subject_id):
+        path, record = _registered_owner(subject_id, identity)
+        if path.parent != INGREDIENTS_DIR or record.get("mapping_status") != "MAPPED":
+            return False
+        properties = record.get("chemical_properties")
+        if not isinstance(properties, dict):
+            return False
+        for key in ("cas_rn", "pubchem_cid", "pubchem"):
+            value = properties.get(key)
+            if type(value) in (str, int) and str(value).strip().lower() not in (
+                "", "null", "~", "none",
+            ):
+                return True
+        return False
     path = _yaml_path_for_subject(subject_id)
     try:
         text = path.read_text(encoding="utf-8")
@@ -354,10 +408,12 @@ def _confidence(row: dict[str, str]) -> float:
         return 0.0
 
 
-def evaluate_rule_a(rows: Iterable[dict[str, str]]) -> Iterator[tuple[int, dict[str, str], str]]:
+def evaluate_rule_a(
+    rows: Iterable[dict[str, str]], *, identity: PermanentIdentity | None = None,
+) -> Iterator[tuple[int, dict[str, str], str]]:
     """Yield ``(row_number, row, reason)`` for every Rule A reject.
     Row numbers are 1-based, counting from the data row (header is row 0)."""
-    for idx, row in enumerate(rows, start=1):
+    for idx, row, owner_snapshot in _rows_with_identity(rows, identity):
         source = row.get("source", "") or ""
         if not _is_auto_classifier_only(source):
             continue  # human-touched — accept
@@ -374,7 +430,7 @@ def evaluate_rule_a(rows: Iterable[dict[str, str]]) -> Iterator[tuple[int, dict[
 
         # tier 3: registry corroboration via subject YAML
         subject_id = (row.get("subject_id") or "").strip()
-        if subject_id and has_registry_chemistry(subject_id):
+        if subject_id and has_registry_chemistry(subject_id, owner_snapshot):
             continue
 
         reason = (
@@ -393,8 +449,8 @@ def _registry_slug_for(subject_id: str) -> str | None:
     if not subject_id.startswith("MIM:"):
         return None
     if re.fullmatch(r"MIM:[0-9]{7}", subject_id):
-        path = _yaml_path_for_subject(subject_id)
-        if not path.is_file():
+        path = _subject_to_path().get(subject_id)
+        if path is None:
             return None
         record = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         mapping = _REGISTRY_OBJECT_RE.fullmatch(str(record.get("identifier", "")))
@@ -459,9 +515,6 @@ def evaluate_rule_b1(
     rejects (one per offending row), so curators see every row that
     needs to move out of the main TSV until the registry row is added.
     """
-    # subject_id -> True if registry row exists; cached because we may
-    # ask many times per subject.
-    cache: dict[str, bool] = {}
     identity = None
     identity_error = None
     if any(
@@ -473,6 +526,15 @@ def evaluate_rule_b1(
             identity = capture_permanent_identity(INGREDIENTS_DIR.parents[2], metadata or {})
         except (ValueError, OSError, yaml.YAMLError) as exc:
             identity_error = str(exc)
+    yield from _rule_b1_rows(rows, identity, identity_error)
+    if identity is not None:
+        identity.verify()
+
+
+def _rule_b1_rows(
+    rows: list[dict[str, str]], identity: PermanentIdentity | None, identity_error: str | None = None,
+) -> Iterator[tuple[int, dict[str, str], str]]:
+    cache: dict[str, bool] = {}
     for idx, row in enumerate(rows, start=1):
         predicate = (row.get("predicate_id") or "").strip()
         if predicate not in ASYMMETRIC_PREDICATES:
@@ -511,8 +573,6 @@ def evaluate_rule_b1(
             f"the SSSOM."
         )
         yield idx, row, reason
-    if identity is not None:
-        identity.verify()
 
 
 # ---------------------------------------------------------------------------
@@ -811,15 +871,10 @@ def evaluate_rule_c(
 _IDENTIFIER_RE = re.compile(r"^identifier:\s*(\S+)\s*$", re.MULTILINE)
 
 
-@cache
-def record_identifier(subject_id: str) -> str | None:
-    """The `identifier:` of the subject's YAML, or None if unreadable.
-
-    Deliberately a regex over the top-level key rather than a YAML parse:
-    `identifier` is always a top-level scalar and this is asked once per row.
-    Tolerant of a missing file, like `has_registry_chemistry` — a subject with
-    no record is Rule B1 / #300 territory, not this rule's business.
-    """
+def record_identifier(subject_id: str, identity: PermanentIdentity | None = None) -> str | None:
+    """Read the current owner's identifier, or try the historical mapped file for a slug."""
+    if permanent_subject(subject_id):
+        return _registered_owner(subject_id, identity)[1].get("identifier")
     try:
         text = _yaml_path_for_subject(subject_id).read_text(encoding="utf-8")
     except (FileNotFoundError, OSError):
@@ -1176,7 +1231,7 @@ def evaluate_rule_k(
 
 
 def evaluate_rule_d(
-    rows: Iterable[dict[str, str]]
+    rows: Iterable[dict[str, str]], *, identity: PermanentIdentity | None = None,
 ) -> Iterator[tuple[int, dict[str, str], str]]:
     """Rule D — the identity row asserts identity, so it must say exactMatch.
 
@@ -1202,7 +1257,7 @@ def evaluate_rule_d(
     grades the *ontology grounding*; identity with one's own primary identifier
     is not graded, it is definitional.
     """
-    for row_num, row in enumerate(rows, start=1):
+    for row_num, row, owner_snapshot in _rows_with_identity(rows, identity):
         predicate = (row.get("predicate_id") or "").strip()
         if predicate == "skos:exactMatch":
             continue
@@ -1210,7 +1265,7 @@ def evaluate_rule_d(
         object_id = (row.get("object_id") or "").strip()
         if not subject_id.startswith("MIM:") or not object_id:
             continue
-        if record_identifier(subject_id) != object_id:
+        if record_identifier(subject_id, owner_snapshot) != object_id:
             continue
         yield (
             row_num,
@@ -1226,19 +1281,19 @@ def evaluate_rule_d(
 # ---------------------------------------------------------------------------
 # Rule E — reviewed non-identity labels cannot be published as synonyms
 # ---------------------------------------------------------------------------
-@cache
-def rejected_labels(subject_id: str) -> dict[str, str]:
+def rejected_labels(subject_id: str, identity: PermanentIdentity | None = None) -> dict[str, str]:
     """Return ``casefolded text -> curated spelling`` for one MIM subject.
 
     A missing or unreadable record yields no labels, matching Rule D's tolerant
     lookup behavior. Subject/file coverage is checked independently.
     """
-    try:
-        data = yaml.safe_load(
-            _yaml_path_for_subject(subject_id).read_text(encoding="utf-8")
-        ) or {}
-    except (OSError, yaml.YAMLError):
-        return {}
+    if permanent_subject(subject_id):
+        _, data = _registered_owner(subject_id, identity)
+    else:
+        try:
+            data = yaml.safe_load(_yaml_path_for_subject(subject_id).read_text(encoding="utf-8")) or {}
+        except (OSError, yaml.YAMLError):
+            return {}
     out: dict[str, str] = {}
     for synonym in data.get("synonyms") or []:
         if not isinstance(synonym, dict):
@@ -1252,12 +1307,12 @@ def rejected_labels(subject_id: str) -> dict[str, str]:
 
 
 def evaluate_rule_e(
-    rows: Iterable[dict[str, str]],
+    rows: Iterable[dict[str, str]], *, identity: PermanentIdentity | None = None,
 ) -> Iterator[tuple[int, dict[str, str], str]]:
     """Yield rows that publish a curator-rejected label through ``other``."""
-    for row_num, row in enumerate(rows, start=1):
+    for row_num, row, owner_snapshot in _rows_with_identity(rows, identity):
         subject_id = (row.get("subject_id") or "").strip()
-        rejected = rejected_labels(subject_id)
+        rejected = rejected_labels(subject_id, owner_snapshot)
         if not rejected:
             continue
         published = {
@@ -1275,6 +1330,28 @@ def evaluate_rule_e(
             f"through `other`: {leaked}. Remove them from the SSSOM and make "
             "the enrichment builder honor the curated rejection (#464/#470).",
         )
+
+
+def _check_diagnostic_path(path: Path, inputs: list[Path]) -> None:
+    """Keep diagnostics separate from validated files and the current YAML inventory."""
+    root = INGREDIENTS_DIR.parents[2]
+    destination = path.resolve()
+    entry = path.parent.resolve() / path.name
+    exists = destination.exists()
+    for source in (*inputs, root / REGISTRY_PATH, root / LIFECYCLE_PATH):
+        if entry == source.absolute() or destination == source.resolve() or (
+            exists and source.exists() and destination.samefile(source)
+        ):
+            raise ValueError("rejection output aliases a selected release input")
+    for directory in (INGREDIENTS_DIR, INGREDIENTS_DIR.with_name("unmapped")):
+        if not directory.is_dir():
+            continue
+        for location in (entry, destination):
+            if location.suffix.lower() == ".yaml" and location.parent.is_dir() and location.parent.samefile(directory):
+                raise ValueError("rejection output would change the permanent owner inventory")
+        if exists and destination.stat().st_nlink > 1:
+            if any(destination.samefile(owner) for owner in directory.glob("*.yaml")):
+                raise ValueError("rejection output aliases a permanent identity input")
 
 
 def main(argv: list[str]) -> int:
@@ -1346,6 +1423,37 @@ def main(argv: list[str]) -> int:
 
     prelude, fieldnames, rows = _read_sssom(args.sssom_path)
     metadata = yaml.safe_load("\n".join(line[1:].removeprefix(" ") for line in prelude)) or {}
+    in_use_prefixes = {
+        (row.get("object_id") or "").strip().partition(":")[0] for row in rows
+        if ":" in (row.get("object_id") or "")
+    } & B4_PREFIXES
+    inputs = [args.sssom_path]
+    if args.pinned_ontologies:
+        directory, manifest = args.pinned_ontologies
+        inputs.extend([manifest, *(directory / f"{p.lower()}_nodes.tsv" for p in in_use_prefixes)])
+    try:
+        _check_diagnostic_path(args.reject_tsv, inputs)
+    except (OSError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+
+    # Each invocation validates its selected bytes. Rule A can use chemistry only
+    # from mapped records. Rules D and E can veto claims on any current owner.
+    for lookup in (_subject_to_path, _preferred_term_owners, _other_baseline):
+        lookup.cache_clear()
+    identity = None
+    subjects = {
+        row["subject_id"] for row in rows
+        if permanent_subject((row.get("subject_id") or "").strip())
+    }
+    if subjects:
+        try:
+            identity = capture_permanent_identity(INGREDIENTS_DIR.parents[2], metadata)
+            for subject in sorted(subjects):
+                _registered_owner(subject, identity)
+        except (OSError, ValueError, yaml.YAMLError) as exc:
+            print(f"ERROR: permanent SSSOM subject ownership: {exc}", file=sys.stderr)
+            return 1
 
     # Aggregate rejects across rules. A row may fail multiple rules; we
     # keep one entry per (row_number, rule) so the curator sees every
@@ -1359,26 +1467,14 @@ def main(argv: list[str]) -> int:
             rule_counts[label] = len(new)
             all_rejects.extend(new)
 
-    in_use_prefixes = {
-        (row.get("object_id") or "").strip().partition(":")[0] for row in rows
-        if ":" in (row.get("object_id") or "")
-    } & B4_PREFIXES
-    if args.pinned_ontologies:
-        directory, manifest = args.pinned_ontologies
-        targets = [args.sssom_path, manifest, *(directory / f"{p.lower()}_nodes.tsv" for p in in_use_prefixes)]
-        if args.reject_tsv.exists() and any(
-            path.exists() and path.samefile(args.reject_tsv) for path in targets
-        ):
-            print("ERROR: rejection output aliases a selected release input", file=sys.stderr)
-            return 1
-    _collect("Rule A", evaluate_rule_a(rows))
+    _collect("Rule A", evaluate_rule_a(rows, identity=identity))
     if args.strict_b1:
-        _collect("Rule B1", evaluate_rule_b1(rows, metadata=metadata))
+        _collect("Rule B1", _rule_b1_rows(rows, identity))
     else:
         # Lenient (diagnostic) B1: emit per-row warnings to stderr but
         # do not contribute to exit-2 or the reject TSV. Triggered only
         # by --lenient-b1; CI runs strict.
-        b1_findings = list(evaluate_rule_b1(rows, metadata=metadata))
+        b1_findings = list(_rule_b1_rows(rows, identity))
         if b1_findings:
             print(
                 f"WARNING: Rule B1 (lenient mode, --lenient-b1): "
@@ -1432,8 +1528,8 @@ def main(argv: list[str]) -> int:
         _collect("Rule B4", evaluate_rule_b4(rows))
 
     _collect("Rule C", evaluate_rule_c(rows))
-    _collect("Rule D", evaluate_rule_d(rows))
-    _collect("Rule E", evaluate_rule_e(rows))
+    _collect("Rule D", evaluate_rule_d(rows, identity=identity))
+    _collect("Rule E", evaluate_rule_e(rows, identity=identity))
     _collect("Rule F", evaluate_rule_f(rows))
     _collect("Rule G", evaluate_rule_g(prelude, rows))
     _collect("Rule H", evaluate_rule_h(rows))
@@ -1444,13 +1540,17 @@ def main(argv: list[str]) -> int:
 
     args.reject_tsv.parent.mkdir(parents=True, exist_ok=True)
     rejected_rows = [(row, reason) for _, row, reason in all_rejects]
-    if args.pinned_ontologies:
+    try:
         with TemporaryDirectory(dir=args.reject_tsv.parent) as staging:
             diagnostic = Path(staging) / "rejects.tsv"
             _write_reject_tsv(diagnostic, prelude, fieldnames, rejected_rows)
+            _check_diagnostic_path(args.reject_tsv, inputs)
+            if identity is not None:
+                identity.verify()
             diagnostic.replace(args.reject_tsv)
-    else:
-        _write_reject_tsv(args.reject_tsv, prelude, fieldnames, rejected_rows)
+    except (OSError, ValueError) as exc:
+        print(f"ERROR: could not publish verified diagnostics: {exc}", file=sys.stderr)
+        return 1
 
     try:
         reject_display = args.reject_tsv.resolve().relative_to(REPO_ROOT)
