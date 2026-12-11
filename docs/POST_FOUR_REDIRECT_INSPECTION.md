@@ -25,7 +25,7 @@ python -B -m mediaingredientmech.curate.post_four_redirect_reader check-operator
 
 A clean restoration checkout suffices for this preflight. The output identifies the 53 source-provider files and 28 restoration-provider files. It also records that the endpoint has yet to be reopened and that the command added no scientific approval.
 
-To repeat the two-record fixture, set `MIM_1587_RESTORATION_ROOT` to that same checkout and run `pytest tests/test_post_four_redirect_reader.py` in the adapter environment. This exercises the original restoration validator on the two rejected records, their reciprocal targets, and the native registry. The test's proposed curation events exist only in memory.
+To repeat the two-record fixture, set `MIM_1587_RESTORATION_ROOT` to that same checkout and run `pytest tests/test_post_four_redirect_reader.py` in the adapter environment. This exercises the original restoration validator on the two rejected records, their reciprocal targets, and the native registry. The test's proposed curation events exist only in memory. A separate fixture reads the original predecessor class from `1118cc679d1f5ccb292f2fa1a91e24c58f70ad01`, an ancestor of #1592. That historical adoption exposes the authenticated reference kind and predates the later successor flag.
 
 ## Inspect a real completed source
 

@@ -1,5 +1,6 @@
 """MIM #1587. Test pinned source evidence and native proposal validation without votes."""
 
+import ast
 import copy
 import hashlib
 import os
@@ -136,10 +137,47 @@ def older_fixture(operations):
     """Use the original native lookup on fixture history nodes, with no application receipt."""
     adoption = object.__new__(reader.ordinary.Predecessor)
     adoption.successor = False
+    adoption.reference = {"kind": "adoption"}
     latest = object.__new__(reader.ordinary.Predecessor)
     latest.successor = True
+    latest.reference = {"kind": "successor"}
     latest.loaded = SimpleNamespace(operations=operations, predecessor=adoption)
     return latest
+
+
+@pytest.mark.skipif(
+    "MIM_1587_RESTORATION_ROOT" not in os.environ,
+    reason="requires the historical source revision for the native class fixture",
+)
+def test_real_1118_terminal_reference_without_a_successor_flag():
+    """Load the original class definition and exercise its stored-reference shape without an application."""
+    revision = "1118cc679d1f5ccb292f2fa1a91e24c58f70ad01"
+    name = "src/mediaingredientmech/curate/curation_successor.py"
+    raw = reader.ordinary.native().git(
+        ROOT, "--no-replace-objects", "cat-file", "blob", f"{revision}:{name}"
+    )
+    # The old module-level bootstrap requires its entire historic execution checkout.
+    # Only the unchanged class definition and original future imports are needed here.
+    tree = ast.parse(raw)
+    tree.body = [
+        node
+        for node in tree.body
+        if (isinstance(node, ast.ImportFrom) and node.module == "__future__")
+        or (isinstance(node, ast.ClassDef) and node.name == "Predecessor")
+    ]
+    namespace = {"__name__": "original_terminal_fixture"}
+    exec(compile(tree, name, "exec", dont_inherit=True), namespace)
+    terminal = object.__new__(namespace["Predecessor"])
+    terminal.reference = {"kind": "adoption"}
+    assert not hasattr(terminal, "inherited_holds")
+    assert not hasattr(terminal, "successor")
+    operations, _, _ = fixture_routes(ROOT)
+    earlier = older_fixture({})
+    earlier.loaded.predecessor = terminal
+    for op in operations:
+        identifier = op["mim_id"]
+        assert reader.old_operation_holds(terminal, identifier) == []
+        assert reader.old_operation_holds(earlier, identifier) == []
 
 
 def test_original_operation_holds_preserve_the_complete_collection():

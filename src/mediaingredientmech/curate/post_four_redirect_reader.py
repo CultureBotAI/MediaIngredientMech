@@ -128,13 +128,18 @@ def bind_routes(operations, older, current):
 def old_operation_holds(older, identifier):
     """Distinguish a terminal adoption from a selected operation with malformed holds."""
     api = ordinary.native()
-    reported = older.inherited_holds(identifier)
+    lookup = getattr(older, "inherited_holds", None)
+    check(callable(lookup) or older.reference["kind"] == "adoption", "unsupported old hold lookup")
+    reported = lookup(identifier) if lookup is not None else None
     current = older
     for _ in range(ordinary.MAX_SUCCESSOR_ANCESTRY + 2):
-        if current.successor is False:
+        # The original 1118cc679 terminal stores its authenticated reference.
+        # Its class predates both the successor flag and inherited_holds().
+        kind = current.reference["kind"]
+        if kind == "adoption":
             check(reported is None, "old hold report differs from the adoption boundary")
             return []
-        check(current.successor is True, "unsupported old predecessor")
+        check(kind == "successor", "unsupported old predecessor")
         if identifier in current.loaded.operations:
             holds = current.loaded.operations[identifier]["residual_holds"]
             check(
