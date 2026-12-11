@@ -60,6 +60,7 @@ def checked_json(path, expected):
 def reviewed_groups(root, canary=False):
     """Return historical decisions and bounded ID evidence, never an occurrence-writer scope."""
     if reviewed.sha(root / LEDGER) != REVISED_LEDGER:
+        reviewed.check(not canary, "the one-material canary requires the revised hydrate lookup")
         original = reviewed.load_scope(root)
         reviewed.check(original is not None, "missing historical source decisions")
         stamp = json.loads((root / "UNIFIED_INGREDIENT_MAPPING.provenance.json").read_bytes())

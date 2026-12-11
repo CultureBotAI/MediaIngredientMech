@@ -44,6 +44,17 @@ def test_receipt_scope_swap_fails(tmp_path):
         coverage.checked_json(wrong, coverage.RECEIPTS["full"][0])
 
 
+def test_canary_on_historical_ledger_stops_before_full_inventory(tmp_path, monkeypatch):
+    ledger = tmp_path / coverage.LEDGER
+    ledger.parent.mkdir()
+    ledger.write_text("historical or unsupported ledger")
+    monkeypatch.setattr(
+        coverage.reviewed, "load_scope", lambda _: pytest.fail("loaded historical inventory")
+    )
+    with pytest.raises(ValueError, match="one-material canary requires the revised"):
+        coverage.verify(tmp_path, canary=True)
+
+
 def test_changed_freshness_stamp_cannot_select_the_revised_profile(tmp_path):
     original = ROOT / "UNIFIED_INGREDIENT_MAPPING.provenance.json"
     modified = tmp_path / original.name
