@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import pytest
+from mediaingredientmech.occurrence_coverage import _load_owner_document
 
 ROOT = Path(__file__).parents[1]
 SPEC = importlib.util.spec_from_file_location("source_hold_gate", ROOT / "scripts/check_unified_rejections.py")
@@ -163,11 +164,20 @@ def test_reviewed_source_hold_cohort_keeps_vetoes_and_independent_label_owners()
     # These native owners establish label identity. JCM1503 retains an
     # occurrence-specific exception under #1241 for the middle-dot Mn spelling.
     independent_owners = {
-        "Cyanocobalamin (Vitamin B12)": ("CHEBI:17439", "68-19-9"),
-        "Cyanocobalamin (B12)": ("CHEBI:17439", "68-19-9"),
-        "MnSO4·xH2O": ("cas:15244-36-7", "15244-36-7"),
-        "MnSO4.xH2O": ("cas:15244-36-7", "15244-36-7"),
+        "Cyanocobalamin (Vitamin B12)": ("CHEBI:17439", "68-19-9", 2),
+        "Cyanocobalamin (B12)": ("CHEBI:17439", "68-19-9", 1),
+        "MnSO4·xH2O": ("cas:15244-36-7", "15244-36-7", 17),
+        "MnSO4.xH2O": ("cas:15244-36-7", "15244-36-7", 4),
     }
+    rejected_synonyms = {}
+    for filename, original_veto in (
+        ("Cyanocobalamin.yaml", "Vitamin B12"),
+        ("manganese_sulfate_variable_hydrate.yaml", "MnSO4 x xH2O"),
+    ):
+        record = _load_owner_document((ROOT / "data/ingredients/mapped" / filename).read_bytes())
+        rejected = {s["synonym_text"] for s in record["synonyms"] if s["synonym_type"] == "REJECTED_LABEL"}
+        assert original_veto in rejected
+        rejected_synonyms[record["identifier"]] = rejected
     for name, rejected in REVIEWED_PAIRS.items():
         matches = [row for row in rows if row["ingredient_name"] == name]
         assert len(matches) == 1, name
@@ -175,13 +185,15 @@ def test_reviewed_source_hold_cohort_keeps_vetoes_and_independent_label_owners()
         assert int(row["occurrence_count"]) > 0 and row["example_media"], name
         assert all(row[field] != rejected for field in gate.IDENTITY_COLUMNS), name
         if name in independent_owners:
-            owner, cas = independent_owners[name]
+            owner, cas, source_count = independent_owners[name]
+            assert int(row["occurrence_count"]) == source_count, name
             assert row["mapping_status"] == "MAPPED", name
             assert (row["mim_id"], row["cas_rn"]) == (owner, cas), name
             expected_chebi = owner if owner.startswith("CHEBI:") else ""
             assert row["chebi_id"] == row["kg_microbe_node_id"] == expected_chebi, name
             assert row["culturemech_term_id"] == "", name
-            assert name in row["synonyms"].split("|"), name
+            synonyms = set(row["synonyms"].split("|"))
+            assert name in synonyms and synonyms.isdisjoint(rejected_synonyms[owner]), name
         else:
             assert row["mapping_status"] == "UNMAPPED", name
             assert all(row[field] == "" for field in (*gate.IDENTITY_COLUMNS, "synonyms")), name
