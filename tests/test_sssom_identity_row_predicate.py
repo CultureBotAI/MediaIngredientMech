@@ -72,6 +72,15 @@ def test_every_published_subject_resolves_to_a_record_file():
     assert not unresolved, f"{len(unresolved)} unresolvable: {unresolved[:5]}"
 
 
+def test_held_angustmycin_subject_resolves_for_predicate_and_label_checks():
+    subject = "MIM:0000347"
+    assert validator._yaml_path_for_subject(subject) == (
+        ROOT / "data/ingredients/unmapped/Angustmycin.yaml"
+    )
+    assert validator.record_identifier(subject) == "kgmicrobe.compound:angustmycin"
+    assert "produces: angustmycin" in validator.rejected_labels(subject)
+
+
 def test_numeric_subjects_resolve_even_when_legacy_filename_required_escaping():
     import yaml
     escaped = []
