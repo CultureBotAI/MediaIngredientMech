@@ -315,16 +315,18 @@ class Acquisition:
         return {
             "target_id": "prepared-scope" if technical else "current-catalog-scope",
             "kind": "snapshot_row",
-            "label": "Prepared prospective source-scope adoption"
-            if technical
-            else "Prospective component catalog scope",
+            "label": (
+                "Prepared prospective source-scope adoption"
+                if technical
+                else "Prospective component catalog scope"
+            ),
             "path": path,
             "selector": "prepared" if technical else MIM,
             "semantic_digest": {
                 "algorithm": "sha256" if technical else "sha256-canonical-json-v1",
-                "sha256": api.sha(self.inputs.read(path))
-                if technical
-                else api.digest(self.payload),
+                "sha256": (
+                    api.sha(self.inputs.read(path)) if technical else api.digest(self.payload)
+                ),
                 "description": TECH_DESCRIPTION if technical else DESCRIPTION,
             },
             "owner_paths": [

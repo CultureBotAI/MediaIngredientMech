@@ -372,7 +372,8 @@ def _cas(evidence, root, generation, manifest, before, candidate, owners, source
     # changes; original acquisition identities remain in the packet/proof.
     physical = evidence.inputs.root
     snapshot = {
-        physical / str(path.relative_to(root)): evidence.read(
+        physical
+        / str(path.relative_to(root)): evidence.read(
             root, {"path": str(path.relative_to(root)), "sha256": pin}
         )
         for path, pin in complete.items()
