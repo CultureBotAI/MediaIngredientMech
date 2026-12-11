@@ -33,14 +33,16 @@ Deliberately NOT asserted:
 
 from __future__ import annotations
 
-import csv
 import json
+from collections import defaultdict
 from pathlib import Path
 
 import pytest
 import yaml
 
-from tests.stable_id_helpers import current_subject
+from mediaingredientmech.export.reviewed_sssom import read_sssom
+from mediaingredientmech.stable_ids import validate_id
+from tests.stable_id_helpers import current_record, current_subject
 
 ROOT = Path(__file__).resolve().parent.parent
 SSSOM = ROOT / "mappings" / "ingredient_mappings.sssom.tsv"
@@ -76,43 +78,94 @@ def _cas_for(rec: dict) -> str | None:
     return rn or None
 
 
+def read_cas_rows(path, *, content=None):
+    _, _, entries = read_sssom(path, content=content)
+    if not entries:
+        raise ValueError("CAS currency requires a nonempty SSSOM table")
+    return entries
+
+
 @pytest.fixture(scope="module")
 def rows() -> list[dict]:
-    text = [
-        line
-        for line in SSSOM.read_text(encoding="utf-8").splitlines(keepends=True)
-        if not line.startswith("#")
-    ]
-    return list(csv.DictReader(text, delimiter="\t"))
+    return read_cas_rows(SSSOM)
+
+
+def _mapped_ingredients():
+    return yaml.safe_load(MAPPED.read_text(encoding="utf-8"))["ingredients"]
 
 
 @pytest.fixture(scope="module")
 def records() -> dict[str, dict]:
-    data = yaml.safe_load(MAPPED.read_text(encoding="utf-8")) or {}
-    return {str(r.get("preferred_term")): r for r in data.get("ingredients", [])}
+    """Historical by-label view used to reproduce the diagnostic in #1774."""
+    return {str(r.get("preferred_term")): r for r in _mapped_ingredients()}
+
+
+def index_mapped_owners(ingredients):
+    owners = {}
+    for record in ingredients:
+        subject = validate_id(record["mim_id"])
+        if subject in owners:
+            raise ValueError(f"Duplicate mapped aggregate owner: {subject}")
+        owners[subject] = record
+    return owners
+
+
+@pytest.fixture(scope="module")
+def mapped_owners():
+    return index_mapped_owners(_mapped_ingredients())
 
 
 def _tokens(row: dict) -> set[str]:
     return {p.strip().lower() for p in (row.get("other") or "").split("|") if p.strip()}
 
 
-def test_symmetric_rows_carry_their_records_cas(rows, records, annotation_routes):
-    """Every symmetric row must retain CAS through a verified output route."""
-    missing = []
-    for row in rows:
-        if row["predicate_id"] not in SYMMETRIC:
-            continue
-        rec = records.get(row["subject_label"])
-        if rec is None:
-            continue
-        cas = _cas_for(rec)
+def _subject_record(row: dict) -> dict:
+    subject = row["subject_id"]
+    if not subject.startswith("MIM:"):
+        raise ValueError(f"Expected a MIM mapping subject: {subject}")
+    return current_record(subject)
+
+
+def cas_currency_findings(row, mapped_owners, annotation_routes):
+    """Report each transport, mapped-owner or stale-token finding for one assertion."""
+    owner = _subject_record(row)
+    cas = _cas_for(owner)
+    tokens = _tokens(row)
+    subject = row["subject_id"]
+    label = row["subject_label"]
+    if row["predicate_id"] in SYMMETRIC:
         if (
             cas
-            and f"cas:{cas}".lower() not in _tokens(row)
+            and f"cas:{cas}".lower() not in tokens
             and not _has_verified_node_xref(row, cas, annotation_routes)
         ):
-            missing.append((row["subject_label"], cas, row["object_id"]))
+            yield "missing_transport", (subject, label, cas, row["object_id"])
+        mapped = mapped_owners.get(owner["mim_id"])
+        if (
+            mapped is None
+            or mapped["preferred_term"] != label
+            or label != owner["preferred_term"]
+            or mapped["identifier"] != owner["identifier"]
+            or _cas_for(mapped) != cas
+        ):
+            yield "mapped_owner_or_label", (subject, label, row["object_id"])
+    for token in sorted(tokens):
+        if token.startswith("cas:") and token[4:] != (cas or "").lower():
+            yield "stale_cas", (subject, label, token, cas)
 
+
+@pytest.fixture(scope="module")
+def findings(rows, mapped_owners, annotation_routes):
+    results = defaultdict(list)
+    for row in rows:
+        for kind, detail in cas_currency_findings(row, mapped_owners, annotation_routes):
+            results[kind].append(detail)
+    return results
+
+
+def test_symmetric_rows_carry_their_records_cas(findings):
+    """Every symmetric row must retain CAS through a verified output route."""
+    missing = findings["missing_transport"]
     assert not missing, (
         f"{len(missing)} symmetric row(s) have no CAS token in `other` and no "
         f"verified node-xref transport (#403, #762).\n"
@@ -122,12 +175,12 @@ def test_symmetric_rows_carry_their_records_cas(rows, records, annotation_routes
     )
 
 
-def test_verified_annotation_routes_still_match_current_rows(rows, records, annotation_routes):
+def test_verified_annotation_routes_still_match_current_rows(rows, annotation_routes):
     """The bounded alternative cannot hide a changed target or corrected CAS."""
     actual = set()
     for row in rows:
-        rec = records.get(row["subject_label"])
-        if rec and _has_verified_node_xref(row, _cas_for(rec), annotation_routes):
+        rec = _subject_record(row)
+        if _has_verified_node_xref(row, _cas_for(rec), annotation_routes):
             assert rec["identifier"] == row["object_id"]
             actual.add((row["subject_id"], row["object_id"], _cas_for(rec)))
     assert actual == annotation_routes
@@ -150,23 +203,11 @@ def test_annotation_route_cannot_approve_an_unreviewed_triple(change, annotation
     assert not _has_verified_node_xref(row, cas, annotation_routes)
 
 
-def test_every_symmetric_row_resolves_to_a_record(rows, records):
-    """Close the gate's own escape hatch.
-
-    The check above looks each row's record up by `subject_label` and skips
-    when there is no match — which would let a row quietly stop being checked
-    rather than fail, exactly when something upstream renamed subjects or left
-    a row behind a merge. All 2,802 symmetric rows resolve today, so this
-    costs nothing now and turns that silent skip into a visible failure later.
-    """
-    orphans = [
-        (r["subject_id"], r["subject_label"], r["object_id"])
-        for r in rows
-        if r["predicate_id"] in SYMMETRIC and r["subject_label"] not in records
-    ]
-    assert not orphans, (
-        f"{len(orphans)} symmetric row(s) name a subject_label that matches no "
-        f"record, so the CAS check silently skips them: {orphans[:5]}"
+def test_every_symmetric_row_resolves_to_a_record(findings):
+    """The published label must identify the same owner in the mapped aggregate."""
+    mismatches = findings["mapped_owner_or_label"]
+    assert not mismatches, (
+        f"{len(mismatches)} symmetric row(s) differ from their mapped owner or CAS: {mismatches[:5]}"
     )
 
 
@@ -197,7 +238,7 @@ def test_the_population_is_not_silently_empty(rows):
     )
 
 
-def test_no_row_publishes_a_cas_its_record_does_not_carry(rows, records):
+def test_no_row_publishes_a_cas_its_record_does_not_carry(findings):
     """The reverse direction, which was unguarded (#501).
 
     `test_symmetric_rows_carry_their_records_cas` checks that a record's CAS
@@ -215,17 +256,63 @@ def test_no_row_publishes_a_cas_its_record_does_not_carry(rows, records):
     legitimate even when the denoted form carries none. Reading the wrong field
     strips D-lyxose's real value.
     """
-    orphans = []
-    for row in rows:
-        record = records.get(row.get("subject_label", ""))
-        if record is None:
-            continue
-        expected = _cas_for(record)
-        for token in _tokens(row):
-            if token.startswith("cas:") and token[4:] != (expected or "").lower():
-                orphans.append((row.get("subject_label"), token, expected))
-
+    orphans = findings["stale_cas"]
     assert not orphans, (
         f"{len(orphans)} row(s) publish a CAS the record does not carry, which "
         f"reaches KGX as a synonym: {orphans[:4]}"
     )
+
+
+def test_historical_label_cannot_hide_a_missing_or_unowned_cas():
+    row = {
+        "subject_id": current_subject("MIM:Acriflavine"),
+        "subject_label": "old spelling",
+        "predicate_id": "skos:exactMatch",
+        "object_id": "NCIT:C76253",
+        "other": "CAS:other-owner",
+    }
+    problems = dict(cas_currency_findings(row, {}, set()))
+    assert problems["missing_transport"][2] == "65589-70-0"
+    assert problems["stale_cas"][2:] == ("cas:other-owner", "65589-70-0")
+
+
+def test_symmetric_row_cannot_use_another_mapped_owners_label():
+    owner = current_record("MIM:Acriflavine")
+    row = {
+        "subject_id": owner["mim_id"],
+        "subject_label": "Other owner",
+        "predicate_id": "skos:exactMatch",
+        "object_id": "NCIT:C76253",
+    }
+    other = {"mim_id": "MIM:0000001", "preferred_term": "Other owner"}
+    problems = dict(cas_currency_findings(row, index_mapped_owners([owner, other]), set()))
+    assert "mapped_owner_or_label" in problems
+
+
+def test_shared_labels_preserve_both_owners_in_either_order():
+    owner = current_record("MIM:Acriflavine")
+    other = {**owner, "mim_id": "MIM:0000001", "identifier": "unrelated:record"}
+    row = {
+        "subject_id": owner["mim_id"],
+        "subject_label": owner["preferred_term"],
+        "predicate_id": "skos:exactMatch",
+        "object_id": owner["identifier"],
+        "other": "CAS:65589-70-0",
+    }
+    for order in ([owner, other], [other, owner]):
+        mapped = index_mapped_owners(order)
+        assert len(mapped) == 2
+        assert list(cas_currency_findings(row, mapped, set())) == []
+    with pytest.raises(ValueError, match="Duplicate mapped aggregate owner"):
+        index_mapped_owners([owner, owner])
+
+
+def test_cas_table_rejects_empty_and_malformed_inputs():
+    header = b"# mapping_set_id: urn:test\n# predicate_semantics: skos\n"
+    fields = b"subject_id\tsubject_label\tpredicate_id\tobject_id\tobject_label\tother\n"
+    with pytest.raises(ValueError, match="mapping_set_id"):
+        read_cas_rows(SSSOM, content=b"")
+    with pytest.raises(ValueError, match="nonempty"):
+        read_cas_rows(SSSOM, content=header + fields)
+    with pytest.raises(ValueError, match="row width"):
+        read_cas_rows(SSSOM, content=header + fields + b"MIM:0000001\n")
