@@ -16,8 +16,8 @@ from mediaingredientmech import identity_projection as projection
 from mediaingredientmech.export import reviewed_sssom
 from mediaingredientmech.ingredient_bundle_contract import stable_id
 from mediaingredientmech.validation import reviewed_export_route as route
-from tests.historical_projection_checkout import (
-    HISTORICAL_REVISION,
+from tests.test_current_semantic_graph_history import (
+    HISTORY as HISTORICAL_REVISION,
     assert_historical_fixture,
     clone_historical_fixture,
     git,
