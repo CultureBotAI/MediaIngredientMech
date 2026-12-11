@@ -214,6 +214,48 @@ test "$(git rev-parse --verify HEAD)" = "$APPROVED_MAIN"
 diff -qr "$ARTIFACTS/first" "$ARTIFACTS/second"
 ```
 
+Before attaching assets, compare the source and successor review digests with
+the values recorded in the approval of the corrected selection. Both builds can
+reproduce the same older selection. Use the digests from that approval.
+
+```bash
+set -euo pipefail
+jq -e --arg source "${APPROVED_SOURCE_SHA256:?}" --arg review "${APPROVED_REVIEW_SHA256:?}" \
+    '.source_sha256 == $source and .review_sha256 == $review
+     and .successor_selection.mapping_review_sha256 == $review' \
+    "$ARTIFACTS/first/manifest.json" >/dev/null
+```
+
+### Publish the versioned downloads
+
+After publication approval, use the approved new `mim-sssom-YYYY-MM-DD` tag
+at `APPROVED_MAIN` and the reviewed release notes. Create the release as a draft
+against that tag and attach every file from the first validated build. The
+package includes the supported and withheld tables, dispositions, ID migration,
+manifest, licence, README, both checksum files and the archive.
+
+```bash
+set -euo pipefail
+repo=CultureBotAI/MediaIngredientMech
+: "${RELEASE_TAG:?Set the approved version tag}"
+: "${RELEASE_NOTES:?Set the path to reviewed release notes}"
+test "$(gh api "repos/$repo/commits/refs%2Ftags%2F$RELEASE_TAG" --jq .sha)" = "$APPROVED_MAIN"
+gh release create "$RELEASE_TAG" --repo "$repo" --verify-tag --draft \
+    --target "$APPROVED_MAIN" --title "$RELEASE_TAG" --notes-file "$RELEASE_NOTES" \
+    "$ARTIFACTS/first/"*
+bash scripts/adhoc/verify_versioned_sssom_download.sh "$RELEASE_TAG" "$APPROVED_MAIN" \
+    "$ARTIFACTS/first" "$ARTIFACTS/draft-download" draft
+gh release edit "$RELEASE_TAG" --repo "$repo" --draft=false --latest
+bash scripts/adhoc/verify_versioned_sssom_download.sh "$RELEASE_TAG" "$APPROVED_MAIN" \
+    "$ARTIFACTS/first" "$ARTIFACTS/public-download" public
+```
+
+For an interrupted upload, inspect the existing draft and its attachments at
+the approved tag. Upload any missing files individually from the validated
+build. A conflicting file needs investigation before publication. Use a fresh
+download directory for each retry and retain the earlier evidence. Record the
+public release URL, landed commit and verified archive SHA-256 for KG-Microbe.
+
 ### Historical proof retention after squash
 
 `conf/review-history.json` continues to bind the existing structured-review
