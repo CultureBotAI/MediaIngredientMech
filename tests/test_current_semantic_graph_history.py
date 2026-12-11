@@ -1,12 +1,12 @@
 """#1387 replays the genuine legacy graph before crossing the stable boundary."""
 
-import subprocess
 from pathlib import Path
 
 import pytest
 
 from mediaingredientmech import identity_projection as identity
 from mediaingredientmech.validation import current_semantic_release as current
+from tests.historical_projection_checkout import clone_historical_fixture, git
 
 ROOT = Path(__file__).resolve().parents[1]
 # Existing independently verified historical proof, not moving current HEAD.
@@ -16,19 +16,17 @@ HISTORY = "4f57a1f3a9ed6b20d2c103c4e7f46d14c6b571f5"
 @pytest.fixture(scope="module")
 def historical(tmp_path_factory):
     parent = tmp_path_factory.mktemp("current-semantic-real-history")
-    root = parent / "checkout"
-    subprocess.run(
-        ["git", "clone", "--no-hardlinks", "--dissociate", "--no-checkout", str(ROOT), str(root)],
-        check=True,
-        capture_output=True,
-    )
-    subprocess.run(
-        ["git", "-C", str(root), "checkout", "--detach", HISTORY], check=True, capture_output=True
-    )
-    assert not (root / ".git/objects/info/alternates").exists()
+    root, revision = clone_historical_fixture(ROOT, parent / "checkout")
+    assert revision == HISTORY
     scratch = parent / "scratch"
     scratch.mkdir()
     return root, scratch
+
+
+def test_graph_fixture_keeps_only_the_native_proof_snapshots(historical):
+    root, _ = historical
+    assert git(root, "rev-parse", "--is-shallow-repository") == "true"
+    assert set(git(root, "rev-list", "--all").splitlines()) == {HISTORY, identity.BASE_COMMIT}
 
 
 def test_real_native_legacy_graph_chain_and_identity_projection(historical):
