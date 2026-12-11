@@ -1,7 +1,7 @@
 """Replay original native intake receipts with independently located MIM Git objects (#1793, 2026-12-09).
 
-Inputs are the private copied original receipt directory and a MIM checkout. Output is a safe
-summary of historical source and canonical states. No private receipt is copied into output.
+Read evidence from the original intake checkout and verify Git history in the selected
+consumer checkout (#2053). Output contains only historical source and canonical summaries.
 """
 
 import argparse
@@ -14,11 +14,19 @@ from mediaingredientmech.validation.semantic_transition import _QualifiedReaders
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument(
+        "--root", type=Path, required=True, help="checkout with the prepared intake manifest"
+    )
+    parser.add_argument(
+        "--consumer-root",
+        type=Path,
+        help="checkout whose Git history should verify (defaults to --root)",
+    )
     parser.add_argument("--originals", type=Path, required=True)
     parser.add_argument("--canary", action="store_true")
     args = parser.parse_args()
     root = args.root.resolve()
+    consumer = args.consumer_root.resolve() if args.consumer_root is not None else root
     readers = _QualifiedReaders(Path(__file__).resolve().parents[2])
     history = readers.steps.history
     intake = history.intake
@@ -47,7 +55,7 @@ def main():
     if args.canary:
         step = selected["steps"][0]
         intake.compare_original(
-            root, history.OriginalInputs(originals, read), step, lineage["source_steps"][0]
+            consumer, history.OriginalInputs(originals, read), step, lineage["source_steps"][0]
         )
         result = {
             "scope": "one-original-pair",
@@ -56,7 +64,7 @@ def main():
         }
     else:
         result = history.verify(
-            root,
+            consumer,
             source,
             read,
             lineage["publication_snapshots"][0]["sha256_by_path"],
