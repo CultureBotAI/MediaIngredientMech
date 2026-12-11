@@ -70,6 +70,23 @@ def test_archive_and_checksums_are_complete_deterministic_and_bound():
     )
 
 
+def test_successor_readme_links_the_registries_and_review_at_the_producer_commit():
+    files, manifest = fixture_products()
+    review = "reports/successor_sssom_20261208/mapping-review.json"
+    manifest["successor_selection"] = {
+        "mapping_review": review,
+        "kept": 1,
+        "new": 0,
+        "withdrawn_from_supported": 0,
+    }
+    head = "a" * 40
+    outputs = package.package_products(files, manifest, head, b"", b"", b"CC-BY-4.0")
+    readme = outputs["README.md"].decode()
+    source_url = f"https://raw.githubusercontent.com/CultureBotAI/MediaIngredientMech/{head}"
+    for path in ("data/ids/mim_id_registry.tsv", "data/ids/mim_id_lifecycle.tsv", review):
+        assert f"({source_url}/{path})" in readme
+
+
 def test_clean_head_refuses_uncommitted_or_untracked_source(tmp_path):
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=tmp_path).decode().strip()
