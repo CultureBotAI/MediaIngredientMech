@@ -22,7 +22,7 @@ from scripts import reviewed_recipe_membership as reviewed  # noqa: E402
 
 PRODUCER = "fd895f2796a1f424f3bdedd546f6172576790e8d"
 CANARY_RECEIPT = "055c84fdea83b9fd907565f096ca462c2e0182b3a200dce97a6d780868bea674"
-FULL_RECEIPT = None  # Admitted only after the complete producer comparison succeeds.
+FULL_RECEIPT = "fb562dd547539d332369a06be8eeac48cbae2ef891ef6edfeb8aedeeaaeaebec"
 RECIPE = "CultureMech:015920"
 EXCLUDED = ("CHEBI:86360", RECIPE)
 PREDECESSOR = {
@@ -51,17 +51,24 @@ def checked_bytes(path, expected):
     return raw
 
 
-def read_product(stream, columns):
-    if not stream.readline().startswith("# "):
+def read_product(stream, columns, expected_header=None):
+    provenance = stream.readline()
+    if not provenance.startswith("# "):
         raise ValueError("Missing native product provenance")
+    if expected_header is not None and provenance != f"# {expected_header}\n":
+        raise ValueError("Native product provenance differs from the producer-bound header")
     reader = csv.reader(stream, delimiter="\t")
     if tuple(next(reader)) != columns:
         raise ValueError("Unexpected native product columns")
     result = {}
+    previous = None
     for row in reader:
         key = tuple(row[:-1])
         if len(row) != len(columns) or not all(key) or key in result:
             raise ValueError("Invalid or duplicate native product key")
+        if previous is not None and key < previous:
+            raise ValueError("Native product keys are out of order")
+        previous = key
         count = int(row[-1])
         if count < 1:
             raise ValueError("Invalid native occurrence count")
@@ -94,7 +101,7 @@ def readback(write, product, header, columns, expected):
         write(output, product, header)
         encoded = output.getvalue().encode()
         output.seek(0)
-        actual = read_product(output, columns)
+        actual = read_product(output, columns, header)
     if actual != expected:
         raise ValueError("Native product differs from the qualified predecessor delta")
     return {"sha256": digest(encoded), "bytes": len(encoded), "rows": len(actual)}
@@ -102,8 +109,6 @@ def readback(write, product, header, columns, expected):
 
 def rehearse(source, receipt_path, canary):
     pin = CANARY_RECEIPT if canary else FULL_RECEIPT
-    if not pin:
-        raise ValueError("Awaiting the pinned complete source qualification")
     receipt = json.loads(checked_bytes(receipt_path, pin))
     if receipt["producer_commit"] != PRODUCER or receipt["corpus"] != (
         "subset" if canary else "full"

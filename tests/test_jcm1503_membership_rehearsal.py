@@ -28,6 +28,17 @@ def test_receipt_fails_before_opening_source(tmp_path):
     receipt.write_text("{}")
     with pytest.raises(ValueError, match="Unexpected SHA256"):
         replay.rehearse(tmp_path / "absent.tsv", receipt, canary=True)
+    with pytest.raises(ValueError, match="Unexpected SHA256"):
+        replay.rehearse(tmp_path / "absent.tsv", receipt, canary=False)
+
+
+def test_header_and_canonical_sort_order_are_part_of_native_readback():
+    header = "# wrong source\n" + "\t".join(replay.UNKNOWN_COLUMNS) + "\n"
+    rows = "CHEBI:2\t1\nCHEBI:1\t3\n"
+    with pytest.raises(ValueError, match="producer-bound header"):
+        replay.read_product(io.StringIO(header + rows), replay.UNKNOWN_COLUMNS, "qualified source")
+    with pytest.raises(ValueError, match="out of order"):
+        replay.read_product(io.StringIO(header + rows), replay.UNKNOWN_COLUMNS, "wrong source")
 
 
 def test_unknown_id_serializer_roundtrip_uses_native_counts():
