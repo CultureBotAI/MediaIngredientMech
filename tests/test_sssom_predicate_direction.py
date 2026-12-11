@@ -24,18 +24,21 @@ inverts all of them. The header line is load-bearing, which is why Rule L and
 the tests below pin the rows and the declaration *together*.
 """
 
+import ast
 import csv
-from tests.stable_id_helpers import legacy_registry_slug
 from pathlib import Path
 
+import pytest
 import yaml
 
 from mediaingredientmech.export.reviewed_sssom import capture_permanent_identity, permanent_subject
+from tests.stable_id_helpers import legacy_registry_slug
 
 ROOT = Path(__file__).parent.parent
 SSSOM = ROOT / "mappings" / "ingredient_mappings.sssom.tsv"
 
 ASYMMETRIC = {"skos:narrowMatch", "skos:broadMatch"}
+ADDITIONAL_MAPPING_PATH = Path("src/mediaingredientmech/additional_mappings.py")
 
 
 def _rows():
@@ -108,11 +111,55 @@ def test_rule_l_rejects_a_flipped_set_with_no_declaration():
     assert list(validator.evaluate_rule_l(["# predicate_semantics: skos\n"], rows)) == []
 
 
-def test_no_script_emits_the_legacy_literal():
-    """A writer that hardcodes `skos:narrowMatch` would put a legacy-convention
-    row into a SKOS-declared set -- an inverted edge nothing else would catch.
-    Parent-anchoring writers take PREDICATE_BROAD from sssom_grading instead.
-    """
+def _contains_legacy_predicate(source, node):
+    if not isinstance(node, ast.Constant) or not isinstance(node.value, (str, bytes)):
+        return False
+    # Latin-1 preserves every byte, including an ASCII predicate in binary JSON.
+    value = node.value.decode("latin-1") if isinstance(node.value, bytes) else node.value
+    predicate = "skos:narrowMatch"
+    if predicate not in value:
+        return False
+    quoted = f'"{predicate}"'
+    return (
+        value == predicate
+        or quoted in value
+        or quoted in (ast.get_source_segment(source, node) or "")
+    )
+
+
+def _additional_mapping_legacy_literals(source):
+    """Only the closed PREDICATES set used for membership may contain this literal."""
+    tree = ast.parse(source)
+    nodes = list(ast.walk(tree))
+    uses = {node for node in nodes if isinstance(node, ast.Name) and node.id == "PREDICATES"}
+    membership_uses = set()
+    for node in nodes:
+        match node:
+            case ast.Compare(
+                ops=[ast.In() | ast.NotIn()],
+                comparators=[ast.Name(id="PREDICATES") as name],
+            ):
+                membership_uses.add(name)
+    literals = {node for node in nodes if _contains_legacy_predicate(source, node)}
+    predicates = {"skos:exactMatch", "skos:closeMatch", "skos:broadMatch", "skos:narrowMatch"}
+    for statement in tree.body:
+        match statement:
+            case ast.Assign(
+                targets=[ast.Name(id="PREDICATES") as target],
+                value=ast.Set(elts=members),
+            ):
+                values = {member.value for member in members if isinstance(member, ast.Constant)}
+                if (
+                    len(members) == len(predicates)
+                    and values == predicates
+                    and membership_uses
+                    and uses == membership_uses | {target}
+                ):
+                    literals.difference_update(members)
+    return sorted(node.lineno for node in literals)
+
+
+def _legacy_predicate_offenders(root):
     allowed_fragments = ('"skos:narrowMatch", "skos:broadMatch"',)  # direction-agnostic sets
     # These consumers read valid SKOS mappings and project narrowMatch in the
     # inverse direction; neither publishes SSSOM predicates. Their opposite
@@ -124,19 +171,92 @@ def test_no_script_emits_the_legacy_literal():
     }
     offenders = []
     for folder in ("scripts", "src"):
-        for path in (ROOT / folder).rglob("*.py"):
-            if path.relative_to(ROOT) in input_consumers:
+        for path in (root / folder).rglob("*.py"):
+            relative = path.relative_to(root)
+            if relative in input_consumers:
                 continue
-            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            source = path.read_text(encoding="utf-8")
+            if relative == ADDITIONAL_MAPPING_PATH:
+                offenders.extend(
+                    f"{relative}:{n}" for n in _additional_mapping_legacy_literals(source)
+                )
+                continue
+            for number, line in enumerate(source.splitlines(), 1):
                 if '"skos:narrowMatch"' not in line or line.lstrip().startswith("#"):
                     continue
                 if any(fragment in line for fragment in allowed_fragments):
                     continue
-                offenders.append(f"{path.relative_to(ROOT)}:{number}")
+                offenders.append(f"{relative}:{number}")
+    return offenders
+
+
+def test_no_script_emits_the_legacy_literal():
+    """Parent-anchoring writers use PREDICATE_BROAD, never the old inverted literal."""
+    offenders = _legacy_predicate_offenders(ROOT)
     assert not offenders, (
         f"hardcoded legacy predicate literal at {offenders}. Import PREDICATE_BROAD "
         f"from mediaingredientmech.sssom_grading for a parent-anchoring row (#390)."
     )
+
+
+# Same spelling as the captured producer, so the positive test exercises the original failure.
+CONTRACT_SET_SOURCE = '{"skos:exactMatch", "skos:closeMatch", "skos:broadMatch", "skos:narrowMatch"}'
+
+
+@pytest.mark.parametrize(
+    ("after_declaration", "after_membership", "lines"),
+    [
+        ("", "", []),
+        ("; emit('skos:narrowMatch')", "", [1]),
+        ("", '\nrow["predicate_id"] = "skos:narrowMatch"', [3]),
+        ("", '; emit("skos:narrowMatch")', [2]),
+        pytest.param("", "\nwriter.write('{\"predicate_id\":\"skos:narrowMatch\"}')", [3], id="serialized-json"),
+        pytest.param("", "\nwriter.write(b'{\"predicate_id\":\"skos:narrowMatch\"}')", [3], id="serialized-json-bytes"),
+        pytest.param(
+            "", "\n" + r'writer.write("{\"predicate_id\":\"skos:narrowMatch\"}")',
+            [3], id="escaped-json",
+        ),
+        pytest.param(
+            "", "\n" + r'writer.write(b"{\"predicate_id\":\"skos:narrowMatch\"}")',
+            [3], id="escaped-json-bytes",
+        ),
+        pytest.param(
+            "", "\n" + r"""writer.write('{"predicate_id":"skos:' 'narrowMatch"}')""",
+            [3], id="adjacent-json",
+        ),
+        ("", '\nemit(("skos:narrowMatch", "skos:broadMatch")[0])', [3]),
+        ("", "\nemit(next(iter(PREDICATES)))", [1]),
+        ("", "\nselected = PREDICATES", [1]),
+    ],
+)
+def test_contract_membership_never_excuses_an_emission(
+    tmp_path, after_declaration, after_membership, lines
+):
+    contract = tmp_path / ADDITIONAL_MAPPING_PATH
+    contract.parent.mkdir(parents=True)
+    contract.write_text(
+        f"PREDICATES = {CONTRACT_SET_SOURCE}{after_declaration}\n"
+        f'valid = row["predicate_id"] in PREDICATES{after_membership}',
+        encoding="utf-8",
+    )
+    assert _legacy_predicate_offenders(tmp_path) == [f"{ADDITIONAL_MAPPING_PATH}:{n}" for n in lines]
+
+
+@pytest.mark.parametrize(
+    ("path", "members", "usage"),
+    [
+        ("scripts/writer.py", CONTRACT_SET_SOURCE, "x in PREDICATES"),
+        (ADDITIONAL_MAPPING_PATH, '{"skos:broadMatch", "skos:narrowMatch"}', "x in PREDICATES"),
+        (ADDITIONAL_MAPPING_PATH, CONTRACT_SET_SOURCE, "True"),
+    ],
+)
+def test_contract_recognition_requires_its_path_closed_set_and_membership(
+    tmp_path, path, members, usage
+):
+    source = tmp_path / path
+    source.parent.mkdir(parents=True)
+    source.write_text(f"PREDICATES = {members}\nvalid = {usage}\n", encoding="utf-8")
+    assert _legacy_predicate_offenders(tmp_path) == [f"{path}:1"]
 
 
 def test_every_asymmetric_subject_has_its_registry_row():
