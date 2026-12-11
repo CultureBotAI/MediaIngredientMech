@@ -10,11 +10,17 @@ import types
 from pathlib import Path
 
 from mediaingredientmech.curate import curation_successor as ordinary
-from mediaingredientmech.curate import qualified_publication
+from mediaingredientmech.curate import qualified_correction, qualified_publication
 
 CAPABILITY = "inspect-historical-redirects-after-qualified-four-v1"
 KIND = "completed-qualified-four-for-historical-redirects-v1"
 SOURCE = "a385e9ed7fb936100cc2d44ed6624b90ce7fbbd2"
+PROSPECTIVE = "18177bf08a69784be9f5f575c5c91da8c5968d8b"
+PROSPECTIVE_CAPTURE = "828f94c0c37a6cd35ac945c47d6e0adf2a3b8636e8419af7f14e554a37ab6400"
+CAPTURE_BLOB = (
+    "eb1570bd80139b3902b453c34dfddc2683bded50:"
+    "reports/successor_sssom_20261208/prospective-correction-validator-2072/native-capture.json"
+)
 RESTORATION = "5395aec07b81fa5777773bb07eb8cc26b3c08822"
 FOUR = {"MIM:0001521", "MIM:0003275", "MIM:0003279", "MIM:0003288"}
 PAIR = {
@@ -52,8 +58,46 @@ def check(condition, message):
         raise ValueError("Post-four redirect inspection: " + message)
 
 
-def source_reader():
+def source_reader(prospective_root=None):
     """Use the installed native source reader and retain its own nested historical guards."""
+    if prospective_root is not None:
+        api = ordinary.native()
+        root = api.root_path(prospective_root, "prospective source operator")
+        check(
+            ordinary._identity(root)["head"] == PROSPECTIVE
+            and all(
+                Path(module.__file__).resolve().parents[3] == root
+                for module in (qualified_correction, qualified_publication)
+            )
+            and ordinary._CAPTURE.root == root,
+            "install the exact prospective operator from the selected physical checkout",
+        )
+        adapter = Path(__file__).resolve().parents[3]
+        ordinary._disjoint(root, adapter)
+        raw = api.git(adapter, "--no-replace-objects", "cat-file", "blob", CAPTURE_BLOB)
+        check(api.sha(raw) == PROSPECTIVE_CAPTURE, "reviewed prospective capture differs")
+        witness = api.document(raw)
+        pins = witness["publication_files"]
+        check(tree_pins(root, PROSPECTIVE, pins) == pins, "prospective program Git blobs differ")
+        check(ordinary._CAPTURE.runtime == witness["runtime"], "prospective runtime differs")
+        inputs = api.Inputs(root)
+        for name, pin in pins.items():
+            inputs.read(name, pin)
+        source, _ = qualified_correction.implementation()
+        publication, publisher = qualified_publication.implementation()
+        for program, field in ((source, "source_files"), (publication, "publication_files")):
+            receipt = program.receipt(inputs)
+            check(
+                program.root == root
+                and receipt["files"] == witness[field]
+                and receipt["runtime"] == witness["runtime"]
+                and receipt["selected_context"]
+                == {"git_revision": PROSPECTIVE, "state": "git_commit", "changed_inputs": {}},
+                "native prospective program or runtime differs from the reviewed capture",
+            )
+            program.check_context(root, PROSPECTIVE)
+        inputs.verify()
+        return publication, publisher
     capture, publisher = qualified_publication.implementation()
     pins = tree_pins(capture.root, SOURCE, capture.files)
     check(
@@ -78,7 +122,7 @@ def restoration_reader(root, claw=None):
     """Authenticate the original #1592 native producer before executing target bytes."""
     # The December ordinary capture has exactly one additional dependency.
     names = set(ordinary._CAPTURE.files) - {"src/mediaingredientmech/inventory_categories.py"}
-    pins = tree_pins(ordinary._CAPTURE.root, RESTORATION, names)
+    pins = tree_pins(Path(__file__).resolve().parents[3], RESTORATION, names)
     api = ordinary.native()
     sources, heads = {root: pins}, {}
     if claw is not None:
@@ -171,13 +215,32 @@ def reviewed_proposal(api, loaded, payload):
     return {"path": name, "sha256": digest}
 
 
-def read_four(root, endpoint_ref):
+def check_prospective_endpoint(manifest):
+    """Bind the original correction producer and pre-application target to the selected revision."""
+    producer = manifest["producer"]
+    origin = producer["generation_origin"]["git_context"]
+    target = producer["selected_context"]
+    check(
+        manifest["identity"]["head"]
+        == target["git_revision"]
+        == origin["git_revision"]
+        == PROSPECTIVE
+        and origin["state"] == "git_commit"
+        and not origin["changed_inputs"]
+        and not (producer["files"].keys() & target["changed_inputs"].keys()),
+        "completed correction selects a different prospective producer or target",
+    )
+
+
+def read_four(root, endpoint_ref, prospective_root=None):
     """Select the actual endpoint using the original native publication reader."""
     root = ordinary.native().root_path(root, "completed four-owner checkout")
-    capture, pub = source_reader()
+    capture, pub = source_reader(prospective_root)
     ordinary._disjoint(capture.root, root)
     files = pub.native().Inputs(root)
     endpoint = pub._successor(root, endpoint_ref, files)
+    if prospective_root is not None:
+        check_prospective_endpoint(endpoint.manifest)
     result = endpoint.verify_native()
     check(
         result["status"] == "COMPLETE_CURRENT_SOURCE_SUCCESSOR"
@@ -203,7 +266,7 @@ def read_four(root, endpoint_ref):
 class FourPredecessor:
     """Expose only the verified predecessor fields required by the #1592 inspector."""
 
-    def __init__(self, target, reference):
+    def __init__(self, target, reference, prospective_root=None):
         api = ordinary.native()
         api.keys(
             reference,
@@ -214,6 +277,10 @@ class FourPredecessor:
         self.root = api.root_path(reference["identity"]["root"], "completed source")
         ordinary._disjoint(self.target, self.root)
         ordinary._disjoint(self.target, ordinary._CAPTURE.root)
+        if prospective_root is not None:
+            adapter = Path(__file__).resolve().parents[3]
+            ordinary._disjoint(self.target, adapter)
+            ordinary._disjoint(self.root, adapter)
         self.reference = copy.deepcopy(reference)
         check(ordinary._identity(self.root) == reference["identity"], "source Git identity differs")
         api.git(
@@ -224,7 +291,9 @@ class FourPredecessor:
             reference["identity"]["head"],
             ordinary._identity(self.target)["head"],
         )
-        self.capture, self.files, self.endpoint = read_four(self.root, reference["endpoint"])
+        self.capture, self.files, self.endpoint = read_four(
+            self.root, reference["endpoint"], prospective_root
+        )
         loaded = self.endpoint.loaded
         qualified = loaded.predecessor
         self.older = qualified.item.before
@@ -299,7 +368,7 @@ class FourPredecessor:
             item.verify()
 
 
-def _inspect_captured(root, request, frozen, revision):
+def _inspect_captured(root, request, frozen, revision, prospective_root=None):
     """Run the unmodified native #1592 inspector in a fresh private capture."""
     api = ordinary.native()
     root = api.root_path(root, "redirect checkout")
@@ -310,7 +379,7 @@ def _inspect_captured(root, request, frozen, revision):
         isinstance(req, dict) and req.get("capability") == CAPABILITY,
         "wrong redirect inspection capability",
     )
-    predecessor = FourPredecessor(root, req["predecessor"])
+    predecessor = FourPredecessor(root, req["predecessor"], prospective_root)
     predecessor.bind(req["operations"])
     claw = predecessor.endpoint.loaded.claw
     check(req["claw_root"] == str(claw.root), "original Claw acquisition required")
@@ -328,13 +397,15 @@ def _inspect_captured(root, request, frozen, revision):
             predecessor = self.predecessor
             predecessor.bind(self.request["operations"])
             continuity = {
-                "source_provider_revision": SOURCE,
+                "source_provider_revision": SOURCE if prospective_root is None else PROSPECTIVE,
                 "restoration_provider_revision": RESTORATION,
                 "adapter_sha256": api.sha(frozen.content),
                 "adapter_revision": revision,
                 "current_canonical_obligations": predecessor.canonical_holds,
                 "source_closure_sha256": engine.native().digest(predecessor.endpoint.closure()),
             }
+            if prospective_root is not None:
+                continuity["source_operator_capture_sha256"] = PROSPECTIVE_CAPTURE
             self.context["qualified_predecessor_obligations"] = continuity
             for payload in self.payloads:
                 payload["proposal"] = reviewed_proposal(engine.native(), self, payload)
@@ -362,7 +433,7 @@ def _inspect_captured(root, request, frozen, revision):
     return result
 
 
-def inspect(root, request):
+def inspect(root, request, *, prospective_root=None):
     """Run the installed adapter's committed bytes in a fresh namespace for each inspection."""
     api = ordinary.native()
     path = Path(__file__).absolute()
@@ -377,7 +448,7 @@ def inspect(root, request):
     implementation = types.ModuleType("_captured_post_four_redirect_reader")
     implementation.__file__ = str(path)
     exec(compile(committed, str(path), "exec", dont_inherit=True), implementation.__dict__)
-    result = implementation._inspect_captured(root, request, frozen, revision)
+    result = implementation._inspect_captured(root, request, frozen, revision, prospective_root)
     frozen.verify()
     check(
         api.git(repository, "--no-replace-objects", "rev-parse", "HEAD").decode().strip()
@@ -395,23 +466,48 @@ def main():
     reader = mode.add_parser("inspect", help="Inspect two proposals against a completed source.")
     reader.add_argument("--root", required=True, type=Path)
     reader.add_argument("--request", required=True, type=Path)
+    for command in (provision, reader):
+        command.add_argument(
+            "--prospective-operator",
+            type=Path,
+            help="Use the installed #2081 operator from this exact 18177 checkout.",
+        )
     args = parser.parse_args()
     if args.operation == "check-operators":
-        original, _ = source_reader()
+        original, _ = source_reader(args.prospective_operator)
         root = ordinary.native().root_path(args.restoration_root, "restoration checkout")
+        if args.prospective_operator is not None:
+            ordinary._disjoint(Path(__file__).resolve().parents[3], root)
+            ordinary._disjoint(original.root, root)
+            operator_identity = ordinary._identity(original.root)
+            restoration_identity = ordinary._identity(root)
         guard, capture, _ = restoration_reader(root)
         result = {
-            "source_provider_revision": SOURCE,
+            "source_provider_revision": (
+                SOURCE if args.prospective_operator is None else PROSPECTIVE
+            ),
             "source_files": len(original.files),
             "restoration_provider_revision": RESTORATION,
             "restoration_files": len(capture.files),
             "endpoint_reopened": False,
             "scientific_approval_added": False,
         }
+        if args.prospective_operator is not None:
+            result["source_operator_capture_sha256"] = PROSPECTIVE_CAPTURE
+            result["source_operator"] = operator_identity
+            result["restoration_target"] = restoration_identity
+            result["runtime"] = original.runtime
         guard.verify()
         capture.verify()
+        if args.prospective_operator is not None:
+            original.check_context(original.root, PROSPECTIVE)
+            check(
+                ordinary._identity(original.root) == operator_identity
+                and ordinary._identity(root) == restoration_identity,
+                "operator or restoration checkout changed during preflight",
+            )
     else:
-        result = inspect(args.root, args.request)
+        result = inspect(args.root, args.request, prospective_root=args.prospective_operator)
     print(ordinary.native().encoded(result).decode())
 
 

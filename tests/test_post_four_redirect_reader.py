@@ -5,6 +5,7 @@ import copy
 import hashlib
 import os
 import subprocess
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -277,8 +278,8 @@ def test_inspection_runs_committed_adapter_and_refuses_a_later_worktree_edit(tmp
     path = tmp_path / name
     path.parent.mkdir(parents=True)
     path.write_text(
-        "def _inspect_captured(root, request, frozen, revision):\n"
-        "    return ('committed fixture', root, request, revision)\n"
+        "def _inspect_captured(root, request, frozen, revision, prospective_root):\n"
+        "    return ('committed fixture', root, request, revision, prospective_root)\n"
     )
 
     def git(*args):
@@ -305,10 +306,94 @@ def test_inspection_runs_committed_adapter_and_refuses_a_later_worktree_edit(tmp
         "fixture-root",
         "fixture-request",
         revision,
+        None,
+    )
+    assert (
+        reader.inspect("fixture-root", "fixture-request", prospective_root=tmp_path)[-1] == tmp_path
     )
     path.write_text("raise RuntimeError('uncommitted fixture must never execute')\n")
     with pytest.raises(ValueError, match="installed redirect adapter differs from its commit"):
         reader.inspect("fixture-root", "fixture-request")
+
+
+@pytest.mark.parametrize(
+    "change",
+    ["original target", "selected target", "origin revision", "origin files", "target files"],
+)
+def test_prospective_endpoint_checks_both_original_git_contexts(change):
+    selected = {
+        "git_revision": reader.PROSPECTIVE,
+        "state": "working_tree",
+        "changed_inputs": {".temp/original-request.json": {}},
+    }
+    origin = {"git_revision": reader.PROSPECTIVE, "state": "git_commit", "changed_inputs": {}}
+    manifest = {
+        "identity": {"head": reader.PROSPECTIVE},
+        "producer": {
+            "files": {"original.py": "sha"},
+            "selected_context": selected,
+            "generation_origin": {"git_context": origin},
+        },
+    }
+    reader.check_prospective_endpoint(manifest)
+    if change == "original target":
+        manifest["identity"]["head"] = reader.SOURCE
+    elif change == "selected target":
+        selected["git_revision"] = reader.SOURCE
+    elif change == "origin revision":
+        origin["git_revision"] = reader.SOURCE
+    elif change == "origin files":
+        origin["state"] = "working_tree"
+        origin["changed_inputs"] = {"original.py": {}}
+    else:
+        selected["changed_inputs"]["original.py"] = {}
+    with pytest.raises(ValueError, match="different prospective producer or target"):
+        reader.check_prospective_endpoint(manifest)
+
+
+def test_prospective_selector_refuses_the_original_adapter_checkout_before_source_replay(
+    monkeypatch,
+):
+    monkeypatch.setattr(
+        reader.qualified_publication,
+        "implementation",
+        lambda: pytest.fail("unexpected prospective execution"),
+    )
+    with pytest.raises(ValueError, match="exact prospective operator"):
+        reader.source_reader(ROOT)
+
+
+def test_prospective_preflight_refuses_a_restoration_checkout_under_adapter(tmp_path, monkeypatch):
+    operator, adapter = tmp_path / "source", tmp_path / "adapter"
+    restoration = adapter / "nested-restoration"
+    for checkout in (operator, restoration):
+        checkout.mkdir(parents=True)
+        subprocess.run(["git", "init", "-q", str(checkout)], check=True)
+    module = adapter / "src/mediaingredientmech/curate/post_four_redirect_reader.py"
+    monkeypatch.setattr(reader, "__file__", str(module))
+    monkeypatch.setattr(
+        reader, "source_reader", lambda selected: (SimpleNamespace(root=operator), None)
+    )
+    monkeypatch.setattr(
+        reader.ordinary, "_identity", lambda *a: pytest.fail("unexpected acquisition")
+    )
+    monkeypatch.setattr(
+        reader, "restoration_reader", lambda *a: pytest.fail("unexpected acquisition")
+    )
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "redirect",
+            "check-operators",
+            "--prospective-operator",
+            str(operator),
+            "--restoration-root",
+            str(restoration),
+        ],
+    )
+    with pytest.raises(ValueError, match="roots overlap"):
+        reader.main()
 
 
 @pytest.mark.skipif(
