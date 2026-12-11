@@ -3,7 +3,7 @@
 **Mapped**: 9691 (99.3%)
 **Unmapped**: 0 (0.0%)
 **Other statuses**: 70 (0.7%) — REJECTED, NEEDS_EXPERT, PENDING_REVIEW, IN_PROGRESS, AMBIGUOUS
-**Known-count occurrence subtotal**: 222,447; **owners without known counts**: 6921
+**Known-count occurrence subtotal**: 222,525; **owners without known counts**: 6921
 
 ---
 
@@ -548,7 +548,7 @@
 | CHEBI:64205 | Ca(NO3)2 | CHEBI:64205 | CHEBI | EXACT_MATCH | 38 |
 | CHEBI:86159 | Ca(NO3)2 x 4 H2O | CHEBI:86159 | CHEBI | EXACT_MATCH | 205 |
 | CHEBI:3312 | CaCl2 | CHEBI:3312 | CHEBI | EXACT_MATCH | 1049 |
-| CHEBI:86158 | CaCl2 x 2 H2O | CHEBI:86158 | CHEBI | EXACT_MATCH | 6250 |
+| CHEBI:86158 | CaCl2 x 2 H2O | CHEBI:86158 | CHEBI | EXACT_MATCH | 6253 |
 | CHEBI:91243 | CaCl2 x 6 H2O | CHEBI:91243 | CHEBI | EXACT_MATCH | 69 |
 | kgmicrobe.compound:cacl2_x_7_h2o | CaCl2 x 7 H2O | CHEBI:3312 | CHEBI | CLOSE_MATCH | 12 |
 | CHEBI:3311 | CaCO3 | CHEBI:3311 | CHEBI | EXACT_MATCH | 330 |
@@ -723,7 +723,7 @@
 | CHEBI:86209 | Co(NO3)2 | CHEBI:86209 | CHEBI | EXACT_MATCH | 18 |
 | CHEBI:86214 | Co(NO3)2 x 6 H2O | CHEBI:86214 | CHEBI | EXACT_MATCH | 260 |
 | CHEBI:30411 | Cobalamine | CHEBI:30411 | CHEBI | EXACT_MATCH | 10 |
-| CHEBI:53503 | Cobalt chloride hexahydrate | CHEBI:53503 | CHEBI | CAS_RN_LOOKUP | 3236 |
+| CHEBI:53503 | Cobalt chloride hexahydrate | CHEBI:53503 | CHEBI | CAS_RN_LOOKUP | 3237 |
 | CHEBI:35696 | CoCl2 | CHEBI:35696 | CHEBI | EXACT_MATCH | 177 |
 | kgmicrobe.compound:cocl2_x_2_h2o | CoCl2 x 2 H2O | CHEBI:35696 | CHEBI | NARROW_MATCH | 5 |
 | kgmicrobe.compound:cocl2_x_4_h2o | CoCl2 x 4 H2O | CHEBI:35696 | CHEBI | CLOSE_MATCH | 9 |
@@ -744,7 +744,7 @@
 | CHEBI:195250 | Corn Oil | CHEBI:195250 | CHEBI | EXACT_MATCH | 0 |
 | kgmicrobe.ingredient:corn_steep_liquor_glucose_fumarate | Corn Steep Liquor + Glucose + Fumarate | kgmicrobe.ingredient:corn_steep_liquor_glucose_fumarate | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
 | CHEBI:53470 | CoSO4 | CHEBI:53470 | CHEBI | EXACT_MATCH | 68 |
-| CHEBI:91244 | CoSO4 x 7 H2O | CHEBI:91244 | CHEBI | EXACT_MATCH | 895 |
+| CHEBI:91244 | CoSO4 x 7 H2O | CHEBI:91244 | CHEBI | EXACT_MATCH | 896 |
 | NCIT:C79997 | Cotarnine Chloride | NCIT:C79997 | NCIT | EXACT_MATCH | 0 |
 | CHEBI:23399 | Coumarate | CHEBI:23399 | CHEBI | EXACT_MATCH | 0 |
 | FOODON:02020891 | Cow's milk | FOODON:02020891 | FOODON | LEXICAL_MATCH | 2 |
@@ -765,7 +765,7 @@
 | cas:10031-43-3 | Cu(NO3)2 x 3 H2O | CHEBI:78036 | CHEBI | NARROW_MATCH | 2 |
 | CHEBI:53472 | CuCl | CHEBI:53472 | CHEBI | EXACT_MATCH | 12 |
 | CHEBI:49553 | CuCl2 | CHEBI:49553 | CHEBI | EXACT_MATCH | 163 |
-| CHEBI:86318 | CuCl2 x 2 H2O | CHEBI:86318 | CHEBI | EXACT_MATCH | 2625 |
+| CHEBI:86318 | CuCl2 x 2 H2O | CHEBI:86318 | CHEBI | EXACT_MATCH | 2626 |
 | CHEBI:91245 | CuCl2 x 5 H2O | CHEBI:91245 | CHEBI | EXACT_MATCH | 39 |
 | kgmicrobe.compound:cucl2_x_6_h2o | CuCl2 x 6 H2O | CHEBI:49553 | CHEBI | CLOSE_MATCH | 9 |
 | CHEBI:78673 | Cumene hydroperoxide | CHEBI:78673 | CHEBI | EXACT_MATCH | 0 |
@@ -775,7 +775,7 @@
 | CHEBI:23414 | CuSO4 | CHEBI:23414 | CHEBI | EXACT_MATCH | 173 |
 | kgmicrobe.compound:cuso4_x_2_h2o | CuSO4 x 2 H2O | CHEBI:23414 | CHEBI | CLOSE_MATCH | 8 |
 | kgmicrobe.compound:cuso4_x_4_h2o | CuSO4 x 4 H2O | CHEBI:23414 | CHEBI | CLOSE_MATCH | 2 |
-| CHEBI:31440 | CuSO4 x 5 H2O | CHEBI:31440 | CHEBI | EXACT_MATCH | 1624 |
+| CHEBI:31440 | CuSO4 x 5 H2O | CHEBI:31440 | CHEBI | EXACT_MATCH | 1626 |
 | CHEBI:91246 | CuSO4 x 6 H2O | CHEBI:91246 | CHEBI | EXACT_MATCH | 5 |
 | CHEBI:17439 | Cyanocobalamin | CHEBI:17439 | CHEBI | EXACT_MATCH | 288 |
 | CHEBI:38028 | Cyanuric acid | CHEBI:38028 | CHEBI | EXACT_MATCH | 2 |
@@ -914,7 +914,7 @@
 | CHEBI:16583 | Diacetyl | CHEBI:16583 | CHEBI | SYNONYM_MATCH | 0 |
 | CHEBI:4489 | Diallyl sulfide | CHEBI:4489 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:23673 | Diaminopimelic acid | CHEBI:23673 | CHEBI | SYNONYM_MATCH | 6 |
-| CHEBI:91249 | Diammonium molybdate | CHEBI:91249 | CHEBI | CAS_RN_LOOKUP | 215 |
+| CHEBI:91249 | Diammonium molybdate | CHEBI:91249 | CHEBI | CAS_RN_LOOKUP | 216 |
 | CHEBI:63075 | Diammonium tartrate | CHEBI:63075 | CHEBI | SYNONYM_MATCH | 1 |
 | CHEBI:28145 | Dibenzofuran | CHEBI:28145 | CHEBI | EXACT_MATCH | 156 |
 | CHEBI:23681 | Dibenzothiophene | CHEBI:23681 | CHEBI | EXACT_MATCH | 0 |
@@ -947,7 +947,7 @@
 | CHEBI:91260 | Disodium Malate | CHEBI:91260 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:132764 | Disodium oxalate | CHEBI:132764 | CHEBI | SYNONYM_MATCH | 9 |
 | kgmicrobe.ingredient:disodium_phosphate_heptahydrate_~28002_m_stock~29 | Disodium phosphate heptahydrate (0.02 M stock) | CHEBI:34683 | CHEBI | CLOSE_MATCH | 2 |
-| CHEBI:15377 | Distilled water | CHEBI:15377 | CHEBI | EXACT_MATCH | 8181 |
+| CHEBI:15377 | Distilled water | CHEBI:15377 | CHEBI | EXACT_MATCH | 8198 |
 | CHEBI:42160 | Dithionite | CHEBI:42160 | CHEBI | SYNONYM_MATCH | 2 |
 | CHEBI:37070 | DL-2-Methylbutyric acid | CHEBI:37070 | CHEBI | EXACT_MATCH | 77 |
 | NCIT:C61731 | Dl-alanine | NCIT:C61731 | NCIT | EXACT_MATCH | 0 |
@@ -1043,7 +1043,7 @@
 | cas:15244-10-7 | Fe2(SO4)3 x n H2O | CHEBI:53438 | CHEBI | NARROW_MATCH | 43 |
 | CHEBI:132767 | Ferric pyrophosphate | CHEBI:132767 | CHEBI | EXACT_MATCH | 11 |
 | CHEBI:30729 | Fe(III)-EDTA | CHEBI:30729 | CHEBI | SYNONYM_MATCH | 63 |
-| CHEBI:144421 | Fe(III) citrate | CHEBI:144421 | CHEBI | EXACT_MATCH | 435 |
+| CHEBI:144421 | Fe(III) citrate | CHEBI:144421 | CHEBI | EXACT_MATCH | 436 |
 | CHEBI:131372 | Fe(III)PO4 x 4 H2O | CHEBI:131372 | CHEBI | EXACT_MATCH | 4 |
 | CHEBI:76181 | Fe(NH4)2(SO4)2 x 6 H2O | CHEBI:76181 | CHEBI | EXACT_MATCH | 300 |
 | CHEBI:131378 | Fe(NH4)2(SO4)2 x 7 H2O | CHEBI:131378 | CHEBI | EXACT_MATCH | 36 |
@@ -1071,9 +1071,9 @@
 | CHEBI:75832 | FeSO4 | CHEBI:75832 | CHEBI | SYNONYM_MATCH | 238 |
 | kgmicrobe.compound:feso4_x_5_h2o | FeSO4 x 5 H2O | CHEBI:75832 | CHEBI | NARROW_MATCH | 4 |
 | kgmicrobe.compound:feso4_x_6_h2o | FeSO4 x 6 H2O | CHEBI:75832 | CHEBI | NARROW_MATCH | 24 |
-| CHEBI:75836 | FeSO4 x 7 H2O | CHEBI:75836 | CHEBI | SYNONYM_MATCH | 3118 |
+| CHEBI:75836 | FeSO4 x 7 H2O | CHEBI:75836 | CHEBI | SYNONYM_MATCH | 3120 |
 | CHEBI:75834 | FeSO4 x H2O | CHEBI:75834 | CHEBI | EXACT_MATCH | 15 |
-| NCIT:C113696 | Fetal bovine serum | NCIT:C113696 | NCIT | EXACT_MATCH | 119 |
+| NCIT:C113696 | Fetal bovine serum | NCIT:C113696 | NCIT | EXACT_MATCH | 120 |
 | CHEBI:5054 | Fibrin | CHEBI:5054 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:68590 | Fidaxomicin | CHEBI:68590 | CHEBI | EXACT_MATCH | 0 |
 | NCIT:C71971 | Fig | NCIT:C71971 | NCIT | EXACT_MATCH | 2 |
@@ -1239,7 +1239,7 @@
 | CHEBI:36272 | H2WO4 | CHEBI:36272 | CHEBI | SYNONYM_MATCH | 33 |
 | CHEBI:26078 | H3PO4 | CHEBI:26078 | CHEBI | SYNONYM_MATCH | 2 |
 | CHEBI:38267 | H3BO2 | CHEBI:38267 | CHEBI | EXACT_MATCH | 4 |
-| CHEBI:33118 | H3BO3 | CHEBI:33118 | CHEBI | EXACT_MATCH | 4464 |
+| CHEBI:33118 | H3BO3 | CHEBI:33118 | CHEBI | EXACT_MATCH | 4467 |
 | cas:202185-84-0 | HOMOPIPES | cas:202185-84-0 | CAS | FALLBACK_REGISTRY | 9 |
 | CHEBI:50385 | Haemin | CHEBI:50385 | CHEBI | EXACT_MATCH | 270 |
 | kgmicrobe.ingredient:halomicin | Halomicin | kgmicrobe.ingredient:halomicin | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
@@ -1359,7 +1359,7 @@
 | kgmicrobe.ingredient:k-phosphate_buffer | K-phosphate buffer | kgmicrobe.ingredient:k-phosphate_buffer | kgmicrobe.ingredient | FALLBACK_REGISTRY | 2 |
 | CHEBI:131526 | K2CO3 | CHEBI:131526 | CHEBI | EXACT_MATCH | 10 |
 | CHEBI:75249 | K2CrO4 | CHEBI:75249 | CHEBI | EXACT_MATCH | 3 |
-| CHEBI:131527 | K2HPO4 | CHEBI:131527 | CHEBI | EXACT_MATCH | 4622 |
+| CHEBI:131527 | K2HPO4 | CHEBI:131527 | CHEBI | EXACT_MATCH | 4623 |
 | kgmicrobe.compound:k2hpo4_x_3_h2o | K2HPO4 x 3 H2O | CHEBI:131527 | CHEBI | CLOSE_MATCH | 201 |
 | CHEBI:86466 | K2S4O6 | CHEBI:86466 | CHEBI | EXACT_MATCH | 29 |
 | CHEBI:32036 | K2SO4 | CHEBI:32036 | CHEBI | EXACT_MATCH | 136 |
@@ -1376,7 +1376,7 @@
 | CHEBI:32588 | KCl | CHEBI:32588 | CHEBI | EXACT_MATCH | 4049 |
 | mesh:D007633 | Keratin | mesh:D007633 | MESH | CLOSE_MATCH | 1 |
 | mesh:C008231 | Ketomycin | mesh:C008231 | MESH | EXACT_MATCH | 0 |
-| CHEBI:63036 | KH2PO4 | CHEBI:63036 | CHEBI | EXACT_MATCH | 5782 |
+| CHEBI:63036 | KH2PO4 | CHEBI:63036 | CHEBI | EXACT_MATCH | 5786 |
 | CHEBI:81862 | KHCO3 | CHEBI:81862 | CHEBI | EXACT_MATCH | 27 |
 | CHEBI:8346 | KI | CHEBI:8346 | CHEBI | SYNONYM_MATCH | 195 |
 | CHEBI:220048 | kijanimicin | CHEBI:220048 | CHEBI | EXACT_MATCH | 0 |
@@ -1422,7 +1422,7 @@
 | CHEBI:16349 | L-Citrulline | CHEBI:16349 | CHEBI | CAS_RN_LOOKUP | 16 |
 | CHEBI:17561 | L-Cysteine | CHEBI:17561 | CHEBI | EXACT_MATCH | 131 |
 | CHEBI:91247 | L-Cysteine HCl | CHEBI:91247 | CHEBI | EXACT_MATCH | 340 |
-| CHEBI:91248 | L-Cysteine HCl x H2O | CHEBI:91248 | CHEBI | EXACT_MATCH | 1824 |
+| CHEBI:91248 | L-Cysteine HCl x H2O | CHEBI:91248 | CHEBI | EXACT_MATCH | 1825 |
 | CHEBI:35235 | L-cysteine zwitterion | CHEBI:35235 | CHEBI | EXACT_MATCH | 3 |
 | CHEBI:16283 | L-Cystine | CHEBI:16283 | CHEBI | EXACT_MATCH | 19 |
 | CHEBI:28120 | L-fructose | CHEBI:28120 | CHEBI | EXACT_MATCH | 0 |
@@ -1599,7 +1599,7 @@
 | cas:1490-04-6 | Menthol | CHEBI:25187 | CHEBI | SYNONYM_MATCH | 0 |
 | CHEBI:31823 | mercury (II) chloride | CHEBI:31823 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:6770 | Meropenem | CHEBI:6770 | CHEBI | SYNONYM_MATCH | 0 |
-| CHEBI:39010 | MES | CHEBI:39010 | CHEBI | EXACT_MATCH | 124 |
+| CHEBI:39010 | MES | CHEBI:39010 | CHEBI | EXACT_MATCH | 125 |
 | CHEBI:39005 | MES [2-(N-morpholino) ethane sulfonic acid] | CHEBI:39005 | CHEBI | SYNONYM_MATCH | 18 |
 | CHEBI:17113 | meso-Erythritol | CHEBI:17113 | CHEBI | SYNONYM_MATCH | 0 |
 | kgmicrobe.ingredient:metall_salt_sol_44 | Metall salt sol. 44 | kgmicrobe.ingredient:metall_salt_sol_44 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
@@ -1647,8 +1647,8 @@
 | kgmicrobe.compound:mgcl2_x_7_h2o | MgCl2 x 7 H2O | CHEBI:6636 | CHEBI | CLOSE_MATCH | 19 |
 | CHEBI:86355 | MgCl2 x H2O | CHEBI:86355 | CHEBI | EXACT_MATCH | 6 |
 | CHEBI:31793 | MgCO3 | CHEBI:31793 | CHEBI | SYNONYM_MATCH | 11 |
-| cas:17830-18-1 | MgSO4 x 6 H2O | CHEBI:32599 | CHEBI | NARROW_MATCH | 35 |
-| CHEBI:31795 | MgSO4 x 7 H2O | CHEBI:31795 | CHEBI | EXACT_MATCH | 5890 |
+| cas:17830-18-1 | MgSO4 x 6 H2O | CHEBI:32599 | CHEBI | NARROW_MATCH | 36 |
+| CHEBI:31795 | MgSO4 x 7 H2O | CHEBI:31795 | CHEBI | EXACT_MATCH | 5893 |
 | cas:14168-73-1 | MgSO4·H2O | CHEBI:32599 | CHEBI | NARROW_MATCH | 20 |
 | kgmicrobe.ingredient:micronutrient_solution | micronutrient solution | kgmicrobe.ingredient:micronutrient_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
 | CHEBI:27027 | Micronutrients | CHEBI:27027 | CHEBI | SYNONYM_MATCH | 1 |
@@ -1670,9 +1670,9 @@
 | CHEBI:27504 | Mitomycin C | CHEBI:27504 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:63041 | MnCl2 | CHEBI:63041 | CHEBI | EXACT_MATCH | 153 |
 | CHEBI:131395 | MnCl2 x 2 H2O | CHEBI:131395 | CHEBI | EXACT_MATCH | 42 |
-| CHEBI:86368 | MnCl2 x 4 H2O | CHEBI:86368 | CHEBI | EXACT_MATCH | 3315 |
+| CHEBI:86368 | MnCl2 x 4 H2O | CHEBI:86368 | CHEBI | EXACT_MATCH | 3317 |
 | CHEBI:136511 | MnO2 | CHEBI:136511 | CHEBI | EXACT_MATCH | 6 |
-| CHEBI:86360 | MnSO4 | CHEBI:86360 | CHEBI | EXACT_MATCH | 356 |
+| CHEBI:86360 | MnSO4 | CHEBI:86360 | CHEBI | EXACT_MATCH | 357 |
 | CHEBI:86356 | MnSO4 x 2 H2O | CHEBI:86356 | CHEBI | EXACT_MATCH | 48 |
 | CHEBI:86358 | MnSO4 x 4 H2O | CHEBI:86358 | CHEBI | EXACT_MATCH | 141 |
 | CHEBI:131524 | MnSO4 x 5 H2O | CHEBI:131524 | CHEBI | EXACT_MATCH | 41 |
@@ -1732,7 +1732,7 @@
 | kgmicrobe.ingredient:nldm_metabolites | NLDM_metabolites | kgmicrobe.ingredient:nldm_metabolites | kgmicrobe.ingredient | FALLBACK_REGISTRY | 10 |
 | CHEBI:32850 | N,N,N′,N′-Tetramethylethylenediamine | CHEBI:32850 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:113373 | Na-3-hydroxybutyrate | CHEBI:113373 | CHEBI | EXACT_MATCH | 3 |
-| CHEBI:32954 | Na-acetate | CHEBI:32954 | CHEBI | EXACT_MATCH | 1213 |
+| CHEBI:32954 | Na-acetate | CHEBI:32954 | CHEBI | EXACT_MATCH | 1214 |
 | CHEBI:34535 | Na-ampicillin | CHEBI:34535 | CHEBI | EXACT_MATCH | 13 |
 | CHEBI:113451 | Na-ascorbate | CHEBI:113451 | CHEBI | EXACT_MATCH | 39 |
 | CHEBI:113455 | Na-benzoate | CHEBI:113455 | CHEBI | EXACT_MATCH | 56 |
@@ -1740,20 +1740,20 @@
 | CHEBI:114126 | Na-caproate | CHEBI:114126 | CHEBI | EXACT_MATCH | 13 |
 | MICRO:0001611 | Na-caseinate | MICRO:0001611 | MICRO | SYNONYM_MATCH | 5 |
 | kgmicrobe.compound:na-crotonate | Na-crotonate | CHEBI:41131 | CHEBI | NARROW_MATCH | 11 |
-| CHEBI:62965 | Na-formate | CHEBI:62965 | CHEBI | EXACT_MATCH | 225 |
+| CHEBI:62965 | Na-formate | CHEBI:62965 | CHEBI | EXACT_MATCH | 226 |
 | CHEBI:115197 | Na-gallate | CHEBI:115197 | CHEBI | EXACT_MATCH | 3 |
 | CHEBI:232798 | Na-L-lactate | CHEBI:232798 | CHEBI | EXACT_MATCH | 162 |
 | CHEBI:131839 | Na-laurate | CHEBI:131839 | CHEBI | EXACT_MATCH | 6 |
 | CHEBI:132101 | Na-orotate | CHEBI:132101 | CHEBI | EXACT_MATCH | 3 |
 | kgmicrobe.ingredient:na-phosphate_buffer | Na-phosphate buffer | kgmicrobe.ingredient:na-phosphate_buffer | kgmicrobe.ingredient | FALLBACK_REGISTRY | 6 |
-| CHEBI:132106 | Na-propionate | CHEBI:132106 | CHEBI | EXACT_MATCH | 53 |
+| CHEBI:132106 | Na-propionate | CHEBI:132106 | CHEBI | EXACT_MATCH | 54 |
 | CHEBI:50144 | Na-pyruvate | CHEBI:50144 | CHEBI | EXACT_MATCH | 825 |
 | CHEBI:60720 | Na-silicate | CHEBI:60720 | CHEBI | EXACT_MATCH | 220 |
 | CHEBI:132109 | Na-stearate | CHEBI:132109 | CHEBI | EXACT_MATCH | 3 |
 | CHEBI:86481 | Na-thioglycolate | CHEBI:86481 | CHEBI | EXACT_MATCH | 173 |
 | CHEBI:132748 | Na-vanillate | CHEBI:132748 | CHEBI | EXACT_MATCH | 3 |
 | cas:144-33-2 | Na2-citrate | CHEBI:30769 | CHEBI | NARROW_MATCH | 3 |
-| CHEBI:64734 | Na2-EDTA | CHEBI:64734 | CHEBI | SYNONYM_MATCH | 634 |
+| CHEBI:64734 | Na2-EDTA | CHEBI:64734 | CHEBI | SYNONYM_MATCH | 635 |
 | CHEBI:115156 | Na2-fumarate | CHEBI:115156 | CHEBI | EXACT_MATCH | 139 |
 | CHEBI:91251 | Sodium glyoxylate | CHEBI:91251 | CHEBI | EXACT_MATCH | 3 |
 | kgmicrobe.ingredient:na2hpo4-kh2po4_buffer | Na2HPO4-KH2PO4 buffer | kgmicrobe.ingredient:na2hpo4-kh2po4_buffer | kgmicrobe.ingredient | FALLBACK_REGISTRY | 3 |
@@ -1773,13 +1773,13 @@
 | kgmicrobe.compound:na2hpo4_x_6_h2o | Na2HPO4 x 6 H2O | CHEBI:34683 | CHEBI | CLOSE_MATCH | 7 |
 | NCIT:C61946 | Na2HPO4 x 7 H2O | NCIT:C61946 | NCIT | EXACT_MATCH | 32 |
 | CHEBI:75215 | Na2MoO4 | CHEBI:75215 | CHEBI | SYNONYM_MATCH | 216 |
-| CHEBI:75213 | Na2MoO4 x 2 H2O | CHEBI:75213 | CHEBI | EXACT_MATCH | 4259 |
+| CHEBI:75213 | Na2MoO4 x 2 H2O | CHEBI:75213 | CHEBI | EXACT_MATCH | 4261 |
 | CHEBI:86473 | Na2MoO4 x 7 H2O | CHEBI:86473 | CHEBI | EXACT_MATCH | 6 |
 | CHEBI:76208 | Na2S | CHEBI:76208 | CHEBI | SYNONYM_MATCH | 61 |
 | CHEBI:132112 | Na2S2O3 | CHEBI:132112 | CHEBI | SYNONYM_MATCH | 125 |
 | CHEBI:32150 | Na2S2O3 x 5 H2O | CHEBI:32150 | CHEBI | EXACT_MATCH | 726 |
 | CHEBI:114786 | Na2S2O5 | CHEBI:114786 | CHEBI | EXACT_MATCH | 6 |
-| CHEBI:76209 | Na2S x 9 H2O | CHEBI:76209 | CHEBI | SYNONYM_MATCH | 2859 |
+| CHEBI:76209 | Na2S x 9 H2O | CHEBI:76209 | CHEBI | SYNONYM_MATCH | 2860 |
 | CHEBI:48843 | Na2SeO3 | CHEBI:48843 | CHEBI | EXACT_MATCH | 198 |
 | CHEBI:131361 | Na2SeO3 x 5 H2O | CHEBI:131361 | CHEBI | EXACT_MATCH | 1662 |
 | CHEBI:77775 | Na2SeO4 | CHEBI:77775 | CHEBI | EXACT_MATCH | 306 |
@@ -1795,16 +1795,16 @@
 | CHEBI:35607 | Na3VO4 | CHEBI:35607 | CHEBI | EXACT_MATCH | 7 |
 | CHEBI:64220 | Na glutamate | CHEBI:64220 | CHEBI | EXACT_MATCH | 155 |
 | CHEBI:63004 | NaBr | CHEBI:63004 | CHEBI | EXACT_MATCH | 328 |
-| CHEBI:26710 | NaCl | CHEBI:26710 | CHEBI | EXACT_MATCH | 8281 |
+| CHEBI:26710 | NaCl | CHEBI:26710 | CHEBI | EXACT_MATCH | 8283 |
 | CHEBI:65242 | NaClO3 | CHEBI:65242 | CHEBI | EXACT_MATCH | 16 |
 | CHEBI:28741 | NaF | CHEBI:28741 | CHEBI | EXACT_MATCH | 314 |
 | CHEBI:51919 | Nafcillin sodium salt monohydrate | CHEBI:51919 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:37585 | NaH2PO4 | CHEBI:37585 | CHEBI | SYNONYM_MATCH | 141 |
 | kgmicrobe.compound:nah2po4_x_2_h2o | NaH2PO4 x 2 H2O | CHEBI:37585 | CHEBI | CLOSE_MATCH | 95 |
-| CHEBI:32139 | NaHCO3 | CHEBI:32139 | CHEBI | EXACT_MATCH | 3322 |
+| CHEBI:32139 | NaHCO3 | CHEBI:32139 | CHEBI | EXACT_MATCH | 3323 |
 | CHEBI:26709 | NaHSO3 | CHEBI:26709 | CHEBI | EXACT_MATCH | 5 |
 | cas:3374-05-8 | Nalidixic acid sodium salt | CHEBI:100147 | CHEBI | NARROW_MATCH | 0 |
-| CHEBI:78870 | NaNO2 | CHEBI:78870 | CHEBI | EXACT_MATCH | 30 |
+| CHEBI:78870 | NaNO2 | CHEBI:78870 | CHEBI | EXACT_MATCH | 31 |
 | CHEBI:63005 | NaNO3 | CHEBI:63005 | CHEBI | SYNONYM_MATCH | 698 |
 | CHEBI:32145 | NaOH | CHEBI:32145 | CHEBI | EXACT_MATCH | 1250 |
 | CHEBI:16482 | Naphthalene | CHEBI:16482 | CHEBI | EXACT_MATCH | 4 |
@@ -1831,15 +1831,15 @@
 | CHEBI:63051 | (NH4)2HPO4 | CHEBI:63051 | CHEBI | EXACT_MATCH | 52 |
 | CHEBI:86149 | (NH4)2Ni(SO4)2 | CHEBI:86149 | CHEBI | SYNONYM_MATCH | 156 |
 | CHEBI:86149 | (NH4)2Ni(SO4)2 x 6 H2O | CHEBI:86149 | CHEBI | EXACT_MATCH | 156 |
-| CHEBI:62946 | (NH4)2SO4 | CHEBI:62946 | CHEBI | EXACT_MATCH | 1836 |
+| CHEBI:62946 | (NH4)2SO4 | CHEBI:62946 | CHEBI | EXACT_MATCH | 1837 |
 | CHEBI:63037 | (NH4)3 citrate | CHEBI:63037 | CHEBI | EXACT_MATCH | 64 |
-| CHEBI:31206 | NH4Cl | CHEBI:31206 | CHEBI | EXACT_MATCH | 4758 |
+| CHEBI:31206 | NH4Cl | CHEBI:31206 | CHEBI | EXACT_MATCH | 4760 |
 | CHEBI:62982 | NH4H2PO4 | CHEBI:62982 | CHEBI | EXACT_MATCH | 17 |
 | CHEBI:184335 | NH4HCO3 | CHEBI:184335 | CHEBI | EXACT_MATCH | 31 |
 | CHEBI:149425 | NH4MgPO | CHEBI:149425 | CHEBI | SYNONYM_MATCH | 5 |
 | CHEBI:63038 | (NH4)NO3 | CHEBI:63038 | CHEBI | EXACT_MATCH | 308 |
 | CHEBI:75273 | Niaproof | CHEBI:75273 | CHEBI | SYNONYM_MATCH | 0 |
-| CHEBI:53542 | Nickel (II) chloride hexahydrate | CHEBI:53542 | CHEBI | CAS_RN_LOOKUP | 3456 |
+| CHEBI:53542 | Nickel (II) chloride hexahydrate | CHEBI:53542 | CHEBI | CAS_RN_LOOKUP | 3457 |
 | CHEBI:53437 | Nickel (II) sulfate hexahydrate | CHEBI:53437 | CHEBI | CAS_RN_LOOKUP | 74 |
 | CHEBI:53001 | Nickel Sulfate | CHEBI:53001 | CHEBI | EXACT_MATCH | 8 |
 | CHEBI:34887 | NiCl2 | CHEBI:34887 | CHEBI | EXACT_MATCH | 105 |
@@ -1848,7 +1848,7 @@
 | CHEBI:17154 | Nicotinamide | CHEBI:17154 | CHEBI | EXACT_MATCH | 267 |
 | CHEBI:89640 | Nicotinamide N-oxide | CHEBI:89640 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:18723 | Nicotine (Fluka) | CHEBI:18723 | CHEBI | SYNONYM_MATCH | 1 |
-| CHEBI:15940 | Nicotinic acid | CHEBI:15940 | CHEBI | EXACT_MATCH | 2570 |
+| CHEBI:15940 | Nicotinic acid | CHEBI:15940 | CHEBI | EXACT_MATCH | 2571 |
 | CHEBI:31908 | Niddamycin | CHEBI:31908 | CHEBI | EXACT_MATCH | 0 |
 | cas:28643-80-3 | Nigericin sodium salt | CHEBI:201444 | CHEBI | NARROW_MATCH | 0 |
 | CHEBI:71629 | Nisin | CHEBI:71629 | CHEBI | EXACT_MATCH | 0 |
@@ -1983,7 +1983,7 @@
 | CHEBI:8055 | Phenazine methosulfate | CHEBI:8055 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:18397 | 2-phenylethylamine | CHEBI:18397 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:15882 | Phenol | CHEBI:15882 | CHEBI | EXACT_MATCH | 8 |
-| CHEBI:31991 | Phenol red | CHEBI:31991 | CHEBI | EXACT_MATCH | 123 |
+| CHEBI:31991 | Phenol red | CHEBI:31991 | CHEBI | EXACT_MATCH | 125 |
 | CHEBI:8075 | Phenoxyacetic acid | CHEBI:8075 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:27446 | Phenoxymethylpenicillin | CHEBI:27446 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:30745 | Phenyl acetic acid | CHEBI:30745 | CHEBI | EXACT_MATCH | 6 |
@@ -2108,7 +2108,7 @@
 | CHEBI:131532 | Pyridoxamine Dihydrochloride | CHEBI:131532 | CHEBI | EXACT_MATCH | 22 |
 | CHEBI:131531 | Pyridoxamine hydrochloride | CHEBI:131531 | CHEBI | EXACT_MATCH | 110 |
 | CHEBI:16709 | Pyridoxine | CHEBI:16709 | CHEBI | EXACT_MATCH | 61 |
-| CHEBI:30961 | Pyridoxine hydrochloride | CHEBI:30961 | CHEBI | EXACT_MATCH | 2411 |
+| CHEBI:30961 | Pyridoxine hydrochloride | CHEBI:30961 | CHEBI | EXACT_MATCH | 2412 |
 | CHEBI:189426 | Pyridoxine dihydrochloride | CHEBI:189426 | CHEBI | EXACT_MATCH | 2 |
 | CHEBI:8673 | Pyrimethamine | CHEBI:8673 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:86471 | Pyrite | CHEBI:86471 | CHEBI | EXACT_MATCH | 0 |
@@ -2137,7 +2137,7 @@
 | CHEBI:16634 | Raffinose | CHEBI:16634 | CHEBI | EXACT_MATCH | 8 |
 | CHEBI:29670 | Ramoplanin | CHEBI:29670 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:63247 | Reducing Agent | CHEBI:63247 | CHEBI | EXACT_MATCH | 1 |
-| CHEBI:8806 | Resazurin | CHEBI:8806 | CHEBI | EXACT_MATCH | 3786 |
+| CHEBI:8806 | Resazurin | CHEBI:8806 | CHEBI | EXACT_MATCH | 3787 |
 | CHEBI:29671 | Resistomycin | CHEBI:29671 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:27881 | Resveratrol | CHEBI:27881 | CHEBI | EXACT_MATCH | 0 |
 | cas:39280-21-2 | Rhamnogalacturonan from soy bean pectic fibre | cas:39280-21-2 | CAS | FALLBACK_REGISTRY | 0 |
@@ -2205,7 +2205,7 @@
 | CHEBI:41865 | Sebacic acid | CHEBI:41865 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:15075 | Selenate | CHEBI:15075 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:18212 | Selenite | CHEBI:18212 | CHEBI | SYNONYM_MATCH | 0 |
-| CHEBI:17822 | Serine | CHEBI:17822 | CHEBI | EXACT_MATCH | 2 |
+| CHEBI:17822 | Serine | CHEBI:17822 | CHEBI | EXACT_MATCH | 3 |
 | CHEBI:75494 | Serine hydroxamate | CHEBI:75494 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:28790 | Serotonin | CHEBI:28790 | CHEBI | EXACT_MATCH | 0 |
 | UBERON:0001977 | Serum | UBERON:0001977 | UBERON | EXACT_MATCH | 0 |
@@ -2432,7 +2432,7 @@
 | CHEBI:45931 | Thiamin pyrophosphate | CHEBI:45931 | CHEBI | SYNONYM_MATCH | 2 |
 | CHEBI:132751 | Thiamine-HCl x 2 H2O | CHEBI:132751 | CHEBI | EXACT_MATCH | 712 |
 | CHEBI:18385 | Thiamine | CHEBI:18385 | CHEBI | SYNONYM_MATCH | 178 |
-| CHEBI:49105 | Thiamine HCl | CHEBI:49105 | CHEBI | EXACT_MATCH | 2117 |
+| CHEBI:49105 | Thiamine HCl | CHEBI:49105 | CHEBI | EXACT_MATCH | 2118 |
 | kgmicrobe.ingredient:thiamine_vitamin_solution | Thiamine Vitamin Solution | MICRO:0000460 | MICRO | CLOSE_MATCH | 14 |
 | CHEBI:9533 | thiamine monophosphate | CHEBI:9533 | CHEBI | SYNONYM_MATCH | 1 |
 | CHEBI:9532 | Thiamine pyrophosphate | CHEBI:9532 | CHEBI | SYNONYM_MATCH | 29 |
@@ -2504,8 +2504,8 @@
 | MICRO:0000673 | Trypsin (Sigma--Aldrich) | MICRO:0000673 | MICRO | SYNONYM_MATCH | 1 |
 | CHEBI:16765 | Tryptamine | CHEBI:16765 | CHEBI | EXACT_MATCH | 0 |
 | kgmicrobe.ingredient:trypticase_glucose_yeast_extract | Trypticase-glucose-yeast Extract | kgmicrobe.ingredient:trypticase_glucose_yeast_extract | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
-| MICRO:0000175 | Trypticase | MICRO:0000175 | MICRO | CLOSE_MATCH | 797 |
-| MICRO:0000175 | Trypticase peptone | MICRO:0000175 | MICRO | EXACT_MATCH | 797 |
+| MICRO:0000175 | Trypticase | MICRO:0000175 | MICRO | CLOSE_MATCH | 798 |
+| MICRO:0000175 | Trypticase peptone | MICRO:0000175 | MICRO | EXACT_MATCH | 798 |
 | MICRO:0000182 | Tryptone | MICRO:0000182 | MICRO | EXACT_MATCH | 1518 |
 | MICRO:0000182 | Tryptone peptone | MICRO:0000182 | MICRO | EXACT_MATCH | 1518 |
 | kgmicrobe.ingredient:tryptone_yeast_beef_tyb | Tryptone/yeast/beef (tyb) | kgmicrobe.ingredient:tryptone_yeast_beef_tyb | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
@@ -2530,7 +2530,7 @@
 | CHEBI:17568 | Uracil | CHEBI:17568 | CHEBI | EXACT_MATCH | 35 |
 | cas:541-09-3 | Uranyl acetate | mesh:C005460 | MESH | NARROW_MATCH | 2 |
 | cas:6159-44-0 | Uranyl Acetate Dihydrate | mesh:C005460 | MESH | NARROW_MATCH | 0 |
-| CHEBI:16199 | Urea | CHEBI:16199 | CHEBI | EXACT_MATCH | 73 |
+| CHEBI:16199 | Urea | CHEBI:16199 | CHEBI | EXACT_MATCH | 74 |
 | CHEBI:27226 | Uric acid | CHEBI:27226 | CHEBI | EXACT_MATCH | 5 |
 | CHEBI:16704 | Uridine | CHEBI:16704 | CHEBI | CAS_RN_LOOKUP | 16 |
 | cas:3387-36-8 | Uridine 5-monophosphate disodium salt | cas:3387-36-8 | CAS | FALLBACK_REGISTRY | 0 |
@@ -2600,7 +2600,7 @@
 | CHEBI:149429 | Xylotriose | CHEBI:149429 | CHEBI | EXACT_MATCH | 0 |
 | FOODON:03411345 | Yeast | FOODON:03411345 | FOODON | EXACT_MATCH | 4 |
 | kgmicrobe.ingredient:yeast_extract_malt_extract_agar | Yeast extract-malt extract agar | FOODON:03301056 | FOODON | CLOSE_MATCH | 3 |
-| FOODON:03315426 | Yeast extract | FOODON:03315426 | FOODON | EXACT_MATCH | 7716 |
+| FOODON:03315426 | Yeast extract | FOODON:03315426 | FOODON | EXACT_MATCH | 7719 |
 | kgmicrobe.ingredient:yeast_extract_gluconate | Yeast Extract + Gluconate | kgmicrobe.ingredient:yeast_extract_gluconate | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
 | kgmicrobe.ingredient:yeast_extract_glucose | Yeast Extract + Glucose | kgmicrobe.ingredient:yeast_extract_glucose | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
 | kgmicrobe.ingredient:yeast_extract_peptone | Yeast Extract + Peptone | kgmicrobe.ingredient:yeast_extract_peptone | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
@@ -2612,9 +2612,9 @@
 | CHEBI:62984 | Zinc Acetate | CHEBI:62984 | CHEBI | EXACT_MATCH | 7 |
 | CHEBI:32076 | Zinc Pyrithione | CHEBI:32076 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:35176 | Zinc sulfate | CHEBI:35176 | CHEBI | EXACT_MATCH | 229 |
-| CHEBI:49976 | ZnCl2 | CHEBI:49976 | CHEBI | EXACT_MATCH | 1957 |
+| CHEBI:49976 | ZnCl2 | CHEBI:49976 | CHEBI | EXACT_MATCH | 1958 |
 | CHEBI:132762 | ZnSO4 x 6 H2O | CHEBI:132762 | CHEBI | EXACT_MATCH | 3 |
-| CHEBI:32312 | ZnSO4 x 7 H2O | CHEBI:32312 | CHEBI | EXACT_MATCH | 2756 |
+| CHEBI:32312 | ZnSO4 x 7 H2O | CHEBI:32312 | CHEBI | EXACT_MATCH | 2758 |
 | NCIT:C183132 | Zymosan | NCIT:C183132 | NCIT | EXACT_MATCH | 0 |
 | CHEBI:16113 | cholesterol | CHEBI:16113 | CHEBI | EXACT_MATCH | 4 |
 | CHEBI:41981 | deuterated water | CHEBI:41981 | CHEBI | CAS_RN_LOOKUP | 1 |
