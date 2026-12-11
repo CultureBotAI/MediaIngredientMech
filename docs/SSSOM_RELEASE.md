@@ -5,6 +5,17 @@ after verified native adoption. It installs the complete canonical candidate and
 its suppression/generation/provenance artifacts. Installation does not approve
 all rows; the supported/withheld release review below remains mandatory.
 
+The December four-ingredient correction uses a qualified source and publication
+operator. For the intake-history replay, run the release checkout's reader with
+`--root` set to the original prepared intake checkout, `--originals` set to
+the private original receipts and `--consumer-root` set to the release checkout.
+The one-pair canary checks one original operation. The full intake replay also
+checks that the consumer descends from the intake source. After native
+publication, capture its completed transition on the original acquisition.
+Verify the captured transition against
+the corrected release checkout and select its current graph review for the
+supported graph. Keep the evidence directory private. [Qualified source evidence](QUALIFIED_SEMANTIC_RELEASE.md) · [Current graph review](CURRENT_SEMANTIC_GRAPH.md)
+
 The standalone release assigns every current MIM mapping row a supported or
 withheld disposition. Use the supported table for mapping. The withheld table
 preserves complete source rows for further curation; it is not an approved

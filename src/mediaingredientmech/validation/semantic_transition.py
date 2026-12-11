@@ -8,6 +8,7 @@ The original-root application verifier remains a separate required workflow gate
 
 from __future__ import annotations
 
+import builtins
 import json
 import os
 import types
@@ -64,6 +65,58 @@ class Evidence(AcquisitionEvidence):
 
     def __init__(self, inputs, packet_ref):
         super().__init__(inputs, packet_ref, read_json)
+
+
+class _QualifiedReaders:
+    """Compile both semantic readers from guarded bytes outside the public Python module cache."""
+
+    def __init__(self, checkout, inputs=None):
+        from mediaingredientmech.curate import qualified_correction
+
+        self.source_capture, correction = qualified_correction.implementation()
+        # These are the privately compiled modules that actually verified the qualification.
+        scope = SimpleNamespace(**correction.Predecessor.__init__.__globals__)
+        original = scope.publication
+        modules = {
+            ("mediaingredientmech.curate", "expanded_source_qualification"): scope,
+            (
+                "mediaingredientmech.curate",
+                "intake_source_expansion",
+            ): original._intake_implementation().source,
+            ("mediaingredientmech.curate", "stable_sssom_publication"): original,
+        }
+
+        def imported(package, globals=None, locals=None, fromlist=(), level=0):
+            if level == 0 and len(fromlist or ()) == 1:
+                key = (package, fromlist[0])
+                if key in modules:
+                    return SimpleNamespace(**{fromlist[0]: modules[key]})
+            return original._CAPTURE.imported(package, globals, locals, fromlist, level)
+
+        self.guards = {}
+        for short in ("qualified_intake_history", "qualified_source_steps"):
+            name = f"src/mediaingredientmech/validation/{short}.py"
+            frozen = FrozenFile.capture(checkout / name)
+            self.guards[name] = frozen
+            if inputs is not None:
+                require(
+                    inputs.read(name) == frozen.content,
+                    "qualified semantic implementation differs: " + name,
+                )
+            module = types.ModuleType("_portable_" + short)
+            module.__file__ = str(frozen.path)
+            module.__dict__["__builtins__"] = {**vars(builtins), "__import__": imported}
+            exec(
+                compile(frozen.content, module.__file__, "exec", dont_inherit=True), module.__dict__
+            )
+            modules[("mediaingredientmech.validation", short)] = module
+        self.steps = modules[("mediaingredientmech.validation", "qualified_source_steps")]
+        self.check()
+
+    def check(self):
+        for frozen in self.guards.values():
+            frozen.verify()
+        self.source_capture.verify()
 
 
 class SelectionInputs:
@@ -246,6 +299,10 @@ def _cas(evidence, root, generation, manifest, before, candidate, owners, source
     reference = generation.get("cas_dispositions")
     proof = manifest.get("cas_dispositions")
     require((reference is None) == (proof is None), "CAS request/proof selection differs")
+    require(
+        "protected_cas_owners" not in source or reference is not None,
+        "qualified source requires current CAS claims",
+    )
     if reference is None:
         # #1395: absence is not authority to erase an original diagnostic hold.
         # Keep exactly the native prefixed-token scope; unrelated bare numeric
@@ -315,8 +372,7 @@ def _cas(evidence, root, generation, manifest, before, candidate, owners, source
     # changes; original acquisition identities remain in the packet/proof.
     physical = evidence.inputs.root
     snapshot = {
-        physical
-        / str(path.relative_to(root)): evidence.read(
+        physical / str(path.relative_to(root)): evidence.read(
             root, {"path": str(path.relative_to(root)), "sha256": pin}
         )
         for path, pin in complete.items()
@@ -393,10 +449,59 @@ def _cas(evidence, root, generation, manifest, before, candidate, owners, source
     )
     endpoint_ref = generation.get("curation_successor")
     selected_claims = publication._cas_source_claims(manifest, endpoint_ref)
+    if "protected_cas_owners" in source:
+        require(
+            selected_claims is not None and endpoint_ref is not None,
+            "qualified source requires current CAS claims",
+        )
+        entries = selected_claims["entries"]
+        require(
+            selected_claims["source_correction"] == endpoint_ref
+            and len(entries) == len(source["protected_cas_owners"]) == 7
+            and {e["owner"]["path"]: e["owner"]["sha256"] for e in entries}
+            == source["protected_cas_owners"]
+            and sum(e["action"] == "RETIRE_INVALID_CAS" for e in entries) == 2,
+            "qualified CAS evidence omits a protected owner or withdrawal",
+        )
     if selected_claims is not None and endpoint_ref is not None:
         # These steps come only from verify_owner_steps' complete reconstruction,
         # not a caller-selected ancestor or an asserted diagnostic pass (#1439).
         publication._cas_source_withdrawals(selected_claims, source["corrections"])
+
+
+def _publication_profile(manifest):
+    """Select the producer that the native source handoff requires."""
+    from mediaingredientmech.curate import qualified_publication_producer
+
+    if (
+        manifest.get("source_publication_handoff", {}).get("capability")
+        == qualified_publication_producer.HANDOFF
+    ):
+        from mediaingredientmech.curate import qualified_publication
+
+        return qualified_publication.implementation()[1]
+    return publication
+
+
+def _verify_comment_producer(evidence, root, manifest, capture):
+    """A historical producer must be capable of the requested row selection."""
+    source = "src/mediaingredientmech/curate/stable_sssom_publication.py"
+    expected = {name: identity.sha(raw) for name, (raw, _) in capture.files.items()}
+    producer = manifest["producer"]
+    required = {
+        "schema_version": 1,
+        "status": "GENERATION_CONTEXT_ATTESTATION",
+        "source_sha256": expected[source],
+        "files": expected,
+        "runtime": capture.runtime,
+    }
+    require(
+        isinstance(producer, dict) and all(producer.get(k) == v for k, v in required.items()),
+        "generated comment requires the matching publication producer",
+    )
+    for name, pin in expected.items():
+        require(manifest["inputs"].get(name) == pin, "missing comment producer input: " + name)
+        evidence.read(root, {"path": name, "sha256": pin})
 
 
 def verify(inputs, packet_ref, history, owners, ledgers):
@@ -412,6 +517,9 @@ def verify(inputs, packet_ref, history, owners, ledgers):
     _, receipt = _link(evidence, root, selected["receipt"])
     _, manifest = _link(evidence, root, selected["manifest"])
     _, request = _link(evidence, root, selected["request"])
+    native_publication = _publication_profile(manifest)
+    if "generated_comments" in request:
+        _verify_comment_producer(evidence, root, manifest, native_publication._CAPTURE)
     require(
         receipt["manifest"] == selected["manifest"] and manifest["request"] == selected["request"],
         "publication native reference chain differs",
@@ -439,12 +547,16 @@ def verify(inputs, packet_ref, history, owners, ledgers):
         name: None if ref is None else SimpleNamespace(content=evidence.read(root, ref))
         for name, ref in receipt["beforeimages"].items()
     }
-    require(
-        before[publication.CANONICAL] is not None
-        and cast(SimpleNamespace, before[publication.CANONICAL]).content
-        == history["proof"].after[publication.CANONICAL],
-        "publication is not continuous with exact historical stable endpoint",
-    )
+    from mediaingredientmech.curate import qualified_publication_producer as qualified_profile
+
+    qualified = native_publication is not publication
+    require(before[publication.CANONICAL] is not None, "missing original canonical beforeimage")
+    if not qualified:
+        require(
+            cast(SimpleNamespace, before[publication.CANONICAL]).content
+            == history["proof"].after[publication.CANONICAL],
+            "publication is not continuous with exact historical stable endpoint",
+        )
     require(
         manifest["before"]
         == {
@@ -459,7 +571,7 @@ def verify(inputs, packet_ref, history, owners, ledgers):
         if name.startswith("data/ingredients/")
     }
     baseline_ledgers = {name: history["proof"].after[name] for name in LEDGERS}
-    source = verify_owner_steps(
+    source_args = (
         evidence.packet["sources"],
         evidence.read,
         baseline_owners,
@@ -468,7 +580,30 @@ def verify(inputs, packet_ref, history, owners, ledgers):
         ledgers,
         inputs.root,
     )
+    if qualified:
+        readers = _QualifiedReaders(Path(__file__).absolute().parents[3], inputs)
+        qualified_source_steps = readers.steps
+        capture = native_publication._CAPTURE
+        for name, (raw, _) in capture.files.items():
+            require(
+                inputs.read(name) == raw, "qualified publication implementation differs: " + name
+            )
+        require(
+            {name: identity.sha(f[0]) for name, f in capture.files.items()}
+            == manifest["producer"]["files"],
+            "qualified publication producer evidence differs",
+        )
+        source = qualified_source_steps.verify(
+            *source_args, history["proof"].after[publication.CANONICAL], manifest["before"]
+        )
+    else:
+        source = verify_owner_steps(*source_args)
     generation = evidence.document(root, request["generation"])
+    require(
+        not qualified
+        or (generation.get("curation_successor") and generation.get("cas_dispositions")),
+        "qualified generation requires current source and CAS selections",
+    )
     require(
         generation["root"] == root
         and generation["state"] == "COMPLETE"
@@ -512,7 +647,35 @@ def verify(inputs, packet_ref, history, owners, ledgers):
             and endpoint["producer"] == source_manifest["producer"],
             "source endpoint reference differs",
         )
+        if qualified:
+            producer = source_manifest["producer"]
+            files = {name: identity.sha(f[0]) for name, f in readers.source_capture.files.items()}
+            require(
+                endpoint["capability"] == qualified_source_steps.CORRECTION
+                and producer["files"] == files
+                and producer["source_sha256"] == files[publication.SOURCE_HANDOFF_SOURCE]
+                and all(source_manifest["inputs"].get(name) == pin for name, pin in files.items())
+                and manifest["source_publication_handoff"]
+                == {
+                    "capability": qualified_profile.HANDOFF,
+                    "source_manifest": last["manifest"],
+                    "source_sha256": producer["source_sha256"],
+                    "source_files": files,
+                    "source_runtime": producer["runtime"],
+                    "current_owner_inventory_sha256": publication.native().digest(
+                        source_manifest["after_inventory"]
+                    ),
+                    "delegated_outputs": list(publication.OUTPUTS),
+                    "qualification": evidence.packet["sources"][-2]["reference"]["receipt"],
+                }
+                and diagnostic.get("cas_dispositions") is not None,
+                "qualified endpoint, protected CAS evidence, or source handoff differs",
+            )
         closure = generation["successor_input_closure"]
+        if qualified:
+            qualified_source_steps.check_groups(
+                closure["predecessor"], source["required_groups"], source["original_drafts_root"]
+            )
         require(
             closure["reference"] == endpoint
             and closure["publication_beforeimages"] == source_manifest["publication_beforeimages"]
@@ -556,8 +719,13 @@ def verify(inputs, packet_ref, history, owners, ledgers):
             "invalid or overridden publication disposition",
         )
         entry["disposition"], entry["reason"] = None, None
+    expected_selection = publication._selection(loaded)
+    if qualified:
+        expected_selection = qualified_profile.bind_holds(
+            publication, expected_selection, source["qualified_obligations"], source["operations"]
+        )
     require(
-        unassessed == publication._selection(loaded),
+        unassessed == expected_selection,
         "full native selection/position/history reconstruction differs",
     )
     required_inputs = {
@@ -606,7 +774,7 @@ def verify(inputs, packet_ref, history, owners, ledgers):
         "historical_publication": (
             None if old_provenance is None else read_json(old_provenance.content)
         ),
-        "retention_policy": "Matched rows retain prior source tokens and comments; all prior rows/stamps/suppressions remain in selection history. No validation stamp is inherited.",
+        "retention_policy": publication._retention_policy(request),
         "artifacts": {
             publication.CANONICAL: identity.sha(tsv),
             publication.SUPPRESSIONS: identity.sha(suppression),
@@ -641,6 +809,8 @@ def verify(inputs, packet_ref, history, owners, ledgers):
         )
     # Acceptance is original transaction context, not a new approval certificate.
     evidence.read(root, receipt["acceptance"])
+    if qualified:
+        readers.check()
     inputs.recheck()
     return {
         "provenance": provenance,
@@ -658,15 +828,25 @@ def capture(root, stage, receipt_path, output):
     """
     root = Path(root).absolute()
     stage, receipt_path = Path(stage), Path(receipt_path)
-    stage = stage if stage.is_absolute() else safe_member(root, stage.as_posix())
-    receipt_path = (
-        receipt_path if receipt_path.is_absolute() else safe_member(root, receipt_path.as_posix())
+    stage = safe_member(
+        root, (stage.relative_to(root) if stage.is_absolute() else stage).as_posix()
+    )
+    receipt_path = safe_member(
+        root,
+        (receipt_path.relative_to(root) if receipt_path.is_absolute() else receipt_path).as_posix(),
     )
     output = safe_member(root, str(output))
     require(not os.path.lexists(output), "evidence output already occupied")
-    publication.verify_completed(root, stage, receipt_path)
+    selector_manifest = read_json(FrozenFile.capture(stage / "manifest.json").content)
+    from mediaingredientmech.curate import qualified_publication_producer as qualified_profile
+
+    native_publication = _publication_profile(selector_manifest)
+    qualified = native_publication is not publication
+    if qualified:
+        readers = _QualifiedReaders(Path(__file__).absolute().parents[3])
+    native_publication.verify_completed(root, stage, receipt_path)
     captured = {}
-    frozen = {}
+    frozen = {str(f.path): f for f in readers.guards.values()} if qualified else {}
 
     def add(original_root, name, raw, origin):
         original_root = str(original_root)
@@ -748,6 +928,17 @@ def capture(root, stage, receipt_path, output):
         for ref in receipt.get("retired_sources", {}).values():
             read_ref(original_root, ref)
         read_ref(original_root, receipt["acceptance"])
+        if qualified and req.get("predecessor", {}).get("kind") == qualified_profile.QUALIFICATION:
+            # Technical review is made after preparation. Its direct additional
+            # inputs therefore need not have been present in the prepared manifest.
+            technical = document(original_root, receipt["acceptance"])["review"]
+            report = yaml.safe_load(
+                read_ref(original_root, {"path": technical["path"], "sha256": technical["sha256"]})
+            )
+            md = str(PurePosixPath(technical["path"]).with_name("review.md"))
+            read_ref(original_root, {"path": md, "sha256": technical["markdown_sha256"]})
+            for item in report["source"]["inputs"]:
+                read_ref(original_root, {"path": item["path"], "sha256": item["sha256"]})
         if kind == "adoption":
             legacy_root = Path(req["legacy"]["root"])
             for name, pin in native_manifest["legacy_inputs"].items():
@@ -799,6 +990,24 @@ def capture(root, stage, receipt_path, output):
             if kind == "adoption":
                 break
             predecessor = req["predecessor"]
+            if predecessor["kind"] == qualified_profile.QUALIFICATION:
+                require(qualified, "original producer cannot select the qualified intake")
+                qualified_source_steps = readers.steps
+                require(
+                    qualified
+                    and len(sources) == 1
+                    and endpoint["capability"] == qualified_source_steps.CORRECTION,
+                    "qualified intake must immediately precede the completed current correction",
+                )
+                interval = qualified_source_steps.section(root, read_ref, predecessor)
+                sources.append(
+                    {
+                        "kind": qualified_source_steps.KIND,
+                        "root": predecessor["identity"]["root"],
+                        "reference": predecessor,
+                    }
+                )
+                predecessor = interval["old"]
             require(
                 predecessor["kind"] in {"adoption", "successor"}, "unsupported predecessor chain"
             )
@@ -857,12 +1066,12 @@ def capture(root, stage, receipt_path, output):
         history.append({"binding": specification, "source_inputs": pins})
     for value in frozen.values():
         value.verify()
-    publication.verify_completed(root, stage, receipt_path)
+    native_publication.verify_completed(root, stage, receipt_path)
     for value in frozen.values():
         value.verify()
-    output.mkdir()
+    output.mkdir(mode=0o700 if qualified else 0o777)
     members = output / "members"
-    members.mkdir()
+    members.mkdir(mode=0o700 if qualified else 0o777)
     entries = []
     for number, ((original_root, name, pin), (raw, origin)) in enumerate(
         sorted(captured.items()), 1
@@ -899,4 +1108,6 @@ def capture(root, stage, receipt_path, output):
         stream.write(raw)
     for value in frozen.values():
         value.verify()
+    if qualified:
+        readers.check()
     return {"path": str(path.relative_to(root)), "sha256": identity.sha(raw)}
