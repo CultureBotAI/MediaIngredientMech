@@ -43,8 +43,14 @@ the identity-preservation check for nonempty `mim_id` rows. An empty `mim_id`
 does not match every unmapped export row. `just rebuild-unified` runs this check
 before stamping.
 
-The bounded source-hold cohort reviewed in [MIM #1025](https://github.com/CultureBotAI/MediaIngredientMech/issues/1025)
-contains 33 label/ID pairs with no independent MIM owner. Its regression checks
-require those labels to retain source counts and examples while publishing no
-borrowed identity or synonym fields. The existing identity-scoped ledger entries
-remain unchanged.
+The 33 label/ID pairs reviewed in #1025 retain their rejected IDs in the ledger.
+The December lookup keeps 29 source labels unmapped, with their counts and example
+media. Two cyanocobalamin spellings resolve to CHEBI:17439 and two variable
+manganese sulfate hydrate spellings resolve to cas:15244-36-7 through their
+independently reviewed records. Each row must still exclude its originally
+rejected ID from every active identity column. [Original review](https://github.com/CultureBotAI/MediaIngredientMech/issues/1025)
+
+The occurrence count is the number of source records sharing a label. The
+`MnSO4·xH2O` group includes one disputed JCM1503 occurrence. Its individual
+ingredient assignment remains withheld until the source conflict is resolved.
+[Occurrence review](https://github.com/CultureBotAI/MediaIngredientMech/issues/1241)
