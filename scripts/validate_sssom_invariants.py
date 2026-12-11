@@ -146,7 +146,12 @@ from mediaingredientmech.export.reviewed_sssom import (  # noqa: E402
     capture_permanent_identity,
     permanent_subject,
 )
-from mediaingredientmech.stable_ids import MIM_PREFIX, validate_id  # noqa: E402
+from mediaingredientmech.stable_ids import (  # noqa: E402
+    LIFECYCLE_PATH,
+    MIM_PREFIX,
+    REGISTRY_PATH,
+    validate_id,
+)
 from mediaingredientmech.synonym_policy import (  # noqa: E402
     is_resolving_synonym_text,
     preferred_term_owners,
@@ -1327,21 +1332,26 @@ def evaluate_rule_e(
         )
 
 
-def _check_diagnostic_path(path: Path, inputs: list[Path], identity: PermanentIdentity | None) -> None:
+def _check_diagnostic_path(path: Path, inputs: list[Path]) -> None:
     """Keep diagnostics separate from validated files and the current YAML inventory."""
-    if path.exists():
-        if any(source.exists() and source.samefile(path) for source in inputs):
+    root = INGREDIENTS_DIR.parents[2]
+    destination = path.resolve()
+    entry = path.parent.resolve() / path.name
+    exists = destination.exists()
+    for source in (*inputs, root / REGISTRY_PATH, root / LIFECYCLE_PATH):
+        if entry == source.absolute() or destination == source.resolve() or (
+            exists and source.exists() and destination.samefile(source)
+        ):
             raise ValueError("rejection output aliases a selected release input")
-        info = path.stat()
-        location = (info.st_dev, info.st_ino)
-        if identity is not None and any(locations[0] == location for _, _, locations in identity.captures):
-            raise ValueError("rejection output aliases a permanent identity input")
-    if identity is not None:
-        destination = path.resolve()
-        if destination.suffix.lower() == ".yaml" and destination.parent.is_dir():
-            for group in ("mapped", "unmapped"):
-                if destination.parent.samefile(identity.root / "data/ingredients" / group):
-                    raise ValueError("rejection output would change the permanent owner inventory")
+    for directory in (INGREDIENTS_DIR, INGREDIENTS_DIR.with_name("unmapped")):
+        if not directory.is_dir():
+            continue
+        for location in (entry, destination):
+            if location.suffix.lower() == ".yaml" and location.parent.is_dir() and location.parent.samefile(directory):
+                raise ValueError("rejection output would change the permanent owner inventory")
+        if exists and destination.stat().st_nlink > 1:
+            if any(destination.samefile(owner) for owner in directory.glob("*.yaml")):
+                raise ValueError("rejection output aliases a permanent identity input")
 
 
 def main(argv: list[str]) -> int:
@@ -1422,7 +1432,7 @@ def main(argv: list[str]) -> int:
         directory, manifest = args.pinned_ontologies
         inputs.extend([manifest, *(directory / f"{p.lower()}_nodes.tsv" for p in in_use_prefixes)])
     try:
-        _check_diagnostic_path(args.reject_tsv, inputs, None)
+        _check_diagnostic_path(args.reject_tsv, inputs)
     except (OSError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
@@ -1439,7 +1449,6 @@ def main(argv: list[str]) -> int:
     if subjects:
         try:
             identity = capture_permanent_identity(INGREDIENTS_DIR.parents[2], metadata)
-            _check_diagnostic_path(args.reject_tsv, inputs, identity)
             for subject in sorted(subjects):
                 _registered_owner(subject, identity)
         except (OSError, ValueError, yaml.YAMLError) as exc:
@@ -1535,7 +1544,7 @@ def main(argv: list[str]) -> int:
         with TemporaryDirectory(dir=args.reject_tsv.parent) as staging:
             diagnostic = Path(staging) / "rejects.tsv"
             _write_reject_tsv(diagnostic, prelude, fieldnames, rejected_rows)
-            _check_diagnostic_path(args.reject_tsv, inputs, identity)
+            _check_diagnostic_path(args.reject_tsv, inputs)
             if identity is not None:
                 identity.verify()
             diagnostic.replace(args.reject_tsv)

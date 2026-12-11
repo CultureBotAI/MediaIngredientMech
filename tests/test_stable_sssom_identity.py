@@ -472,18 +472,22 @@ def test_cli_checks_one_snapshot_before_replacing_diagnostics(stable_fixture, mo
 
 
 @pytest.mark.parametrize("pinned", [False, True])
+@pytest.mark.parametrize("legacy", [False, True])
 @pytest.mark.parametrize("destination", [
     REGISTRY_PATH, LIFECYCLE_PATH, Path("data/ingredients/mapped/CeNO33_X_6_H2O.yaml"),
     Path("data/ingredients/unmapped/New.yaml"),
 ])
-def test_diagnostics_preserve_registered_inputs(stable_fixture, monkeypatch, destination, pinned):
+def test_diagnostics_preserve_registered_inputs(stable_fixture, monkeypatch, destination, pinned, legacy):
     root, _, relative, _, _, _ = stable_fixture
     make_review(stable_fixture)
+    source = root / "source.sssom.tsv"
+    if legacy:
+        source.write_text(source.read_text().replace("MIM:0000001", "MIM:Earlier_filename"))
     module = invariant()
     monkeypatch.setattr(module, "INGREDIENTS_DIR", (root / relative).parent)
     output = root / destination
     before = output.read_bytes() if output.is_file() else None
-    args = ["validator", str(root / "source.sssom.tsv"), "--reject-tsv", str(output)]
+    args = ["validator", str(source), "--reject-tsv", str(output)]
     if pinned:
         manifest = root / "nodes.sha256"
         manifest.write_bytes(b"")
