@@ -373,6 +373,55 @@ def test_permanent_identity_does_not_clear_b5(stable_fixture, monkeypatch):
     assert list(module.evaluate_rule_b5(rows))
 
 
+@pytest.mark.parametrize("mapped", [True, False])
+def test_owner_provenance_and_chemical_corroboration(stable_fixture, monkeypatch, mapped):
+    root, _, relative, record, row, _ = stable_fixture
+    module = invariant()
+    path = root / relative
+    monkeypatch.setattr(module, "INGREDIENTS_DIR", path.parent)
+    if not mapped:
+        held = path.parent.parent / "unmapped" / path.name
+        path.rename(held)
+        path = held
+        record["mapping_status"] = "AMBIGUOUS"
+    record["chemical_properties"] = {"cas_rn": "10294-41-4"}
+    path.write_text(yaml.safe_dump(record))
+    subject = row["subject_id"]
+    assert module._yaml_path_for_subject(subject) == path
+    claim = dict(row, source="MIM:curator=backfill_parent_terms", confidence="0.1",
+                 object_label="unrelated label", predicate_id="skos:closeMatch",
+                 object_id=record["identifier"], other=record["synonyms"][0]["synonym_text"])
+    assert len(list(module.evaluate_rule_a([claim]))) == (0 if mapped else 1)
+    assert len(list(module.evaluate_rule_d([claim]))) == 1
+    assert list(module.evaluate_rule_d([dict(claim, object_id="CHEBI:1")])) == []
+    assert len(list(module.evaluate_rule_e([claim]))) == 1
+
+
+@pytest.mark.parametrize("subject", ["MIM:0000002", "MIM:1", "mim:0000001", "MIM:００００００１"])
+def test_numeric_filename_does_not_establish_an_owner(stable_fixture, monkeypatch, subject):
+    root, _, relative, _, _, _ = stable_fixture
+    module = invariant()
+    path = root / relative
+    monkeypatch.setattr(module, "INGREDIENTS_DIR", path.parent)
+    path.rename(path.with_name(subject.partition(":")[2] + ".yaml"))
+    with pytest.raises(ValueError):
+        module._yaml_path_for_subject(subject)
+
+
+@pytest.mark.parametrize("defect", ["missing", "duplicate"])
+def test_registered_owner_requires_unique_current_file(stable_fixture, monkeypatch, defect):
+    root, _, relative, _, row, _ = stable_fixture
+    module = invariant()
+    path = root / relative
+    monkeypatch.setattr(module, "INGREDIENTS_DIR", path.parent)
+    if defect == "duplicate":
+        (path.parent.parent / "unmapped" / path.name).write_bytes(path.read_bytes())
+    else:
+        path.unlink()
+    with pytest.raises(ValueError):
+        module._yaml_path_for_subject(row["subject_id"])
+
+
 @pytest.mark.parametrize("predicate", ["skos:narrowMatch", "skos:closeMatch", "skos:exactMatch"])
 def test_reviewed_predicates_are_preserved_without_identity_or_subclass_inference(
     stable_fixture, predicate

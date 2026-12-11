@@ -142,8 +142,9 @@ if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
 from mediaingredientmech.export.reviewed_sssom import (  # noqa: E402
-    capture_permanent_identity, permanent_subject,
+    PermanentIdentity, capture_permanent_identity, permanent_subject,
 )
+from mediaingredientmech.stable_ids import MIM_PREFIX, validate_id  # noqa: E402
 
 from mediaingredientmech.synonym_policy import (  # noqa: E402
     is_resolving_synonym_text, preferred_term_owners,
@@ -241,12 +242,29 @@ def _subject_to_path() -> dict[str, Path]:
     return index
 
 
-def _yaml_path_for_subject(subject_id: str) -> Path:
-    """Map ``MIM:<slug>`` -> ``data/ingredients/mapped/<slug>.yaml``.
+@lru_cache(maxsize=1)
+def _registered_identity(root: Path, prefix: str) -> PermanentIdentity:
+    """Use both current record directories and both identity ledgers."""
+    return capture_permanent_identity(root, {"curie_map": {"MIM": prefix}})
 
-    Returns the literal-stem path when the subject is not in the index, so
-    callers keep their existing "missing file" behaviour rather than raising.
+
+def _registered_owner(subject_id: str) -> tuple[Path, dict]:
+    identifier = validate_id(subject_id)
+    root = INGREDIENTS_DIR.parents[2]
+    owner = _registered_identity(root, MIM_PREFIX).owners.get(identifier)
+    if owner is None:
+        raise ValueError(f"No active permanent owner: {identifier}")
+    relative, record = owner
+    return root / relative, record
+
+
+def _yaml_path_for_subject(subject_id: str) -> Path:
+    """Find the current registered owner or resolve a legacy mapped-file spelling.
+
+    Only historical, nonnumeric subjects may fall back to a literal stem.
     """
+    if permanent_subject(subject_id):
+        return _registered_owner(subject_id)[0]
     hit = _subject_to_path().get(subject_id)
     if hit is not None:
         return hit
@@ -261,7 +279,12 @@ def has_registry_chemistry(subject_id: str) -> bool:
 
     Intentionally tolerant: returns False on missing-file / parse-error.
     """
-    path = _yaml_path_for_subject(subject_id)
+    if permanent_subject(subject_id):
+        path, record = _registered_owner(subject_id)
+        if path.parent != INGREDIENTS_DIR or record.get("mapping_status") != "MAPPED":
+            return False
+    else:
+        path = _yaml_path_for_subject(subject_id)
     try:
         text = path.read_text(encoding="utf-8")
     except (FileNotFoundError, OSError):
@@ -393,8 +416,8 @@ def _registry_slug_for(subject_id: str) -> str | None:
     if not subject_id.startswith("MIM:"):
         return None
     if re.fullmatch(r"MIM:[0-9]{7}", subject_id):
-        path = _yaml_path_for_subject(subject_id)
-        if not path.is_file():
+        path = _subject_to_path().get(subject_id)
+        if path is None:
             return None
         record = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         mapping = _REGISTRY_OBJECT_RE.fullmatch(str(record.get("identifier", "")))
@@ -1347,6 +1370,26 @@ def main(argv: list[str]) -> int:
     prelude, fieldnames, rows = _read_sssom(args.sssom_path)
     metadata = yaml.safe_load("\n".join(line[1:].removeprefix(" ") for line in prelude)) or {}
 
+    # Each invocation validates its selected bytes. Rule A can use chemistry only
+    # from mapped records. Rules D and E can veto claims on any current owner.
+    for lookup in (_registered_identity, _subject_to_path, record_identifier,
+                   rejected_labels, _preferred_term_owners, _other_baseline):
+        lookup.cache_clear()
+    identity = None
+    subjects = {row["subject_id"] for row in rows if permanent_subject(
+        (row.get("subject_id") or "").strip()
+    )}
+    if subjects:
+        try:
+            identity = _registered_identity(
+                INGREDIENTS_DIR.parents[2], (metadata.get("curie_map") or {}).get("MIM", "")
+            )
+            for subject in sorted(subjects):
+                _registered_owner(subject)
+        except (OSError, ValueError, yaml.YAMLError) as exc:
+            print(f"ERROR: permanent SSSOM subject ownership: {exc}", file=sys.stderr)
+            return 1
+
     # Aggregate rejects across rules. A row may fail multiple rules; we
     # keep one entry per (row_number, rule) so the curator sees every
     # contributing reason. Insertion order = rule order = stable output.
@@ -1441,6 +1484,9 @@ def main(argv: list[str]) -> int:
     _collect("Rule J", evaluate_rule_j(rows))
     _collect("Rule K", evaluate_rule_k(rows))
     _collect("Rule L", evaluate_rule_l(prelude, rows))
+
+    if identity is not None:
+        identity.verify()
 
     args.reject_tsv.parent.mkdir(parents=True, exist_ok=True)
     rejected_rows = [(row, reason) for _, row, reason in all_rejects]
