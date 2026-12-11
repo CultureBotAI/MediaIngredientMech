@@ -23,12 +23,14 @@ For these sources --apply can report a validated no-op; actionable changes
 require the reviewed workflow. The legacy writer handles pre-MIM source only.
 
 Modes:
-  --check (default)  read-only; print drift; exit 1 if any (use as a CI gate)
+  --check [FILE]     check an installed or staged table against this checkout's
+                     curated records; the installed table is the default
   --apply --date D   on legacy sources, reconcile STALE rows, sync grade drift,
                      and drop ORPHAN rows; GAPs are reported for manual handling
 
 Usage:
     python scripts/reconcile_sssom.py
+    python scripts/reconcile_sssom.py --check path/to/candidate.sssom.tsv
     python scripts/reconcile_sssom.py --apply --date 2026-06-05
 """
 
@@ -500,11 +502,14 @@ def apply_reconcile(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--apply", action="store_true", help="Reconcile (default: read-only check)")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", nargs="?", const=SSSOM, type=Path, metavar="FILE",
+                      help="Check a mapping table against this checkout's curated records")
+    mode.add_argument("--apply", action="store_true", help="Reconcile (default: read-only check)")
     parser.add_argument("--date", help="Run date for --apply, e.g. 2026-06-05")
     args = parser.parse_args()
 
-    source = SSSOM.read_bytes()
+    source = (args.check or SSSOM).read_bytes()
     _, _, _, rows = _read_sssom(source)
     curated = load_curated(rows)
     drift = find_drift(curated, rows)

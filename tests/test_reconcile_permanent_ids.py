@@ -171,6 +171,46 @@ def test_apply_cli_preserves_held_permanent_row(captured, tmp_path, monkeypatch)
     assert source.read_bytes() == original
 
 
+def test_check_reads_selected_table_against_the_same_owners(captured, tmp_path, monkeypatch, capsys):
+    curated, rows = case(captured, "MIM:0000998")
+    mapped = tmp_path / "mapped_ingredients.yaml"
+    mapped.write_text(yaml.safe_dump(curated))
+    installed = tmp_path / "installed.tsv"
+    staged = tmp_path / "staged.tsv"
+    _write_sssom(installed, [])
+    _write_sssom(staged, [_row(**row) for row in rows])
+    original = {path: path.read_bytes() for path in (installed, staged, mapped)}
+    monkeypatch.setattr(mod, "SSSOM", installed)
+    monkeypatch.setattr(mod, "CURATED", mapped)
+    monkeypatch.setattr("sys.argv", ["reconcile_sssom.py"])
+    assert mod.main() == 1
+    default_output = capsys.readouterr().out
+    assert "GAP    (mapped record, no SSSOM row):   1" in default_output
+
+    monkeypatch.setattr("sys.argv", ["reconcile_sssom.py", "--check"])
+    assert mod.main() == 1
+    assert capsys.readouterr().out == default_output
+
+    monkeypatch.setattr("sys.argv", ["reconcile_sssom.py", "--check", str(staged)])
+    assert mod.main() == 1
+    staged_output = capsys.readouterr().out
+    assert "GAP    (mapped record, no SSSOM row):   0" in staged_output
+    assert "HISTORICAL LABEL: 1" in staged_output
+    assert {path: path.read_bytes() for path in original} == original
+
+
+def test_staged_check_refuses_apply_before_opening_inputs(tmp_path, monkeypatch, capsys):
+    missing = tmp_path / "absent.tsv"
+    monkeypatch.setattr(mod, "SSSOM", missing)
+    monkeypatch.setattr("sys.argv", ["reconcile_sssom.py", "--check", str(missing), "--apply",
+                                     "--date", "2026-12-10"])
+    with pytest.raises(SystemExit) as error:
+        mod.main()
+    assert error.value.code == 2
+    assert "not allowed with argument --check" in capsys.readouterr().err
+    assert not missing.exists()
+
+
 @pytest.mark.parametrize("change", ["preedited_row", "duplicate_occurrence", "changed_ontology_target"])
 def test_permanent_apply_preserves_existing_occurrences(captured, tmp_path, monkeypatch, change):
     curated, rows = case(captured, "MIM:0001416")
