@@ -5,9 +5,7 @@ and permanent subjects in JSON. Scientific dispositions belong to a separate rev
 """
 
 import argparse
-import csv
 import hashlib
-import io
 import json
 import sys
 from pathlib import Path
@@ -27,20 +25,21 @@ def main():
     raw = args.table.read_bytes()
     if hashlib.sha256(raw).hexdigest() != args.sha256:
         parser.error("candidate digest differs")
-    lines = (
-        line for line in io.StringIO(raw.decode("utf-8"), newline="") if not line.startswith("#")
-    )
-    rows = list(csv.DictReader(lines, delimiter="\t"))
+    rows = checks.read_cas_rows(args.table, content=raw)
     if args.position is not None and not 1 <= args.position <= len(rows):
         parser.error("position outside candidate")
     routes = checks.annotation_routes.__wrapped__()
-    mapped = checks.records.__wrapped__()
+    mapped = checks.mapped_owners.__wrapped__()
     findings = []
     selected = (
         enumerate(rows, 1) if args.position is None else [(args.position, rows[args.position - 1])]
     )
     for position, row in selected:
-        for finding, detail in checks.cas_currency_findings(row, mapped, routes):
+        try:
+            row_findings = list(checks.cas_currency_findings(row, mapped, routes))
+        except ValueError as error:
+            parser.error(f"row {position}, subject {row['subject_id']!r}: {error}")
+        for finding, detail in row_findings:
             findings.append(
                 {
                     "position": position,
