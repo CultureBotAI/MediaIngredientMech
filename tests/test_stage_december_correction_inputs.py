@@ -1,11 +1,57 @@
 import hashlib
+import json
 import sys
 from pathlib import Path
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "adhoc"))
+import stage_december_correction_inputs as staging
 from stage_december_correction_inputs import stage_evidence
+
+
+@pytest.mark.parametrize("change", ["runtime", "publication-only file"])
+def test_prospective_fit_refuses_drift_from_the_original_capture(monkeypatch, change):
+    source = {"files": {"correction": "one"}, "runtime": {"python": "3.13.2"}}
+    release = {
+        "files": {"correction": "one", "publication": "two"},
+        "runtime": dict(source["runtime"]),
+    }
+    earlier = {
+        "scope": "committed correction and publication operators",
+        "operator_revision": staging.VALIDATOR_OPERATOR,
+        "source_files": source["files"],
+        "publication_files": release["files"],
+        "runtime": source["runtime"],
+    }
+    expected = staging.api.sha((json.dumps(earlier, sort_keys=True, indent=2) + "\n").encode())
+    monkeypatch.setattr(staging, "VALIDATOR_CAPTURE", expected)
+    staging.check_validator_capture(source, release)
+    if change == "runtime":
+        for receipt in (source, release):
+            receipt["runtime"]["python"] = "3.13.12"
+    else:
+        release["files"]["publication"] = "changed"
+    with pytest.raises(ValueError, match="differ from the reviewed capture"):
+        staging.check_validator_capture(source, release)
+
+
+@pytest.mark.parametrize("incomplete", ["target", "executing"])
+def test_prospective_input_operator_checks_both_histories(monkeypatch, incomplete):
+    target, executing = Path("target"), Path("executing")
+    valid_history = b"expected Git history\n"
+    monkeypatch.setattr(staging, "VALIDATOR_HISTORY", staging.api.sha(valid_history))
+
+    def read_git(root, *args):
+        if args == ("rev-parse", "--is-shallow-repository"):
+            return b"false\n"
+        assert args == ("--no-replace-objects", "rev-list", "HEAD")
+        return b"short history\n" if root.name == incomplete else valid_history
+
+    monkeypatch.setattr(staging.api, "git", read_git)
+    with pytest.raises(ValueError, match="complete Git history in both checkouts"):
+        staging.input_operator(target, executing, True)
+    assert staging.input_operator(target, executing, False) == staging.OPERATOR
 
 
 @pytest.fixture

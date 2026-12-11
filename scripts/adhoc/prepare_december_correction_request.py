@@ -12,10 +12,15 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 
-from stage_december_correction_inputs import APPLICATION, APPLICATION_SHA, OPERATOR
+from stage_december_correction_inputs import (
+    APPLICATION,
+    APPLICATION_SHA,
+    input_operator,
+    program_check,
+)
 
 from mediaingredientmech.curate import expanded_source_qualification as profile
-from mediaingredientmech.curate import qualified_correction
+from mediaingredientmech.curate import qualified_correction, qualified_publication
 from mediaingredientmech.curate import stable_id_adoption as api
 from mediaingredientmech.validation.intake_source_transition import inventory_digest, load_record
 
@@ -112,15 +117,24 @@ def qualification(files, digest, correction, archive, proof, timestamp):
 
 
 def run(args):
+    prospective_validator = getattr(args, "prospective_validator", False)
+    api.require(
+        not prospective_validator or args.command == "check",
+        "prospective validator selection is restricted to the input check",
+    )
     capture, correction = qualified_correction.implementation()
     target = api.root_path(args.target, "staged correction target")
     archive = api.root_path(args.archive, "archived request")
     correction._disjoint(target, archive)
     correction._disjoint(target, capture.root)
+    operator = input_operator(target, capture.root, prospective_validator)
     identity = correction._identity(target)
     api.require(
-        identity["head"] == OPERATOR == capture.start_context(capture.root), "wrong operator"
+        identity["head"] == operator == capture.start_context(capture.root), "wrong operator"
     )
+    if prospective_validator:
+        publisher, _ = qualified_publication.implementation()
+        verify_programs = program_check(target, capture, publisher, operator)
     files = api.Inputs(target)
     context = capture.receipt(files)["selected_context"]
     api.require(
@@ -179,9 +193,11 @@ def run(args):
             api.no_alias(target / name)
             api.require(not os.path.lexists(target / name), "publication state changed: " + name)
     api.require(correction._identity(target) == identity, "target Git identity changed")
-    capture.check_context(capture.root, OPERATOR)
+    capture.check_context(capture.root, operator)
     original_files.verify()
     files.verify()
+    if prospective_validator:
+        verify_programs()
     if not draft:
         return {
             "scope": "proposed record fit against the complete pre-correction registry",
@@ -191,7 +207,7 @@ def run(args):
             "serialized_owner_sha256": written_hashes,
             "original_request_sha256": profile.ORIGINAL_REQUEST["sha256"],
             "changed_fields": changes,
-            "operator_revision": OPERATOR,
+            "operator_revision": operator,
             "scientific_assessments_created": 0,
             "records_written": 0,
         }
@@ -223,7 +239,13 @@ if __name__ == "__main__":
     parser.add_argument("--target", type=Path, required=True)
     parser.add_argument("--archive", type=Path, required=True)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("check").add_argument("--canary", action="store_true")
+    check = commands.add_parser("check")
+    check.add_argument("--canary", action="store_true")
+    check.add_argument(
+        "--prospective-validator",
+        action="store_true",
+        help="Check the staged inputs at the fixed 18177 validator revision.",
+    )
     request = commands.add_parser("draft")
     request.add_argument("--source", type=Path, required=True)
     request.add_argument("--qualification-sha256", required=True)
