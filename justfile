@@ -124,6 +124,13 @@ export-supported-kgx report output="output/mim-supported-kgx":
 qc-supported-kgx report output="output/mim-supported-kgx":
     uv run --frozen python -m mediaingredientmech.export.supported_kgx --root . --report "$1" --output "$2" --validate-only
 
+# Registered owner declarations paired with the independently selected, intact mapping package.
+export-registered-owner-kgx package output:
+    uv run --frozen python -m mediaingredientmech.export.registered_owner_kgx --package "$1" --output "$2"
+
+qc-registered-owner-kgx package output:
+    uv run --frozen python -m mediaingredientmech.export.registered_owner_kgx --package "$1" --output "$2" --validate-only
+
 # Standalone reviewed mappings with complete dispositions and a separate backlog.
 export-reviewed-sssom report="reports/stable_ids_1265_20261108/mapping-review.json" output="output/mim-reviewed-sssom":
     uv run --frozen python -m mediaingredientmech.export.reviewed_sssom_release --root . --review "$1" --output "$2"
