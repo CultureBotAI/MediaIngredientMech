@@ -61,13 +61,15 @@ checkout and a research workspace.
 
 ## Scope and identity
 
-Every active mapped, unmapped, or explicitly ambiguous ingredient has its own node. Mapped records use
-their published SSSOM subject IDs, resolved through unambiguous current preferred
-terms. Unmapped and ambiguous records use `MIM.unmapped:<record identifier>`;
-their original status is retained and no identity mapping is invented. Records sharing a
-primary ontology identifier remain distinct: their evidence and roles are not
-silently combined. Rejected records are excluded from the graph and retained in
-`excluded_records.tsv` with their complete source data.
+Every active ingredient node uses the record’s [permanent `mim_id`](STABLE_MIM_IDS.md),
+including records with `UNMAPPED` or `AMBIGUOUS` status. These nodes retain their
+mapping status and can appear without an external identity mapping. For a `MAPPED`
+record, its current preferred term must identify that same subject uniquely in the
+canonical SSSOM. The exporter requires an exact match to the record’s primary
+identifier and a matching row with the expected predicate for any declared ontology
+grounding. Records that share a primary ontology identifier keep separate nodes,
+evidence and roles. `excluded_records.tsv` retains the complete source data for
+`REJECTED` records excluded from the graph.
 
 Only terms referenced by MIM assertions are added as external nodes. This does
 not import the KG-Microbe graph or whole ontologies. External labels are MIM's
