@@ -19,3 +19,10 @@ python src/mediaingredientmech_claw_facets/facets.py refresh \
   --claw "$CLAW_CHECKOUT" --revision "$REVIEWED_CLAW_COMMIT" --dest src/mediaingredientmech_claw_facets
 cp src/mediaingredientmech_claw_facets/record-facets.{js,css} docs/
 ```
+
+After installing the built wheel in a clean environment, run its interpreter against the checker. Supply the independently reviewed revision used for the refresh.
+
+```sh
+python -I "$SOURCE_CHECKOUT/scripts/adhoc/check_installed_record_content.py" \
+  --expected-revision "$REVIEWED_CLAW_COMMIT"
+```
