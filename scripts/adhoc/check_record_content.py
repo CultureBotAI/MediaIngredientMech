@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections import Counter
+from functools import partial
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
@@ -193,6 +194,10 @@ def browser(site, rows, profile, snapshots):
         error.get_by_role("button", name="Clear search and filters").click()
         expect(error.locator(".ingredient-card")).to_have_count(len(rows))
         saved = rows[0]
+
+        def serve_fixture(data, route):
+            route.fulfill(json=data)
+
         for case, vector in (
             ("invalid-profile", saved["content_vector"]),
             ("invalid-vector", "!"),
@@ -210,9 +215,7 @@ def browser(site, rows, profile, snapshots):
                     else profile,
                 },
             }
-            sample.route(
-                "**/data/ingredients.json", lambda route, data=mock: route.fulfill(json=data)
-            )
+            sample.route("**/data/ingredients.json", partial(serve_fixture, mock))
             sample.goto(site + "?content-aliases=unassessed")
             cards = sample.locator(".ingredient-card")
             if case == "unknown":
