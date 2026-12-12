@@ -30,7 +30,7 @@ def corpus(tmp_path, builder, monkeypatch):
     repo = tmp_path / "repo"
     docs = repo / "docs"
     docs.mkdir(parents=True)
-    for name in ("index.html", "browser.html", "theme-toggle.js", "map-record-navigation.js", "ingredient_umap.html", "ingredient_graph.html"):
+    for name in ("index.html", "browser.html", "theme-toggle.js", "map-record-navigation.js", "ingredient_umap.html", "ingredient_graph.html", *builder.CONTENT_ASSETS):
         (docs / name).write_text((ROOT / "docs" / name).read_text())
     (docs / "data").mkdir()
     for name in ("ingredient_umap.json", "ingredient_graph.json"):
@@ -71,6 +71,10 @@ def test_public_catalog_routes_render_typed_components_and_escape_index(corpus, 
     assert builder.build_site(repo, output) == 1
     builder.check_site(repo, output)
     data = json.loads((output / "data/ingredients.json").read_text())
+    assert data["ingredients"][0]["content_vector"] == "--/"
+    assert [f["key"] for f in data["metadata"]["content_profile"]["features"]] == ["aliases", "rejected", "citations"]
+    assert 'data-state="inapplicable"' in (output / "records/index.html").read_text()
+    assert (output / "record-facets.js").stat().st_size > 1000
     page = output / data["ingredients"][0]["detail_page"]
     assert page.is_file()
     assert page.relative_to(output).as_posix() == "records/ingredient/mapped/Mix_tea.html"

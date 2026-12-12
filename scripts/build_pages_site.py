@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import browser_export  # noqa: E402
 
 from mediaingredientmech import render_ingredient_pages as render  # noqa: E402
+from mediaingredientmech.claw_facets.facets import verify as verify_content_assets  # noqa: E402
 from mediaingredientmech.schema_site import write_schema_site  # noqa: E402
 from mediaingredientmech.stable_ids import (  # noqa: E402
     LIFECYCLE_PATH,
@@ -31,6 +32,7 @@ from mediaingredientmech.utils.yaml_handler import load_yaml  # noqa: E402
 
 PACKAGE_ROOT = Path(render.__file__).resolve().parent
 VISUALIZATION_ASSETS = ("data/ingredient_umap.json", "data/ingredient_graph.json")
+CONTENT_ASSETS = ("record-facets.css", "record-facets.js")
 
 
 def digest(path: Path) -> str:
@@ -108,6 +110,7 @@ def build_inputs(repo: Path) -> dict[str, str]:
             for name in (
                 "index.html",
                 "browser.html",
+                *CONTENT_ASSETS,
                 "theme-toggle.js",
                 "map-record-navigation.js",
                 "ingredient_umap.html",
@@ -183,6 +186,7 @@ def check_site(repo: Path, output: Path) -> None:
         "data/ingredients.json",
         *VISUALIZATION_ASSETS,
         "records/index.html",
+        *CONTENT_ASSETS,
         "records/style.css",
         "index.html",
         "browser.html",
@@ -206,6 +210,10 @@ def check_site(repo: Path, output: Path) -> None:
 
 def build_site(repo: Path, output: Path) -> int:
     """Stage, render all records, validate, then promote a new output directory."""
+    release = PACKAGE_ROOT / "claw_facets"
+    verify_content_assets(release)
+    if any((repo / "docs" / name).read_bytes() != (release / name).read_bytes() for name in CONTENT_ASSETS):
+        raise ValueError("Browser content assets differ from their pinned release")
     if output.exists():
         raise ValueError(f"Output already exists: {output}; choose a fresh build directory")
     files = source_files(repo)
@@ -262,6 +270,7 @@ def build_site(repo: Path, output: Path) -> int:
             "data/ingredients.json",
             *VISUALIZATION_ASSETS,
             "records/index.html",
+            *CONTENT_ASSETS,
             "records/style.css",
             "index.html",
             "browser.html",

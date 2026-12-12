@@ -25,6 +25,7 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
+from mediaingredientmech.content_profile import FACETS, content_vector
 from mediaingredientmech.micro_source import source_term
 from mediaingredientmech.stable_ids import resolver_url
 
@@ -201,6 +202,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MIM — Ingredient index</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../record-facets.css">
 </head>
 <body>
 <nav aria-label="Site navigation"><a href="../index.html">Home</a> &middot; <a href="../browser.html">Browse ingredients</a> &middot; <a href="../text_map.html">Text Map</a> &middot; <a href="../ingredient_umap.html">KG PaCMAP</a> &middot; <a href="../ingredient_graph.html">Graph Layout</a> &middot; <a href="../schema/index.html">Schema</a> &middot; <a href="../index.html#downloads">Downloads</a> &middot; <a href="https://culturebotai.github.io/mechs/">All Mech projects</a></nav>
@@ -208,12 +210,13 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <form class="record-search" action="../browser.html" method="get" role="search">
   <label class="sr-only" for="index-search-input">Search ingredients</label>
   <input type="search" id="index-search-input" name="q" placeholder="Search ingredients, synonyms, or ontology IDs...">
-  <button type="submit">Search</button>
+  {content_controls}
+  <button type="submit">Filter in browser</button>
 </form>
 <h1>MIM — Ingredient index</h1>
 <p class="muted">{count:,} ingredients, generated {generated_at}.</p>
 </header>
-<main>{by_prefix}</main>
+<main>{content_legend}{by_prefix}</main>
 <footer>Generated {generated_at} &middot; <a href="build.json">Build provenance (SHA-256 manifest)</a> &middot; <a href="../schema/index.html">LinkML Schema</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
 <script src="../theme-toggle.js"></script>
 </body>
@@ -221,11 +224,11 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 """
 
 
-def _section(prefix: str, items: list[tuple[str, str, str]]) -> str:
+def _section(prefix: str, items: list[tuple[str, str, str, str]]) -> str:
     rows = "".join(
         f'<li><a href="ingredient/{escape(slug, quote=True)}.html">{escape(name)}</a> '
-        f'<span class="muted">— <code>{escape(ident)}</code></span></li>'
-        for (ident, slug, name) in sorted(items, key=lambda x: x[2].lower())
+        f'<span class="muted">— <code>{escape(ident)}</code></span> {FACETS.strip(vector)}</li>'
+        for (ident, slug, name, vector) in sorted(items, key=lambda x: x[2].lower())
     )
     return (
         f'<section id="prefix-{quote(prefix, safe="")}"><h2>{escape(prefix)} '
@@ -235,17 +238,19 @@ def _section(prefix: str, items: list[tuple[str, str, str]]) -> str:
 
 
 def write_index(out_dir: Path, all_records: list[dict]) -> None:
-    by_prefix: dict[str, list[tuple[str, str, str]]] = {}
+    by_prefix: dict[str, list[tuple[str, str, str, str]]] = {}
     for r in all_records:
         ident = r["ingredient"].get("identifier") or ""
         prefix = ident.split(":", 1)[0] if ":" in ident else "(other)"
         by_prefix.setdefault(prefix, []).append(
-            (ident, r["slug"], r["ingredient"].get("preferred_term") or r["slug"])
+            (ident, r["slug"], r["ingredient"].get("preferred_term") or r["slug"], content_vector(r["ingredient"]))
         )
     sections = "\n".join(_section(p, items) for p, items in sorted(by_prefix.items()))
     rows_total = sum(len(v) for v in by_prefix.values())
     html = INDEX_TEMPLATE.format(
         count=rows_total,
+        content_controls=FACETS.controls(FACETS.counts(row[3] for group in by_prefix.values() for row in group)),
+        content_legend=FACETS.legend(),
         generated_at=_dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
         by_prefix='<nav aria-label="Identifier groups"><ul>'
         + "".join(

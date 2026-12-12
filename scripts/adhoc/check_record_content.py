@@ -1,0 +1,228 @@
+"""Check public ingredient documentation fields (card pilot, 2026-12-12).
+
+Read source ingredient records and optionally compare to the built Pages release.
+Report only catalogue counts and documentation section presence.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin
+
+import yaml
+
+from mediaingredientmech.synonym_policy import is_resolving_synonym
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class ContentHTML(HTMLParser):
+    def __init__(self, text):
+        super().__init__()
+        self.sections = []
+        self.present = set()
+        self.aliases = []
+        self.in_alias = False
+        self.column = 0
+        self.current = ""
+        self.strips = {}
+        self.feed(text)
+
+    def handle_starttag(self, tag, values):
+        a = dict(values)
+        if tag == "section":
+            self.sections.append(a.get("id", ""))
+            self.present.add(a.get("id", ""))
+        if (
+            tag == "a"
+            and "evidence" in self.sections
+            and a.get("href", "").startswith(
+                ("https://pubmed.ncbi.nlm.nih.gov/", "https://doi.org/")
+            )
+        ):
+            self.present.add("evidence-citation")
+        if tag == "tr":
+            self.column = 0
+        if tag == "td":
+            self.column += 1
+            self.in_alias = self.column == 1 and "synonyms" in self.sections
+            if self.in_alias:
+                self.aliases.append("")
+        if tag == "a" and a.get("href", "").startswith("ingredient/"):
+            self.current = a["href"]
+            self.strips[self.current] = ""
+        if self.current and a.get("data-feature"):
+            self.strips[self.current] += {
+                "present": "+",
+                "missing": "-",
+                "inapplicable": "/",
+                "unassessed": "?",
+            }[a["data-state"]]
+
+    def handle_data(self, text):
+        if self.in_alias:
+            self.aliases[-1] += text
+
+    def handle_endtag(self, tag):
+        if tag == "section" and self.sections:
+            self.sections.pop()
+        if tag == "td":
+            self.in_alias = False
+        if tag == "li":
+            self.current = ""
+
+
+def browser(site, rows, snapshots):
+    from playwright.sync_api import expect, sync_playwright
+
+    by_id = {r["record_id"]: r for r in rows}
+    mixed = {
+        rid
+        for rid, r in by_id.items()
+        if r["content_vector"][0] == "+" and r["content_vector"][1] == "-"
+    }
+    by_page = {r["detail_page"]: r["record_id"] for r in rows}
+
+    def records(cards):
+        return [
+            by_page[href]
+            for href in cards.locator(".ingredient-title").evaluate_all(
+                "a=>a.map(e=>e.getAttribute('href'))"
+            )
+        ]
+
+    with sync_playwright() as pw:
+        chrome = pw.chromium.launch(channel="chrome")
+        for width in (1280, 390, 320):
+            page = chrome.new_page(viewport={"width": width, "height": 844})
+            errors = []
+            page.on("pageerror", lambda error, seen=errors: seen.append(str(error)))
+            page.goto(site + "?content-aliases=present&content-rejected=missing")
+            cards = page.locator(".ingredient-card")
+            expect(cards).to_have_count(len(mixed), timeout=30000)
+            assert set(records(cards)) == mixed
+            first = cards.first
+            expect(first.locator(".mech-content-strip")).to_have_attribute("role", "img")
+            if snapshots:
+                snapshots.mkdir(parents=True, exist_ok=True)
+                first.scroll_into_view_if_needed()
+                page.screenshot(path=snapshots / f"ingredient-cards-{width}.png")
+            page.select_option("#sort-by", "name-desc")
+            assert cards.locator(".ingredient-title").evaluate_all(
+                "a=>a.every((e,i)=>!i||a[i-1].textContent.localeCompare(e.textContent)>=0)"
+            )
+            target = by_id[records(cards)[0]]
+            page.locator("#search").fill(target["preferred_term"])
+            link = page.locator(f'a.ingredient-title[href="{target["detail_page"]}"]')
+            expect(link).to_be_visible()
+            link.click()
+            expect(page).to_have_url(urljoin(site, target["detail_page"]))
+            page.go_back()
+            expect(link).to_be_visible()
+            page.reload()
+            expect(link).to_be_visible()
+            page.goto(site + "?content-citations=unassessed")
+            expect(page.locator("#results-status")).to_have_text(
+                f"Showing 0 of {len(rows)} ingredients"
+            )
+            page.goto(site + "?content-citations=inapplicable")
+            expect(cards).to_have_count(sum(r["content_vector"][2] == "/" for r in rows))
+            page.get_by_role("button", name="Clear search and filters").press("Enter")
+            expect(cards).to_have_count(len(rows))
+            expect(page.locator("#search")).to_be_focused()
+            if width == 1280:
+                actual = cards.evaluate_all("""cards => cards.map(card => [
+                    card.querySelector('.ingredient-title').getAttribute('href'),
+                    [...card.querySelectorAll('.mech-content-strip [data-feature]')].map(c =>
+                      ({present:'+',missing:'-',unassessed:'?',inapplicable:'/'})[c.dataset.state]).join('')])""")
+                assert dict(actual) == {r["detail_page"]: r["content_vector"] for r in rows}
+            assert not errors, errors
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.evaluate(
+                """() => [...document.querySelectorAll('body *')].map(e => [e.tagName, e.id, e.className,
+                    Math.round(e.getBoundingClientRect().width),Math.round(e.getBoundingClientRect().right)])
+                    .filter(el => el[4] > innerWidth).sort((a,b) => b[4]-a[4]).slice(0,8)"""
+            )
+            print(width, "px;", len(mixed), "mixed matches")
+            page.close()
+        error = chrome.new_page()
+        error.route("**/data/ingredients.json", lambda r: r.fulfill(status=503), times=1)
+        error.goto(site + "?content-citations=present")
+        retry = error.get_by_role("button", name="Retry loading ingredients")
+        expect(retry).to_be_visible()
+        retry.click()
+        expect(error.locator(".ingredient-card")).to_have_count(
+            sum(r["content_vector"][2] == "+" for r in rows)
+        )
+        error.route("**/record-facets.js", lambda r: r.abort())
+        error.reload()
+        expect(error.locator("#content-unavailable")).to_be_visible()
+        expect(error.locator("#results-status")).to_have_text(
+            "Content-filtered results are unavailable."
+        )
+        error.get_by_role("button", name="Clear search and filters").click()
+        expect(error.locator(".ingredient-card")).to_have_count(len(rows))
+        static = chrome.new_page(java_script_enabled=False)
+        static.goto(urljoin(site, "records/index.html"))
+        expect(static.locator(".mech-content-strip")).to_have_count(len(rows))
+        static.locator('[data-content-filter="citations"]').select_option("present")
+        static.get_by_role("button", name="Filter in browser").click()
+        assert "content-citations=present" in static.url
+        chrome.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pages", type=Path)
+    parser.add_argument("--site", help="Served browser.html for Chrome acceptance")
+    parser.add_argument("--screenshots", type=Path)
+    args = parser.parse_args()
+    states = {}
+    resolving = {}
+    for path in sorted((ROOT / "data/ingredients").glob("*/*.yaml")):
+        if path.parent.name not in ("mapped", "unmapped"):
+            continue
+        doc = yaml.load(path.read_bytes(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        mapping = doc.get("ontology_mapping")
+        evidence = (mapping or {}).get("evidence") or []
+        aliases = any(is_resolving_synonym(row) for row in doc.get("synonyms") or [])
+        rejected = (
+            "+"
+            if any(row.get("synonym_type") == "REJECTED_LABEL" for row in doc.get("synonyms") or [])
+            else "-"
+        )
+        cited = "+" if any(row.get("pmid") or row.get("doi") for row in evidence) else "-"
+        vector = ("+" if aliases else "-") + rejected + (cited if mapping else "/")
+        states[doc["mim_id"]] = (path.parent.name, vector)
+        resolving[doc["mim_id"]] = {
+            s["synonym_text"] for s in doc.get("synonyms") or [] if is_resolving_synonym(s)
+        }
+    for i, key in enumerate(("aliases", "rejected-labels", "publication")):
+        print(key, dict(Counter(v[i] for _, v in states.values())))
+    print("Source records", len(states))
+    if args.pages:
+        raw = json.loads((args.pages / "data/ingredients.json").read_bytes())
+        rows = raw["ingredients"]
+        assert len(rows) == len(states) and {r["record_id"] for r in rows} == states.keys()
+        fallback = ContentHTML((args.pages / "records/index.html").read_text()).strips
+        assert len(fallback) == len(states)
+        for r in rows:
+            rid = r["record_id"]
+            vector = states[rid][1]
+            assert (
+                r["content_vector"] == vector == fallback[r["detail_page"].removeprefix("records/")]
+            )
+            detail = ContentHTML((args.pages / r["detail_page"]).read_text())
+            assert set(r["synonyms"]) == resolving[rid] and resolving[rid] <= set(detail.aliases)
+            assert ("rejected-labels" in detail.present) == (vector[1] == "+")
+            assert ("evidence-citation" in detail.present) == (vector[2] == "+")
+        print("All source, browser and static index vectors and record links verified.")
+        if args.site:
+            browser(args.site, rows, args.screenshots)
+
+
+if __name__ == "__main__":
+    main()

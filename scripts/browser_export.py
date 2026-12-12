@@ -25,6 +25,7 @@ if str(_src) not in sys.path:
 from collections.abc import Mapping
 from mediaingredientmech.render_ingredient_pages import slug_for
 from mediaingredientmech.stable_ids import resolver_url  # noqa: E402
+from mediaingredientmech.content_profile import PROFILE, content_vector  # noqa: E402
 from mediaingredientmech.synonym_policy import is_resolving_synonym  # noqa: E402
 from mediaingredientmech.utils.culturemech_occurrences import (  # noqa: E402
     effective_occurrence_statistics,
@@ -120,6 +121,7 @@ def extract_ingredient_for_browser(
         'mapping_quality': mapping_quality,
         'synonyms': synonyms,
         'synonym_count': len(synonyms),
+        'content_vector': content_vector(ingredient),
         'total_occurrences': total_occurrences,
         'media_count': media_count,
         'last_curated': last_curated,
@@ -218,7 +220,8 @@ def export_ingredients_to_json(
             'unmapped_count': stats['unmapped'],
             'status_counts': {status: sum(r['mapping_status'] == status for r in all_ingredients)
                               for status in sorted({r['mapping_status'] for r in all_ingredients})},
-            'version': '1.0.0'
+            'version': '1.0.0',
+            'content_profile': PROFILE,
         },
         'ingredients': all_ingredients
     }

@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediaIngredientMech Browser</title>
+    <link rel="stylesheet" href="record-facets.css">
+    <script src="record-facets.js"></script>
     <style>
         * {
             margin: 0;
@@ -400,6 +402,7 @@
                        placeholder="Search ingredients, components, synonyms, or ontology IDs...">
 
                 <div class="filters">
+                    <div id="content-options"></div>
                     <div class="filter-group">
                         <label for="filter-status">Mapping Status</label>
                         <select id="filter-status">
@@ -446,10 +449,12 @@
                     </div>
                 </div>
                 <button type="button" id="reset-filters">Clear search and filters</button>
+                <p id="content-unavailable" hidden>Content filters are unavailable. Reload to retry or clear your filters.</p>
             </div>
         </aside>
 
         <main class="results-main">
+            <div id="content-legend"></div>
             <div class="stats" id="stats">
                 <div class="stat">
                     <div class="stat-value" id="total-count">-</div>
@@ -485,6 +490,25 @@
         let allIngredients = [];
         let filteredIngredients = [];
         let dataReady = false;
+        let contentView = null;
+        let contentControls = [];
+        let contentKeys = ['aliases', 'rejected', 'citations'];
+        const stateNames = {present:'Recorded', missing:'Not recorded', unassessed:'Not assessed', inapplicable:'Inapplicable'};
+
+        function installContent(profile, rows) {
+            contentView = profile && window.MechContentFacets && window.MechContentFacets.create(profile);
+            const panel = document.getElementById('content-options');
+            const legend = document.getElementById('content-legend');
+            contentControls = [];
+            panel.innerHTML = ''; legend.innerHTML = '';
+            document.getElementById('content-unavailable').hidden = Boolean(contentView);
+            if (!contentView) return;
+            contentKeys = profile.features.map(f => f.key);
+            panel.innerHTML = contentView.controls(contentView.counts(rows.map(r => r.content_vector)));
+            legend.innerHTML = contentView.legend();
+            contentControls = [...panel.querySelectorAll('[data-content-filter]')];
+            contentControls.forEach(c => c.addEventListener('change', applyFilters));
+        }
 
         function applyHashFilters() {
             const params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
@@ -494,6 +518,14 @@
                 .some(option => option.value === status);
             statusControl.value = supported ? status : '';
             const queryParams = new URLSearchParams((window.location && window.location.search) || '');
+            for (const control of contentControls) {
+                const state = queryParams.get(control.name);
+                if (Object.hasOwn(stateNames, state) && ![...control.options].some(o => o.value === state)) {
+                    const option = new Option(stateNames[state] + ' (0)', state);
+                    option.disabled = true; control.add(option);
+                }
+                control.value = Object.hasOwn(stateNames, state) ? state : '';
+            }
             const qVal = queryParams.get('q');
             if (qVal !== null) {
                 const searchControl = document.getElementById('search');
@@ -550,6 +582,7 @@
                     throw new Error('Invalid ingredient counts');
                 }
                 allIngredients = data.ingredients;
+                installContent(data.metadata.content_profile, allIngredients);
                 for (const [id, field] of [['filter-status', 'mapping_status'], ['filter-source', 'ontology_source'], ['filter-quality', 'mapping_quality']]) {
                     const control = document.getElementById(id);
                     const allLabel = control.options[0].textContent;
@@ -565,6 +598,9 @@
                 applyFilters();
             } catch (error) {
                 dataReady = false;
+                document.getElementById('content-options').innerHTML = '';
+                document.getElementById('content-legend').innerHTML = '';
+                contentControls = []; contentView = null;
                 status.setAttribute('role', 'alert');
                 status.textContent = 'Ingredients could not be loaded. Retry to load the catalog.';
                 ['total-count', 'mapped-count', 'unmapped-count', 'filtered-count'].forEach(id => {
@@ -602,9 +638,20 @@
             const qualityFilter = document.getElementById('filter-quality').value;
             const sortControl = document.getElementById('sort-by');
             const sortBy = sortControl ? sortControl.value : '';
+            const selected = Object.fromEntries(contentControls.filter(c => c.value).map(c => [c.dataset.contentFilter, c.value]));
+            const currentParams = new URLSearchParams((window.location && window.location.search) || '');
+            if (!contentView && contentKeys.some(key => Object.hasOwn(stateNames, currentParams.get('content-' + key)))) {
+                document.getElementById('ingredient-list').innerHTML = '';
+                document.getElementById('filtered-count').textContent = 'Unavailable';
+                document.getElementById('results-status').textContent = 'Content-filtered results are unavailable.';
+                return;
+            }
 
             if (typeof history !== 'undefined' && history && typeof history.replaceState === 'function' && window.location && window.location.pathname) {
                 const qParams = new URLSearchParams(window.location.search || '');
+                for (const c of contentControls) {
+                    if (c.value) qParams.set(c.name, c.value); else qParams.delete(c.name);
+                }
                 if (rawSearch) qParams.set('q', rawSearch); else qParams.delete('q');
                 if (statusFilter) qParams.set('status', statusFilter); else qParams.delete('status');
                 if (sourceFilter) qParams.set('source', sourceFilter); else qParams.delete('source');
@@ -614,7 +661,9 @@
                 history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + (window.location.hash || ''));
             }
 
+            const matchesContent = contentView && contentView.matching(selected);
             filteredIngredients = allIngredients.filter(ing => {
+                if (matchesContent && !matchesContent(ing.content_vector)) return false;
                 const matchesSearch = !searchTerm || ing.searchable.includes(searchTerm);
                 const matchesStatus = !statusFilter || ing.mapping_status === statusFilter;
                 const matchesSource = !sourceFilter || (ing.ontology_source || '__missing__') === sourceFilter;
@@ -656,6 +705,8 @@
                         <a class="ingredient-title" href="${escapeHtml(ing.detail_page)}">${escapeHtml(ing.preferred_term)}</a>
                         <span class="badge badge-${ing.mapping_status.toLowerCase()}">${ing.mapping_status}</span>
                     </div>
+
+                    ${contentView ? contentView.strip(ing.content_vector) : ''}
 
                     ${ing.ontology_id ? `
                         <div class="ingredient-ontology">
@@ -731,7 +782,11 @@
             document.querySelectorAll('.filters select').forEach(control => { control.value = ''; });
             // Remove a landing-page status filter too, so reloading preserves reset.
             if (typeof history !== 'undefined' && history && typeof history.replaceState === 'function' && window.location && window.location.pathname) {
-                history.replaceState(null, '', window.location.pathname);
+                const params = new URLSearchParams(window.location.search || '');
+                for (const key of ['q','sort','source','quality','status',...contentKeys.map(k => 'content-' + k)]) params.delete(key);
+                const hash = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+                hash.delete('status');
+                history.replaceState(null, '', window.location.pathname + (params.size ? '?' + params : '') + (hash.size ? '#' + hash : ''));
             }
             applyFilters();
             document.getElementById('search').focus();
