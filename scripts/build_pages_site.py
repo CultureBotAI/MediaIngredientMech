@@ -28,10 +28,10 @@ from mediaingredientmech.stable_ids import (  # noqa: E402
     validate_records,
 )
 from mediaingredientmech.utils.yaml_handler import load_yaml  # noqa: E402
-from mediaingredientmech_claw_facets.facets import verify as verify_content_assets  # noqa: E402
+from mediaingredientmech_claw_facets import facets as content_release  # noqa: E402
 
 PACKAGE_ROOT = Path(render.__file__).resolve().parent
-CONTENT_DIR = PACKAGE_ROOT.parent / "mediaingredientmech_claw_facets"
+CONTENT_DIR = Path(content_release.__file__).resolve().parent
 VISUALIZATION_ASSETS = ("data/ingredient_umap.json", "data/ingredient_graph.json")
 CONTENT_ASSETS = ("record-facets.css", "record-facets.js")
 
@@ -129,8 +129,18 @@ def build_inputs(repo: Path) -> dict[str, str]:
     return {name: digest(path) for name, path in sorted(files.items())}
 
 
+def verify_browser_assets(*directories: Path) -> None:
+    content_release.verify(CONTENT_DIR)
+    for name in CONTENT_ASSETS:
+        expected = (CONTENT_DIR / name).read_bytes()
+        for directory in directories:
+            if (directory / name).read_bytes() != expected:
+                raise ValueError(f"Browser content assets differ from their pinned release: {directory / name}")
+
+
 def check_site(repo: Path, output: Path) -> None:
     """Refuse missing pages, stale sources/templates, and incomplete catalog links."""
+    verify_browser_assets(repo / "docs", output)
     ingredient_root = repo / "data" / "ingredients"
     sources = {p.relative_to(ingredient_root).as_posix(): p for p in source_files(repo)}
     if not sources:
@@ -213,9 +223,7 @@ def check_site(repo: Path, output: Path) -> None:
 
 def build_site(repo: Path, output: Path) -> int:
     """Stage, render all records, validate, then promote a new output directory."""
-    verify_content_assets(CONTENT_DIR)
-    if any((repo / "docs" / name).read_bytes() != (CONTENT_DIR / name).read_bytes() for name in CONTENT_ASSETS):
-        raise ValueError("Browser content assets differ from their pinned release")
+    verify_browser_assets(repo / "docs")
     if output.exists():
         raise ValueError(f"Output already exists: {output}; choose a fresh build directory")
     files = source_files(repo)

@@ -6,12 +6,14 @@
     <span class="badge">{{ ev.evidence_type or '' }}</span>
     {% if ev.supports %}<span class="badge">{{ ev.supports }}</span>{% endif %}
     {% if ev.source %}<span class="muted small">via {{ ev.source }}</span>{% endif %}
-    {% if ev.pmid %}
-      <a href="https://pubmed.ncbi.nlm.nih.gov/{{ ev.pmid }}/" rel="nofollow noreferrer">
-        PMID:{{ ev.pmid }}</a>
-    {% elif ev.doi %}
-      <a href="https://doi.org/{{ ev.doi }}" rel="nofollow noreferrer">
-        DOI:{{ ev.doi }}</a>
+    {% set pmid = ev.pmid | default('', true) | string | trim %}
+    {% set doi = ev.doi | default('', true) | string | trim %}
+    {% if pmid %}
+      <a href="https://pubmed.ncbi.nlm.nih.gov/{{ pmid }}/" rel="nofollow noreferrer">
+        PMID:{{ pmid }}</a>
+    {% elif doi %}
+      <a href="https://doi.org/{{ doi }}" rel="nofollow noreferrer">
+        DOI:{{ doi }}</a>
     {% endif %}
   </div>
   {% if ev.snippet %}

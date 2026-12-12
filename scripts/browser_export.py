@@ -25,7 +25,7 @@ if str(_src) not in sys.path:
 from collections.abc import Mapping
 from mediaingredientmech.render_ingredient_pages import slug_for
 from mediaingredientmech.stable_ids import resolver_url  # noqa: E402
-from mediaingredientmech.content_profile import PROFILE, content_vector  # noqa: E402
+from mediaingredientmech.content_profile import PROFILE, content_vector, labeled_synonyms  # noqa: E402
 from mediaingredientmech.synonym_policy import is_resolving_synonym  # noqa: E402
 from mediaingredientmech.utils.culturemech_occurrences import (  # noqa: E402
     effective_occurrence_statistics,
@@ -67,8 +67,8 @@ def extract_ingredient_for_browser(
 
     # Synonyms
     synonyms = []
-    for syn in ingredient.get('synonyms') or []:
-        if not is_resolving_synonym(syn or {}):
+    for syn in labeled_synonyms(ingredient.get('synonyms')):
+        if not is_resolving_synonym(syn):
             continue
         synonym_text = syn.get('synonym_text', '')
         if synonym_text and synonym_text not in synonyms:

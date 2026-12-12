@@ -25,7 +25,7 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
-from mediaingredientmech.content_profile import FACETS, content_vector
+from mediaingredientmech.content_profile import FACETS, content_vector, labeled_synonyms
 from mediaingredientmech.micro_source import source_term
 from mediaingredientmech.stable_ids import resolver_url
 
@@ -158,6 +158,7 @@ def make_env() -> Environment:
     )
     env.globals["curie_to_url"] = curie_to_url
     env.filters["linked_text"] = linked_text
+    env.filters["labeled_synonyms"] = labeled_synonyms
     env.filters["structured"] = structured_value
     return env
 

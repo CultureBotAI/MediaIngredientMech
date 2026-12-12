@@ -1,6 +1,7 @@
-{% set resolving_synonyms = ingredient.synonyms
+{% set labels = ingredient.synonyms | labeled_synonyms %}
+{% set resolving_synonyms = labels
   | rejectattr('synonym_type', 'equalto', 'REJECTED_LABEL') | list %}
-{% set rejected_labels = ingredient.synonyms
+{% set rejected_labels = labels
   | selectattr('synonym_type', 'equalto', 'REJECTED_LABEL') | list %}
 {% if resolving_synonyms %}
 <section id="synonyms">

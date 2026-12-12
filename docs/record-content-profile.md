@@ -1,6 +1,6 @@
 # What the ingredient card shows
 
-The ingredient browser and the static record index show the same three documentation fields. In the browser, each dropdown can require a field to be recorded or missing. Selections apply across the complete catalogue and combine with search, sort and the existing filters. The static directory links to the browser with the selected content filters.
+The ingredient browser and the static record index show the same three documentation fields. Each dropdown offers recorded and missing states. The citation filter also offers an inapplicable state for ingredients without an ontology mapping. Selections apply across the complete catalogue and combine with search, sort and the existing filters. The static directory links to the browser with the selected content filters.
 
 | Cell | What qualifies | Recorded | Not recorded | Inapplicable |
 |---|---|---:|---:|---:|
@@ -17,7 +17,7 @@ The wheel includes the pinned helper and its resources in `mediaingredientmech_c
 ```sh
 python src/mediaingredientmech_claw_facets/facets.py refresh \
   --claw "$CLAW_CHECKOUT" --revision "$REVIEWED_CLAW_COMMIT" --dest src/mediaingredientmech_claw_facets
-cp src/mediaingredientmech_claw_facets/record-facets.{js,css} docs/
+cp src/mediaingredientmech_claw_facets/record-facets.js src/mediaingredientmech_claw_facets/record-facets.css docs/
 ```
 
 After installing the built wheel in a clean environment, run its interpreter against the checker. Supply the independently reviewed revision used for the refresh.

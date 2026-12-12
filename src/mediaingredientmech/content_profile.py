@@ -15,14 +15,27 @@ PROFILE = {
 FACETS = Facets(PROFILE)
 
 
+def labeled_synonyms(rows):
+    return [
+        row
+        for row in rows or []
+        if isinstance(row, dict) and str(row.get("synonym_text") or "").strip()
+    ]
+
+
 def content_vector(record):
-    synonyms = record.get("synonyms") or []
-    aliases = any(is_resolving_synonym(item or {}) for item in synonyms)
+    synonyms = labeled_synonyms(record.get("synonyms"))
+    aliases = any(is_resolving_synonym(item) for item in synonyms)
     rejected = any(item.get("synonym_type") == "REJECTED_LABEL" for item in synonyms)
     vector = ("+" if aliases else "-") + ("+" if rejected else "-")
     mapping = record.get("ontology_mapping")
     if not mapping:
         return vector + "/"
     entries = mapping.get("evidence") or []
-    cited = any(row.get("pmid") or row.get("doi") for row in entries)
+    cited = any(
+        str(row.get(key) or "").strip()
+        for row in entries
+        if isinstance(row, dict)
+        for key in ("pmid", "doi")
+    )
     return vector + ("+" if cited else "-")

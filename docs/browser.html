@@ -453,7 +453,7 @@
                     </div>
                 </div>
                 <button type="button" id="reset-filters">Clear search and filters</button>
-                <p id="content-unavailable" hidden>Content filters are unavailable. Reload to retry or clear your filters.</p>
+                <p id="content-unavailable" role="status" aria-live="polite" hidden>Content filters are unavailable. Reload to retry or clear your filters.</p>
             </div>
         </aside>
 
@@ -496,7 +496,6 @@
         let dataReady = false;
         let contentView = null;
         let contentControls = [];
-        let contentKeys = ['aliases', 'rejected', 'citations'];
         const stateNames = {present:'Recorded', missing:'Not recorded', unassessed:'Not assessed', inapplicable:'Inapplicable'};
 
         function installContent(profile, rows) {
@@ -517,7 +516,6 @@
                 return;
             }
             warning.hidden = true;
-            contentKeys = profile.features.map(f => f.key);
             contentControls = [...panel.querySelectorAll('[data-content-filter]')];
             contentControls.forEach(c => c.addEventListener('change', applyFilters));
         }
@@ -534,7 +532,9 @@
                 const state = queryParams.get(control.name);
                 if (Object.hasOwn(stateNames, state) && ![...control.options].some(o => o.value === state)) {
                     const option = new Option(stateNames[state] + ' (0)', state);
-                    option.disabled = true; control.add(option);
+                    option.disabled = true;
+                    option.dataset.bookmarkOnly = 'true';
+                    control.add(option);
                 }
                 control.value = Object.hasOwn(stateNames, state) ? state : '';
             }
@@ -610,6 +610,7 @@
                 applyFilters();
             } catch (error) {
                 dataReady = false;
+                document.getElementById('content-unavailable').hidden = true;
                 document.getElementById('content-options').innerHTML = '';
                 document.getElementById('content-legend').innerHTML = '';
                 contentControls = []; contentView = null;
@@ -652,7 +653,10 @@
             const sortBy = sortControl ? sortControl.value : '';
             const selected = Object.fromEntries(contentControls.filter(c => c.value).map(c => [c.dataset.contentFilter, c.value]));
             const currentParams = new URLSearchParams((window.location && window.location.search) || '');
-            if (!contentView && contentKeys.some(key => Object.hasOwn(stateNames, currentParams.get('content-' + key)))) {
+            const unavailableSelection = [...currentParams].some(([key, value]) =>
+                key.startsWith('content-') && Object.hasOwn(stateNames, value) &&
+                !contentControls.some(control => control.name === key));
+            if (unavailableSelection) {
                 document.getElementById('ingredient-list').innerHTML = '';
                 document.getElementById('filtered-count').textContent = 'Unavailable';
                 document.getElementById('results-status').textContent = 'Content-filtered results are unavailable.';
@@ -662,6 +666,9 @@
             if (typeof history !== 'undefined' && history && typeof history.replaceState === 'function' && window.location && window.location.pathname) {
                 const qParams = new URLSearchParams(window.location.search || '');
                 for (const c of contentControls) {
+                    for (const option of [...c.options]) {
+                        if (option.dataset.bookmarkOnly && !option.selected) option.remove();
+                    }
                     if (c.value) qParams.set(c.name, c.value); else qParams.delete(c.name);
                 }
                 if (rawSearch) qParams.set('q', rawSearch); else qParams.delete('q');
@@ -795,10 +802,16 @@
             // Remove a landing-page status filter too, so reloading preserves reset.
             if (typeof history !== 'undefined' && history && typeof history.replaceState === 'function' && window.location && window.location.pathname) {
                 const params = new URLSearchParams(window.location.search || '');
-                for (const key of ['q','sort','source','quality','status',...contentKeys.map(k => 'content-' + k)]) params.delete(key);
-                const hash = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
-                hash.delete('status');
-                history.replaceState(null, '', window.location.pathname + (params.size ? '?' + params : '') + (hash.size ? '#' + hash : ''));
+                for (const key of [...params.keys()]) {
+                    if (key.startsWith('content-') || ['q','sort','source','quality','status'].includes(key)) params.delete(key);
+                }
+                let fragment = window.location.hash || '';
+                const legacy = new URLSearchParams(fragment.slice(1));
+                if (legacy.has('status')) {
+                    legacy.delete('status');
+                    fragment = legacy.toString() ? '#' + legacy : '';
+                }
+                history.replaceState(null, '', window.location.pathname + (params.toString() ? '?' + params : '') + fragment);
             }
             applyFilters();
             document.getElementById('search').focus();

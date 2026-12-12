@@ -29,8 +29,7 @@ def layout_probe(site):
         page = chrome.new_page(viewport={"width": 320, "height": 844})
         page.goto(site)
         expect(page.locator(".ingredient-card").first).to_be_visible(timeout=20000)
-        print(
-            page.evaluate("""() => {
+        print(page.evaluate("""() => {
             const all = [...document.querySelectorAll('body *')];
             const over = all.filter(e => e.scrollWidth > e.clientWidth+1).map(e => [e.tagName,e.id,e.className,e.clientWidth,e.scrollWidth]);
             const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -41,8 +40,7 @@ def layout_probe(site):
               if (r.getBoundingClientRect().right > innerWidth) spill.push([n.parentElement.tagName,n.parentElement.className,Math.round(r.getBoundingClientRect().right)]);
             }
             return [innerWidth, document.documentElement.scrollWidth, over.slice(0,30), spill.slice(0,15)];
-        }""")
-        )
+        }"""))
         chrome.close()
 
 
@@ -161,18 +159,20 @@ def browser(site, rows, profile, snapshots):
             expect(cards).to_have_count(len(rows))
             expect(page.locator("#search")).to_be_focused()
             if width == 1280:
-                actual = cards.evaluate_all("""cards => cards.map(card => [
+                actual = cards.evaluate_all(
+                    """cards => cards.map(card => [
                     card.querySelector('.ingredient-title').getAttribute('href'),
                     [...card.querySelectorAll('.mech-content-strip [data-feature]')].map(c =>
-                      ({present:'+',missing:'-',unassessed:'?',inapplicable:'/'})[c.dataset.state]).join('')])""")
+                      ({present:'+',missing:'-',unassessed:'?',inapplicable:'/'})[c.dataset.state]).join('')])"""
+                )
                 assert dict(actual) == {r["detail_page"]: r["content_vector"] for r in rows}
             assert not errors, errors
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (
-                page.evaluate(
-                    """() => [...document.querySelectorAll('body *')].map(e => [e.tagName, e.id, e.className,
+            assert page.evaluate(
+                "document.documentElement.scrollWidth <= innerWidth"
+            ), page.evaluate(
+                """() => [...document.querySelectorAll('body *')].map(e => [e.tagName, e.id, e.className,
                     Math.round(e.getBoundingClientRect().width),Math.round(e.getBoundingClientRect().right)])
                     .filter(el => el[4] > innerWidth).sort((a,b) => b[4]-a[4]).slice(0,8)"""
-                )
             )
             print(width, "px;", len(mixed), "mixed matches")
             page.close()
@@ -188,6 +188,7 @@ def browser(site, rows, profile, snapshots):
         error.route("**/record-facets.js", lambda r: r.abort())
         error.reload()
         expect(error.locator("#content-unavailable")).to_be_visible()
+        expect(error.locator("#content-unavailable")).to_have_attribute("role", "status")
         expect(error.locator("#results-status")).to_have_text(
             "Content-filtered results are unavailable."
         )
@@ -210,9 +211,9 @@ def browser(site, rows, profile, snapshots):
                     "total_ingredients": 1,
                     "mapped_count": int(saved["mapping_status"] == "MAPPED"),
                     "unmapped_count": int(saved["mapping_status"] == "UNMAPPED"),
-                    "content_profile": {**profile, "version": 99}
-                    if case == "invalid-profile"
-                    else profile,
+                    "content_profile": (
+                        {**profile, "version": 99} if case == "invalid-profile" else profile
+                    ),
                 },
             }
             sample.route("**/data/ingredients.json", partial(serve_fixture, mock))
@@ -235,12 +236,33 @@ def browser(site, rows, profile, snapshots):
                 sample.locator("#search").fill("no-such-ingredient")
                 expect(cards).to_have_count(0)
             sample.close()
-        static = chrome.new_page(java_script_enabled=False)
+        for suffix in ("#results-status", "#status=MAPPED"):
+            error.goto(site + "?origin=test&content-future=present" + suffix)
+            expect(error.locator("#results-status")).to_have_text(
+                "Content-filtered results are unavailable."
+            )
+            error.get_by_role("button", name="Clear search and filters").click()
+            expect(error).to_have_url(
+                site + "?origin=test" + (suffix if suffix == "#results-status" else "")
+            )
+            expect(error.locator(".ingredient-card")).to_have_count(len(rows))
+        static = chrome.new_page(java_script_enabled=False, viewport={"width": 320, "height": 844})
         static.goto(urljoin(site, "records/index.html"))
         expect(static.locator(".mech-content-strip")).to_have_count(len(rows))
+        assert static.evaluate("document.documentElement.scrollWidth <= innerWidth")
         static.locator('[data-content-filter="citations"]').select_option("present")
         static.get_by_role("button", name="Filter in browser").click()
         assert "content-citations=present" in static.url
+        restored = chrome.new_page()
+        restored.goto(static.url)
+        expect(restored.locator(".ingredient-card")).to_have_count(
+            sum(r["content_vector"][2] == "+" for r in rows)
+        )
+        restored.goto(site + "?content-citations=unassessed")
+        restored.get_by_role("button", name="Clear search and filters").click()
+        expect(
+            restored.locator('select[name="content-citations"] option[value="unassessed"]')
+        ).to_have_count(0)
         chrome.close()
 
 
@@ -251,27 +273,40 @@ def main():
     parser.add_argument("--screenshots", type=Path)
     parser.add_argument("--layout", help="Inspect narrow-screen element geometry at this URL")
     args = parser.parse_args()
+    if args.site and not args.pages:
+        parser.error("--site requires --pages")
+    if args.screenshots and not args.site:
+        parser.error("--screenshots requires --site")
     if args.layout:
         return layout_probe(args.layout)
     states = {}
     resolving = {}
+    detail_names = {}
     for path in sorted((ROOT / "data/ingredients").glob("*/*.yaml")):
         if path.parent.name not in ("mapped", "unmapped"):
             continue
         doc = yaml.load(path.read_bytes(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
         mapping = doc.get("ontology_mapping")
         evidence = (mapping or {}).get("evidence") or []
-        aliases = any(is_resolving_synonym(row) for row in doc.get("synonyms") or [])
+        synonyms = [
+            s for s in doc.get("synonyms") or [] if s and str(s.get("synonym_text") or "").strip()
+        ]
+        aliases = any(is_resolving_synonym(row) for row in synonyms)
         rejected = (
+            "+" if any(row.get("synonym_type") == "REJECTED_LABEL" for row in synonyms) else "-"
+        )
+        cited = (
             "+"
-            if any(row.get("synonym_type") == "REJECTED_LABEL" for row in doc.get("synonyms") or [])
+            if any(
+                str(row.get(k) or "").strip() for row in evidence if row for k in ("pmid", "doi")
+            )
             else "-"
         )
-        cited = "+" if any(row.get("pmid") or row.get("doi") for row in evidence) else "-"
         vector = ("+" if aliases else "-") + rejected + (cited if mapping else "/")
         states[doc["mim_id"]] = (path.parent.name, vector)
-        resolving[doc["mim_id"]] = {
-            s["synonym_text"] for s in doc.get("synonyms") or [] if is_resolving_synonym(s)
+        resolving[doc["mim_id"]] = {s["synonym_text"] for s in synonyms if is_resolving_synonym(s)}
+        detail_names[doc["mim_id"]] = {
+            s["synonym_text"] for s in synonyms if s.get("synonym_type") != "REJECTED_LABEL"
         }
     for i, key in enumerate(("aliases", "rejected-labels", "publication")):
         print(key, dict(Counter(v[i] for _, v in states.values())))
@@ -290,6 +325,7 @@ def main():
             )
             detail = ContentHTML((args.pages / r["detail_page"]).read_text())
             assert set(r["synonyms"]) == resolving[rid] and resolving[rid] <= set(detail.aliases)
+            assert set(detail.aliases) == detail_names[rid]
             assert ("rejected-labels" in detail.present) == (vector[1] == "+")
             assert ("evidence-citation" in detail.present) == (vector[2] == "+")
         print("All source, browser and static index vectors and record links verified.")
