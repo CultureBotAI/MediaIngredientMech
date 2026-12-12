@@ -243,13 +243,20 @@ def write_index(out_dir: Path, all_records: list[dict]) -> None:
         ident = r["ingredient"].get("identifier") or ""
         prefix = ident.split(":", 1)[0] if ":" in ident else "(other)"
         by_prefix.setdefault(prefix, []).append(
-            (ident, r["slug"], r["ingredient"].get("preferred_term") or r["slug"], content_vector(r["ingredient"]))
+            (
+                ident,
+                r["slug"],
+                r["ingredient"].get("preferred_term") or r["slug"],
+                content_vector(r["ingredient"]),
+            )
         )
     sections = "\n".join(_section(p, items) for p, items in sorted(by_prefix.items()))
     rows_total = sum(len(v) for v in by_prefix.values())
     html = INDEX_TEMPLATE.format(
         count=rows_total,
-        content_controls=FACETS.controls(FACETS.counts(row[3] for group in by_prefix.values() for row in group)),
+        content_controls=FACETS.controls(
+            FACETS.counts(row[3] for group in by_prefix.values() for row in group)
+        ),
         content_legend=FACETS.legend(),
         generated_at=_dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
         by_prefix='<nav aria-label="Identifier groups"><ul>'
