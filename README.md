@@ -119,6 +119,7 @@ See [MAPPING_SEMANTICS.md](MAPPING_SEMANTICS.md) for predicate semantics (`skos:
 
 ## Documentation
 
+- [Record content filters](docs/record-content-profile.md) — searchable aliases, rejected-label provenance and mapping citation links on the ingredient cards
 - [Curation Guide](docs/CURATION_GUIDE.md) - Step-by-step curation workflow
 - [Role Curation Workflow](docs/ROLE_CURATION_WORKFLOW.md) - Media ingredient role assignment workflow
 - [Schema Reference](docs/SCHEMA_REFERENCE.md) - Data model documentation

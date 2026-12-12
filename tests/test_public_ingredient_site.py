@@ -15,6 +15,39 @@ from mediaingredientmech.stable_ids import (
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_optional_card_rows_match_rendered_content():
+    from mediaingredientmech.content_profile import content_vector
+    from mediaingredientmech.render_ingredient_pages import make_env
+
+    record = {"preferred_term": "A", "identifier": "TEST:1", "synonyms": [
+        None, {"synonym_text": "   "}, {"synonym_text": " ", "synonym_type": "REJECTED_LABEL"},
+    ], "ontology_mapping": {"evidence": [None, {"pmid": "  ", "doi": " "}]}}
+    assert content_vector(record) == "---"
+    template = make_env().get_template("ingredient.html.j2")
+    html = template.render(ingredient=record)
+    assert 'id="rejected-labels"' not in html and 'id="synonyms"' not in html
+    assert 'href="https://pubmed.ncbi.nlm.nih.gov/' not in html
+    assert 'href="https://doi.org/' not in html
+    record["synonyms"].extend([{"synonym_text": "First"}, {"synonym_text": "Old", "synonym_type": "REJECTED_LABEL"}])
+    record["ontology_mapping"]["evidence"].append({"pmid": 123})
+    assert content_vector(record) == "+++"
+    assert 'href="https://pubmed.ncbi.nlm.nih.gov/123/"' in template.render(ingredient=record)
+    record["ontology_mapping"] = {}
+    assert content_vector(record) == "++/"
+
+
+def test_check_only_rejects_matching_drift_in_both_public_asset_copies(corpus, builder, tmp_path):
+    repo, _ = corpus
+    output = tmp_path / "site"
+    builder.build_site(repo, output)
+    for directory in (repo / "docs", output):
+        (directory / "record-facets.js").write_text("stale release")
+    with pytest.raises(ValueError, match="pinned release"):
+        builder.check_site(repo, output)
+    with pytest.raises(ValueError, match="pinned release"):
+        builder.build_site(repo, tmp_path / "second")
+
+
 @pytest.fixture
 def builder():
     spec = importlib.util.spec_from_file_location(
@@ -30,7 +63,7 @@ def corpus(tmp_path, builder, monkeypatch):
     repo = tmp_path / "repo"
     docs = repo / "docs"
     docs.mkdir(parents=True)
-    for name in ("index.html", "browser.html", "theme-toggle.js", "map-record-navigation.js", "ingredient_umap.html", "ingredient_graph.html"):
+    for name in ("index.html", "browser.html", "theme-toggle.js", "map-record-navigation.js", "ingredient_umap.html", "ingredient_graph.html", *builder.CONTENT_ASSETS):
         (docs / name).write_text((ROOT / "docs" / name).read_text())
     (docs / "data").mkdir()
     for name in ("ingredient_umap.json", "ingredient_graph.json"):
@@ -71,6 +104,15 @@ def test_public_catalog_routes_render_typed_components_and_escape_index(corpus, 
     assert builder.build_site(repo, output) == 1
     builder.check_site(repo, output)
     data = json.loads((output / "data/ingredients.json").read_text())
+    assert data["ingredients"][0]["content_vector"] == "--/"
+    assert [f["key"] for f in data["metadata"]["content_profile"]["features"]] == ["aliases", "rejected", "citations"]
+    assert 'data-state="inapplicable"' in (output / "records/index.html").read_text()
+    receipt = json.loads((output / "records/build.json").read_text())
+    pinned = json.loads((builder.CONTENT_DIR / "release.json").read_text())["files"]
+    for file, checksum in pinned.items():
+        assert receipt["build_inputs"]["shared-content/" + file] == checksum
+    for file in builder.CONTENT_ASSETS:
+        assert receipt["assets"][file] == pinned[file]
     page = output / data["ingredients"][0]["detail_page"]
     assert page.is_file()
     assert page.relative_to(output).as_posix() == "records/ingredient/mapped/Mix_tea.html"
