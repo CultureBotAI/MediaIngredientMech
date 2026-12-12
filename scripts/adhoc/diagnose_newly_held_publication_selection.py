@@ -28,6 +28,16 @@ NATIVE = "a8928a885c5dd9f0cd3620c28bd502bdf41ae2e826e5aa83b0767f27f25de670"
 SIDECAR = "60c3040b7eb1dba370cc67318c98962e96b42e2c497e64ce7bc55b4554e2fbbd"
 MANIFEST = "86754be99eaf3b0d6f2f74c4e1720c842a8a2d6bbad631fb7b5c0bde057ce0e6"
 RELEASE = "1e5357160774064ae652e6494dbc20cc3906a70117019b8be526053847c16ea9"
+PUBLISHED_COMPARISON = (
+    "reports/successor_sssom_20261208/native-selection-newly-held-17/selection.json"
+)
+PUBLISHED_REV = "a61317dce40759b9964153eaca58290c3f9e73f9"
+PUBLISHED_SHA = "4e58933d83ebd4b7cd0c3cca3dd05ebb59c810ee9b9ba63b0cec33e930dce29d"
+COMMENT_REASONS = {
+    429: "The current Ardacin B owner replaces the obsolete broad parent. Retain the original assertion and comment in historical provenance.",
+    1570: "The hydrated owner has its own exact NCI identity. Preserve the previous CAS object as diagnostic history under the active withdrawal.",
+    1571: "The hydrated owner has its own exact NCI identity. Preserve the historical local object without describing the NCI identity as its broad parent.",
+}
 
 
 def sha(raw):
@@ -65,7 +75,7 @@ class Originals(dict):
         return self[name]
 
 
-def selector():
+def selector(revision):
     raw = from_base(LOADER)
     # These are the two bootstrap sources that execute before capture is returned.
     for path in (
@@ -79,7 +89,7 @@ def selector():
     capture, op = module.load(ROOT, raw)
     require(capture.git["state"] == "git_commit", "Uncommitted native selector")
     for path, (raw, _) in capture.files.items():
-        require(raw == blob(BASE, path), f"Operator differs from selected revision: {path}")
+        require(raw == blob(revision, path), f"Operator differs from selected revision: {path}")
     return capture, op
 
 
@@ -170,8 +180,90 @@ def choose_scope(requested, prior, generated, records, index):
     return related
 
 
-def inspect(products, release, only):
-    capture, op = selector()
+def check_comments(op, loaded, selected, entries, only):
+    prior = json.loads(
+        checked(
+            blob(PUBLISHED_REV, PUBLISHED_COMPARISON), PUBLISHED_SHA, "original selector comparison"
+        )
+    )
+    prior_by_pos = {
+        pre["original_position"]: entry
+        for entry in prior["all_subject_rows"]
+        for pre in entry["canonical_preimages"]
+    }
+    positions = {only} if only is not None else set(COMMENT_REASONS)
+    require(positions <= COMMENT_REASONS.keys(), "No comment correction specified for position")
+    choices, targets = {}, {}
+    for entry, item in zip(entries, selected["rows"], strict=True):
+        for pre in entry["canonical_preimages"]:
+            pos = pre["original_position"]
+            if pos in positions:
+                require(
+                    prior_by_pos[pos] == entry and pre["release_disposition"] == "WITHHOLD",
+                    "Historical physical selection or current hold differs",
+                )
+                require(len(entry["canonical_preimages"]) == 1, "Ambiguous original position")
+                choices[item["entry_id"]] = {
+                    "input_sha256": op.comment_input_sha256(item),
+                    "reason": COMMENT_REASONS[pos],
+                }
+                targets[item["entry_id"]] = (pos, entry)
+    require({pos for pos, _ in targets.values()} == positions, "Incomplete comment cohort")
+    loaded.request["generated_comments"] = choices
+    corrected = op._selection(loaded)
+    require(
+        {k: v for k, v in corrected.items() if k != "rows"}
+        == {k: v for k, v in selected.items() if k != "rows"},
+        "Unrelated selection history or suppressions changed",
+    )
+    results = []
+    for before, after in zip(selected["rows"], corrected["rows"], strict=True):
+        key = before["entry_id"]
+        if key not in targets:
+            require(before == after, "Unselected native row changed")
+            continue
+        pos, entry = targets[key]
+        raw = before["proposed_row"]
+        expected = dict(raw, comment=before["candidate_row"]["comment"])
+        require(
+            raw != expected
+            and after
+            == dict(
+                before,
+                proposed_row=expected,
+                generated_comment_selection={
+                    **choices[key],
+                    "prior_proposed_row_sha256": digest(raw),
+                },
+            ),
+            "Selected row changed outside the generated comment",
+        )
+        results.append(
+            {
+                "canonical_position": pos,
+                "subject_id": entry["subject_id"],
+                "owner_path": entry["owner_path"],
+                "owner_sha256": entry["owner_sha256"],
+                "generated_position": entry["original_generation_position"],
+                "historical_row": entry["canonical_preimages"][0],
+                "generated_row": before["candidate_row"],
+                "generated_sha256": digest(before["candidate_row"]),
+                "unamended_row": raw,
+                "corrected_row": expected,
+                "corrected_sha256": digest(expected),
+                "scoped_entry_id": key,
+                "scoped_selection": after["generated_comment_selection"],
+                "selector_disposition": after["disposition"],
+                "release_disposition": "WITHHOLD",
+            }
+        )
+    return sorted(results, key=lambda item: item["canonical_position"])
+
+
+def inspect(products, release, only, operator_revision=None):
+    revision = operator_revision or BASE
+    require(re.fullmatch("[a-f0-9]{40}", revision), "Provide an immutable operator commit")
+    capture, op = selector(revision)
     man, cand, new_side, inputs, owners, records = generation(products, op)
     old_raw = from_base(op.CANONICAL, CANONICAL)
     prior_raw = from_base(op.SUPPRESSIONS, PRIOR_SUPPRESSION)
@@ -187,7 +279,11 @@ def inspect(products, release, only):
         len(comparison) == len({r["source_position"] for r in comparison}) == 17,
         "Comparison does not contain 17 distinct held positions",
     )
-    cases = [r for r in comparison if only is None or r["source_position"] == only]
+    # The formally withdrawn CAS row 1570 shares its hydrated owner with new hold 1571.
+    scope_position = 1571 if operator_revision and only == 1570 else only
+    cases = [
+        r for r in comparison if scope_position is None or r["source_position"] == scope_position
+    ]
     require(cases, "Position outside the selected cohort")
     requested = {r["held_row"]["subject_id"] for r in cases}
     index = op.build_record_index(records)
@@ -352,6 +448,30 @@ def inspect(products, release, only):
             }
         )
     capture.verify()
+    if operator_revision is not None:
+        corrected = check_comments(op, loaded, selected, entries, only)
+        capture.verify()
+        return {
+            "scope": "Subject-scoped native selection against the historical physical generation. Recompute the full publication entry IDs and input hashes and obtain both full-row assessments on the release candidate.",
+            "operator_revision": revision,
+            "operator_sha256": sha(
+                blob(revision, "src/mediaingredientmech/curate/stable_sssom_publication.py")
+            ),
+            "original_selection_sha256": PUBLISHED_SHA,
+            "canonical_sha256": CANONICAL,
+            "release_sha256": RELEASE,
+            "generation_manifest_sha256": MANIFEST,
+            "generated_sssom_sha256": NATIVE,
+            "canonical_suppression_sha256": PRIOR_SUPPRESSION,
+            "generated_suppression_sha256": SIDECAR,
+            "authenticated_generation_owners": len(owners),
+            "original_canonical_rows": len(old),
+            "original_generated_rows": len(generated),
+            "native_rows_compared": len(entries),
+            "corrections": corrected,
+            "release_decisions_added": 0,
+            "source_bindings_added": 0,
+        }
     return {
         "scope": "Historical native generation, subject-scoped publication selection; no historical scientific reviews submitted and no installation requested.",
         "selector_source_base": BASE,
@@ -392,8 +512,12 @@ if __name__ == "__main__":
     parser.add_argument("release", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--only-position", type=int)
+    parser.add_argument(
+        "--comment-operator",
+        help="Test the selected generated comments with this exact operator commit",
+    )
     args = parser.parse_args()
-    report = inspect(args.products, args.release, args.only_position)
+    report = inspect(args.products, args.release, args.only_position, args.comment_operator)
     encoded = (json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
     with args.output.open("xb") as stream:
         stream.write(encoded)
@@ -401,8 +525,10 @@ if __name__ == "__main__":
     print(
         json.dumps(
             {
-                "cases": len(report["cases"]),
-                "native_rows": len(report["all_subject_rows"]),
+                "cases": len(report.get("corrections", report.get("cases", []))),
+                "native_rows": report["native_rows_compared"]
+                if "corrections" in report
+                else len(report["all_subject_rows"]),
                 "sha256": sha(encoded),
             }
         )

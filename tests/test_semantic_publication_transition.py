@@ -13,16 +13,25 @@ import yaml
 from mediaingredientmech.curate import stable_sssom_publication as pub
 from mediaingredientmech.validation import semantic_transition as transition
 from mediaingredientmech.validation.current_semantic_release import Inputs
-from tests.test_stable_sssom_publication import PublicationFixture, api
+from tests.test_stable_sssom_publication import PublicationFixture, api, comment_choice
 
 
 @pytest.fixture(scope="module")
 def produced(tmp_path_factory):
     directory = tmp_path_factory.mktemp("native-semantic-publication")
+    return produce(directory)
+
+
+def produce(directory, *, choose_comment=False):
     original = directory / "original"
     with pytest.MonkeyPatch.context() as patch:
         fixture = PublicationFixture(original, patch, None)
-        request, stage, _ = fixture.prepare()
+        request = (
+            fixture.request(generated_comments=comment_choice(fixture)[1])
+            if choose_comment
+            else None
+        )
+        request, stage, _ = fixture.prepare(request)
         acceptance = fixture.accept(request, stage)
         receipt = fixture.destination(request, "applied")
         pub.apply(fixture.root, stage, acceptance, receipt, enabled=True)
@@ -89,6 +98,35 @@ def test_current_installed_full_row_cannot_drift(case):
     )
     with pytest.raises(ValueError, match="staged/installed canonical output differs"):
         run(case)
+
+
+def test_reviewed_comment_is_reconstructed_after_relocation(tmp_path):
+    result = run(produce(tmp_path, choose_comment=True))
+    provenance = result["provenance"]
+    row = next(r for r in provenance["selection"]["rows"] if "generated_comment_selection" in r)
+    assert row["disposition"] == "INSTALL_WITHHOLD"
+    assert row["proposed_row"]["comment"] == row["candidate_row"]["comment"]
+    assert "Synthetic original provenance comment" in row["before_rows"][0]["row"]["comment"]
+    assert "MIM:synthetic-original-source" in row["proposed_row"]["source"].split("|")
+    assert len(provenance["reviews"]) == 2 and provenance["ordinary_release_review_required"]
+    assert provenance["scientific_approval_added"] is False
+    evidence = result["evidence"]
+    receipt = evidence.packet["publication"]
+    root = receipt["root"]
+    manifest = evidence.document(root, receipt["manifest"])
+    source = "src/mediaingredientmech/curate/stable_sssom_publication.py"
+    stale = copy.deepcopy(manifest)
+    stale["producer"]["files"][source] = "0" * 64
+    with pytest.raises(ValueError, match="matching publication producer"):
+        transition._verify_comment_producer(evidence, root, stale)
+    for field, value in (("schema_version", 0), ("status", "unchecked"), ("runtime", {})):
+        stale = copy.deepcopy(manifest)
+        stale["producer"][field] = value
+        with pytest.raises(ValueError, match="matching publication producer"):
+            transition._verify_comment_producer(evidence, root, stale)
+    del manifest["inputs"][source]
+    with pytest.raises(ValueError, match="missing comment producer input"):
+        transition._verify_comment_producer(evidence, root, manifest)
 
 
 def test_historical_stable_endpoint_is_an_exact_byte_link(case):
