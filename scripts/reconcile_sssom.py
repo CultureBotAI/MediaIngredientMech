@@ -8,14 +8,18 @@ the *mapping content* against the curated data (the source of truth) — the fai
 mode that let it drift silently before. It complements
 `validate_sssom_invariants.py` (structural invariants) by checking *currency*.
 
-Drift kinds (curated MAPPED records with an ontology_id are authoritative):
+Drift kinds (curated MAPPED records with an ontology_id supply expectations):
   GAP     — a mapped record has no SSSOM subject row (reported, not auto-added:
             full new-row provenance can't be synthesised)
-  ORPHAN  — an SSSOM subject has no mapped record (record removed or now REJECTED)
+  ORPHAN  — an SSSOM subject has no current owner (pre-MIM: no mapped label)
   STALE   — the subject's ontology row carries an id other than the record's
             current ontology_id (e.g. curated migrated to a generic/parent term)
   PREDICATE — the current non-identity ontology row has a predicate other than
               the one implied by the record's mapping_quality
+
+Permanent subjects are joined by exact mim_id. Historical labels and non-mapped
+owners remain separate findings; neither permits deleting or promoting a row.
+Missing/ambiguous owners and historical labels make --apply refuse before writes.
 
 Modes:
   --check (default)  read-only; print drift; exit 1 if any (use as a CI gate)
@@ -30,6 +34,7 @@ Usage:
 import argparse
 import csv
 import io
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -56,6 +61,7 @@ from mediaingredientmech.sssom_grading import (  # noqa: E402
 )
 from mediaingredientmech.utils.object_source import OBJECT_SOURCE  # noqa: E402
 from mediaingredientmech.additional_mappings import assertions, row_assertion  # noqa: E402
+from mediaingredientmech.stable_ids import StableIdError, validate_id  # noqa: E402
 
 # Object-id prefixes that denote an ONTOLOGY mapping row (vs a registry/identity
 # row such as cas: / kgmicrobe.*). The stale ontology row must be recognised by
@@ -118,7 +124,19 @@ def validate_stable_subjects(curated: dict, rows: list[dict]) -> None:
 
 
 def find_drift(curated: dict, rows: list[dict]) -> dict[str, list]:
+    """Compare permanent subjects when present; preserve the pre-MIM interface.
+
+    Display labels are diagnostic evidence, never an ownership join. The
+    comparison view below only changes dictionary keys in memory; original
+    records, rows and their historical labels remain untouched.
+    """
+    if _permanent_mode(curated, rows):
+        return _permanent_drift(curated, rows)
     _additional_rows(curated, rows)
+    return _label_drift(curated, rows)
+
+
+def _label_drift(curated: dict, rows: list[dict]) -> dict[str, list]:
     by_label: dict[str, list[dict]] = defaultdict(list)
     for row in rows:
         by_label[row["subject_label"]].append(row)
@@ -170,6 +188,79 @@ def find_drift(curated: dict, rows: list[dict]) -> dict[str, list]:
         "predicate": predicate,
         "grade": grade,
     }
+
+
+def _permanent_mode(curated, rows):
+    return any("mim_id" in record for record in curated["ingredients"]) or any(
+        re.fullmatch(r"MIM:[0-9]{7}", str(row.get("subject_id", ""))) for row in rows
+    )
+
+
+def _permanent_drift(curated, rows):
+    candidates = defaultdict(list)
+    ownership = []
+    for position, record in enumerate(curated["ingredients"], 1):
+        try:
+            identity = validate_id(record.get("mim_id"))
+        except StableIdError:
+            ownership.append((f"record {position}", "missing or invalid permanent ID"))
+            continue
+        candidates[identity].append(record)
+    owners = {}
+    for identity, records in sorted(candidates.items()):
+        if len(records) != 1:
+            ownership.append((identity, f"ambiguous owner: {len(records)} records"))
+        else:
+            owners[identity] = records[0]
+
+    by_id = defaultdict(list)
+    for position, row in enumerate(rows, 1):
+        try:
+            identity = validate_id(row.get("subject_id"))
+        except StableIdError:
+            ownership.append((f"source position {position}", "missing or invalid permanent subject"))
+            continue
+        if identity in candidates and identity not in owners:
+            continue  # Already reported as ambiguous; never select a representative.
+        by_id[identity].append(row)
+
+    # Keep the additional-assertion contract on the original, unmodified cells.
+    _additional_rows({"ingredients": list(owners.values())}, rows)
+    comparison_records = [dict(record, preferred_term=identity) for identity, record in owners.items()]
+    comparison_rows = [dict(row, subject_label=identity) for identity, group in by_id.items() for row in group]
+    drift = _label_drift({"ingredients": comparison_records}, comparison_rows)
+    historical = []
+    non_mapped = []
+    for identity, group in sorted(by_id.items()):
+        owner = owners.get(identity)
+        if owner is None:
+            continue  # Missing exact owner remains an actionable orphan.
+        labels = sorted({row["subject_label"] for row in group if row["subject_label"] != owner["preferred_term"]})
+        if labels:
+            historical.append((identity, labels, owner["preferred_term"]))
+        if owner.get("mapping_status") != "MAPPED" or not (owner.get("ontology_mapping") or {}).get("ontology_id"):
+            non_mapped.append((identity, owner.get("mapping_status"), "no eligible current mapping"))
+    drift["orphans"] = [identity for identity in drift["orphans"] if identity not in owners]
+    # Preserve the exact five-key result for clean and pre-MIM callers.
+    for key, findings in (("historical_labels", historical), ("non_mapped", non_mapped), ("ownership", ownership)):
+        if findings:
+            drift[key] = findings
+    return drift
+
+
+def load_curated(rows=None):
+    """Read both current collections so non-mapped permanent owners stay visible.
+
+    Legacy callers with no permanent IDs retain their original mapped-only
+    input. A missing supplemental collection cannot supply an inferred owner;
+    its source subjects will instead be reported as missing owners.
+    """
+    curated = yaml.safe_load(CURATED.read_text())
+    supplemental = CURATED.with_name("unmapped_ingredients.yaml")
+    if _permanent_mode(curated, rows or []) and supplemental != CURATED and supplemental.is_file():
+        other = yaml.safe_load(supplemental.read_text())
+        curated = dict(curated, ingredients=[*curated["ingredients"], *other["ingredients"]])
+    return curated
 
 
 def _canonical_label_resolver():
@@ -268,6 +359,14 @@ def _additional_rows(curated, rows):
 
 def apply_reconcile(curated: dict, date: str) -> tuple[int, int, int, int]:
     header, col_line, data_lines, rows = _read_sssom()
+    if _permanent_mode(curated, rows):
+        drift = find_drift(curated, rows)
+        labels = [record["preferred_term"] for record in curated["ingredients"]]
+        if any(drift.get(key) for key in ("historical_labels", "non_mapped", "ownership", "orphans")) or len(labels) != len(set(labels)):
+            raise ValueError(
+                "Refusing --apply: permanent ownership or historical-label discrepancies "
+                "require explicit reviewed changes; no rows were changed"
+            )
     validate_stable_subjects(curated, rows)
     extra = _additional_rows(curated, rows)
     cols = col_line.rstrip("\n").split("\t")
@@ -386,9 +485,8 @@ def main() -> int:
     parser.add_argument("--date", help="Run date for --apply, e.g. 2026-06-05")
     args = parser.parse_args()
 
-    curated = yaml.safe_load(CURATED.read_text())
     _, _, _, rows = _read_sssom()
-    validate_stable_subjects(curated, rows)
+    curated = load_curated(rows)
     drift = find_drift(curated, rows)
     total = sum(len(v) for v in drift.values())
 
@@ -396,7 +494,7 @@ def main() -> int:
     print(f"  GAP    (mapped record, no SSSOM row):   {len(drift['gaps'])}")
     for t in drift["gaps"][:50]:
         print(f"     - {t}")
-    print(f"  ORPHAN (SSSOM row, no/REJECTED record): {len(drift['orphans'])}")
+    print(f"  ORPHAN (SSSOM subject, no eligible owner): {len(drift['orphans'])}")
     for t in drift["orphans"][:50]:
         print(f"     - {t}")
     print(f"  STALE  (row lacks current ontology_id): {len(drift['stale'])}")
@@ -417,11 +515,18 @@ def main() -> int:
             if got != expect:
                 print(f"         {name}: present {got!r}, expected {expect!r}")
 
+    for key, title in (("historical_labels", "HISTORICAL LABEL"),
+                       ("non_mapped", "NON-MAPPED OWNER"), ("ownership", "OWNERSHIP")):
+        if key in drift:
+            print(f"  {title}: {len(drift[key])}")
+            for finding in drift[key][:50]:
+                print(f"     - {finding}")
+
     if not args.apply:
         if total == 0:
             print("\nOK: SSSOM is in sync with the curated data.")
             return 0
-        print(f"\nDRIFT: {total} issue(s). Reconcile: python scripts/reconcile_sssom.py --apply --date <YYYY-MM-DD>")
+        print(f"\nDRIFT: {total} finding(s). Review each owner/assertion; historical labels and ownership discrepancies block --apply.")
         return 1
 
     if not args.date:
