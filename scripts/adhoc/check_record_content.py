@@ -254,6 +254,14 @@ def browser(site, rows, profile, snapshots):
         static.get_by_role("button", name="Filter in browser").click()
         assert "content-citations=present" in static.url
         restored = chrome.new_page()
+        restored.goto(site + "?content-future=present")
+        expect(restored.locator("#content-unavailable")).to_be_visible()
+        expect(restored.locator("#results-status")).to_have_text(
+            "Content-filtered results are unavailable."
+        )
+        restored.get_by_role("button", name="Clear search and filters").click()
+        expect(restored.locator("#content-unavailable")).to_be_hidden()
+        expect(restored.locator(".ingredient-card")).to_have_count(len(rows))
         restored.goto(static.url)
         expect(restored.locator(".ingredient-card")).to_have_count(
             sum(r["content_vector"][2] == "+" for r in rows)

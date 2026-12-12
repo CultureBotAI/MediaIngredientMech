@@ -656,6 +656,7 @@
             const unavailableSelection = [...currentParams].some(([key, value]) =>
                 key.startsWith('content-') && Object.hasOwn(stateNames, value) &&
                 !contentControls.some(control => control.name === key));
+            document.getElementById('content-unavailable').hidden = Boolean(contentView) && !unavailableSelection;
             if (unavailableSelection) {
                 document.getElementById('ingredient-list').innerHTML = '';
                 document.getElementById('filtered-count').textContent = 'Unavailable';
