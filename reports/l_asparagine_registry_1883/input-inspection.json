@@ -1,0 +1,84 @@
+{
+  "status": "inspection_only",
+  "repository": "CultureBotAI/MediaIngredientMech",
+  "source": {
+    "git_revision": "a61317dce40759b9964153eaca58290c3f9e73f9",
+    "state": "working_tree",
+    "inputs": [
+      {
+        "path": "MAPPING_SEMANTICS.md",
+        "sha256": "a65b37f42339e0469aa4f3b6e088a12d08aa30de573babff8f373ea4d5d16c58",
+        "role": "context"
+      },
+      {
+        "path": "data/ingredients/mapped/L-Asparagine_Monohydrate.yaml",
+        "sha256": "82f9cbcd49b0c111ef6c9dc9a156bdb80e5ea9dc14228e85cf883439e0e3d388",
+        "role": "target"
+      },
+      {
+        "path": "reports/l_asparagine_registry_1883/held-row.tsv",
+        "sha256": "ceaf87ca8b0e61e3a2dcb715f666a389c4fa5fc8fe5c2844251c4ca8abcf53f0",
+        "role": "context"
+      },
+      {
+        "path": "reports/l_asparagine_registry_1883/native-proposal.tsv",
+        "sha256": "5afd6c6899d877c77406b5f6a0032bb940cfba32dcfcd669713f19c816207886",
+        "role": "context"
+      },
+      {
+        "path": "reports/l_asparagine_registry_1883/ncit-material-identity.json",
+        "sha256": "e0d35668b2a7a56db8df8703ec1338eda3f97be3946ac6e52d285b5bfff76fe6",
+        "role": "context"
+      },
+      {
+        "path": "reports/l_asparagine_registry_1883/row-evidence.json",
+        "sha256": "3ea002b3e26337790fcc80545f1058fd43bd34ecd0413550180b0d6226ae2966",
+        "role": "target"
+      },
+      {
+        "path": "reports/successor_sssom_20261208/native-selection-newly-held-17/selection.json",
+        "sha256": "4e58933d83ebd4b7cd0c3cca3dd05ebb59c810ee9b9ba63b0cec33e930dce29d",
+        "role": "context"
+      },
+      {
+        "path": "scripts/adhoc/inspect_l_asparagine_registry_1883.py",
+        "sha256": "8994af02f7aec69f2cbc4112738d892bd6d368cc176ae56075da2d5eae6e2680",
+        "role": "context"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "target_id": "registry-row-1571",
+      "path": "reports/l_asparagine_registry_1883/row-evidence.json",
+      "label": "Complete native registry proposal for held row 1571",
+      "kind": "snapshot_row",
+      "selector": "$.native_registry_proposal",
+      "semantic_digest": {
+        "algorithm": "sha256",
+        "sha256": "3592f9cc7482a42f6ecae5677a3af15e4d5a832981aea1906d6692d5a9714ea7",
+        "description": "SHA-256 of sorted-key compact UTF-8 JSON for all 13 SSSOM fields, ensure_ascii=false."
+      },
+      "owner_paths": [
+        {
+          "repository": "CultureBotAI/MediaIngredientMech",
+          "path": "data/ingredients/mapped/L-Asparagine_Monohydrate.yaml",
+          "role": "maintained material owner"
+        }
+      ]
+    },
+    {
+      "target_id": "hydrate-owner",
+      "path": "data/ingredients/mapped/L-Asparagine_Monohydrate.yaml",
+      "label": "MIM:0001410 chemical form compared with NCIT:C87433",
+      "kind": "maintained",
+      "owner_paths": [
+        {
+          "repository": "CultureBotAI/MediaIngredientMech",
+          "path": "data/ingredients/mapped/L-Asparagine_Monohydrate.yaml",
+          "role": "maintained material owner"
+        }
+      ]
+    }
+  ]
+}
