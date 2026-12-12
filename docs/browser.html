@@ -138,6 +138,10 @@
         }
 
         @media (max-width: 720px) {
+            .header h1 {
+                font-size: clamp(1.5rem, 7vw, 2rem);
+                overflow-wrap: anywhere;
+            }
             .layout {
                 grid-template-columns: 1fr;
             }
@@ -496,16 +500,24 @@
         const stateNames = {present:'Recorded', missing:'Not recorded', unassessed:'Not assessed', inapplicable:'Inapplicable'};
 
         function installContent(profile, rows) {
-            contentView = profile && window.MechContentFacets && window.MechContentFacets.create(profile);
             const panel = document.getElementById('content-options');
             const legend = document.getElementById('content-legend');
-            contentControls = [];
+            const warning = document.getElementById('content-unavailable');
+            contentControls = []; contentView = null;
             panel.innerHTML = ''; legend.innerHTML = '';
-            document.getElementById('content-unavailable').hidden = Boolean(contentView);
-            if (!contentView) return;
+            warning.hidden = false;
+            if (!profile || !window.MechContentFacets) return;
+            try {
+                const viewer = window.MechContentFacets.create(profile);
+                panel.innerHTML = viewer.controls(viewer.counts(rows.map(r => r.content_vector)));
+                legend.innerHTML = viewer.legend();
+                contentView = viewer;
+            } catch {
+                panel.innerHTML = ''; legend.innerHTML = '';
+                return;
+            }
+            warning.hidden = true;
             contentKeys = profile.features.map(f => f.key);
-            panel.innerHTML = contentView.controls(contentView.counts(rows.map(r => r.content_vector)));
-            legend.innerHTML = contentView.legend();
             contentControls = [...panel.querySelectorAll('[data-content-filter]')];
             contentControls.forEach(c => c.addEventListener('change', applyFilters));
         }

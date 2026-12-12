@@ -20,6 +20,31 @@ from mediaingredientmech.synonym_policy import is_resolving_synonym
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def layout_probe(site):
+    from playwright.sync_api import expect, sync_playwright
+
+    with sync_playwright() as pw:
+        chrome = pw.chromium.launch(channel="chrome")
+        page = chrome.new_page(viewport={"width": 320, "height": 844})
+        page.goto(site)
+        expect(page.locator(".ingredient-card").first).to_be_visible(timeout=20000)
+        print(
+            page.evaluate("""() => {
+            const all = [...document.querySelectorAll('body *')];
+            const over = all.filter(e => e.scrollWidth > e.clientWidth+1).map(e => [e.tagName,e.id,e.className,e.clientWidth,e.scrollWidth]);
+            const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            const spill = [];
+            while (walk.nextNode()) {
+              const n=walk.currentNode; if (!n.textContent.trim() || !n.parentElement.offsetWidth) continue;
+              const r=new Range(); r.selectNodeContents(n);
+              if (r.getBoundingClientRect().right > innerWidth) spill.push([n.parentElement.tagName,n.parentElement.className,Math.round(r.getBoundingClientRect().right)]);
+            }
+            return [innerWidth, document.documentElement.scrollWidth, over.slice(0,30), spill.slice(0,15)];
+        }""")
+        )
+        chrome.close()
+
+
 class ContentHTML(HTMLParser):
     def __init__(self, text):
         super().__init__()
@@ -76,7 +101,7 @@ class ContentHTML(HTMLParser):
             self.current = ""
 
 
-def browser(site, rows, snapshots):
+def browser(site, rows, profile, snapshots):
     from playwright.sync_api import expect, sync_playwright
 
     by_id = {r["record_id"]: r for r in rows}
@@ -141,10 +166,12 @@ def browser(site, rows, snapshots):
                       ({present:'+',missing:'-',unassessed:'?',inapplicable:'/'})[c.dataset.state]).join('')])""")
                 assert dict(actual) == {r["detail_page"]: r["content_vector"] for r in rows}
             assert not errors, errors
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.evaluate(
-                """() => [...document.querySelectorAll('body *')].map(e => [e.tagName, e.id, e.className,
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (
+                page.evaluate(
+                    """() => [...document.querySelectorAll('body *')].map(e => [e.tagName, e.id, e.className,
                     Math.round(e.getBoundingClientRect().width),Math.round(e.getBoundingClientRect().right)])
                     .filter(el => el[4] > innerWidth).sort((a,b) => b[4]-a[4]).slice(0,8)"""
+                )
             )
             print(width, "px;", len(mixed), "mixed matches")
             page.close()
@@ -165,6 +192,46 @@ def browser(site, rows, snapshots):
         )
         error.get_by_role("button", name="Clear search and filters").click()
         expect(error.locator(".ingredient-card")).to_have_count(len(rows))
+        saved = rows[0]
+        for case, vector in (
+            ("invalid-profile", saved["content_vector"]),
+            ("invalid-vector", "!"),
+            ("unknown", "?--"),
+        ):
+            sample = chrome.new_page()
+            mock = {
+                "ingredients": [dict(saved, content_vector=vector)],
+                "metadata": {
+                    "total_ingredients": 1,
+                    "mapped_count": int(saved["mapping_status"] == "MAPPED"),
+                    "unmapped_count": int(saved["mapping_status"] == "UNMAPPED"),
+                    "content_profile": {**profile, "version": 99}
+                    if case == "invalid-profile"
+                    else profile,
+                },
+            }
+            sample.route(
+                "**/data/ingredients.json", lambda route, data=mock: route.fulfill(json=data)
+            )
+            sample.goto(site + "?content-aliases=unassessed")
+            cards = sample.locator(".ingredient-card")
+            if case == "unknown":
+                expect(cards).to_have_count(1)
+                expect(cards.locator('[data-feature="aliases"]')).to_have_attribute(
+                    "data-state", "unassessed"
+                )
+                sample.goto(site + "?content-aliases=missing")
+                expect(sample.locator("#results-status")).to_have_text("Showing 0 of 1 ingredients")
+            else:
+                expect(sample.locator("#content-unavailable")).to_be_visible()
+                expect(sample.locator("#results-status")).to_have_text(
+                    "Content-filtered results are unavailable."
+                )
+                sample.get_by_role("button", name="Clear search and filters").click()
+                expect(cards).to_have_count(1)
+                sample.locator("#search").fill("no-such-ingredient")
+                expect(cards).to_have_count(0)
+            sample.close()
         static = chrome.new_page(java_script_enabled=False)
         static.goto(urljoin(site, "records/index.html"))
         expect(static.locator(".mech-content-strip")).to_have_count(len(rows))
@@ -179,7 +246,10 @@ def main():
     parser.add_argument("--pages", type=Path)
     parser.add_argument("--site", help="Served browser.html for Chrome acceptance")
     parser.add_argument("--screenshots", type=Path)
+    parser.add_argument("--layout", help="Inspect narrow-screen element geometry at this URL")
     args = parser.parse_args()
+    if args.layout:
+        return layout_probe(args.layout)
     states = {}
     resolving = {}
     for path in sorted((ROOT / "data/ingredients").glob("*/*.yaml")):
@@ -221,7 +291,7 @@ def main():
             assert ("evidence-citation" in detail.present) == (vector[2] == "+")
         print("All source, browser and static index vectors and record links verified.")
         if args.site:
-            browser(args.site, rows, args.screenshots)
+            browser(args.site, rows, raw["metadata"]["content_profile"], args.screenshots)
 
 
 if __name__ == "__main__":
