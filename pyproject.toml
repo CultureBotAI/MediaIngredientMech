@@ -115,7 +115,7 @@ addopts = [
 ]
 
 [tool.black]
-force-exclude = '/(scripts/record_review|tests/test_record_review_contract|src/mediaingredientmech/claw_facets/facets)\.py$'
+force-exclude = '/(scripts/record_review|tests/test_record_review_contract)\.py$'
 line-length = 100
 target-version = ["py310", "py311", "py312"]
 include = '\.pyi?$'
@@ -135,7 +135,6 @@ exclude = '''
 '''
 
 [tool.ruff]
-extend-exclude = ["src/mediaingredientmech/claw_facets/facets.py"]
 force-exclude = true
 line-length = 100
 target-version = "py310"
@@ -202,12 +201,6 @@ module = [
     "mediaingredientmech.validation.write_validated",
 ]
 disable_error_code = ["import-not-found", "import-untyped"]
-
-# The release receipt verifies this exact upstream file. Keep the repository's
-# normal type checks on its callers, including the native content profile.
-[[tool.mypy.overrides]]
-module = "mediaingredientmech.claw_facets.facets"
-disable_error_code = ["var-annotated", "type-var"]
 
 [tool.coverage.run]
 omit = [

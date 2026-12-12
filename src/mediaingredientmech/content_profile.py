@@ -1,6 +1,7 @@
 """Reader-visible ingredient documentation in the shared record-content order."""
 
-from .claw_facets.facets import Facets
+from mediaingredientmech_claw_facets.facets import Facets
+
 from .synonym_policy import is_resolving_synonym
 
 PROFILE = {

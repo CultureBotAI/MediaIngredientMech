@@ -18,7 +18,6 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import browser_export  # noqa: E402
 
 from mediaingredientmech import render_ingredient_pages as render  # noqa: E402
-from mediaingredientmech.claw_facets.facets import verify as verify_content_assets  # noqa: E402
 from mediaingredientmech.schema_site import write_schema_site  # noqa: E402
 from mediaingredientmech.stable_ids import (  # noqa: E402
     LIFECYCLE_PATH,
@@ -29,8 +28,10 @@ from mediaingredientmech.stable_ids import (  # noqa: E402
     validate_records,
 )
 from mediaingredientmech.utils.yaml_handler import load_yaml  # noqa: E402
+from mediaingredientmech_claw_facets.facets import verify as verify_content_assets  # noqa: E402
 
 PACKAGE_ROOT = Path(render.__file__).resolve().parent
+CONTENT_DIR = PACKAGE_ROOT.parent / "mediaingredientmech_claw_facets"
 VISUALIZATION_ASSETS = ("data/ingredient_umap.json", "data/ingredient_graph.json")
 CONTENT_ASSETS = ("record-facets.css", "record-facets.js")
 
@@ -88,6 +89,8 @@ def build_inputs(repo: Path) -> dict[str, str]:
         REGISTRY_PATH.as_posix(): repo / REGISTRY_PATH,
         LIFECYCLE_PATH.as_posix(): repo / LIFECYCLE_PATH,
     }
+    for name in ("REVISION", "facets.py", "release.json", *CONTENT_ASSETS):
+        files["shared-content/" + name] = CONTENT_DIR / name
     files.update(
         {
             "template/" + p.relative_to(render.TEMPLATES_DIR).as_posix(): p
@@ -210,9 +213,8 @@ def check_site(repo: Path, output: Path) -> None:
 
 def build_site(repo: Path, output: Path) -> int:
     """Stage, render all records, validate, then promote a new output directory."""
-    release = PACKAGE_ROOT / "claw_facets"
-    verify_content_assets(release)
-    if any((repo / "docs" / name).read_bytes() != (release / name).read_bytes() for name in CONTENT_ASSETS):
+    verify_content_assets(CONTENT_DIR)
+    if any((repo / "docs" / name).read_bytes() != (CONTENT_DIR / name).read_bytes() for name in CONTENT_ASSETS):
         raise ValueError("Browser content assets differ from their pinned release")
     if output.exists():
         raise ValueError(f"Output already exists: {output}; choose a fresh build directory")

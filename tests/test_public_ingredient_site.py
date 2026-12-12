@@ -74,7 +74,12 @@ def test_public_catalog_routes_render_typed_components_and_escape_index(corpus, 
     assert data["ingredients"][0]["content_vector"] == "--/"
     assert [f["key"] for f in data["metadata"]["content_profile"]["features"]] == ["aliases", "rejected", "citations"]
     assert 'data-state="inapplicable"' in (output / "records/index.html").read_text()
-    assert (output / "record-facets.js").stat().st_size > 1000
+    receipt = json.loads((output / "records/build.json").read_text())
+    pinned = json.loads((builder.CONTENT_DIR / "release.json").read_text())["files"]
+    for file, checksum in pinned.items():
+        assert receipt["build_inputs"]["shared-content/" + file] == checksum
+    for file in builder.CONTENT_ASSETS:
+        assert receipt["assets"][file] == pinned[file]
     page = output / data["ingredients"][0]["detail_page"]
     assert page.is_file()
     assert page.relative_to(output).as_posix() == "records/ingredient/mapped/Mix_tea.html"
