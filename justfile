@@ -9,6 +9,10 @@ set dotenv-load := true
 # enabling this changes nothing else.
 set positional-arguments := true
 
+# Audit the full frozen KGM ingredient and substrate inventory against current MIM owners.
+audit-kgm-material-inventory projection_dir prior_dir decisions out:
+    uv run python scripts/adhoc/reconcile_kgm_material_vocabulary.py --repo . --receipt-dir "$1" --vocab "$1/baseline.tsv" "$1/bacdive.tsv" "$1/other.tsv" --open-queue "$2/priority-queue.tsv" --verified "$2/verified-links.tsv" --decisions "$3" --out "$4"
+
 # Validate immutable structured review bundles and their adoption contract.
 check-record-reviews:
     uv run python scripts/record_review.py check
