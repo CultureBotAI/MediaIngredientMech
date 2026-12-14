@@ -7,7 +7,9 @@ deferrals here. Keep the cross-Mech items in sync with the sibling repos'
 governance repository, culturebotai-claw, keeps one too for items no single Mech
 owns.
 
-Last reconciled: 2026-08-21 (measured the `publish-sssom` blocker; item 14 is new and is the top of the queue).
+The December build priority as of 2026-12-07 is source-to-MIM identity review across MediaDive, MetaTraits, MetaTraits/GTDB, MicrobeDecoder, and CultureMech. [P1 tracker #1638](https://github.com/CultureBotAI/MediaIngredientMech/issues/1638)
+
+The 2026-08-21 reconciliation measured the `publish-sssom` blocker and added item 14.
 **#160** was filed on 2026-07-30 for the `trigger_paths` gap described in the
 vendored-sync section below.
 
@@ -108,6 +110,12 @@ and the 61 duplicate identifier PKs in item 2 will produce exactly those flags).
 ---
 
 # Pending & actionable
+
+## P1. Review source ingredient identities for the next KG-Microbe build
+
+Start with three cases from each of the five source groups. The December candidate has 409 MediaDive IDs open for review and one explicitly withheld. The selected KGM inventory adds 92 distinct non-MediaDive compound IDs. CultureMech adds 5,005 open source references. Count the 42 MetaTraits IDs shared with GTDB once and retain both provider names.
+
+For each case, compare the source record to the proposed permanent MIM owner, check historical decisions, and record the evidence for accepting or withholding the link. Track additional producers separately until their distinct ingredient IDs can be counted. [Scope and first-round acceptance criteria](https://github.com/CultureBotAI/MediaIngredientMech/issues/1638)
 
 ## 0. Rebuild and publish `UNIFIED_INGREDIENT_MAPPING.tsv` — DONE (2026-08-13, PR #358)
 
