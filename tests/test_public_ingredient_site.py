@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -105,6 +106,14 @@ def test_public_catalog_routes_render_typed_components_and_escape_index(corpus, 
     builder.check_site(repo, output)
     data = json.loads((output / "data/ingredients.json").read_text())
     assert data["ingredients"][0]["content_vector"] == "--/"
+    tree = (output / "tree.html").read_text()
+    payload = re.search(r'<script id="tree-records" type="application/json">(.*?)</script>', tree, re.S)
+    assert payload
+    row, = json.loads(payload[1])
+    assert row["id"] == "MIM:0000001"
+    assert row["categories"] == ["UNDEFINED_MIXTURE"]
+    assert row["url"] == data["ingredients"][0]["detail_page"] and (output / row["url"]).is_file()
+    assert 'href="tree.html"' in (output / "index.html").read_text()
     assert [f["key"] for f in data["metadata"]["content_profile"]["features"]] == ["aliases", "rejected", "citations"]
     assert 'data-state="inapplicable"' in (output / "records/index.html").read_text()
     receipt = json.loads((output / "records/build.json").read_text())

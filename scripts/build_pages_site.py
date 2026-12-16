@@ -199,6 +199,7 @@ def check_site(repo: Path, output: Path) -> None:
         "data/ingredients.json",
         *VISUALIZATION_ASSETS,
         "records/index.html",
+        "tree.html",
         *CONTENT_ASSETS,
         "records/style.css",
         "index.html",
@@ -253,6 +254,7 @@ def build_site(repo: Path, output: Path) -> int:
         index = stage / "records"
         records = {}
         successful = []
+        tree_rows = []
         for source in files:
             status, ingredient, slug = render.render_one(
                 env, source, index / "ingredient", force=True
@@ -267,7 +269,14 @@ def build_site(repo: Path, output: Path) -> int:
                 "page_sha256": digest(stage / page),
             }
             successful.append({"ingredient": ingredient, "slug": slug})
+            tree_rows.append({
+                "id": ingredient["mim_id"], "label": ingredient.get("preferred_term") or ingredient["mim_id"],
+                "group": "Ingredients", "categories": [ingredient.get("ingredient_type") or "Unassigned ingredient type"],
+                "url": page,
+            })
         render.write_index(index, successful)
+        (stage / "tree.html").write_text(
+            env.get_template("tree.html").render(tree_rows=tree_rows), encoding="utf-8")
         shutil.copyfile(render.TEMPLATES_DIR / "style.css", index / "style.css")
         schema_assets = write_schema_site(
             PACKAGE_ROOT / "schema" / "mediaingredientmech.yaml", stage / "schema"
@@ -280,6 +289,7 @@ def build_site(repo: Path, output: Path) -> int:
             "data/ingredients.json",
             *VISUALIZATION_ASSETS,
             "records/index.html",
+            "tree.html",
             *CONTENT_ASSETS,
             "records/style.css",
             "index.html",
