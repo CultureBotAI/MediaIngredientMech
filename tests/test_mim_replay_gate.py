@@ -223,10 +223,33 @@ def test_reject_substituted_log_or_stats(timing, tmp_path, target):
         for name in ("complete.json", "progress.jsonl", "stats.json"):
             (root / name).write_text(mode)
         (folder / (mode + ".json")).write_text(
-            json.dumps({"artifacts": gate.arm_evidence("case", mode)})
+            json.dumps({"artifacts": gate.arm_evidence("case", mode), "wall_seconds": 3.5})
         )
     assert set(gate.evidence("case")) == {"original", "cached"}
     path = folder / target if target == "cached.log" else tmp_path / "casecached" / target
     path.write_text("original")
     with pytest.raises(ValueError, match="changed evidence"):
         gate.evidence("case")
+
+
+def test_serial_total_must_cover_both_runs(timing, tmp_path, monkeypatch):
+    gate = sys.modules["mim_replay_gate"]
+    folder = tmp_path / "case"
+    folder.mkdir()
+    monkeypatch.setattr(gate, "arm_evidence", lambda label, mode: {})
+    monkeypatch.setattr(gate, "compare", lambda *args: {"matching_decisions": 584})
+    for mode in ("original", "cached"):
+        (folder / (mode + ".json")).write_text(json.dumps({"wall_seconds": 12.5, "artifacts": {}}))
+    proof = {
+        "execution": gate.fingerprint(),
+        "arm_sha256": gate.evidence("case"),
+        "wall_seconds": 25.0,
+        "matching_decisions": 584,
+    }
+    path = folder / "comparison.json"
+    path.write_text(json.dumps(proof))
+    assert gate.readback("case")[1] == 25.0
+    proof["wall_seconds"] = 1.0
+    path.write_text(json.dumps(proof))
+    with pytest.raises(ValueError, match="serial"):
+        gate.readback("case")

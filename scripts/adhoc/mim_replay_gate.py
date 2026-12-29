@@ -146,14 +146,23 @@ def arm_evidence(label, mode):
     return {p.name: sha(p.read_bytes()) for p in paths}
 
 
-def evidence(label):
+def evidence(label, *, elapsed=None):
     base = OUT / label
     proof = {}
+    arm_seconds = 0.0
     for mode in ("cached", "original"):
         raw = (base / (mode + ".json")).read_bytes()
         record = json.loads(raw)
         check(record["artifacts"] == arm_evidence(label, mode), "changed evidence: " + mode)
+        duration = record["wall_seconds"]
+        check(
+            type(duration) in (int, float) and math.isfinite(duration) and duration > 0,
+            "invalid arm duration",
+        )
+        arm_seconds += duration
         proof[mode] = sha(raw)
+    if elapsed is not None:
+        check(elapsed + 0.001 >= arm_seconds, "serial time shorter than both arms")
     return proof
 
 
@@ -161,8 +170,8 @@ def readback(label):
     folder = OUT / label
     proof = json.loads((folder / "comparison.json").read_bytes())
     elapsed = proof.pop("wall_seconds")
-    check(math.isfinite(elapsed) and elapsed > 0, "elapsed time")
-    check(proof.pop("arm_sha256") == evidence(label), "arm proof mismatch")
+    check(type(elapsed) in (int, float) and math.isfinite(elapsed) and elapsed > 0, "elapsed time")
+    check(proof.pop("arm_sha256") == evidence(label, elapsed=elapsed), "arm proof mismatch")
     check(proof.pop("execution") == fingerprint(), "comparison execution")
     result = compare(label + "original", label + "cached", 584)
     check(proof == result, "comparison evidence mismatch")
