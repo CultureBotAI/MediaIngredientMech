@@ -1,0 +1,132 @@
+"""Independent checks on a staged historical lookup (#2137, #2138, #2139)."""
+
+import os
+from pathlib import Path
+
+import pytest
+
+from mediaingredientmech.curate import kgm_alias_checks as checks
+from mediaingredientmech.curate.publication_guard import FrozenFile
+
+KEY = "kgmicrobe.compound:one"
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture
+def snapshot(tmp_path):
+    stage = tmp_path / "stage"
+    files = {}
+    for name in ("manifest.json", "candidate/data/ingredients/mapped/One.yaml"):
+        path = stage / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"original")
+        files[name] = FrozenFile.capture(path)
+    return stage, files
+
+
+@pytest.mark.parametrize("extra", ["file", "directory", "link", "broken", "hardlink", "fifo"])
+def test_unexpected_members_even_if_hidden(snapshot, tmp_path, extra):
+    stage, files = snapshot
+    checks.verify_stage(stage, files)
+    path = stage / "candidate/.extra"
+    if extra == "directory":
+        path.mkdir()
+    elif extra == "file":
+        path.touch()
+    elif extra == "link":
+        path.symlink_to(tmp_path, target_is_directory=True)
+    elif extra == "broken":
+        path.symlink_to(tmp_path / "absent")
+    elif extra == "hardlink":
+        os.link(stage / "manifest.json", tmp_path / "link")
+    else:
+        os.mkfifo(path)
+    with pytest.raises(ValueError):
+        checks.verify_stage(stage, files)
+
+
+@pytest.mark.parametrize("change", ["missing", "same-bytes", "retarget", "edit", "parent"])
+def test_expected_member_must_stay_put(snapshot, tmp_path, change):
+    stage, files = snapshot
+    path = stage / "manifest.json"
+    if change == "edit":
+        path.write_bytes(b"modified")
+    elif change == "parent":
+        (stage / "candidate").rename(tmp_path / "moved")
+        (stage / "candidate").symlink_to(tmp_path / "moved", target_is_directory=True)
+    else:
+        path.rename(tmp_path / "moved")
+        if change == "same-bytes":
+            path.write_bytes(b"original")
+        if change == "retarget":
+            path.symlink_to(tmp_path / "moved")
+    with pytest.raises((OSError, ValueError)):
+        checks.verify_stage(stage, files)
+
+
+def test_errors_and_late_members_fail_closed(snapshot, monkeypatch):
+    stage, files = snapshot
+    real = os.listdir
+
+    def limited(fd):
+        if os.path.samestat(os.fstat(fd), (stage / "candidate").stat()):
+            raise PermissionError("enumeration denied")
+        return real(fd)
+
+    with monkeypatch.context() as m:
+        m.setattr(os, "listdir", limited)
+        with pytest.raises(PermissionError):
+            checks.verify_stage(stage, files)
+    original = FrozenFile.verify
+
+    def mutate(item):
+        original(item)
+        (stage / ".unexpected").touch()
+
+    monkeypatch.setattr(FrozenFile, "verify", mutate)
+    with pytest.raises(ValueError, match="stage contents"):
+        checks.verify_stage(stage, files)
+
+
+def test_only_exact_relative_members(snapshot):
+    stage, files = snapshot
+    for wrong in ("../manifest.json", "/manifest.json", "candidate//name", "other", "."):
+        with pytest.raises(ValueError):
+            checks.verify_stage(stage, {wrong: files["manifest.json"]})
+    with pytest.raises(ValueError):
+        checks.verify_stage(stage, {})
+
+
+@pytest.mark.parametrize("source,target", [(KEY, "MIM:0000001"), ("MIM:Old", KEY)])
+def test_new_key_is_neither_redirect_source_nor_target(source, target):
+    raw = f"old_curie\tcurrent_curie\n{source}\t{target}\n".encode()
+    with pytest.raises(ValueError, match="competing"):
+        checks._check_redirects(raw, {KEY})
+
+
+@pytest.mark.parametrize("missing", [True, False])
+def test_missing_or_modified_table(tmp_path, missing):
+    table = tmp_path / checks.REDIRECTS
+    if not missing:
+        table.parent.mkdir()
+        table.write_bytes(b"old_curie\tcurrent_curie\n")
+    with pytest.raises((OSError, ValueError)):
+        checks.AliasInputs.capture([Path(__file__)], tmp_path)
+
+
+@pytest.mark.parametrize("which", ["code", "redirects", "runtime"])
+def test_change_during_derivation(tmp_path, monkeypatch, which):
+    table = tmp_path / checks.REDIRECTS
+    table.parent.mkdir()
+    table.write_bytes((ROOT / checks.REDIRECTS).read_bytes())
+    code = tmp_path / "operator.py"
+    code.write_bytes(b"original")
+    held = checks.AliasInputs.capture([code], tmp_path)
+    held.check_keys({KEY})
+    assert held.fingerprint()["redirects"] == {checks.REDIRECTS: checks.REDIRECT_SHA256}
+    if which == "runtime":
+        monkeypatch.setattr(checks, "_runtime", lambda: ("changed",))
+    else:
+        (table if which == "redirects" else code).write_bytes(b"changed")
+    with pytest.raises(ValueError):
+        held.fingerprint()
