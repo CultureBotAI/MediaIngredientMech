@@ -4,6 +4,8 @@ Select only in a separate controlled process. Keep the original publisher's
 guard, paired reviews, output scope, operational limits and release checks.
 """
 
+import inspect
+import os
 import types
 from hashlib import sha256
 from pathlib import Path
@@ -17,7 +19,7 @@ PINS = {
     "stable_publication_producer.py": "2696a6de2ce573e53d0c10af397f79e3196512930c80011a2c4386bc76c8c8fa",
     "stable_sssom_publication.py": "bfdb3a52d2974f232900e51098104a4b6b877d9f7e74a595482e86e0f65c03d0",
     "curation_successor.py": "6b34ede05a681531d07715ea68a847692b90c51f25a0884d6f8a577eecd13766",
-    "bounded_successor_producer.py": "7f128217d2eebbe3ec68d8e001ff4510f0ffca4c0033ee40d3312464dfabb604",
+    "bounded_successor_producer.py": "0555d59fd46b43a0fb59e54a90a806dfbf94fa00be792e5b6ae07431106192de",
     "bounded_preparation.py": "627b2f33f1e650cbba7abc431b11c1b7e1f6755c14be63a16bd71c6c2e38e331",
     "checked_preparation.py": "c9dcfe88135f5d80404e1c3760b6aaed0bbabad675ff5da27912b43b90645953",
     "checked_review_pass.py": "d7fcb5a2ef66e92d347462023ed8084cd2c3fe660e04dafae585a8c654759646",
@@ -39,6 +41,21 @@ def _pins(root):
 
 
 def load(root: Path, loader_bytes: bytes):
+    """Run the selected loader from the exact captured bytes."""
+    path = root / "src/mediaingredientmech/curate/bounded_publication_producer.py"
+    if (
+        path.resolve(strict=True) != path
+        or path.stat().st_nlink != 1
+        or path.read_bytes() != loader_bytes
+    ):
+        raise ValueError("Different bounded publication loader")
+    selected: Any = types.ModuleType("_bounded_publication_bootstrap")
+    selected.__file__ = str(path)
+    exec(compile(loader_bytes, selected.__file__, "exec"), vars(selected))
+    return selected._load(root, loader_bytes)
+
+
+def _load(root, loader_bytes):
     """Use fixed local producer choices independent of the endpoint's claims."""
     pins = _pins(root)
     if (root / LOADER).read_bytes() != loader_bytes:
@@ -81,4 +98,97 @@ def load(root: Path, loader_bytes: bytes):
     # Only this fresh publisher namespace gains the new reader. Source code
     # and publication code keep separate attestations and execution roots.
     publisher.successor_native = successor_native
+    generation, check_generation = publisher.generate, publisher._generation_check
+    prepare, prepared, apply = publisher.prepare, publisher._prepared, publisher.apply
+    require = publisher.require
+    api = publisher.native()
+
+    def explicit(*args, **kwargs):
+        values = inspect.signature(generation).bind(*args, **kwargs).arguments
+        require(
+            values.get("curation_successor") and values.get("curation_successor_sha256"),
+            "explicit bounded successor required",
+        )
+        return generation(*args, **kwargs)
+
+    def checked_generation(root, receipt, files, *, before=None):
+        require(
+            receipt.get("adoption") is None and "curation_successor" in receipt,
+            "explicit bounded successor required",
+        )
+        return check_generation(root, receipt, files, before=before)
+
+    def ready(stage, content):
+        require(not os.path.lexists(stage / "FAILED.json"), "failed bounded publication")
+        return api.encoded({"manifest": api.sha(content), "loader": api.sha(loader_bytes)})
+
+    def seal(root, request_path, stage):
+        root = api.root_path(root, "target")
+        stage = publisher._path(root, stage)
+        result = prepare(root, request_path, stage)
+        capture.verify()
+        held = publisher.FrozenFile.capture(stage / "manifest.json")
+        require(held.content == api.encoded(result), "publication manifest changed")
+        tree = api.PreparationTree(stage, stage / "bounded-ready")
+        tree.files["manifest"] = held
+        tree.put("completion.json", ready(stage, held.content))
+        return result
+
+    def reopen(root, stage, **kwargs):
+        root = api.root_path(root, "target")
+        stage = publisher._path(root, stage)
+        ready(stage, b"")
+        completion = publisher.FrozenFile.capture(stage / "bounded-ready/completion.json")
+        result = prepared(root, stage, **kwargs)
+        loaded, _, held, _, _ = result
+        original = loaded.check
+
+        def check_seal():
+            held.verify()
+            completion.verify()
+            require(
+                completion.content == ready(stage, held.content),
+                "bounded publication completion differs",
+            )
+
+        def check(*args, **opts):
+            original(*args, **opts)
+            check_seal()
+
+        check_seal()
+        loaded.check = check
+        return result
+
+    def checked_apply(root, stage, acceptance_path, receipt_dir, *, enabled=False):
+        root = api.root_path(root, "target")
+        directory = publisher._path(root, receipt_dir)
+        expected = {}
+
+        def before_writes(*args, **kwargs):
+            selected = reopen(*args, **kwargs)
+            for index, item in enumerate(selected[0].before.values()):
+                if item is not None:
+                    expected[directory / f"before-{index:03d}.bin"] = item.content
+            return selected
+
+        class Recovery:
+            @staticmethod
+            def capture(path):
+                frozen = publisher.FrozenFile.capture(path)
+                if path.parent == directory and path.name.startswith("before-"):
+                    require(
+                        expected.get(path) == frozen.content, "publication recovery copy differs"
+                    )
+                return frozen
+
+        guarded = successor._bounded().reviews._private(
+            apply, _prepared=before_writes, FrozenFile=Recovery
+        )
+        return guarded(root, stage, acceptance_path, directory, enabled=enabled)
+
+    publisher.generate = explicit
+    publisher._generation_check = checked_generation
+    publisher.prepare = seal
+    publisher._prepared = reopen
+    publisher.apply = checked_apply
     return capture, publisher

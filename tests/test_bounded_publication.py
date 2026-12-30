@@ -32,6 +32,25 @@ def test_separate_producer_choices():
         reader.load(ROOT, b"substitute")
 
 
+def test_selected_loader_runs(tmp_path):
+    path = tmp_path / reader.LOADER
+    path.parent.mkdir(parents=True)
+    path.write_bytes(
+        b"def _load(root, loader_bytes):\n    raise ValueError('selected publisher')\n"
+    )
+    with pytest.raises(ValueError, match="selected publisher"):
+        reader.load(tmp_path, path.read_bytes())
+
+
+def test_rejects_adoption_only_publication(tmp_path):
+    _, publisher = load()
+    with pytest.raises(ValueError, match="explicit bounded successor"):
+        publisher.generate(tmp_path, tmp_path, tmp_path, "stage", "receipt", tmp_path / "output")
+    with pytest.raises(ValueError, match="explicit bounded successor"):
+        publisher._generation_check(tmp_path, {"adoption": {}}, None)
+    assert not (tmp_path / "output").exists()
+
+
 def test_end_to_end_publication_and_historical_readback(tmp_path, monkeypatch):
     _, publisher = load()
     successor = publisher.successor_native()
@@ -61,8 +80,34 @@ def test_end_to_end_publication_and_historical_readback(tmp_path, monkeypatch):
     p = chain.publication(f, endpoint, tmp_path)
     assert p.generated["adoption"] is None
     request, stage, _ = p.prepare()
+    assert (stage / "bounded-ready/completion.json").stat().st_size > 0
     acceptance = p.accept(request, stage)
     receipt = p.destination(request, "bounded-applied")
+    marker = stage / "FAILED.json"
+    marker.symlink_to(stage / "absent")
+    with pytest.raises(ValueError, match="failed bounded publication"):
+        publisher.apply(f.target, stage, acceptance, receipt, enabled=False)
+    marker.unlink()
+    assert not receipt.exists()
+    corrupt = p.destination(request, "corrupt-copy")
+    outputs = transition.maintained(f.target)
+    changed = []
+    original = publisher.FrozenFile.capture
+
+    def capture(path):
+        if path.parent == corrupt and path.name.startswith("before-") and not changed:
+            inode = path.stat().st_ino
+            path.write_bytes(b"damaged recovery copy")
+            assert inode == path.stat().st_ino
+            changed.append(path)
+        return original(path)
+
+    with monkeypatch.context() as context:
+        context.setattr(publisher.FrozenFile, "capture", staticmethod(capture))
+        with pytest.raises(ValueError, match="publication recovery copy differs"):
+            publisher.apply(f.target, stage, acceptance, corrupt, enabled=True)
+    assert changed and transition.maintained(f.target) == outputs
+    assert json.loads((corrupt / "application.json").read_bytes())["state"] == "FAILED"
     result = publisher.apply(f.target, stage, acceptance, receipt, enabled=True)
     assert result["state"] == "COMPLETE" and result["scientific_approval_added"] is False
     _, fresh = load()
