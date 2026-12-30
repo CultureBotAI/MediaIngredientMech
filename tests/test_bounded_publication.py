@@ -51,6 +51,44 @@ def test_rejects_adoption_only_publication(tmp_path):
     assert not (tmp_path / "output").exists()
 
 
+def test_closed_references_require_digests():
+    _, publisher = load()
+    for bad in (None, "", "0" * 63, "A" * 64, "x" * 64, 0):
+        ref = {"path": "source/endpoint.json", "sha256": bad}
+        with pytest.raises(ValueError, match="SHA-256"):
+            publisher._read_ref(None, ref)
+        with pytest.raises(ValueError, match="SHA-256"):
+            publisher._generation_check(None, {"adoption": None, "curation_successor": ref}, None)
+
+
+def test_completion_interrupted_after_installation(tmp_path, monkeypatch):
+    _, publisher = load()
+    api = publisher.native()
+    stage = tmp_path / "interrupted"
+    held = api.PreparationTree(tmp_path, stage).put("manifest.json", b"{}")
+    original = api.PreparationTree.put
+
+    def interrupt(tree, name, raw):
+        result = original(tree, name, raw)
+        assert result.path.read_bytes() == raw
+        raise OSError("after provisional installation")
+
+    with monkeypatch.context() as context:
+        context.setattr(api.PreparationTree, "put", interrupt)
+        with pytest.raises(OSError, match="after provisional installation"):
+            reader._promote(publisher, stage, held, b"provisional")
+    assert (stage / "bounded-ready/pending.json").read_bytes() == b"provisional"
+    assert not (stage / "bounded-ready/completion.json").exists()
+    with pytest.raises((FileNotFoundError, ValueError), match="completion.json"):
+        publisher._prepared(tmp_path, stage)
+
+    success = tmp_path / "complete"
+    held = api.PreparationTree(tmp_path, success).put("manifest.json", b"{}")
+    reader._promote(publisher, success, held, b"checked")
+    assert (success / "bounded-ready/completion.json").read_bytes() == b"checked"
+    assert not (success / "bounded-ready/pending.json").exists()
+
+
 def test_end_to_end_publication_and_historical_readback(tmp_path, monkeypatch):
     _, publisher = load()
     successor = publisher.successor_native()

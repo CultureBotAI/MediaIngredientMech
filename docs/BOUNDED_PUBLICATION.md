@@ -22,7 +22,9 @@ Use on the nested December hierarchy requires its own qualification and
 original input checks. No installed command selects this reader by default.
 
 Generation and subsequent verification require a bounded successor endpoint.
-Preparation records successful completion only after the native final checks.
+Closed file references require explicit SHA-256 digests. Preparation writes
+a provisional marker after the native final checks, verifies the marker
+and then renames it atomically without replacing any existing file.
 Reopening checks this record against the exact manifest and loader and rejects
 any failure marker. Application compares each persisted recovery copy to the
 captured prior bytes before the first managed write. The fixture also exercises

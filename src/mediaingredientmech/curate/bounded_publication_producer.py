@@ -6,7 +6,9 @@ guard, paired reviews, output scope, operational limits and release checks.
 
 import inspect
 import os
+import re
 import types
+from contextlib import suppress
 from hashlib import sha256
 from pathlib import Path
 from typing import Any
@@ -38,6 +40,34 @@ def _pins(root):
             raise ValueError("Unsupported publication source " + name)
         files[BASE + name] = raw
     return files
+
+
+def _promote(publisher, stage, manifest, content):
+    """Install the completion marker only after the provisional file has passed readback."""
+    api = publisher.native()
+    directory = stage / "bounded-ready"
+    tree = api.PreparationTree(stage, directory)
+    tree.files["manifest"] = manifest
+    pending = tree.put("pending.json", content)
+    rename = publisher._CAPTURE.load(
+        "mediaingredientmech.curate.adoption_filesystem"
+    )._rename_exclusive
+    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        opened = os.fstat(fd)
+        publisher.require(
+            tree.directories[directory] == (opened.st_dev, opened.st_ino)
+            and pending.content == content
+            and not os.path.lexists(stage / "FAILED.json"),
+            "bounded publication completion changed",
+        )
+        tree.check()
+        rename(fd, "pending.json", fd, "completion.json")
+    finally:
+        # The exclusive rename is the commit point. Closing this read-only
+        # directory descriptor cannot change the outcome of the transaction.
+        with suppress(OSError):
+            os.close(fd)
 
 
 def load(root: Path, loader_bytes: bytes):
@@ -102,6 +132,18 @@ def _load(root, loader_bytes):
     prepare, prepared, apply = publisher.prepare, publisher._prepared, publisher.apply
     require = publisher.require
     api = publisher.native()
+    read_ref = publisher._read_ref
+
+    def digest(pin):
+        require(
+            isinstance(pin, str) and re.fullmatch("[0-9a-f]{64}", pin),
+            "bounded publication requires a SHA-256 digest",
+        )
+
+    def pinned(inputs, ref):
+        api.keys(ref, {"path", "sha256"})
+        digest(ref["sha256"])
+        return read_ref(inputs, ref)
 
     def explicit(*args, **kwargs):
         values = inspect.signature(generation).bind(*args, **kwargs).arguments
@@ -109,13 +151,15 @@ def _load(root, loader_bytes):
             values.get("curation_successor") and values.get("curation_successor_sha256"),
             "explicit bounded successor required",
         )
+        digest(values["curation_successor_sha256"])
         return generation(*args, **kwargs)
 
     def checked_generation(root, receipt, files, *, before=None):
         require(
-            receipt.get("adoption") is None and "curation_successor" in receipt,
+            receipt.get("adoption") is None and isinstance(receipt.get("curation_successor"), dict),
             "explicit bounded successor required",
         )
+        digest(receipt["curation_successor"].get("sha256"))
         return check_generation(root, receipt, files, before=before)
 
     def ready(stage, content):
@@ -129,9 +173,7 @@ def _load(root, loader_bytes):
         capture.verify()
         held = publisher.FrozenFile.capture(stage / "manifest.json")
         require(held.content == api.encoded(result), "publication manifest changed")
-        tree = api.PreparationTree(stage, stage / "bounded-ready")
-        tree.files["manifest"] = held
-        tree.put("completion.json", ready(stage, held.content))
+        _promote(publisher, stage, held, ready(stage, held.content))
         return result
 
     def reopen(root, stage, **kwargs):
@@ -187,6 +229,7 @@ def _load(root, loader_bytes):
         return guarded(root, stage, acceptance_path, directory, enabled=enabled)
 
     publisher.generate = explicit
+    publisher._read_ref = pinned
     publisher._generation_check = checked_generation
     publisher.prepare = seal
     publisher._prepared = reopen
