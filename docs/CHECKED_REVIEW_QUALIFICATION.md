@@ -35,6 +35,14 @@ After writing the first copy the proof requires room on the same volume for a se
 
 The stage journal records stage entry, return or failure, elapsed wall time, process CPU time and process high-water RSS in bytes. Nested timings overlap. CPU and RSS exclude subprocesses. Optional local monitoring hooks require Python 3.12 or later. Native timings and operational policy remain authoritative for leases.
 
+## Interpreting the offline checks
+
+Cache entries hold private copies. Each hit returns a separate document. A failed parse or input recheck leaves the existing eight entries intact until the pass exits. Monitoring counts a failed inner stage even if the outer stage catches the exception and returns normally. The runner keeps the original timestamp precision until it calculates stage durations.
+
+The serial launcher checks both the working volume and the evidence volume before creating the run log. If the check fails, the log and exit marker can both be absent. Use a fresh label for the next pilot and full comparison.
+
+The reservation receipt is provisional. A failed write invalidates the open receipt, and a later failure can leave a receipt marked `reservation_only`. Keep it for diagnosis. Only `verified.json` with `verified` set to true records successful completion of an offline proof. The probe retains the original source and backup identities, absences, journal and receipt through that final check. The resulting evidence describes that point in time. Any later operation needs fresh checks.
+
 ## Before enabling production
 
 The offline preflight stops after evidence verification. It cannot produce an applicable candidate (#2129). Any future writer must keep the native stage ineligible for use until its own bound completion checks pass, including final input verification, limit restoration and durable reporting. A sibling report alone cannot enforce this because a native consumer can read a manifest independently.

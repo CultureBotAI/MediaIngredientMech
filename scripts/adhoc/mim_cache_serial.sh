@@ -16,13 +16,17 @@ export GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL=file PYTHONDONTWRITEBYTECODE=1
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 out=${MIM_CACHE_RUN:?}
 test -s "${MIM_BENCH:?}/adoption.json"
+check_space() {
+    local volume
+    for volume in . "$out"; do
+        test "$(df -Pk "$volume" | tail -1 | tr -s ' ' | cut -d' ' -f4)" -ge 15728640
+    done
+}
+check_space
 exec >"$out/$label.$phase.log" 2>&1
 trap 'rc=$?; date -u; echo "exit $rc"; echo "$rc" >"$out/$label.$phase.exit"' EXIT
 date -u
-check_space() {
-    df -h .
-    test "$(df -k . | tail -1 | tr -s ' ' | cut -d' ' -f4)" -ge 15728640
-}
+df -h . "$out"
 gate=scripts/adhoc/mim_replay_gate.py
 pilot=scripts/adhoc/mim_compare_reviews.py
 case $phase in

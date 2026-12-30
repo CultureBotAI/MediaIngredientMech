@@ -10,6 +10,7 @@ import resource
 import shutil
 import sys
 import time
+from collections.abc import Callable
 from contextlib import contextmanager
 from typing import TextIO
 
@@ -95,7 +96,32 @@ def _headroom(folder, paths, floor_bytes, stage_bytes):
     }
 
 
-def _reserve(native, root, folder, states, limit, metrics, *, floor_bytes=0, stage_bytes=0):
+def _write_receipt(native, handle, path, payload, recheck):
+    """Invalidate only the descriptor we reserved if a late check fails."""
+    native.check_reserved(handle, path)
+    try:
+        raw = json.dumps(payload, sort_keys=True) + "\n"
+        _check(handle.write(raw) == len(raw), "short receipt")
+        handle.flush()
+        os.fsync(handle.fileno())
+        native.check_reserved(handle, path)
+        saved = native.native().FrozenFile.capture(path)
+        _check(saved.content == raw.encode(), "receipt differs")
+        recheck()
+        saved.verify()
+        native.check_reserved(handle, path)
+        return saved
+    except BaseException:
+        handle.seek(0)
+        handle.truncate()
+        handle.flush()
+        os.fsync(handle.fileno())
+        raise
+
+
+def _reserve(
+    native, root, folder, states, limit, metrics, *, floor_bytes=0, stage_bytes=0, retain=None
+):
     """Exercise the native simultaneous reserve and durable readback in private storage."""
     api = native.native()
     protected = native._parents(folder, ("reservation.json",))
@@ -163,16 +189,12 @@ def _reserve(native, root, folder, states, limit, metrics, *, floor_bytes=0, sta
                 "state_sha256": api.digest(states),
                 "order": list(originals),
                 "application": False,
+                "reservation_only": True,
             }
             verify_files()
             for handle, path in zip(backups, paths, strict=True):
                 native.check_reserved(handle, path)
-            native.check_reserved(log, receipt)
-            log.write(json.dumps(details, sort_keys=True) + "\n")
-            log.flush()
-            os.fsync(log.fileno())
-            native.check_reserved(log, receipt)
-            saved = api.FrozenFile.capture(receipt)
+            saved = _write_receipt(native, log, receipt, details, verify_files)
     with metrics.stage("closed_readback"):
         saved.verify()
         _check(json.loads(saved.content) == details, "reservation receipt differs")
@@ -180,6 +202,8 @@ def _reserve(native, root, folder, states, limit, metrics, *, floor_bytes=0, sta
         saved.verify()
     with metrics.stage("remaining_space"):
         details["space"] = _headroom(folder, paths, floor_bytes, stage_bytes)
+    if retain is not None:
+        retain.extend((verify_files, saved.verify))
     return details
 
 
@@ -203,11 +227,19 @@ def _observe(stages, metrics):
         _check(stack and stack[-1][0] is code, "stage sequence differs")
         stack.pop()[1].__exit__(None, None, None)
 
+    def unwind(code, offset, exc):
+        # CPython delivers PY_UNWIND globally, including unmonitored helpers.
+        if code in codes:
+            _check(stack and stack[-1][0] is code, "stage unwind sequence differs")
+            stack.pop()[1].__exit__(type(exc), exc, exc.__traceback__)
+
     monitoring.use_tool_id(tool, "mim-prepare")
     events = monitoring.events
     try:
         monitoring.register_callback(tool, events.PY_START, start)
         monitoring.register_callback(tool, events.PY_RETURN, end)
+        monitoring.register_callback(tool, events.PY_UNWIND, unwind)
+        monitoring.set_events(tool, events.PY_UNWIND)
         for code in codes:
             monitoring.set_local_events(tool, code, events.PY_START | events.PY_RETURN)
         yield
@@ -216,10 +248,12 @@ def _observe(stages, metrics):
             "incomplete preparation timings",
         )
     finally:
+        monitoring.set_events(tool, 0)
         for code in codes:
             monitoring.set_local_events(tool, code, 0)
         monitoring.register_callback(tool, events.PY_START, None)
         monitoring.register_callback(tool, events.PY_RETURN, None)
+        monitoring.register_callback(tool, events.PY_UNWIND, None)
         monitoring.free_tool_id(tool)
         while stack:
             stack.pop()[1].__exit__(*sys.exc_info())
@@ -270,6 +304,29 @@ def _stages(native):
     }
 
 
+class _Probe:
+    """Keep original identities, including absent paths, through the final marker."""
+
+    def __init__(self, native, tree, checks):
+        self.native = native
+        self.tree = tree
+        self.checks = checks
+
+    def check(self):
+        self.tree.check()
+        for check in self.checks:
+            check()
+        self.native._CAPTURE.verify()
+        self.tree.check()
+
+    def finish(self, report):
+        self.check()
+        path = self.tree.stage / "verified.json"
+        with self.native.reserve_receipt_outputs(path, backup_paths=()) as handles:
+            (handle,) = handles
+            _write_receipt(self.native, handle, path, {**report, "verified": True}, self.check)
+
+
 def preflight(native, root, folder, states, *, floor_bytes, stage_bytes=0):
     """Write only a private backup proof. Never call a writer or issue a manifest."""
     api = native.native()
@@ -280,6 +337,7 @@ def preflight(native, root, folder, states, *, floor_bytes, stage_bytes=0):
         "evidence and inventory must be separate",
     )
     tree = api.PreparationTree(folder.parent, folder)
+    checks: list[Callable[[], None]] = []
     metrics = _Journal()
     previous = resource.getrlimit(resource.RLIMIT_NOFILE)
     fd = os.open(folder, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
@@ -302,13 +360,18 @@ def preflight(native, root, folder, states, *, floor_bytes, stage_bytes=0):
                     metrics,
                     floor_bytes=floor_bytes,
                     stage_bytes=stage_bytes,
+                    retain=checks,
                 )
             native.check_reserved(stream, folder / "progress.jsonl")
+            progress = api.FrozenFile.capture(folder / "progress.jsonl")
+            native.check_reserved(stream, folder / "progress.jsonl")
+            checks.append(progress.verify)
             tree.check()
     finally:
         os.close(fd)
     _check(resource.getrlimit(resource.RLIMIT_NOFILE) == previous, "limit not restored")
     native._CAPTURE.verify()
     tree.put("stages.json", api.encoded(metrics.totals))
-    tree.check()
-    return tree, result
+    probe = _Probe(native, tree, checks)
+    probe.check()
+    return probe, result

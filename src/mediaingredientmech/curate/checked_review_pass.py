@@ -6,6 +6,7 @@ is the parse reader. The captured module and its global bindings stay intact.
 """
 
 from collections import OrderedDict
+from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
 from types import CodeType, FunctionType
@@ -82,14 +83,16 @@ class _Reader:
         if key in self.entries:
             self.entries.move_to_end(key)
             self.hits += 1
-            return self.entries[key]
-        if len(self.entries) == CAPACITY:
-            self.entries.popitem(last=False)
+            return deepcopy(self.entries[key])
         with self.metrics.stage("native_parse"):
             document = self.native.parse_review_bundle(*args)
         with self.metrics.stage("input_validation"):
             _check(self._key(*args) == key, "input changed during parse")
-        self.entries[key] = document
+        # Only commit a successful, isolated parse to the LRU.
+        stored = deepcopy(document)
+        if len(self.entries) == CAPACITY:
+            self.entries.popitem(last=False)
+        self.entries[key] = stored
         self.misses += 1
         self.high_water = max(self.high_water, len(self.entries))
         return document

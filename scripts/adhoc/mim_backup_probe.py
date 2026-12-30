@@ -57,7 +57,10 @@ def run(mode, label):
         selected = {name: states[name]}
     else:
         pilot = json.loads((out / (label + "pilot") / "verified.json").read_bytes())
-        prep._check(pilot["pins"] == pins and pilot["count"] == 1, "different pilot")
+        prep._check(
+            pilot.get("verified") is True and pilot["pins"] == pins and pilot["count"] == 1,
+            "different or incomplete pilot",
+        )
         selected = states
         name = next(n for n, pin in states.items() if pin is not None)
         first = api.FrozenFile.capture(out / (label + "pilot") / "before-00000.bin")
@@ -65,7 +68,7 @@ def run(mode, label):
     folder = out / (label + mode)
     prior = resource.getrlimit(resource.RLIMIT_NOFILE)
     print("Initial limits", prior, "requested backups", len(selected), flush=True)
-    tree, result = prep.preflight(native, root, folder, selected, floor_bytes=15 * 1024**3)
+    probe, result = prep.preflight(native, root, folder, selected, floor_bytes=15 * 1024**3)
     prep._check(resource.getrlimit(resource.RLIMIT_NOFILE) == prior, "process limit changed")
     with metrics.stage("independent_readback"):
         order = result.pop("order")
@@ -86,19 +89,15 @@ def run(mode, label):
         request.verify()
         capture.verify()
         prep._check(api.sha(script.read_bytes()) == code, "code drift")
-    tree.put(
-        "verified.json",
-        api.encoded(
-            {
-                "count": len(order),
-                "pins": pins,
-                "result": result,
-                "stages": metrics.totals,
-                "restored_limits": list(prior),
-            }
-        ),
+    probe.finish(
+        {
+            "count": len(order),
+            "pins": pins,
+            "result": result,
+            "stages": metrics.totals,
+            "restored_limits": list(prior),
+        }
     )
-    tree.check()
     print("Verified", result, flush=True)
 
 

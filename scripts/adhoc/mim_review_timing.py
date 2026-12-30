@@ -25,6 +25,9 @@ def measurements(path, maximum=None):
             continue
         check(
             name not in stages
+            and type(row["wall_s"]) in (int, float)
+            and type(row["cpu_s"]) in (int, float)
+            and type(row["peak_rss_bytes"]) is int
             and math.isfinite(row["wall_s"])
             and math.isfinite(row["cpu_s"])
             and row["wall_s"] > previous
@@ -33,8 +36,8 @@ def measurements(path, maximum=None):
             "duplicated or decreasing counters",
         )
         stages[name] = {
-            "wall_seconds": round(row["wall_s"] - previous, 4),
-            "cpu_seconds": round(row["cpu_s"] - cpu, 4),
+            "wall_seconds": row["wall_s"] - previous,
+            "cpu_seconds": row["cpu_s"] - cpu,
             "process_peak_rss_bytes": row["peak_rss_bytes"],
         }
         previous = row["wall_s"]
@@ -42,7 +45,10 @@ def measurements(path, maximum=None):
     check(list(stages) == ["load", "admission", "reverification"], "incomplete stage log")
     if maximum is not None:
         check(
-            math.isfinite(maximum) and previous <= maximum + 0.001, "arm duration exceeds wall time"
+            type(maximum) in (int, float)
+            and math.isfinite(maximum)
+            and previous <= maximum + 0.001,
+            "arm duration exceeds wall time",
         )
     return stages
 

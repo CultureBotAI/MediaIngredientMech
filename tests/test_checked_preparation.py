@@ -12,6 +12,7 @@ import pytest
 
 from mediaingredientmech.curate import checked_preparation as prep
 from mediaingredientmech.curate import curation_successor as public_native
+from mediaingredientmech.curate import review_metrics
 from mediaingredientmech.curate.review_metrics import Measurements
 
 
@@ -166,6 +167,107 @@ def test_journal_survives_interruption(tmp_path):
     assert [event["event"] for event in events] == ["started", "failed"]
     assert events[1]["totals"]["failed"] == 1
     assert events[1]["totals"]["wall_ns"] > 0
+
+
+@pytest.mark.parametrize("platform,expected", [("linux", 3072), ("darwin", 3)])
+def test_rss_is_in_bytes(platform, expected, monkeypatch):
+    monkeypatch.setattr(review_metrics, "sys", SimpleNamespace(platform=platform))
+    monkeypatch.setattr(resource, "getrusage", lambda who: SimpleNamespace(ru_maxrss=3))
+    assert review_metrics.peak_bytes() == expected
+
+
+def test_probe_cli_rejects_a_provisional_pilot(tmp_path, monkeypatch):
+    import importlib
+
+    base = Path(__file__).resolve().parents[1]
+    monkeypatch.syspath_prepend(str(base / "scripts/adhoc"))
+    monkeypatch.chdir(base)
+    helper = importlib.import_module("mim_backup_probe")
+    root, out = tmp_path.resolve() / "source", tmp_path.resolve() / "results"
+    root.mkdir()
+    out.mkdir()
+    request = root / "request.json"
+    request.write_bytes(b"{}\n")
+    api = public_native.native()
+    pin = api.sha(request.read_bytes())
+    monkeypatch.setattr(prep, "REQUEST_SHA", pin)
+    monkeypatch.setattr(prep, "_states", lambda request: {"request.json": pin})
+    monkeypatch.setattr(prep.shutil, "disk_usage", lambda p: SimpleNamespace(free=64 * 1024**3))
+    monkeypatch.setenv("MIM_V7_SOURCE", str(root))
+    monkeypatch.setenv("MIM_CACHE_RUN", str(out))
+    monkeypatch.setenv("MIM_V7_PREFLIGHT_REQUEST", str(request))
+    helper.run("pilot", "test")
+    path = out / "testpilot/verified.json"
+    pilot = json.loads(path.read_bytes())
+    assert pilot.pop("verified") is True
+    assert pilot["result"]["reservation_only"] is True
+    path.write_text(json.dumps(pilot))
+    with pytest.raises(ValueError, match="incomplete pilot"):
+        helper.run("all", "test")
+    assert not (out / "testall").exists()
+
+
+@pytest.mark.skipif(not hasattr(sys, "monitoring"), reason="requires CPython monitoring")
+def test_caught_exception_ends_inner_measurement():
+    def inner():
+        raise LookupError("expected")
+
+    def outer():
+        try:
+            inner()
+        except LookupError:
+            return 7
+
+    slots = [sys.monitoring.get_tool(i) for i in (3, 4)]
+    metrics = Measurements()
+    with prep._observe({"outer": outer, "inner": inner}, metrics):
+        assert outer() == 7
+        assert metrics.totals["inner"]["failed"] == 1
+    assert metrics.totals["outer"]["failed"] == 0
+    assert [sys.monitoring.get_tool(i) for i in (3, 4)] == slots
+
+
+def test_post_write_reservation_failure_invalidates_receipt(files, monkeypatch):
+    native, _, folder, *_ = files
+    receipt = folder / "reservation.json"
+    original = native.check_reserved
+
+    def fail_after_write(handle, path):
+        original(handle, path)
+        if path == receipt and path.stat().st_size:
+            raise ValueError("late check")
+
+    monkeypatch.setattr(native, "check_reserved", fail_after_write)
+    with pytest.raises(ValueError, match="late check"):
+        prep._reserve(*files)
+    assert receipt.read_bytes() == b""
+
+
+@pytest.mark.parametrize("target", ["source", "backup", "absent", "receipt", "journal"])
+def test_final_check_rejects_late_changes(tmp_path, captured, target):
+    root = tmp_path.resolve() / "inventory"
+    root.mkdir()
+    folder = root.parent / "probe"
+    record = root / "record"
+    record.write_bytes(b"sample")
+    states = {"record": captured.native().sha(b"sample"), "absent": None}
+    probe, _ = prep.preflight(captured, root, folder, states, floor_bytes=0)
+    probe.check()
+    if target == "absent":
+        (root / "absent").touch()
+    else:
+        path = {
+            "source": record,
+            "backup": folder / "before-00000.bin",
+            "receipt": folder / "reservation.json",
+            "journal": folder / "progress.jsonl",
+        }[target]
+        kept = path.with_suffix(".retained")
+        path.rename(kept)
+        path.write_bytes(kept.read_bytes())
+    with pytest.raises(ValueError):
+        probe.check()
+    assert not (folder / "verified.json").exists()
 
 
 def test_synthetic_inventory_collision():

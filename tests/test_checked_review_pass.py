@@ -107,6 +107,32 @@ def test_invalid_parse_never_cached(sample):
     assert not reader.entries and reader.metrics.totals["native_parse"]["failed"] == 2
 
 
+def test_cached_nested_values_are_private_on_misses_and_hits(sample):
+    reader = sample.reader
+    reader.native.parse_review_bundle = lambda *args: {"reviews": [{"status": "held"}]}
+    for _ in range(3):
+        report = reader.parse_review_bundle(*sample.pairs[0])
+        assert report["reviews"][0]["status"] == "held"
+        report["reviews"][0]["status"] = "changed"
+    assert (reader.hits, reader.misses) == (2, 1)
+
+
+def test_failed_ninth_parse_keeps_all_valid_entries(sample):
+    reader = sample.reader
+    for args in sample.pairs[:8]:
+        reader.parse_review_bundle(*args)
+    initial = list(reader.entries)
+
+    def reject(*args):
+        raise ValueError("invalid ninth review")
+
+    reader.native.parse_review_bundle = reject
+    with pytest.raises(ValueError, match="invalid ninth"):
+        reader.parse_review_bundle(*sample.pairs[8])
+    assert list(reader.entries) == initial
+    assert reader.parse_review_bundle(*sample.pairs[0])["path"] == sample.pairs[0][0]
+
+
 def test_changed_markdown_during_parse(sample):
     reader = sample.reader
     args = sample.pairs[0]
@@ -269,3 +295,7 @@ def test_native_admission_rejects_invalid_provenance_on_hit(monkeypatch):
         assert (impl._reviews, impl._admitted, impl._CAPTURE) == original
     assert readers[0].native is not readers[1].native
     assert readers[0].native._schema_validator is not readers[1].native._schema_validator
+    progress = []
+    stats = candidate.validate_reviews(impl, capture, loaded, progress.append, pilot=True)
+    assert progress == payloads[:1]
+    assert (stats["hits"], stats["parses"]) == (0, 2)

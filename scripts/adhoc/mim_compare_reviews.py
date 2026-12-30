@@ -33,8 +33,8 @@ def mark(stage, start, cpu):
         json.dumps(
             {
                 "stage": stage,
-                "wall_s": round(time.perf_counter() - start, 4),
-                "cpu_s": round(time.process_time() - cpu, 4),
+                "wall_s": time.perf_counter() - start,
+                "cpu_s": time.process_time() - cpu,
                 "peak_rss_bytes": mem if sys.platform == "darwin" else mem * 1024,
             }
         ),

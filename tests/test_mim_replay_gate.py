@@ -1,9 +1,15 @@
 """Regression checks for comparison failures and stage counter readback."""
 
 import importlib
+import io
 import json
+import os
+import subprocess
 import sys
+import tarfile
+from contextlib import redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -40,6 +46,86 @@ def test_durations_are_deltas_not_cumulative(timing, tmp_path):
     log.write_text(json.dumps(events[0]))
     with pytest.raises(ValueError, match="incomplete"):
         timing.measurements(log)
+
+
+@pytest.mark.parametrize("key", ["wall_s", "cpu_s", "peak_rss_bytes"])
+def test_stage_booleans_are_not_measurements(timing, tmp_path, key):
+    rows = [
+        {"stage": name, "wall_s": i, "cpu_s": i, "peak_rss_bytes": 20}
+        for i, name in enumerate(("load", "admission", "reverification"), 1)
+    ]
+    rows[0][key] = True
+    log = tmp_path / "events"
+    log.write_text("\n".join(map(json.dumps, rows)))
+    with pytest.raises(ValueError):
+        timing.measurements(log)
+
+
+def test_short_stage_preserves_precision(timing, tmp_path, monkeypatch):
+    worker = sys.modules["mim_compare_reviews"]
+    ticks = iter([1.0, 1.00001, 1.00002])
+    monkeypatch.setattr(
+        worker, "time", SimpleNamespace(perf_counter=lambda: next(ticks), process_time=lambda: 0.4)
+    )
+    log = tmp_path / "stages"
+    with log.open("w") as f, redirect_stdout(f):
+        for stage in ("load", "admission", "reverification"):
+            worker.mark(stage, 0, 0)
+    assert timing.measurements(log, 1.1)["admission"]["wall_seconds"] == pytest.approx(0.00001)
+    with pytest.raises(ValueError, match="exceeds wall time"):
+        timing.measurements(log, 0.7)
+
+
+def test_launcher_checks_the_evidence_volume_first(tmp_path):
+    out = tmp_path / "output space"
+    out.mkdir()
+    (tmp_path / "adoption.json").write_text("{}")
+    fake = tmp_path / "df"
+    fake.write_text(
+        "#!/bin/sh\n"
+        'if [ "$2" = "$MIM_CACHE_RUN" ]; then echo "disk 99 98 1"; '
+        'else echo "disk 90000000 0 90000000"; fi\n'
+    )
+    fake.chmod(0o700)
+    launcher = Path(__file__).resolve().parents[1] / "scripts/adhoc/mim_cache_serial.sh"
+    result = subprocess.run(
+        ["bash", str(launcher), "/usr/bin/true", "pilot", "empty"],
+        env=dict(
+            os.environ,
+            PATH=f"{tmp_path}:{os.environ['PATH']}",
+            MIM_CACHE_RUN=str(out),
+            MIM_BENCH=str(tmp_path),
+        ),
+        capture_output=True,
+    )
+    assert result.returncode != 0
+    assert not list(out.iterdir())
+
+
+@pytest.mark.parametrize("member", ["original", "other", "../escape"])
+def test_unpack_requires_expected_member_and_separates_case_alias(
+    timing, tmp_path, monkeypatch, member
+):
+    inputs = sys.modules["mim_history_inputs"]
+    (inputs.ROOT / ".git").mkdir(parents=True)
+    assert inputs.physical(inputs.ALIAS).is_relative_to(inputs.ROOT / ".temp")
+    raw = b"record"
+    monkeypatch.setattr(inputs, "mapping", lambda: {"original": (inputs.PILOT, inputs.sha(raw))})
+    stream = io.BytesIO()
+    with tarfile.open(fileobj=stream, mode="w:gz") as archive:
+        info = tarfile.TarInfo(member)
+        info.size = len(raw)
+        archive.addfile(info, io.BytesIO(raw))
+    stream.seek(0)
+    monkeypatch.setattr(inputs.sys, "stdin", SimpleNamespace(buffer=stream))
+    if member == "original":
+        inputs.main("unpack", "pilot")
+        assert inputs.physical(inputs.PILOT).read_bytes() == raw
+    else:
+        with pytest.raises(ValueError, match="unexpected member"):
+            inputs.main("unpack", "pilot")
+        assert not inputs.physical(inputs.PILOT).exists()
+    assert not (tmp_path / "escape").exists()
 
 
 @pytest.mark.parametrize("failure", ["decision", "runtime"])
@@ -253,3 +339,37 @@ def test_serial_total_must_cover_both_runs(timing, tmp_path, monkeypatch):
     path.write_text(json.dumps(proof))
     with pytest.raises(ValueError, match="serial"):
         gate.readback("case")
+
+
+def test_gate_runs_serially_and_summary_reads_both_arms(timing, tmp_path, monkeypatch):
+    gate = sys.modules["mim_replay_gate"]
+    seen = []
+    raw = json.dumps([{"decision": {"disposition": "held"}}] * 584).encode()
+    runtime = gate.fingerprint()["runtime"]
+
+    def arm(cmd, *, stdout, **kwargs):
+        mode, scope, name = cmd[-3:]
+        assert scope == "all" and name == "case" + mode
+        seen.append(mode)
+        folder = tmp_path / name
+        folder.mkdir()
+        for file in ("stats.json", "complete.json", "progress.jsonl"):
+            (folder / file).write_bytes(b"{}")
+        (folder / "records.json").write_bytes(raw)
+        for i, stage in enumerate(("load", "admission", "reverification"), 1):
+            event = {"stage": stage, "wall_s": i, "cpu_s": i, "peak_rss_bytes": 100}
+            stdout.write((json.dumps(event) + "\n").encode())
+
+    ticks = iter((0, 1, 5, 6, 10, 11))
+    monkeypatch.setattr(gate, "perf_counter", lambda: next(ticks))
+    monkeypatch.setattr(gate, "subprocess", SimpleNamespace(run=arm, STDOUT=subprocess.STDOUT))
+    monkeypatch.setattr(gate, "verify", lambda mode, name, count: (raw, runtime))
+    monkeypatch.setattr(gate.shutil, "disk_usage", lambda p: SimpleNamespace(free=32 * 1024**3))
+    gate.gate("pilotoriginal", "pilotcached", "case")
+    assert seen == ["cached", "original"]
+    (tmp_path / "case.all.exit").write_text("0\n")
+    summary = timing.summary("case")
+    assert summary["disposition_counts"] == {"held": 584}
+    assert summary["serial_wall_seconds"] == 11
+    assert summary["admission_speedup"] == 1
+    assert summary["production_approval"] is False
