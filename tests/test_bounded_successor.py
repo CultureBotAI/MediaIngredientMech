@@ -32,6 +32,16 @@ def test_loader_bytes_must_match():
         loader.load(ROOT, (ROOT / loader.LOADER).read_bytes() + b"\n")
 
 
+def test_selected_loader_runs_instead_of_imported_copy(tmp_path):
+    path = tmp_path / loader.LOADER
+    path.parent.mkdir(parents=True)
+    path.write_bytes(
+        b"def _load(root, loader_bytes):\n    raise ValueError('selected successor')\n"
+    )
+    with pytest.raises(ValueError, match="selected successor"):
+        loader.load(tmp_path, path.read_bytes())
+
+
 def test_existing_handoff_remains_pinned():
     assert sha256((ROOT / publisher.SOURCE_HANDOFF_SOURCE).read_bytes()).hexdigest() == (
         publisher.SOURCE_HANDOFF_SOURCE_SHA

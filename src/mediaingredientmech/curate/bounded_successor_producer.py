@@ -16,6 +16,21 @@ MODULES = (
 
 
 def load(root: Path, loader_bytes: bytes):
+    """Run the selected checkout's loader, never an older imported implementation."""
+    path = root / "src/mediaingredientmech/curate/bounded_successor_producer.py"
+    if (
+        path.resolve(strict=True) != path
+        or path.stat().st_nlink != 1
+        or path.read_bytes() != loader_bytes
+    ):
+        raise ValueError("Different bounded successor loader")
+    selected: Any = types.ModuleType("_bounded_successor_bootstrap")
+    selected.__file__ = str(path)
+    exec(compile(loader_bytes, selected.__file__, "exec"), vars(selected))
+    return selected._load(root, loader_bytes)
+
+
+def _load(root: Path, loader_bytes: bytes):
     """Select the bounded successor only through this distinct captured loader."""
     raw = (root / BASE).read_bytes()
     helper: Any = types.ModuleType("_bounded_successor_capture")
