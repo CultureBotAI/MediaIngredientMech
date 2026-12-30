@@ -244,7 +244,8 @@ def test_post_write_reservation_failure_invalidates_receipt(files, monkeypatch):
 
 
 @pytest.mark.parametrize("target", ["source", "backup", "absent", "receipt", "journal"])
-def test_final_check_rejects_late_changes(tmp_path, captured, target):
+@pytest.mark.parametrize("during_write", [False, True])
+def test_final_check_rejects_late_changes(tmp_path, captured, target, during_write, monkeypatch):
     root = tmp_path.resolve() / "inventory"
     root.mkdir()
     folder = root.parent / "probe"
@@ -253,9 +254,12 @@ def test_final_check_rejects_late_changes(tmp_path, captured, target):
     states = {"record": captured.native().sha(b"sample"), "absent": None}
     probe, _ = prep.preflight(captured, root, folder, states, floor_bytes=0)
     probe.check()
-    if target == "absent":
-        (root / "absent").touch()
-    else:
+    marker = folder / "verified.json"
+
+    def change():
+        if target == "absent":
+            (root / "absent").touch()
+            return
         path = {
             "source": record,
             "backup": folder / "before-00000.bin",
@@ -265,9 +269,26 @@ def test_final_check_rejects_late_changes(tmp_path, captured, target):
         kept = path.with_suffix(".retained")
         path.rename(kept)
         path.write_bytes(kept.read_bytes())
-    with pytest.raises(ValueError):
-        probe.check()
-    assert not (folder / "verified.json").exists()
+
+    if during_write:
+        original = captured.check_reserved
+
+        def disturb(handle, path):
+            original(handle, path)
+            if path == marker and path.stat().st_size:
+                assert json.loads(path.read_bytes())["verified"] is True
+                change()
+                monkeypatch.setattr(captured, "check_reserved", original)
+
+        monkeypatch.setattr(captured, "check_reserved", disturb)
+    else:
+        change()
+    with pytest.raises(ValueError, match="identity changed|absent target appeared"):
+        probe.finish({"count": 1})
+    if during_write:
+        assert marker.read_bytes() == b""
+    else:
+        assert not marker.exists()
 
 
 def test_synthetic_inventory_collision():
