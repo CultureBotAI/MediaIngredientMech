@@ -10,6 +10,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from mediaingredientmech.curate import bounded_preparation as public
 from mediaingredientmech.curate import bounded_successor_producer as loader
 from mediaingredientmech.curate import curation_successor as standard
 from mediaingredientmech.curate import stable_sssom_publication as publisher
@@ -36,6 +37,28 @@ def test_existing_handoff_remains_pinned():
         publisher.SOURCE_HANDOFF_SOURCE_SHA
     )
     assert loader.LOADER not in publisher._CAPTURE.files
+
+
+def test_cross_installation_refused_before_any_mutation():
+    left, right = bounded(), bounded()
+    ordinary = standard._CAPTURE.load(loader.ENTRY)
+    for installer, target in [
+        (public, ordinary),
+        (public, left),
+        (left._bounded(), right),
+        (left._bounded(), left),
+        (left._bounded(), ordinary),
+    ]:
+        before = (target.Predecessor, target.prepare, target._prepared, target.apply)
+        with pytest.raises(ValueError, match="distinct private capture"):
+            installer.install(target)
+        assert before == (target.Predecessor, target.prepare, target._prepared, target.apply)
+
+
+@pytest.mark.parametrize("value", [None, "", True, "a" * 63, "A" * 64, "a" * 64 + "\n"])
+def test_missing_or_invalid_proof_pin(value):
+    with pytest.raises(ValueError, match="unbound preparation digest"):
+        public._pin(value)
 
 
 def test_pilot_covers_both_producers_and_counts(monkeypatch, tmp_path):
@@ -115,7 +138,9 @@ def test_corrupt_application_copy_rejected_before_write(tmp_path, monkeypatch):
     assert native._bounded().resource.getrlimit(resource.RLIMIT_NOFILE) == (6, 32768)
 
 
-@pytest.mark.parametrize("function", ["_prepared", "verify_completed"])
+@pytest.mark.parametrize(
+    "function", ["_prepared", "verify_completed", "_acceptance", "_prepared_budget"]
+)
 def test_substituted_historical_code_rejected(monkeypatch, function):
     native = bounded()
     api = native.native()
@@ -133,6 +158,27 @@ def test_late_restore_failure_never_exposes_candidate(tmp_path, monkeypatch):
     original = policy.checks._limit
     limits = resource.getrlimit(resource.RLIMIT_NOFILE)
     observed = []
+    captured = []
+    timed_scans = []
+    evidence = policy._evidence
+    profile = native._profile
+
+    def trace_evidence(*args):
+        proof = evidence(*args)
+        scan = proof.verify
+
+        def verify():
+            scan()
+            captured.append(True)
+
+        proof.verify = verify
+        return proof
+
+    def trace_profile(*args):
+        start = len(captured)
+        result = profile(*args)
+        timed_scans.append(len(captured) - start)
+        return result
 
     @contextmanager
     def fail_after_profile(n):
@@ -144,10 +190,13 @@ def test_late_restore_failure_never_exposes_candidate(tmp_path, monkeypatch):
         raise RuntimeError("synthetic restoration failure")
 
     monkeypatch.setattr(policy.checks, "_limit", fail_after_profile)
+    monkeypatch.setattr(policy, "_evidence", trace_evidence)
+    monkeypatch.setattr(native, "_profile", trace_profile)
     with pytest.raises(RuntimeError, match="synthetic restoration failure"):
         native.prepare(f.target, f.path, stage)
     assert resource.getrlimit(resource.RLIMIT_NOFILE) == limits
     assert observed and not (stage / "manifest.json").exists()
+    assert len(timed_scans) == 1 and timed_scans[0] >= 2
     assert json.loads((stage / "FAILED.json").read_bytes())["maintained_writes"] is False
     assert transition.maintained(f.target) == before
 

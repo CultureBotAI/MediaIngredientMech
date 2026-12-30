@@ -1,5 +1,6 @@
 """Bounded successor preparation v1 (#2150). Only for a direct, captured adoption."""
 
+import re
 import resource
 import time
 import uuid
@@ -13,6 +14,27 @@ from mediaingredientmech.curate.review_metrics import Measurements
 
 VERSION = "bounded-successor-preparation-v1"
 FLOOR = 15 * 2**30
+
+
+def _capture(native, *, installed):
+    """Accept only this exact private producer. Check before modifying any binding."""
+    capture: Any = globals().get("_PRODUCER_CAPTURE")
+    prefix = "mediaingredientmech.curate."
+    directory = "src/mediaingredientmech/curate/"
+    checks._check(
+        capture is not None
+        and capture is native._CAPTURE
+        and directory + "bounded_successor_producer.py" in capture.files
+        and directory + "curation_successor_producer.py" not in capture.files
+        and capture.modules[prefix + "curation_successor"] is native
+        and vars(capture.modules[prefix + "bounded_preparation"]) is globals()
+        and capture.modules[prefix + "checked_preparation"] is checks
+        and capture.modules[prefix + "checked_review_pass"] is reviews
+        and capture.modules[prefix + "review_metrics"].Measurements is Measurements
+        and hasattr(native, "_bounded") is installed,
+        "distinct private capture required",
+    )
+    capture.verify()
 
 
 class Replay:
@@ -44,7 +66,15 @@ class Replay:
             dont_inherit=True,
         )
         functions = {c.co_name: c for c in code.co_consts if isinstance(c, CodeType)}
-        for name, defaults in (("_prepared", {"before": None}), ("verify_completed", None)):
+        for name, defaults in (
+            ("_prepared", {"before": None}),
+            ("verify_completed", None),
+            ("_acceptance", None),
+            ("_prepared_budget", {"fresh": False}),
+            ("_load", {"before": None, "historical_after": None}),
+            ("_forecast", None),
+            ("_fit_age", None),
+        ):
             function = getattr(api, name)
             api.require(
                 isinstance(function, FunctionType)
@@ -54,6 +84,11 @@ class Replay:
                 and function.__kwdefaults__ == defaults,
                 "different historical function " + name,
             )
+            if defaults:
+                api.require(
+                    all(function.__kwdefaults__[k] is value for k, value in defaults.items()),
+                    "different historical defaults " + name,
+                )
 
     def admit(self, loaded):
         self._verify()
@@ -100,7 +135,10 @@ class Replay:
         return self.api.inventory(root)
 
     def _acceptance(self, loaded, held, path):
-        return self.api._acceptance(loaded, held, path)
+        self._verify()
+        value = self.api._acceptance(loaded, held, path)
+        self._verify()
+        return value
 
 
 def _initial_states(native, api, root):
@@ -135,10 +173,18 @@ def _timings(api, rows, names):
         )
 
 
+def _pin(value):
+    checks._check(
+        isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value), "unbound preparation digest"
+    )
+    return value
+
+
 def verify(native, loaded, stage, budget):
     """Reconstruct scope on prepare, apply and readback. Measurements are observational."""
     api = native.native()
     api.keys(budget["measurement"], {"path", "sha256", "checked_preparation"})
+    _pin(budget["measurement"]["sha256"])
     report = budget["measurement"]["checked_preparation"]
     api.require(isinstance(report, dict), "missing bounded preparation evidence")
     api.keys(report, {"version", "states", "backups", "limit", "passes", "timings", "reservation"})
@@ -190,16 +236,19 @@ def verify(native, loaded, stage, budget):
             ),
             "historical measurement counts differ",
         )
-    proof = api.Inputs(loaded.root)
+    return _evidence(api, loaded.root, stage, states, limit, report["reservation"])
+
+
+def _evidence(api, root, stage, states, limit, pin):
+    count = sum(value is not None for value in states.values())
+    proof = api.Inputs(root)
     receipt = stage / "backup-proof" / "reservation.json"
-    reservation = api.document(
-        proof.read(str(receipt.relative_to(loaded.root)), report["reservation"])
-    )
+    reservation = api.document(proof.read(str(receipt.relative_to(root)), _pin(pin)))
     names = reservation["order"]
     api.require(
         reservation["reservation_only"] is True
         and reservation["application"] is False
-        and reservation["state_sha256"] == report["states"]
+        and reservation["state_sha256"] == api.digest(states)
         and reservation["backups"] == count
         and reservation["soft_limit"] == limit
         and len(names) == count
@@ -208,12 +257,23 @@ def verify(native, loaded, stage, budget):
     )
     for i, name in enumerate(names):
         path = receipt.parent / f"before-{i:05d}.bin"
-        proof.read(str(path.relative_to(loaded.root)), states[name])
+        proof.read(str(path.relative_to(root)), _pin(states[name]))
     proof.verify()
     return proof
 
 
-def _candidate(native, root, request_path, started, tree):
+def _guard(loaded, evidence):
+    """Use the same proof scan inside preparation, application and verification."""
+    original = loaded.inputs.verify
+
+    def verify_inputs(*args, **kwargs):
+        original(*args, **kwargs)
+        evidence.verify()
+
+    loaded.inputs.verify = verify_inputs
+
+
+def _candidate(native, root, request_path, started, tree, evidence):
     """Perform the native prepare steps up to, but excluding, manifest installation."""
     api = native.native()
     loaded = native.Loaded(root, request_path)
@@ -229,6 +289,7 @@ def _candidate(native, root, request_path, started, tree):
     }
     manifest = native._manifest(loaded, outputs, validation)
     context = tree.put("fit-context.json", api.encoded(manifest))
+    _guard(loaded, evidence)
     startup = time.perf_counter() - started + terminal_replay
     measurement, fit = native._profile(
         loaded, staged, context, root / ".temp" / ("curation-fit-" + uuid.uuid4().hex)
@@ -254,6 +315,7 @@ def _candidate(native, root, request_path, started, tree):
 def prepare(native, root, request_path, stage):
     """Keep the native manifest absent until resource restoration and final readback."""
     started = time.perf_counter()
+    _capture(native, installed=True)
     api = native.native()
     root = api.root_path(root, "successor")
     stage = api._stage_path(root, native._path(root, stage))
@@ -273,9 +335,13 @@ def prepare(native, root, request_path, stage):
                 proof = checks._reserve(
                     native, root, folder, states, limit, metrics, floor_bytes=FLOOR, retain=retained
                 )
+                pin = api.sha(api.FrozenFile.capture(folder / "reservation.json").content)
+                evidence = _evidence(api, root, stage, states, limit, pin)
                 tree.check()
             with checks._observe(checks._stages(native), metrics):
-                loaded, manifest, fit = _candidate(native, root, request_path, started, tree)
+                loaded, manifest, fit = _candidate(
+                    native, root, request_path, started, tree, evidence
+                )
                 loaded.check()
         with metrics.stage("restore_and_recheck"):
             api.require(
@@ -290,7 +356,7 @@ def prepare(native, root, request_path, stage):
         budget = manifest["operational_budget"]
         budget["measurement"]["checked_preparation"] = {
             "version": VERSION,
-            "reservation": api.sha(api.FrozenFile.capture(folder / "reservation.json").content),
+            "reservation": pin,
             "states": proof["state_sha256"],
             "backups": proof["backups"],
             "limit": proof["soft_limit"],
@@ -322,6 +388,7 @@ def prepare(native, root, request_path, stage):
 
 def _checked_apply(native, original, root, stage, acceptance, receipt_dir, *, enabled):
     """Guard the measured profile and all native recovery files in a single limit scope."""
+    _capture(native, installed=True)
     if not enabled:
         return original(root, stage, acceptance, receipt_dir, enabled=False)
     api = native.native()
@@ -358,6 +425,7 @@ def _checked_apply(native, original, root, stage, acceptance, receipt_dir, *, en
 
 def install(native):
     """Configure only a fresh, distinctly attested successor namespace (#2151)."""
+    _capture(native, installed=False)
     old_prepared, old_apply = native._prepared, native.apply
 
     original_predecessor: Any = native.Predecessor
@@ -375,14 +443,8 @@ def install(native):
         result = old_prepared(root, stage, before=before, publication=publication)
         loaded, manifest, held, _, _ = result
         evidence = verify(native, loaded, held.path.parent, manifest["operational_budget"])
-        original = loaded.check
-
-        def check(*args, **kwargs):
-            original(*args, **kwargs)
-            evidence.verify()
-
-        loaded.check = check
-        check()
+        _guard(loaded, evidence)
+        loaded.check()
         return result
 
     def apply(root, stage, acceptance_path, receipt_dir, *, enabled=False):
