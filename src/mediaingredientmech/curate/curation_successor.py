@@ -62,6 +62,12 @@ EDITABLE = {
 _CAPTURE: Any = globals().get("_PRODUCER_CAPTURE")
 
 
+def _bounded():
+    """Only the separate v1 bounded producer captures this module."""
+    name = "mediaingredientmech.curate.bounded_preparation"
+    return _CAPTURE.load(name) if name in _CAPTURE.sources else None
+
+
 def native():
     """Use captured native primitives; never use these to verify another producer."""
     return _CAPTURE.load("mediaingredientmech.curate.stable_id_adoption")
@@ -220,14 +226,15 @@ class Predecessor:
             == reference["producer"]["files"],
             "original producer closure differs",
         )
+        policy = _bounded()
+        self.replay = policy.Replay(self.api, self.capture) if policy else None
         self.verify_native()
         before = {
             name: FrozenFile.capture(self.root / api.relative(ref["path"]))
             for name, ref in self.receipt["beforeimages"].items()
         }
-        self.loaded, checked, held, staged, _ = self.api._prepared(
-            self.root, self.stage, before=before
-        )
+        prepare = self.replay.prepared if self.replay else self.api._prepared
+        self.loaded, checked, held, staged, _ = prepare(self.root, self.stage, before=before)
         require(checked == self.manifest, "predecessor manifest changed during capture")
         self.api._acceptance(self.loaded, held, self.receipt["acceptance"]["path"])
         self.held = [
@@ -365,7 +372,8 @@ class Predecessor:
         self.check()
 
     def verify_native(self):
-        result = self.api.verify_completed(
+        verifier = self.replay if self.replay else self.api
+        result = verifier.verify_completed(
             self.root, self.stage, self.root / self.reference["receipt"]["path"]
         )
         require(
@@ -1248,8 +1256,39 @@ def _manifest(loaded, outputs, validation):
 
 def prepare(root, request_path, stage):
     """Prepare exact reviewed deltas without modifying any maintained input."""
+    policy = _bounded()
+    if policy is not None:
+        return policy.prepare(
+            _CAPTURE.load("mediaingredientmech.curate.curation_successor"),
+            root,
+            request_path,
+            stage,
+        )
+    loaded, manifest, tree, _ = _prepare_candidate(root, request_path, stage, time.perf_counter())
+    try:
+        tree.put("manifest.json", native().encoded(manifest))
+        tree.check()
+        loaded.check()
+        return manifest
+    except BaseException as error:
+        _failed_preparation(tree, error)
+        raise
+
+
+def _failed_preparation(tree, error):
+    try:
+        tree.put(
+            "FAILED.json",
+            native().encoded(
+                {"state": "FAILED_PREPARATION", "error": str(error), "maintained_writes": False}
+            ),
+        )
+    except (OSError, ValueError):
+        pass
+
+
+def _prepare_candidate(root, request_path, stage, started, *, tree=None):
     api = native()
-    started = time.perf_counter()
     loaded = Loaded(root, request_path)
     _admitted(loaded)
     # This elapsed native replay is separately counted for the required final replay.
@@ -1257,7 +1296,10 @@ def prepare(root, request_path, stage):
     loaded.predecessor.verify_native()
     terminal_replay = time.perf_counter() - replay_started
     outputs = _outputs(loaded)
-    tree = api.PreparationTree(loaded.root, api._stage_path(loaded.root, _path(loaded.root, stage)))
+    if tree is None:
+        tree = api.PreparationTree(
+            loaded.root, api._stage_path(loaded.root, _path(loaded.root, stage))
+        )
     try:
         staged = {name: tree.put("candidate/" + name, raw) for name, raw in outputs.items()}
         validation = {
@@ -1285,20 +1327,9 @@ def prepare(root, request_path, stage):
                 "The non-scan startup term also includes a separately measured strict predecessor terminal replay; no future runtime guarantee.",
             ],
         }
-        tree.put("manifest.json", api.encoded(manifest))
-        tree.check()
-        loaded.check()
-        return manifest
+        return loaded, manifest, tree, fit
     except BaseException as error:
-        try:
-            tree.put(
-                "FAILED.json",
-                api.encoded(
-                    {"state": "FAILED_PREPARATION", "error": str(error), "maintained_writes": False}
-                ),
-            )
-        except (OSError, ValueError):
-            pass
+        _failed_preparation(tree, error)
         raise
 
 
@@ -1370,9 +1401,15 @@ def _prepared(root, stage, *, before=None, publication=None):
         )
         expected["producer"] = original_producer
     budget = manifest["operational_budget"]
+    policy = _bounded()
+    if policy is not None:
+        policy.verify(
+            _CAPTURE.load("mediaingredientmech.curate.curation_successor"), loaded, budget
+        )
     api.keys(
         budget,
         {
+            *({"checked_preparation"} if policy else set()),
             "policy",
             "policy_value",
             "lease_namespace",

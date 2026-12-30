@@ -1,0 +1,97 @@
+"""Exercise the versioned successor through native adoption and correction (#2150)."""
+
+import json
+import resource
+from contextlib import contextmanager
+
+import pytest
+
+from mediaingredientmech.curate import bounded_successor_producer as loader
+from mediaingredientmech.curate import curation_successor as standard
+from tests import test_curation_successor as fixtures
+from tests import test_curation_successor_transition as transition
+from tests.test_stable_id_adoption import ROOT
+
+
+def bounded(root=ROOT):
+    capture, native = loader.load(root, (root / loader.LOADER).read_bytes())
+    assert all(name in capture.sources for name in loader.MODULES)
+    assert native._bounded() is capture.load(loader.MODULES[0])
+    assert standard._bounded() is None
+    return native
+
+
+def test_loader_bytes_must_match():
+    with pytest.raises(ValueError):
+        loader.load(ROOT, (ROOT / loader.LOADER).read_bytes() + b"\n")
+
+
+@pytest.mark.parametrize("function", ["_prepared", "verify_completed"])
+def test_substituted_historical_code_rejected(monkeypatch, function):
+    native = bounded()
+    api = native.native()
+    monkeypatch.setattr(api, function, lambda *args: None)
+    with pytest.raises(ValueError, match="historical function"):
+        native._bounded().Replay(api, api._CAPTURE)
+
+
+def test_late_restore_failure_never_exposes_candidate(tmp_path, monkeypatch):
+    native, f = fixture(tmp_path, monkeypatch)
+    f.seal()
+    stage = f.target / ".temp/restore-failure"
+    before = transition.maintained(f.target)
+    policy = native._bounded()
+    original = policy.checks._limit
+    limits = resource.getrlimit(resource.RLIMIT_NOFILE)
+    observed = []
+
+    @contextmanager
+    def fail_after_profile(n):
+        with original(n) as limit:
+            yield limit
+        assert (stage / "fit-context.json").is_file()
+        assert not (stage / "manifest.json").exists()
+        observed.append("no provisional manifest")
+        raise RuntimeError("synthetic restoration failure")
+
+    monkeypatch.setattr(policy.checks, "_limit", fail_after_profile)
+    with pytest.raises(RuntimeError, match="synthetic restoration failure"):
+        native.prepare(f.target, f.path, stage)
+    assert resource.getrlimit(resource.RLIMIT_NOFILE) == limits
+    assert observed and not (stage / "manifest.json").exists()
+    assert json.loads((stage / "FAILED.json").read_bytes())["maintained_writes"] is False
+    assert transition.maintained(f.target) == before
+
+
+def fixture(tmp_path, monkeypatch):
+    native = bounded()
+    monkeypatch.setattr(fixtures, "successor", native)
+    monkeypatch.setattr(transition, "successor", native)
+    return native, fixtures.SuccessorFixture(tmp_path, monkeypatch)
+
+
+def test_checked_prepare_apply_and_reopen(tmp_path, monkeypatch):
+    previous = resource.getrlimit(resource.RLIMIT_NOFILE)
+    native, f = fixture(tmp_path, monkeypatch)
+    predecessor = transition.maintained(f.predecessor)
+    before = transition.maintained(f.target)
+    stage, acceptance, manifest = transition.prepared(f)
+    assert json.loads((stage / "manifest.json").read_bytes()) == manifest
+    assert loader.LOADER in manifest["producer"]["files"]
+    assert resource.getrlimit(resource.RLIMIT_NOFILE) == previous
+    report = manifest["operational_budget"]["checked_preparation"]
+    assert len(report["passes"]) == 3
+    assert all(row["hits"] > 0 for row in report["passes"])
+    assert report["backups"] == len(list((stage / "backup-proof").glob("before-*.bin")))
+    assert report["timings"]["profile"]["calls"] == 1
+    assert transition.maintained(f.target) == before
+    receipt = f.target / ".temp/test-bounded-application"
+    with pytest.raises(ValueError):
+        standard.apply(f.target, stage, acceptance, receipt, enabled=False)
+    assert not receipt.exists()
+    assert native.apply(f.target, stage, acceptance, receipt, enabled=True)["state"] == "COMPLETE"
+    fresh = bounded()
+    checked = fresh.verify_completed(f.target, stage, receipt / "application.json")
+    assert checked["status"] == "COMPLETE_CURRENT_SOURCE_SUCCESSOR"
+    assert checked["release_approval_added"] is False
+    assert transition.maintained(f.predecessor) == predecessor

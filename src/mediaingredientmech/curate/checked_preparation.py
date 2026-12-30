@@ -14,7 +14,7 @@ from collections.abc import Callable
 from contextlib import contextmanager
 from typing import TextIO
 
-from .review_metrics import Measurements, peak_bytes
+from mediaingredientmech.curate.review_metrics import Measurements, peak_bytes
 
 MIN_FILES = 16384
 CAPABILITY = "reviewed-four-owner-correction-after-qualified-intake-v7"
