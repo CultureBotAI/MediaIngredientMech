@@ -27,4 +27,7 @@ def load(root: Path, loader_bytes: bytes):
     capture, implementation = helper.load(root, loader_bytes)
     if capture.files[BASE][0] != raw or capture.files[LOADER][0] != loader_bytes:
         raise ValueError("Bounded successor capture helper changed")
+    policy = capture.load(MODULES[0])
+    policy.install(implementation)
+    capture.verify()
     return capture, implementation

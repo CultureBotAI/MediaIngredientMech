@@ -19,7 +19,9 @@ The loader in `bounded_successor_producer.py` compiles the successor,
 preparation module, checked reader, resource checks and measurement code
 from its private capture. Use the returned implementation for the entire
 transaction. The normal successor rejects a manifest from the bounded
-implementation. A qualified installation must pin the entire new capture,
+implementation. Its source bytes remain pinned by the ordinary publisher.
+There is no publication reader for this new capture yet (#2157).
+A qualified installation must pin the entire new capture,
 including the loader itself. There is no environment switch.
 
 The adapter executes the original verification and preparation functions
@@ -39,13 +41,17 @@ the estimated backups and staged files. Preflight material is private to
 the new stage. Keep that directory protected like other beforeimages.
 The native profile still measures and reopens its separate backup set.
 
-The preparation report in the operational budget contains backup counts,
+The preparation report under `operational_budget.measurement.checked_preparation` contains backup counts,
 an inventory digest, the effective file limit, review statistics and
 timings. Stage times overlap. Peak RSS is the high-water mark of the
 process. The native manifest is the last output. Limit restoration,
 input checks, backup verification and reporting precede its installation.
 The manifest and budget hashes enter the existing technical acceptance.
-The measurements describe one run and cannot confer approval.
+The measurements describe one run and cannot confer approval. The bounded
+reader also verifies the reservation receipt and each backup before use.
+Enabled application checks capacity again before replay. It keeps the larger
+limit through both native reservations and checks each recovery copy against
+its original bytes before the first maintained write.
 
 ## Qualification on M1
 

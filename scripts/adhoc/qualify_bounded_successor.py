@@ -13,7 +13,7 @@ import types
 from pathlib import Path
 
 from mim_compare_reviews import emit, prepare
-from mim_history_inputs import OUT, check, fingerprint, read, sha
+from mim_history_inputs import BENCH, MANIFEST, OUT, check, fingerprint, read, sha
 
 ROOT = Path(__file__).resolve().parents[2]
 LOADER = "src/mediaingredientmech/curate/bounded_successor_producer.py"
@@ -35,6 +35,23 @@ def decision(api, loaded, payload):
     }
 
 
+def require_pilot(previous, context, pilot_bytes, expected):
+    stats = previous["stats"]
+    check(
+        previous["context"] == context
+        and previous["scope"] == "pilot"
+        and previous["count"] == 1
+        and previous["production_approval"] is False
+        and stats["parses"] == stats["max_entries"] == 2
+        and stats["hits"] == 0
+        and stats["capacity"] == 8
+        and stats["stages"]["git_provenance"]["calls"] == 2
+        and all(row["failed"] == 0 for row in stats["stages"].values())
+        and json.loads(pilot_bytes) == expected[:1],
+        "matching pilot required",
+    )
+
+
 def run(scope, directory):
     check(scope in ("pilot", "all"), "pilot or all")
     directory = Path(directory).resolve()
@@ -53,14 +70,18 @@ def run(scope, directory):
     exec(compile(raw, loader.__file__, "exec"), vars(loader))
     producer, native = loader.load(ROOT, raw)
     policy = native._bounded()
+    loaded, capture, api, manifest = prepare()
 
     def inputs():
         producer.verify()
+        capture.verify()
+        read(BENCH / "adoption.json", MANIFEST)
         return {
             "execution": fingerprint(),
             "driver": sha(Path(__file__).read_bytes()),
             "files": {name: sha(data) for name, (data, _) in producer.files.items()},
             "git": producer.git,
+            "history": {"root": str(capture.root), "git": capture.git, "manifest": MANIFEST},
             "reference": REFERENCE,
         }
 
@@ -69,16 +90,7 @@ def run(scope, directory):
         pilot = directory / "pilot"
         previous = json.loads((pilot / "complete.json").read_bytes())
         pilot_bytes = read(pilot / "records.json", previous["records"])
-        check(
-            previous["context"] == context
-            and previous["scope"] == "pilot"
-            and previous["count"] == 1
-            and previous["stats"]["parses"] == 2
-            and previous["stats"]["hits"] == 0
-            and json.loads(pilot_bytes) == expected[:1],
-            "matching pilot required",
-        )
-    loaded, capture, api, manifest = prepare()
+        require_pilot(previous, context, pilot_bytes, expected)
     replay = policy.Replay(api, capture)
     print("Original admission inputs verified", len(loaded.inputs.files), flush=True)
     if scope == "pilot":
