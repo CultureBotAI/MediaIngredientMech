@@ -55,13 +55,16 @@ class AliasInputs:
 
     @classmethod
     def capture(cls, modules: Iterable[Path], root: Path) -> AliasInputs:
+        runtime = _runtime()
         code = tuple(FrozenFile.capture(path) for path in modules)
         if not code or len({item.path.name for item in code}) != len(code):
             raise ValueError("Empty or duplicate operator module list")
         table = FrozenFile.capture(root / REDIRECTS)
         if _digest(table) != REDIRECT_SHA256:
             raise ValueError("Unexpected historical lookup table")
-        return cls(code, table, _runtime())
+        held = cls(code, table, runtime)
+        held._read_back()
+        return held
 
     def check_keys(self, additions: set[str]) -> None:
         if not additions:
@@ -73,6 +76,15 @@ class AliasInputs:
             raise ValueError("Operator runtime changed")
         for item in (*self.code, self.redirects):
             item.verify()
+        self._read_back()
+
+    def _read_back(self) -> None:
+        """Close the forward capture or verification in the opposite order."""
+        self.redirects.verify()
+        for item in reversed(self.code):
+            item.verify()
+        if self.runtime != _runtime():
+            raise ValueError("Operator runtime changed")
 
     def fingerprint(self) -> dict:
         self.verify()

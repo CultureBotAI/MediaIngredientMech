@@ -159,6 +159,24 @@ def test_mixed_versions_with_indistinguishable_timestamps(tmp_path, monkeypatch,
             assert switched and left[:] == b"YYYY" and right[:] == b"BBBB"
 
 
+def test_metadata_only_change_after_byte_passes(snapshot, monkeypatch):
+    stage, files = snapshot
+    original = FrozenFile.verify
+    calls = []
+
+    def touch_after_last_read(item):
+        original(item)
+        calls.append(item)
+        if len(calls) == 2 * len(files):
+            before = item.path.stat()
+            os.utime(item.path, ns=(before.st_atime_ns, before.st_mtime_ns - 10**10))
+
+    monkeypatch.setattr(FrozenFile, "verify", touch_after_last_read)
+    with pytest.raises(ValueError, match="Stage changed during verification"):
+        checks.verify_stage(stage, files)
+    assert calls == [*files.values(), *reversed(files.values())]
+
+
 def test_only_exact_relative_members(snapshot):
     stage, files = snapshot
     for wrong in ("../manifest.json", "/manifest.json", "candidate//name", "other", "."):
@@ -201,3 +219,37 @@ def test_change_during_derivation(tmp_path, monkeypatch, which):
         (table if which == "redirects" else code).write_bytes(b"changed")
     with pytest.raises(ValueError):
         held.fingerprint()
+
+
+@pytest.mark.parametrize("phase", ["capture", "fingerprint", "runtime"])
+def test_operator_checks_bracket_the_whole_input_set(tmp_path, monkeypatch, phase):
+    table = tmp_path / checks.REDIRECTS
+    table.parent.mkdir()
+    raw = (ROOT / checks.REDIRECTS).read_bytes()
+    table.write_bytes(raw)
+    code = tmp_path / "operator.py"
+    code.write_bytes(b"original")
+    held = checks.AliasInputs.capture([code], tmp_path)
+    if phase != "runtime":
+        table.write_bytes(b"invalid")
+    original = os.open
+    switched = False
+
+    def switch(path, *args, **kwargs):
+        nonlocal switched
+        if path == table and not switched:
+            switched = True
+            if phase == "runtime":
+                monkeypatch.setattr(checks, "_runtime", lambda: ("different",))
+            else:
+                code.write_bytes(b"modified")
+                table.write_bytes(raw)
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(os, "open", switch)
+    with pytest.raises(ValueError):
+        if phase == "capture":
+            checks.AliasInputs.capture([code], tmp_path)
+        else:
+            held.fingerprint()
+    assert switched
