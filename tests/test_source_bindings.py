@@ -805,6 +805,30 @@ def test_cached_native_reports_still_recheck_changed_inputs(fixture, monkeypatch
     assert len(calls) == 2
 
 
+def test_native_review_refuses_replacement_for_mismatched_committed_blob(fixture, monkeypatch):
+    monkeypatch.delenv("GIT_NO_REPLACE_OBJECTS", raising=False)
+
+    def git(*args, data=None):
+        return subprocess.check_output(["git", *args], cwd=fixture.root, input=data)
+
+    source = fixture.root / "primary-source.txt"
+    original = source.read_bytes()
+    source.write_bytes(original + b"\n")
+    git("add", "-A")
+    git("commit", "-m", "Synthetic baseline")
+    source.write_bytes(original)
+    fixture.seal(alter=lambda role, report: report["source"].update(state="git_commit"))
+    old = git("rev-parse", "HEAD:primary-source.txt").decode().strip()
+    new = git("hash-object", "-w", "--stdin", data=original).decode().strip()
+    git("replace", old, new)
+    assert git("cat-file", "blob", old) == original
+    assert git("--no-replace-objects", "cat-file", "blob", old) != original
+
+    with pytest.raises(ValueError, match="invalid native report provenance"):
+        binding.export_candidate(fixture.root, fixture.review_path, fixture.output)
+    assert not fixture.output.exists()
+
+
 def test_producer_receipt_ignores_replaced_head_tree(fixture, monkeypatch):
     monkeypatch.delenv("GIT_NO_REPLACE_OBJECTS", raising=False)
 

@@ -235,6 +235,7 @@ def _native(inputs):
     module = types.ModuleType("source_identity_native_review")
     module.__file__ = str(inputs.root / HELPER)
     exec(compile(raw, module.__file__, "exec"), module.__dict__)
+    module._git = _physical_git(module._git)
     return module
 
 
