@@ -342,6 +342,60 @@ def fixture(tmp_path):
     return Fixture(tmp_path)
 
 
+def test_canonical_external_tables_match_the_complete_current_release():
+    from mediaingredientmech.export import reviewed_sssom_release as release
+
+    inputs = binding._Inputs(ROOT)
+    name = release.MAPPING_REVIEW
+    ref = {"path": name, "sha256": external.digest(ROOT / name)}
+    registry = binding.parse_registry(
+        (ROOT / binding.REGISTRY_PATH).read_bytes(), (ROOT / binding.LIFECYCLE_PATH).read_bytes()
+    )
+    owners = {entry.mim_id: {"mim_id": entry.mim_id} for entry in registry.entries}
+    actual, embedded = binding._external_products(inputs, ref, owners)
+    expected, standalone = release.expected_products(ROOT, Path(name))
+    assert actual == expected
+    assert embedded == standalone
+    policy = standalone["withdrawals"]
+    assert inputs.hashes[policy["manifest"]] == policy["manifest_sha256"]
+    assert all(inputs.hashes[path] == digest for path, digest in policy["evidence"].items())
+
+
+def test_policy_refuses_an_alternate_external_review(fixture):
+    policy = fixture.root / binding.WITHDRAWAL_POLICY
+    policy.parent.mkdir(exist_ok=True)
+    policy.write_text("{}")
+    with pytest.raises(ValueError, match="withdrawal policy requires canonical release review"):
+        binding.export_candidate(fixture.root, fixture.review_path, fixture.output)
+    assert not fixture.output.exists()
+
+
+@pytest.mark.parametrize("replace_head", [False, True], ids=["deleted", "replaced"])
+def test_removed_committed_policy_refuses_an_alternate_external_review(
+    fixture, replace_head, monkeypatch
+):
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=fixture.root, text=True).strip()
+
+    policy = fixture.root / binding.WITHDRAWAL_POLICY
+    policy.parent.mkdir(exist_ok=True)
+    policy.write_text("{}")
+    git("add", binding.WITHDRAWAL_POLICY)
+    git("commit", "-m", "Fixture release policy")
+    policy.unlink()
+    if replace_head:
+        monkeypatch.delenv("GIT_NO_REPLACE_OBJECTS", raising=False)
+        head = git("rev-parse", "HEAD")
+        git("replace", head, git("rev-parse", "HEAD^"))
+        lookup = ("ls-tree", "--name-only", head, "--", binding.WITHDRAWAL_POLICY)
+        assert git("--no-replace-objects", *lookup) == binding.WITHDRAWAL_POLICY
+        assert git(*lookup) == ""
+
+    with pytest.raises(ValueError, match="selected revision requires the release withdrawal policy"):
+        binding.export_candidate(fixture.root, fixture.review_path, fixture.output)
+    assert not fixture.output.exists()
+
+
 def test_complete_candidate_preserves_external_predicates_and_mim_only(fixture):
     f = fixture
     manifest = binding.export_candidate(f.root, f.review_path, f.output)
