@@ -2,7 +2,9 @@
 
 From the repository root run python -m scripts.adhoc.public_evidence_2217 PROFILE.
 The default compares the checkout to the projection. --write requires the exact
-original Git head and clean target files. --one writes just the ingredient canary.
+original Git head. --one --write needs just the canary source. For the full
+1999/2033 run, first stage the hash-pinned retained_companion.py from the
+cleanup commit. Leave the remaining inputs clean or already projected.
 Original attestations and historical hashes refer to the private, original bytes.
 """
 
@@ -28,6 +30,7 @@ MAPPED = "data/curated/mapped_ingredients.yaml"
 BROWSER = "docs/data/ingredients.json"
 REPORT = "reports/successor_sssom_20261208/"
 HOME_PREFIX = b"/" + b"Users/"
+LINUX_PREFIX = b"/" + b"home/"
 HOME = HOME_PREFIX + rb"[^/ \t\r\n]+/"
 ROOT = HOME + rb"Documents/VIMSS/ontology/(?:Mechs|KG-Hub/KG-Microbe)/"
 SCRATCH = HOME + rb"\.gemini/antigravity-cli/brain/[^/]+/scratch/"
@@ -57,8 +60,20 @@ def project(name, raw):
         raw = re.sub(rb"file://" + ROOT + rb"MediaIngredientMech/", prefix + b"/", raw)
     raw = re.sub(rb"(?:file://)?" + ROOT, b"", raw)
     raw = re.sub(SCRATCH, b"review-scratch/", raw)
-    require(not re.search(HOME, raw), f"Unknown root in {name}")
+    check_public(name, raw)
     return raw
+
+
+def check_public(name, raw):
+    # The two supplier citation prefixes in these pinned trees use a web
+    # navigation segment that also names the Linux home directory (#2230).
+    # Exclude only those literal prefixes from the scan, never from the output.
+    scanned = raw
+    if LINUX_PREFIX in scanned:
+        for locale in (b"de/de", b"us/en"):
+            url = b"https://www.thermofisher.com/" + locale + LINUX_PREFIX
+            scanned = scanned.replace(url, b"")
+    require(HOME_PREFIX not in raw and LINUX_PREFIX not in scanned, f"Private root in {name}")
 
 
 def rebind(raw, old, new, count=1):
@@ -160,13 +175,15 @@ def successor(read, out, revision):
     update(REPORT + "release-selection.json", mapping, companion)
 
 
-def projection(profile):
+def projection(profile, *, one=False):
     rev, expected_files, expected_lines = SOURCES[profile]
 
     @cache
     def read(name):
-        return git("show", f"{rev}:{name}")
+        return git("--no-replace-objects", "show", f"{rev}:{name}")
 
+    if one:
+        return rev, read, {RECORD: project(RECORD, read(RECORD))}, None
     diff = git("diff", "--name-only", "-z", "--diff-filter=ACMRT", MAIN + "..." + rev)
     matches = git("grep", "-Ilz", "-F", "-e", HOME_PREFIX.decode(), rev, "--")
     names = sorted(
@@ -185,7 +202,10 @@ def projection(profile):
             result[md] = record_review.render_markdown(public).encode()
             record_review.parse_review_bundle(name, result[name], result[md])
     if profile != "1556":
+        projected = result.copy()
         successor(read, result, rev)
+        for name, raw in projected.items():
+            require(result[name] == raw, f"Projected bytes overwritten for {name}")
     receipt = {
         "source_revision": rev,
         "original_path_lines": lines,
@@ -205,15 +225,17 @@ def main():
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--one", action="store_true", help="only the single source-record canary")
     args = parser.parse_args()
-    rev, read, changes, receipt = projection(args.profile)
-    report = f"reports/public_paths_2217/{args.profile}.json"
-    if args.one:
-        changes = {RECORD: changes[RECORD]}
-    else:
-        changes[report] = (json.dumps(receipt, indent=2) + "\n").encode()
     if args.write:
-        require(git("rev-parse", "HEAD").decode().strip() == rev, "Unexpected source head")
+        require(
+            git("rev-parse", "HEAD").decode().strip() == SOURCES[args.profile][0],
+            "Unexpected source head",
+        )
+    _, read, changes, receipt = projection(args.profile, one=args.one)
+    report = f"reports/public_paths_2217/{args.profile}.json"
+    if not args.one:
+        changes[report] = (json.dumps(receipt, indent=2) + "\n").encode()
     for name, public in changes.items():
+        check_public(name, public)
         path = Path(name)
         require(not any(p.is_symlink() for p in (path, *path.parents)), f"Linked path {name}")
         if path.exists():
@@ -237,7 +259,7 @@ def main():
                 stream.write(public)
     for name, public in changes.items():
         require(Path(name).read_bytes() == public, f"Readback failed for {name}")
-    print(f"Verified {len(changes)} public files from {rev}")
+    print(f"Verified {len(changes)} public files from {SOURCES[args.profile][0]}")
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@
 import copy
 import shlex
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -24,12 +25,14 @@ from mediaingredientmech.ingredient_bundle_contract import (
     validate_bundle,
     validate_payload,
 )
-from scripts.adhoc.public_evidence_2217 import project
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = Path("reports/stable_ids_1265_20261108/companion-review.json")
 HISTORICAL_REVIEW = Path("reports/owned_name_deferred_669_20261103/companion-review.json")
 ARCHIVE = ROOT / "reports/stable_ids_1265_20261108/historical-companion"
+PUBLIC_RECEIPT = ROOT / "reports/public_paths_2217/1556.json"
+RECEIPT_SHA = "fc31281238ccae1be477714e6faec4e55be077b18a0c4d49730f8337290b0be1"
+HISTORICAL_TREE = "865c13d8e6be03144d555babcc4e916ba98eef68"
 
 
 def test_current_corpus_companion_matches_release_workflow():
@@ -45,23 +48,58 @@ def test_current_corpus_companion_matches_release_workflow():
     assert command[command.index("--review") + 1] == REVIEW.as_posix()
 
 
+def original_input(relative, expected, duplicate):
+    """Use a byte-identical duplicate in shallow clones or the frozen release tree."""
+    if duplicate.is_file():
+        raw = duplicate.read_bytes()
+        if content_sha256(raw) == expected:
+            return raw
+    raw = subprocess.check_output(
+        ["git", "--no-replace-objects", "show", f"{HISTORICAL_TREE}:{relative}"], cwd=ROOT
+    )
+    assert content_sha256(raw) == expected
+    return raw
+
+
+def test_historical_duplicate_drift_requires_frozen_bytes(tmp_path, monkeypatch):
+    duplicate = tmp_path / "input"
+    duplicate.write_bytes(b"later revision")
+    frozen = b"original"
+    expected = content_sha256(frozen)
+
+    def load(command, *, cwd):
+        assert cwd == ROOT
+        assert command == ["git", "--no-replace-objects", "show", f"{HISTORICAL_TREE}:input"]
+        return frozen
+
+    monkeypatch.setattr(subprocess, "check_output", load)
+    assert original_input("input", expected, duplicate) == frozen
+    frozen = b"unexpected object"
+    with pytest.raises(AssertionError):
+        original_input("input", expected, duplicate)
+
+
 @pytest.fixture(scope="module")
 def inputs():
     raw = (ARCHIVE / HISTORICAL_REVIEW).read_bytes()
     assert content_sha256(raw) == OLD_REVIEW_SHA
     review = read_json(raw)
+    receipt = PUBLIC_RECEIPT.read_bytes()
+    assert content_sha256(receipt) == RECEIPT_SHA
+    pins = read_json(receipt)["files"]
     sources = {}
     projected = set()
     for name, expected in declared_sources(review).items():
         archived = (ARCHIVE / name).read_bytes()
-        if content_sha256(archived) != expected:
-            # Eight duplicated historical inputs have public locators in this
-            # copy. Match the entire projection AND the original review hash.
-            original = (ROOT / name).read_bytes()
-            assert content_sha256(original) == expected
-            assert project(name, original) == archived
+        relative = (ARCHIVE / name).relative_to(ROOT).as_posix()
+        if relative in pins:
+            assert pins[relative] == {
+                "original_sha256": expected,
+                "public_sha256": content_sha256(archived),
+            }
+            archived = original_input(relative, expected, ROOT / name)
             projected.add(name)
-            archived = original
+        assert content_sha256(archived) == expected
         sources[name] = archived
     assert len(projected) == 8
     return review, sources
