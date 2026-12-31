@@ -17,6 +17,10 @@ To reproduce the check in a repository retaining the original commit and the
 comparison revision, run `python -m scripts.adhoc.public_evidence_2217 1999`
 from the root, substituting the appropriate PR number. Default mode checks
 the files without writing. Run this check at the corresponding cleanup commit.
+The one-record canary uses `--one` and reads only the pinned ingredient.
+Writing is restricted to the original Git head. Before a full successor write,
+stage the reviewed occurrence verifier from the cleanup commit. The script
+requires its exact checksum. Always use a separate clean worktree for replay.
 
 For the successor, the active review pins cover the public source locator,
 its catalogue entry, the two structured review pairs, and the companion inputs.
@@ -26,10 +30,13 @@ locator. The historical claim bytes remain necessary for private replay.
 
 For the source-conservation branch, eight archived inputs duplicate sources
 already present under their original names. The historical test checks the
-public projection against those originals and verifies the originals against
-the pinned review before replay.
+two sets of hashes independently. The public copies alone cannot replay the
+original review. If a local duplicate changes, the fixture reads the original
+from the published historical tree at `865c13d8e` and verifies the review hash.
+Before promoting the branch, verify the full historical export with the
+frozen mint inventory as tracked in #2221. Never substitute the live inventory.
 
 CI validates the companion bundles before checking their unpacked files for
-workstation paths. A match withholds that artifact from upload. This restriction
+workstation paths. A match or symlink withholds that artifact from upload. This restriction
 also applies to original claims embedded in historical evidence. The standalone
 SSSOM package has a separate validation and publication process.

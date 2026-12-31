@@ -73,7 +73,9 @@ jobs:
         run: |
           check_bundle() {
             local key=$1 directory=$2
-            if LC_ALL=C grep -arlE '/(Users|home)/[^/[:space:]]+/' "$directory" >/dev/null; then
+            local link
+            link=$(find "$directory" -type l -print -quit)
+            if [[ -n "$link" ]] || LC_ALL=C grep -arlE '/(Users|home)/[^/[:space:]]+/' "$directory" >/dev/null; then
               echo "::warning::Withholding $key companion evidence with workstation paths (#2220)"
             else
               local status=$?
