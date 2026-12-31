@@ -12,9 +12,13 @@
 | --- | ---: | --- |
 | `data/ingredients/mapped/*.yaml` | `2,681` | All current mapped directory records are present in native structured review `targets:` across `reviews/structured/`. |
 | `data/ingredients/unmapped/*.yaml` | `275` | All current unmapped directory records are present in native structured review `targets:` across `reviews/structured/`. |
-| **`data/ingredients/**/*.yaml`** | **`2,956`** | **`2,956 / 2,956` current individual records are covered and source-hash verified by `scripts/record_review.py --repo-root . check`.** |
+| **`data/ingredients/**/*.yaml`** | **`2,956`** | **`2,956 / 2,956` paths appear as historical targets. `2,954 / 2,956` have a matching SHA-256 in a bundle that targets the path.** |
 | `data/curated/*.yaml` | `7` | Aggregate and generated unmapped-slice collections are retained as checked review context. |
 | `reviews/structured/*/review.yaml` | `1,016` | All native structured review bundles have a matching generated `review.md`. |
+
+The two exceptions are `data/ingredients/mapped/Magnesium_Chloride.yaml`
+and `data/ingredients/mapped/Mgcl2_X_6_H2o.yaml`. Their target hashes predate
+the frozen bytes. Matching context inputs do not count toward target coverage.
 
 ## Native Review Bundle Coverage
 

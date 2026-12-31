@@ -8,12 +8,16 @@
 
 ## Validation Results
 
+Run the workflow commands from the MediaIngredientMech repository root.
+Set `CLAW_SRC` to the `src` directory of the culturebotai-claw checkout and
+`CLAW_PYTHON` to the Python interpreter in that checkout's virtual environment.
+
 | Check | Command | Result |
 | --- | --- | --- |
-| Workflow profile validation | `env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/src /Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/.venv/bin/python -m kg_microbe_workflows validate --profile workflow/mech-workflow.yaml --parent workflow/parent/mech-cycle.yaml --schema workflow/parent/workflow.yaml` | `PASS` (`Workflow profile valid`) |
+| Workflow profile validation | `env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$CLAW_SRC" "$CLAW_PYTHON" -m kg_microbe_workflows validate --profile workflow/mech-workflow.yaml --parent workflow/parent/mech-cycle.yaml --schema workflow/parent/workflow.yaml` | `PASS` (`Workflow profile valid`) |
 | Native structured review verification | `.venv/bin/python scripts/record_review.py --repo-root . check` | `PASS` (`valid_reviews: 1016`, `coverage: declared_scopes_only`) |
 | Record-review contract and route unit tests | `env PYTHONPATH=src .venv/bin/python -m pytest -o addopts= -p no:cacheprovider tests/test_record_review_routes.py tests/test_skill_frontmatter.py tests/test_record_review_contract.py tests/test_record_refresh.py -q` | `PASS` (`149 passed, 12 warnings in 882.56s`) |
-| Cycle 20 Stage 4 evidence validation | `env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/src /Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/.venv/bin/python -m kg_microbe_workflows validate-evidence --root . --previous reviews/workflow/mech-goal-sequence-20261019/cycle-000019/stage-05/revision-0001/evidence.yaml --required-output review_report --required-output review_findings reviews/workflow/mech-goal-sequence-20261019/cycle-000020/stage-04/revision-0001/evidence.yaml` | `PASS` (`Base contract and supplied output requirements valid`) |
+| Cycle 20 Stage 4 evidence validation | `env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$CLAW_SRC" "$CLAW_PYTHON" -m kg_microbe_workflows validate-evidence --root . --previous reviews/workflow/mech-goal-sequence-20261019/cycle-000019/stage-05/revision-0001/evidence.yaml --required-output review_report --required-output review_findings reviews/workflow/mech-goal-sequence-20261019/cycle-000020/stage-04/revision-0001/evidence.yaml` | `PASS` (`Base contract and supplied output requirements valid`) |
 
 ## Diff and Scope Checks
 

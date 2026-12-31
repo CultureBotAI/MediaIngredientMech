@@ -48,11 +48,15 @@ above.
 
 ## 2. Native Structured Review Verification
 
-`scripts/record_review.py --repo-root . check` is the canonical repository-local
-retention and source-hash gate for native review bundles. Cycle 20 Stage 4 ran it
-against all `1,016` structured review bundles under `reviews/structured/`; the
-checker validates the structured YAML schema, current target hashes,
-rendered-Markdown parity, Git visibility, and append-only retention.
+`scripts/record_review.py --repo-root . check` reported `declared_scopes_only`
+for `1,016` structured reviews. It checks the schema, historical provenance,
+rendered Markdown, Git visibility and append-only retention. It accepts
+working-tree attestations and does not establish that target hashes match
+the frozen inventory.
+
+For each ingredient path, we compared its SHA-256 at the frozen revision
+with `source.inputs` in bundles that name that path in `targets`. A matching
+hash in a bundle that uses the file only as context does not count.
 
 The verified native bundle inventory is:
 
@@ -62,7 +66,12 @@ The verified native bundle inventory is:
 | `category` | `1` | Carnitine hydrochloride cohort review |
 | `batch` | `33` | Corpus, source, SSSOM, hydrate, export-policy, and CAS/ChEBI batch reviews |
 | `repository` | `17` | Repository-level SSSOM and curation follow-up reviews |
-| **Total** | **`1,016`** | **All `2,956 / 2,956` current individual ingredient records have at least one declared `targets:` entry with a verified `source_sha256`** |
+| **Total** | **`1,016`** | **`2,956 / 2,956` paths are historical targets. `2,954 / 2,956` have a matching target hash at the frozen revision.** |
+
+The only targeting bundle for `Magnesium_Chloride.yaml` and
+`Mgcl2_X_6_H2o.yaml` is `20261011T024636Z-mim-reconcile-all-batch-08`.
+It records older hashes for both files. Each has 12 matching context inputs
+in other bundles.
 
 The only new bundle since Cycle 19 Stage 4 is:
 
