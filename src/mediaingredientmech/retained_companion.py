@@ -28,6 +28,26 @@ from mediaingredientmech.stable_ids import (
 CAPABILITY = "retained-companion-obligations-v1"
 ARTIFACT = "retained_companion_obligations.json"
 
+# Whole archived claim -> whole public claim for the seven withheld occurrences
+# in #2217. No other owner, assessment, recipe path or source change qualifies.
+PUBLIC_OCCURRENCES = {
+    "c3f8b30f6048e3df36e4c5b9ae5a3e31ec0da64e4a1400ccf6cbefa5b4710fa7": "83b257216a756654c244fba075948018a7946e1242d4a12f4536d3213edd8aa6",
+    "7096109fd599867fe07de860dac51b8c23c4fa4bcc115a7b723350ca207d777e": "3dcc2e6eb005fc679c403a89f9102b32e7275bf6aa4e36f41c1d87e012115556",
+    "971707b682d81aae02c2cfec15a7d4690f15594a371e195cb68a338e090449c8": "bb6efaff5b4e410a3fc78cfa1a0ba401a175f3bcce3aa010873f182367d71edd",
+    "154a541e80b5e6dcd08c1583795dcb6ae821dc5e6605f42c17d6bf31a2792991": "559182a75f78a79ba034a1f36e7714d0f8df05ec852dc96f5fea0b739d158be5",
+    "5c988525c6c6cdc3d8c2d6be3b72d985d314233a3bf4f54b20831e73d0dda68f": "79935774823d734a26d6868c606f0fdce4a45a2429c20cf3b52bd0bf0f1fd0b2",
+    "bf4bdd95889557e0c48f57f1d1819eda55e3523426c8f74e9e12e244572dcad6": "c08728e364b700edd2b3f64901640c17a157bbc818c024cffac857b7160b2269",
+    "78638a3aa0b0496f539fdeb6944df98213d3f2766996d243d5f1378422868b08": "517a478d75b4fe85ca8eab129065f9bfb2572c974c6cde0d2412e5d4585824cd",
+}
+
+
+def public_occurrence_path(previous: dict) -> str:
+    """Derive the repository locator only from a known archived occurrence."""
+    digest = native.content_sha256(native.canonical_json(previous))
+    _require(digest in PUBLIC_OCCURRENCES, "unknown archived occurrence")
+    suffix = previous["payload"]["source_payload"]["path"].split("/CultureMech/", 1)[1]
+    return "CultureMech/" + suffix
+
 
 def _require(condition: bool, message: str) -> None:
     if not condition:
@@ -129,6 +149,12 @@ def _lineage(
         "historical negative disposition promoted",
     )
     expected["review_status"] = status
+    if current["kind"] == "occurrence" and status == "WITHHOLD":
+        original = native.content_sha256(native.canonical_json(previous))
+        if PUBLIC_OCCURRENCES.get(original) == native.content_sha256(
+            native.canonical_json(current)
+        ):
+            expected["source_payload"]["path"] = public_occurrence_path(previous)
     # Eligibility can only be withdrawn when the current complete scientific
     # review withdraws this claim; original reported chemistry is not rewritten.
     if current["kind"] == "identifier" and status == "WITHHOLD":

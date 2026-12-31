@@ -14,8 +14,8 @@ from scripts.check_unified_freshness import inputs_digest
 RECEIPT = "reports/successor_unified_20261208/reviewed-unified-source-owners.json"
 RECEIPT_SHA = "4a7f5a744ba8c86b5c377f4e806a49764d30103e8b7b5b77d5f3da5ae0d520a0"
 POLICY = "mappings/unified_source_owner_decisions.json"
-CATALOG_DIGEST = "ab7108bf283e656799825c62185edcd2f154bb3bbb08ae736d7d35fcc9926d1d"
-MAPPED_SHA = "8dabfd10d150f8979bc3a9c6a5aaa330d0def3b2256e39d1419109e233b56863"
+CATALOG_DIGEST = "3368faea92eee02abc1c5c94a8135ed6fb8c004b0a6a5d0660207514c21b1c8c"
+MAPPED_SHA = "391ecc543a0bc4ad627c3e9168e2ae4873c24ff42e3f4b3bace24ce68b2b732e"
 
 
 def check(value, message):
