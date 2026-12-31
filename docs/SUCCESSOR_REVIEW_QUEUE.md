@@ -18,7 +18,7 @@ Use the MIM Python 3.13 environment. Obtain the following retained inputs throug
 | `--scope` | The 27 December `scope-all.tsv` with recorded restrictions and modeled row hashes |
 | `--manifest` | Raw graph `manifest.json` after the alias rehearsal, alongside `mim_nodes.tsv` and `excluded_records.tsv` |
 
-Set `HISTORY`, `PRIOR`, `TRIAL`, `SCOPE` and `GRAPH` to the containing directories and use a new private output directory. In Bash, run the 17β-estradiol pilot first.
+Set `HISTORY`, `PRIOR`, `TRIAL`, `SCOPE` and `GRAPH` to the containing directories. Set `OUT` to a new private output directory. In Bash, run the 17β-estradiol pilot first.
 
 ```bash
 set -euo pipefail
@@ -49,7 +49,8 @@ grep '^MIM:0002957' "$OUT/queue.tsv" | cmp - <(tail -n +2 "$OUT/pilot.tsv")
 Each assertion key consists of permanent subject, predicate and object. A predicate change produces a withdrawal and an addition. Positions are one-based within their own sources. `reason` compares the modeled proposal and staged owner with the December draft. The model preserves source tokens and comments under the default retention rule. It cannot establish the actual selected row or transfer a validation stamp.
 
 * The trial has 566 additions, 85 changed payloads and 93 more assertions whose owner alone changed. All 29 withdrawals were withheld in the December draft. Separate their verification from the 744 candidate rechecks.
-* Of the 566 additions, 535 reproduce a previously supported assertion and owner from the older native selection, 21 reproduce held assertions and 10 differ in payload or owner. Review obligations such as the three stock holds take precedence over historical support.
+* Of the 566 additions, 535 reproduce rows and owners with an earlier INSTALL_SUPPORTED decision, 21 reproduce earlier INSTALL_WITHHOLD cases and 10 differ in payload or owner. The three stock holds remain mandatory.
+* `historical_scope` records the older decision's restriction to canonical installation. This includes removals. Neither ordinary release nor source identity was approved by that selection. `prior_scope` identifies the separate December release draft. An empty scope means there was no corresponding entry in that ledger. Neither column establishes a decision for this trial.
 * A historical removal is recorded separately from applied decisions. The two other-subject columns flag new and retained subjects claiming the same predicate and target. A shared broad target can be legitimate. It does not establish common identity.
 * For a KG-Microbe exact target, `legacy_lookup` checks literal keys across live and rejected records. Even a unique owner needs appropriate source evidence. Keep broad relations distinct from identity, and interpret exact companion positions only within the trial.
 

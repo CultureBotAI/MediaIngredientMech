@@ -132,9 +132,21 @@ def test_matching_row_does_not_inherit_approval_or_ignore_excluded_owner(packet,
     assert row["legacy_lookup"] == "ambiguous"
     assert row["legacy_owners"] == "MIM:0000002|" + plan.PILOT
     assert row["historical_disposition"] == "INSTALL_SUPPORTED"
+    assert row["historical_scope"] == "canonical_installation_only"
     assert row["prior_disposition"] == "WITHHOLD"
+    assert row["prior_scope"] == "december_release_draft"
     assert row["obligation"] == "INSTALL_WITHHOLD"
     assert row["status"] == "UNDECIDED"
+
+
+def test_earlier_hold_carries_installation_scope_even_when_owner_changes(packet):
+    history = json.loads(packet["assessed"])
+    history["rows"][0]["disposition"] = "INSTALL_WITHHOLD"
+    packet["assessed"] = encoded(history)
+    (item,) = list(plan.trace(packet, pilot=False))
+    assert item["historical_disposition"] == "INSTALL_WITHHOLD"
+    assert item["historical_scope"] == "canonical_installation_only"
+    assert item["status"] == "UNDECIDED"
 
 
 @pytest.mark.parametrize("member", ["excluded_records.tsv", "mim_nodes.tsv"])

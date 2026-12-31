@@ -235,6 +235,10 @@ def trace(inputs, *, pilot):
             "historical_row_sha256": row_sha256(earlier["proposed_row"]) if earlier else "",
             "legacy_lookup": alias_status(sid, aliases[target]) if local else "",
             "legacy_owners": "|".join(sorted(aliases[target])) if local else "",
+            # All entries in the pinned older selection, including removals,
+            # are restricted to the installation action (#2176).
+            "historical_scope": "canonical_installation_only" if earlier or removal else "",
+            "prior_scope": "december_release_draft" if decision else "",
         }
     expected = prior.keys() | trial.keys()
     if pilot:
