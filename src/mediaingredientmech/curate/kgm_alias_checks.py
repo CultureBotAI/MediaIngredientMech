@@ -89,6 +89,9 @@ def verify_stage(stage: Path, expected: Mapping[str, FrozenFile]) -> None:
     Walk only expected directories and open them relative to retained parent
     descriptors. A failed enumeration or stat is fatal even on the last level.
     FrozenFile verifies the original parent identities and rejects hard links.
+    Bracket the entire byte pass with change metadata, including ctime so that
+    restoring mtime alone cannot hide a same-size write. This relies on the
+    filesystem recording changes and does not lock the stage against writers.
     """
     no_alias(stage)
     if not expected or ".." in stage.parts:
@@ -108,32 +111,43 @@ def verify_stage(stage: Path, expected: Mapping[str, FrozenFile]) -> None:
             children.setdefault(path.parent, set()).add(path.name)
             path = path.parent
 
-    def walk(parent: int | None, path: Path) -> None:
+    def version(info: os.stat_result) -> tuple[int, ...]:
+        return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+    def walk(parent: int | None, path: Path, versions: dict[Path, tuple[int, ...]]) -> None:
         fd = os.open(
             stage if parent is None else path.name,
             os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW,
             dir_fd=parent,
         )
         try:
+            versions[path] = version(os.fstat(fd))
             names = children[path]
             if set(os.listdir(fd)) != names:
                 raise ValueError(f"Unexpected stage contents under {path}")
             for name in names:
                 child = path / name
                 if child in children:
-                    walk(fd, child)
+                    walk(fd, child, versions)
                 else:
                     info = os.stat(name, dir_fd=fd, follow_symlinks=False)
                     if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
                         raise ValueError(f"Nonregular or linked stage member {child}")
                     if (info.st_dev, info.st_ino) != expected[child.as_posix()].identity:
                         raise ValueError(f"Replaced stage member {child}")
+                    versions[child] = version(info)
             if set(os.listdir(fd)) != names:
                 raise ValueError(f"Late stage membership change under {path}")
+            if version(os.fstat(fd)) != versions[path]:
+                raise ValueError(f"Stage directory changed during verification: {path}")
         finally:
             os.close(fd)
 
-    walk(None, Path())
+    before: dict[Path, tuple[int, ...]] = {}
+    after: dict[Path, tuple[int, ...]] = {}
+    walk(None, Path(), before)
     for item in expected.values():
         item.verify()
-    walk(None, Path())
+    walk(None, Path(), after)
+    if before != after:
+        raise ValueError("Stage changed during verification")

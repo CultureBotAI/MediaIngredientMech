@@ -88,6 +88,36 @@ def test_errors_and_late_members_fail_closed(snapshot, monkeypatch):
         checks.verify_stage(stage, files)
 
 
+@pytest.mark.parametrize("restore_mtime", [False, True])
+def test_mixed_versions(tmp_path, monkeypatch, restore_mtime):
+    """Neither state matches the frozen pair, even with the original inodes (#2188)."""
+    first, last = tmp_path / "manifest.json", tmp_path / "candidate.yaml"
+    first.write_bytes(b"AAAA")
+    last.write_bytes(b"BBBB")
+    files = {p.name: FrozenFile.capture(p) for p in (first, last)}
+    last.write_bytes(b"XXXX")
+    initial = {p: p.stat() for p in (first, last)}
+    original = os.open
+    switched = False
+
+    def switch(path, *args, **kwargs):
+        nonlocal switched
+        if path == last:
+            first.write_bytes(b"YYYY")
+            last.write_bytes(b"BBBB")
+            if restore_mtime:
+                for p, info in initial.items():
+                    os.utime(p, ns=(info.st_atime_ns, info.st_mtime_ns))
+            switched = True
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(os, "open", switch)
+    with pytest.raises(ValueError, match="changed during verification"):
+        checks.verify_stage(tmp_path, files)
+    assert switched
+    assert all(os.path.samestat(p.stat(), info) for p, info in initial.items())
+
+
 def test_only_exact_relative_members(snapshot):
     stage, files = snapshot
     for wrong in ("../manifest.json", "/manifest.json", "candidate//name", "other", "."):
