@@ -21,7 +21,7 @@ OK: 26 governed artifacts match the pinned claw revision
 ### 1.2 Workflow Profile Validation (`kg_microbe_workflows validate`)
 
 ```text
-$ /Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/.venv/bin/python -m kg_microbe_workflows validate --profile /Users/marcin/Documents/VIMSS/ontology/Mechs/MediaIngredientMech/workflow/mech-workflow.yaml --parent /Users/marcin/Documents/VIMSS/ontology/Mechs/MediaIngredientMech/workflow/parent/mech-cycle.yaml --schema /Users/marcin/Documents/VIMSS/ontology/Mechs/MediaIngredientMech/workflow/parent/workflow.yaml
+$ culturebotai-claw/.venv/bin/python -m kg_microbe_workflows validate --profile MediaIngredientMech/workflow/mech-workflow.yaml --parent MediaIngredientMech/workflow/parent/mech-cycle.yaml --schema MediaIngredientMech/workflow/parent/workflow.yaml
 topClass is deprecated - use top_class
 topClass is deprecated - use top_class
 Workflow profile valid
@@ -71,7 +71,7 @@ component partonomy: 2956 records, 83 decompositions, 502 components, 0 violatio
 
 ```text
 $ .venv/bin/python scripts/validate_sssom_invariants.py --reject-tsv temp/needs_curator_review.tsv
-WARNING: Rule B4 skipped — kg-microbe ontology transforms not found at /Users/marcin/Documents/VIMSS/ontology/Mechs/kg-microbe/data/transformed/ontologies for prefix(es): BTO, CHEBI, ENVO, FOODON, MICRO, UBERON. To enable Rule B4 locally, check out kg-microbe at the sibling path and run its `just transform` recipe. (CI typically lacks these transforms; the validator does not exit-2 on B4 alone in that case.)
+WARNING: Rule B4 skipped — kg-microbe ontology transforms not found at kg-microbe/data/transformed/ontologies for prefix(es): BTO, CHEBI, ENVO, FOODON, MICRO, UBERON. To enable Rule B4 locally, check out kg-microbe at the sibling path and run its `just transform` recipe. (CI typically lacks these transforms; the validator does not exit-2 on B4 alone in that case.)
 OK: ingredient_mappings.sssom.tsv passed Rules A, B1, B2, B3, B5, C, D, E, F, G, H, I, J, K, L. temp/needs_curator_review.tsv written with header only.
 ```
 - **Exit code**: `0`

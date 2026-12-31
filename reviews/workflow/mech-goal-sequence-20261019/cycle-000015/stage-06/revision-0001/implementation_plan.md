@@ -48,7 +48,7 @@ issue_groups: []
 ### Planned Actions for Cycle 15 Stage 6
 
 1. **Prior-Closure Verification & Evidence Index Synchronization**:
-   - Confirm Cycle 15 Stage 5 PR `#1284` is merged (`5721d241089951aefe9d487e6569d5434d2c5505`) and verified in `/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/workspace/session-orchestration/20261019/mediaingredientmech/verified-evidence-index.json` (`verified_at: 2026-11-09T07:25:22.666837+00:00`).
+   - Confirm Cycle 15 Stage 5 PR `#1284` is merged (`5721d241089951aefe9d487e6569d5434d2c5505`) and verified in `culturebotai-claw/workspace/session-orchestration/20261019/mediaingredientmech/verified-evidence-index.json` (`verified_at: 2026-11-09T07:25:22.666837+00:00`).
    - Synchronize `reviews/workflow/latest.yaml` from `verified-evidence-index.json` so all 44 verified stage closures (Cycle 1 Stage 4 through Cycle 15 Stage 5) are tracked in the repository.
 2. **Immutable Snapshot & Stage 6 Evidence Bundle**:
    - Record the exact frozen `INFRA_TASKS.md` snapshot in `reviews/workflow/mech-goal-sequence-20261019/cycle-000015/stage-06/revision-0001/infra_snapshot.md` (`sha256: dda5707f52661e91f46d96fcbabfc256ac39d4cc865a28a3e5ab6f0536958a5e`).
@@ -56,7 +56,7 @@ issue_groups: []
    - Execute workflow profile, instruction reference, record-review workspace, and evidence manifest validations and record the results in `reviews/workflow/mech-goal-sequence-20261019/cycle-000015/stage-06/revision-0001/validation.md`.
    - Write and validate `reviews/workflow/mech-goal-sequence-20261019/cycle-000015/stage-06/revision-0001/evidence.yaml` with `outcome: no_findings` and `infra_tasks: []`.
 3. **Commit Sequence, Adversarial PR Review, Merge & Receipt Closure**:
-   - Commit the synchronized `reviews/workflow/latest.yaml` and Cycle 15 Stage 6 evidence bundle on branch `chore/cycle-15-stage-06-infrastructure`, open and register a pull request against `main`, obtain an independent adversarial subagent review, merge to `main`, clean up local and remote feature branches, write `/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/workspace/session-orchestration/20261019/mediaingredientmech/completion.json`, and stop so the coordinator alone dispatches Cycle 16.
+   - Commit the synchronized `reviews/workflow/latest.yaml` and Cycle 15 Stage 6 evidence bundle on branch `chore/cycle-15-stage-06-infrastructure`, open and register a pull request against `main`, obtain an independent adversarial subagent review, merge to `main`, clean up local and remote feature branches, write `culturebotai-claw/workspace/session-orchestration/20261019/mediaingredientmech/completion.json`, and stop so the coordinator alone dispatches Cycle 16.
 
 ## 3. Acceptance Criteria
 

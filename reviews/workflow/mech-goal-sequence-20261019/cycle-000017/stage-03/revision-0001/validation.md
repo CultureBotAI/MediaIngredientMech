@@ -25,8 +25,8 @@ records_modified: 0
 1. **Workflow Profile Validation (`kg_microbe_workflows validate`):**
    - Command:
      ```bash
-     PYTHONPATH="/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/src" \
-       /Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/.venv/bin/python -m kg_microbe_workflows validate \
+     PYTHONPATH="culturebotai-claw/src" \
+       culturebotai-claw/.venv/bin/python -m kg_microbe_workflows validate \
        --profile workflow/mech-workflow.yaml \
        --parent workflow/parent/mech-cycle.yaml \
        --schema workflow/parent/workflow.yaml
@@ -34,7 +34,7 @@ records_modified: 0
    - Exit status: `0` (`Workflow profile valid`).
 
 2. **Tracked Review Latest Index Preflight (`reviews/workflow/latest.yaml`):**
-   - Verified `/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/workspace/session-orchestration/20261019/mediaingredientmech/verified-evidence-index.json` (`48` entries, `authority: verified_closure`) against `reviews/workflow/latest.yaml` (`sha256: 82fe7a70e929502938c0475a66c42825d107bea4428d67669d5c50f41d05cccb`).
+   - Verified `culturebotai-claw/workspace/session-orchestration/20261019/mediaingredientmech/verified-evidence-index.json` (`48` entries, `authority: verified_closure`) against `reviews/workflow/latest.yaml` (`sha256: 82fe7a70e929502938c0475a66c42825d107bea4428d67669d5c50f41d05cccb`).
    - Result: Synchronized (`48/48` entries match through Cycle 16 Stage 6 PR #1292; Cycle 17 Stage 1 PR #1293 and Stage 2 PR #1294 have `required_outputs: []`).
 
 3. **Instruction & Vendored Governance Synchronization:**

@@ -9,6 +9,7 @@ import pytest
 import yaml
 
 from mediaingredientmech.export.ingredient_bundle import export_bundle
+from mediaingredientmech.identity_projection_bundle import OLD_REVIEW_SHA, declared_sources
 from mediaingredientmech.ingredient_bundle_contract import (
     ARTIFACTS,
     CAPABILITIES,
@@ -23,6 +24,7 @@ from mediaingredientmech.ingredient_bundle_contract import (
     validate_bundle,
     validate_payload,
 )
+from scripts.adhoc.public_evidence_2217 import project
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = Path("reports/stable_ids_1265_20261108/companion-review.json")
@@ -45,14 +47,23 @@ def test_current_corpus_companion_matches_release_workflow():
 
 @pytest.fixture(scope="module")
 def inputs():
-    review = read_json((ARCHIVE / HISTORICAL_REVIEW).read_bytes())
-    names = {
-        review["base_review"],
-        review["claims_file"],
-        *review["inputs"],
-        *review["record_inputs"],
-    }
-    sources = {name: (ARCHIVE / name).read_bytes() for name in names}
+    raw = (ARCHIVE / HISTORICAL_REVIEW).read_bytes()
+    assert content_sha256(raw) == OLD_REVIEW_SHA
+    review = read_json(raw)
+    sources = {}
+    projected = set()
+    for name, expected in declared_sources(review).items():
+        archived = (ARCHIVE / name).read_bytes()
+        if content_sha256(archived) != expected:
+            # Eight duplicated historical inputs have public locators in this
+            # copy. Match the entire projection AND the original review hash.
+            original = (ROOT / name).read_bytes()
+            assert content_sha256(original) == expected
+            assert project(name, original) == archived
+            projected.add(name)
+            archived = original
+        sources[name] = archived
+    assert len(projected) == 8
     return review, sources
 
 

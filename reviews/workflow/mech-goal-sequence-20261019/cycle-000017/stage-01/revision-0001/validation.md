@@ -13,7 +13,7 @@
 ### 1.1 Workflow Profile Validation (`kg_microbe_workflows validate`)
 
 ```text
-$ env PYTHONPATH=/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/src /Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/.venv/bin/python -m kg_microbe_workflows validate --profile workflow/mech-workflow.yaml --parent workflow/parent/mech-cycle.yaml --schema workflow/parent/workflow.yaml
+$ env PYTHONPATH=culturebotai-claw/src culturebotai-claw/.venv/bin/python -m kg_microbe_workflows validate --profile workflow/mech-workflow.yaml --parent workflow/parent/mech-cycle.yaml --schema workflow/parent/workflow.yaml
 topClass is deprecated - use top_class
 topClass is deprecated - use top_class
 Workflow profile valid
@@ -44,7 +44,7 @@ $ .venv/bin/python -m pytest --no-cov -p no:cacheprovider -q tests/test_check_in
 
 ### 1.4 Tracked Review Index Verification (`reviews/workflow/latest.yaml`)
 
-- Synchronized `reviews/workflow/latest.yaml` (`sha256: 82fe7a70e929502938c0475a66c42825d107bea4428d67669d5c50f41d05cccb`) with all `48` `verified_closure` entries from `/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/workspace/session-orchestration/20261019/mediaingredientmech/verified-evidence-index.json` through Cycle 16 Stage 6 (`pr_number: 1292`, `head_sha: 9583dc80614073741305e5fad7db617ad871cf6d`, `merge_commit_sha: 4c7e36468db89262af45ca6f29bc582668121824`, `receipt_sha256: b7de2bf000c03a7fbeac7964ba43e7ee19395aa982ffd9c67f3df0d513102856`).
+- Synchronized `reviews/workflow/latest.yaml` (`sha256: 82fe7a70e929502938c0475a66c42825d107bea4428d67669d5c50f41d05cccb`) with all `48` `verified_closure` entries from `culturebotai-claw/workspace/session-orchestration/20261019/mediaingredientmech/verified-evidence-index.json` through Cycle 16 Stage 6 (`pr_number: 1292`, `head_sha: 9583dc80614073741305e5fad7db617ad871cf6d`, `merge_commit_sha: 4c7e36468db89262af45ca6f29bc582668121824`, `receipt_sha256: b7de2bf000c03a7fbeac7964ba43e7ee19395aa982ffd9c67f3df0d513102856`).
 
 ---
 
@@ -61,9 +61,9 @@ component partonomy: 2956 records, 83 decompositions, 502 components, 0 violatio
 ### 2.2 SSSOM Invariants Validation (`scripts/validate_sssom_invariants.py`)
 
 ```text
-$ .venv/bin/python scripts/validate_sssom_invariants.py --reject-tsv /Users/marcin/.gemini/antigravity-cli/brain/871d5f12-29f1-4c33-b908-05d17ceb16a1/scratch/needs_curator_review.tsv
-WARNING: Rule B4 skipped — kg-microbe ontology transforms not found at /Users/marcin/Documents/VIMSS/ontology/Mechs/kg-microbe/data/transformed/ontologies for prefix(es): BTO, CHEBI, ENVO, FOODON, MICRO, UBERON. To enable Rule B4 locally, check out kg-microbe at the sibling path and run its `just transform` recipe. (CI typically lacks these transforms; the validator does not exit-2 on B4 alone in that case.)
-OK: ingredient_mappings.sssom.tsv passed Rules A, B1, B2, B3, B5, C, D, E, F, G, H, I, J, K, L. /Users/marcin/.gemini/antigravity-cli/brain/871d5f12-29f1-4c33-b908-05d17ceb16a1/scratch/needs_curator_review.tsv written with header only.
+$ .venv/bin/python scripts/validate_sssom_invariants.py --reject-tsv review-scratch/needs_curator_review.tsv
+WARNING: Rule B4 skipped — kg-microbe ontology transforms not found at kg-microbe/data/transformed/ontologies for prefix(es): BTO, CHEBI, ENVO, FOODON, MICRO, UBERON. To enable Rule B4 locally, check out kg-microbe at the sibling path and run its `just transform` recipe. (CI typically lacks these transforms; the validator does not exit-2 on B4 alone in that case.)
+OK: ingredient_mappings.sssom.tsv passed Rules A, B1, B2, B3, B5, C, D, E, F, G, H, I, J, K, L. review-scratch/needs_curator_review.tsv written with header only.
 ```
 - **Exit code**: `0` (temporary scratch file removed immediately after verification)
 
