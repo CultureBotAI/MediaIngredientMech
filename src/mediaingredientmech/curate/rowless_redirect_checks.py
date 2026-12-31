@@ -123,6 +123,13 @@ def check_candidate_tree(directory, paths):
         check({item.name for item in parent.iterdir()} == children, "unexpected candidate entries")
 
 
+def verify_snapshot(directory, paths, inputs):
+    """Recheck frozen inputs and the complete candidate file list."""
+    for files in inputs:
+        files.verify()
+    check_candidate_tree(directory, paths)
+
+
 def verify_routes(manifest, owners):
     """Check historical record pairs in both inventories without granting a redirect."""
     for source, (old, target, live, identifier) in ROUTES.items():
@@ -190,9 +197,11 @@ def verify_preparation(prepared, request, registered, reviews, owners):
     scopes = rowless_scopes(manifest, receipt, index, rows, operations, final)
     count = verify_reports(index, reports, source)
     pairs = verify_routes(manifest, records)
-    check_candidate_tree(stage.root / "candidate", manifest["outputs"])
-    for files in (stage, packet, reports, records, request_file):
-        files.verify()
+    verify_snapshot(
+        stage.root / "candidate",
+        manifest["outputs"],
+        (stage, packet, reports, records, request_file),
+    )
     return {
         "prepared_manifest_sha256": V7_MANIFEST,
         "inspection_sha256": V7_RECEIPT,

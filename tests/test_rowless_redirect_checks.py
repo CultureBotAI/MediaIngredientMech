@@ -38,6 +38,25 @@ def test_candidate_tree_refuses_symlink_directory(tmp_path):
         reader.check_candidate_tree(root, ["mapped/stock.yaml"])
 
 
+def test_extra_levorin_during_last_verification_is_refused(tmp_path):
+    for folder in ("mapped", "unmapped"):
+        (tmp_path / folder).mkdir()
+    paths = ("mapped/stock.yaml", "unmapped/Levorin.yaml")
+    frozen = reader.api.Inputs(tmp_path)
+    for name in paths:
+        (tmp_path / name).write_text("fixture")
+        frozen.read(name)
+    reader.check_candidate_tree(tmp_path, paths)
+
+    class LateInput:
+        def verify(self):
+            (tmp_path / "mapped/Levorin.yaml").write_text("stale")
+
+    with pytest.raises(ValueError, match="unexpected candidate entries"):
+        reader.verify_snapshot(tmp_path, paths, (frozen, LateInput()))
+    assert (tmp_path / "mapped/Levorin.yaml").read_text() == "stale"
+
+
 def make_pairs(root):
     inventory = {}
     for stem, (old, target, live, identifier) in reader.ROUTES.items():
