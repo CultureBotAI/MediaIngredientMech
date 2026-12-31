@@ -118,7 +118,9 @@ def function(name):
     return NAMESPACE[name]
 
 
-def combined_fixture(*, nested=False, literal_payload=False, opaque_kg_cell=None):
+def combined_fixture(
+    *, nested=False, literal_payload=False, opaque_kg_cell=None, shift_cases=False
+):
     """Synthetic complete authority/closure, without native Selection or reports."""
     data = (
         nested_count_fixture(
@@ -363,6 +365,20 @@ def combined_fixture(*, nested=False, literal_payload=False, opaque_kg_cell=None
     captured[declaration_path] = canonical(declaration).encode()
     data["controls"]["declaration"]["sha256"] = pin(captured[declaration_path])["sha256"]
     selected = select(data)
+    if shift_cases:
+        # Build a coherently pinned contradiction for the independent native reader.
+        counts = owner["provider_counts"]
+        assert counts["metatraits"]["cases"] == counts["microbedecoder"]["cases"] == 1
+        counts["metatraits"]["cases"] = 0
+        counts["microbedecoder"]["cases"] = 2
+        save_role("kg_source_selection", owner)
+        declaration["original_source_scope"] = deepcopy(scope)
+        captured[declaration_path] = canonical(declaration).encode()
+        selected["cm"].update(
+            declaration=captured[declaration_path],
+            declaration_sha256=pin(captured[declaration_path])["sha256"],
+            selected_scope=scope,
+        )
     args = {
         key: selected[key]
         for key in (
@@ -470,6 +486,13 @@ def test_physical_ledger_cli_compares_independently_pinned_files(tmp_path, colum
         receipt = json.loads(result.stdout)
         assert receipt["rows"] == 5
         assert receipt["historical_row_hashes"] == 15
+
+
+def test_combined_rejects_redistributed_provider_cases_with_unchanged_total():
+    inputs, review, _, _, _ = combined_fixture(shift_cases=True)
+    with pytest.raises(ValueError, match="KG provider case counts differ"):
+        run_combined(inputs, review)
+    assert inputs.combined_conservation is False
 
 
 def test_complete_combined_synthetic_hook_preserves_every_input_and_historical_position():
