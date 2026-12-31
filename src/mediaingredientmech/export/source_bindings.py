@@ -621,7 +621,15 @@ def _external_products(inputs, ref, records):
         _require(loaded["review_sha256"] == ref["sha256"], "frozen external review pin differs")
     else:
         committed_policy = subprocess.check_output(
-            ["git", "ls-tree", "--name-only", inputs.git_head, "--", WITHDRAWAL_POLICY],
+            [
+                "git",
+                "--no-replace-objects",
+                "ls-tree",
+                "--name-only",
+                inputs.git_head,
+                "--",
+                WITHDRAWAL_POLICY,
+            ],
             cwd=inputs.root,
             timeout=30,
         )

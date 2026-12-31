@@ -370,13 +370,27 @@ def test_policy_refuses_an_alternate_external_review(fixture):
     assert not fixture.output.exists()
 
 
-def test_removed_committed_policy_refuses_an_alternate_external_review(fixture):
+@pytest.mark.parametrize("replace_head", [False, True], ids=["deleted", "replaced"])
+def test_removed_committed_policy_refuses_an_alternate_external_review(
+    fixture, replace_head, monkeypatch
+):
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=fixture.root, text=True).strip()
+
     policy = fixture.root / binding.WITHDRAWAL_POLICY
     policy.parent.mkdir(exist_ok=True)
     policy.write_text("{}")
-    for args in (("add", binding.WITHDRAWAL_POLICY), ("commit", "-m", "Fixture release policy")):
-        subprocess.run(["git", *args], cwd=fixture.root, check=True, capture_output=True)
+    git("add", binding.WITHDRAWAL_POLICY)
+    git("commit", "-m", "Fixture release policy")
     policy.unlink()
+    if replace_head:
+        monkeypatch.delenv("GIT_NO_REPLACE_OBJECTS", raising=False)
+        head = git("rev-parse", "HEAD")
+        git("replace", head, git("rev-parse", "HEAD^"))
+        lookup = ("ls-tree", "--name-only", head, "--", binding.WITHDRAWAL_POLICY)
+        assert git("--no-replace-objects", *lookup) == binding.WITHDRAWAL_POLICY
+        assert git(*lookup) == ""
+
     with pytest.raises(ValueError, match="selected revision requires the release withdrawal policy"):
         binding.export_candidate(fixture.root, fixture.review_path, fixture.output)
     assert not fixture.output.exists()
