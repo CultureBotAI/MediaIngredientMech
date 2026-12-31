@@ -160,6 +160,10 @@ def test_compare_positions_preserves_conflicting_slots_and_missing_evidence():
     assert rows[1]["slot_source_compound_id"] == "mediadive.compound:12"
     assert rows[1]["provider_component_indices"] == "0"
     assert rows[1]["provider_occurrences_in_parent"] == 1
+    missing = dict(first, historical_endpoint="")
+    unnumbered = dict(slot, source_compound_id="", local_identifier="")
+    blank = list(trace.compare_positions([missing], [unnumbered], cases, manifest))
+    assert blank[0]["comparison"] == "no_provider_number"
     extra = dict(slot, component_index="5", source_row="6")
     repeated = list(trace.compare_positions(positions, [*mentions, extra], cases, manifest))
     assert repeated[0]["provider_component_indices"] == "0|5"
@@ -246,3 +250,9 @@ def test_cli_does_not_publish_on_changed_input_or_overlap(tmp_path, monkeypatch)
         with pytest.raises(ValueError, match=error):
             trace.main()
         assert not destination.exists()
+    destination = tmp_path / "pending"
+    positions = destination / "positions.tsv"
+    monkeypatch.setattr(sys, "argv", [*argv, str(destination), "--positions", str(positions)])
+    with pytest.raises(ValueError, match="overlaps"):
+        trace.main()
+    assert not destination.exists()

@@ -47,7 +47,6 @@ mkdir "$WORK"
 mkdir -p "$WORK/one/bacterial"
 cd "$CM"
 cp data/normalized_yaml/bacterial/mediadive_3636_Main_sol_J15.yaml "$WORK/one/bacterial/"
-scope=()
 BUNDLE="$WORK/pilot"
 OUT="$WORK/first-check"
 producer=.venv/bin/python
@@ -60,9 +59,8 @@ PIN=$(shasum -a 256 "$BUNDLE/manifest.json" | cut -d' ' -f1)
 Record the manifest digest at build time. For a transferred bundle take it
 from the trusted handoff. Never derive a trusted pin from a received copy.
 Set `BUNDLE` to the selected bundle path, `PIN` to that digest and `OUT` to a
-new path under `WORK`. Run this check once per bundle. Use an empty `scope`
-array for the pilot and `scope=(--full)` for the complete catalogue. Omit
-the last argument pair if the position file is unavailable.
+new path under `WORK`. Omit the last argument pair in both checks if the
+position file is unavailable.
 
 ```bash
 cd "$CM"
@@ -70,7 +68,7 @@ cd "$CM"
 cd "$MIM"
 PYTHONPATH="$MIM/src:$MIM" .venv/bin/python -B -P scripts/adhoc/trace_culturemech_binding_history.py \
   --bundle "$BUNDLE" --manifest-sha256 "$PIN" --queue "$QUEUE" \
-  --inventory "$INVENTORY" --output "$OUT" "${scope[@]}" --positions "$POSITIONS"
+  --inventory "$INVENTORY" --output "$OUT" --positions "$POSITIONS"
 ```
 
 Confirm that `summary.json` covers five cases, all withheld, and
@@ -85,7 +83,11 @@ cd "$CM"
 BUNDLE="$WORK/current"
 OUT="$WORK/full-check"
 PIN=$(shasum -a 256 "$BUNDLE/manifest.json" | cut -d' ' -f1)
-scope=(--full)
+"$producer" "$script" verify --bundle-dir "$BUNDLE" --expected-manifest-sha256 "$PIN"
+cd "$MIM"
+PYTHONPATH="$MIM/src:$MIM" .venv/bin/python -B -P scripts/adhoc/trace_culturemech_binding_history.py \
+  --full --bundle "$BUNDLE" --manifest-sha256 "$PIN" --queue "$QUEUE" \
+  --inventory "$INVENTORY" --output "$OUT" --positions "$POSITIONS"
 ```
 
 The native verifier checks the manifest against the actual producer inputs.
@@ -172,7 +174,9 @@ identifies the document seen by a reviewer. Never load that column as a
 source crosswalk. Of the 4,384 historical holds, 2,376 cite a record and
 2,008 cite only the source manifest. The 774 records cited on held cases
 include 42 also cited by supported cases. A shared record does not transfer
-support between source keys.
+support between source keys. The December owner digest and change comparison
+appear only on historically supported cases. They stay blank on every hold,
+including holds that cite one of those 42 records.
 
 All 623 originally supported cases trace to 367 permanent record IDs.
 For the 164 cases without an earlier continuity ID, the migration receipt
@@ -193,7 +197,7 @@ bytes and supporting evidence before judging the significance of any
 change.
 
 The rehearsal SHA-256 digests are
-`b4329aded3464b68fdc7a99d74758e6f7788bdb791982e2b84f3c365e001ff0f`
+`4b91d88ea16e508469599209bcf01d072c968d05e4d5cd289666d6522a283669`
 for `references.tsv` and
 `57adae6d3465c5c0aa036a54929a38edc26210ce61ff077ae65057cc2251a150`
 for `prior-exact-holds.tsv`.

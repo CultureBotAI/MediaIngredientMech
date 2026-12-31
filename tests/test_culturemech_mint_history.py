@@ -80,13 +80,19 @@ def example():
 
 def test_shared_record_never_transfers_case_support():
     h, previous, doc, exact = example()
+    doc["changed_since_december"] = "synonyms"
     positive = audit.trace_case(h, previous, doc, exact)
+    assert positive["december_owner_sha256"] == previous["native_owner_sha256"]
+    assert positive["changed_since_december"] == "synonyms"
     assert positive["prior_disposition"] == "WITHHOLD"
     assert positive["trial_exact_position"] == "14"
     assert positive["assignment_authorized"] == "false"
     held = dict(h, historical_decision="WITHHOLD", case_id="other")
     negative = audit.trace_case(held, None, doc, exact)
     assert negative["reference_role"] == "held_record_reference"
+    assert "december_owner_sha256" not in negative
+    assert "changed_since_december" not in negative
+    assert audit.trace_case(h, previous, doc, exact) == positive
     assert "trial_exact_position" not in negative
     assert negative["assignment_authorized"] == "false"
     with pytest.raises(ValueError, match="Held source"):

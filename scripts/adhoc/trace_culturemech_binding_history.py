@@ -281,7 +281,10 @@ def compare_positions(positions, mentions, cases, manifest):
                 if provider == slot["source_compound_id"]
                 else "different_provider_number"
             )
-        elif original["historical_endpoint"] == slot["local_identifier"]:
+        elif (
+            original["historical_endpoint"]
+            and original["historical_endpoint"] == slot["local_identifier"]
+        ):
             result = "endpoint_only"
         else:
             result = "no_provider_number"
@@ -321,7 +324,10 @@ def main():
     )
     parser.add_argument("--full", action="store_true")
     args = parser.parse_args()
-    native.output_preflight(args.output, [args.bundle, args.queue, args.inventory, REVIEW])
+    protected = [args.bundle, args.queue, args.inventory, REVIEW]
+    if args.positions is not None:
+        protected.append(args.positions)
+    native.output_preflight(args.output, protected)
     manifest = json.loads(read_pinned(args.bundle / "manifest.json", args.manifest_sha256))
     prior = read_history(args)
     with native.staging(args.output) as stage:

@@ -216,7 +216,12 @@ def trace_case(h, old_review, doc, exact):
         require(
             not old_review and not h["earlier_continuity_id"], "Held source cannot inherit support"
         )
-        return dict(result, reference_role="held_record_reference", **doc)
+        # The same record may also have a supported case. Keep its December
+        # comparison scoped to that case without altering the shared document.
+        held = doc.copy()
+        held.pop("december_owner_sha256", None)
+        held.pop("changed_since_december", None)
+        return dict(result, reference_role="held_record_reference", **held)
     require(
         h["historical_decision"] == "SUPPORTED"
         and old_review["source_id"] == h["source_id"]
