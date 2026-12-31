@@ -190,6 +190,36 @@ def _read_table(
     return tuple(fields), rows
 
 
+def _read_kg_row_ledger(
+    raw: bytes, ledger: list[dict[str, Any]]
+) -> tuple[tuple[str, ...], list[dict[str, str]]]:
+    """Compare every physical column with the independently selected JSON."""
+    fields, rows = _read_table(raw, full_row_ledger=ledger)
+    _require(
+        fields
+        == (
+            "provider",
+            "source_id",
+            "kg_occurrence_row",
+            "combined_global_row",
+            "graph_member",
+            "graph_row",
+            "kg_occurrence_row_sha256",
+            "combined_row_sha256",
+            "graph_row_sha256",
+            "full_row_json",
+        ),
+        "KG row-ledger columns differ",
+    )
+    for row, entry in zip(rows, ledger, strict=True):
+        _require(
+            _canonical(_json(row["full_row_json"])) == _canonical(entry)
+            and all(k in entry and row[k] == str(entry[k]) for k in fields[:-1]),
+            "KG ledger JSON/TSV differs",
+        )
+    return fields, rows
+
+
 def _json(raw: str) -> Any:
     return json.loads(raw, object_pairs_hook=codec._unique)
 

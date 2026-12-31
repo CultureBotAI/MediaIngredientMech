@@ -13,6 +13,8 @@ import hashlib
 import io
 import json
 import re
+import subprocess
+import sys
 from collections import Counter, defaultdict
 from copy import deepcopy
 from pathlib import Path
@@ -423,6 +425,51 @@ def run_combined(inputs, review):
     return function("_combined_source_inputs")(
         inputs, review, rows(inputs.bytes[review["source"]["nodes"]])
     )
+
+
+@pytest.mark.parametrize("column", [None, "header", "source_id", "graph_row", "graph_row_sha256"])
+def test_physical_ledger_cli_compares_independently_pinned_files(tmp_path, column):
+    inputs, _, scope, _, _ = combined_fixture()
+    refs = scope["authorities"]
+    ledger = tmp_path / "ledger.json"
+    table = tmp_path / "ledger.tsv"
+    ledger.write_bytes(inputs.bytes[refs["kg_full_row_ledger_json"]["path"]])
+    original = inputs.bytes[refs["kg_full_row_ledger_tsv"]["path"]]
+    data = rows(original)
+    fields = list(data[0])
+    if column == "header":
+        fields[0], fields[1] = fields[1], fields[0]
+    elif column:
+        value = {"source_id": "OTHER:1", "graph_row": "9999", "graph_row_sha256": "0" * 64}
+        assert data[0][column] != value[column]
+        data[0][column] = value[column]
+    table.write_bytes(raw_table(fields, data) if column else original)
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-B",
+            ROOT / "scripts/adhoc/verify_physical_kg_ledger_1619.py",
+            ledger,
+            hashlib.sha256(ledger.read_bytes()).hexdigest(),
+            table,
+            hashlib.sha256(table.read_bytes()).hexdigest(),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    if column:
+        assert result.returncode != 0
+        reason = (
+            "KG row-ledger columns differ" if column == "header" else "KG ledger JSON/TSV differs"
+        )
+        assert reason in result.stderr
+    else:
+        assert result.returncode == 0, result.stderr
+        receipt = json.loads(result.stdout)
+        assert receipt["rows"] == 5
+        assert receipt["historical_row_hashes"] == 15
 
 
 def test_complete_combined_synthetic_hook_preserves_every_input_and_historical_position():

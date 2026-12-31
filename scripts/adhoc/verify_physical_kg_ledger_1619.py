@@ -34,16 +34,12 @@ def main():
     native = capture.load("mediaingredientmech.export.source_conservation")
     before = csv.field_size_limit()
     ledger = source_bindings._combined_document(pinned(args.json_ledger, args.json_sha256))
-    fields, rows = native._read_table(
-        pinned(args.tsv_ledger, args.tsv_sha256), full_row_ledger=ledger
-    )
+    fields, rows = native._read_kg_row_ledger(pinned(args.tsv_ledger, args.tsv_sha256), ledger)
     maximum = 0
     wide = 0
     reviewed_hashes = 0
     for row, entry in zip(rows, ledger, strict=True):
         text = row["full_row_json"]
-        if native._canonical(native._json(text)) != native._canonical(entry):
-            raise ValueError("Physical KG row differs from independent JSON")
         for column, field in (
             ("kg_occurrence_row_sha256", "occurrence"),
             ("combined_row_sha256", "combined_row"),

@@ -632,24 +632,8 @@ def _combined_kg_accounting(inputs, scope, result):
     nodes = conservation._read_table(inputs.bytes[refs["kg_nodes"]["path"]])[1]
     occurrences = conservation._read_table(inputs.bytes[refs["kg_occurrences"]["path"]])[1]
     node_ledger, ledger = role("kg_full_node_ledger"), role("kg_full_row_ledger_json")
-    fields, tsv = conservation._read_table(
-        inputs.bytes[refs["kg_full_row_ledger_tsv"]["path"]], full_row_ledger=ledger
-    )
-    _require(
-        fields
-        == (
-            "provider",
-            "source_id",
-            "kg_occurrence_row",
-            "combined_global_row",
-            "graph_member",
-            "graph_row",
-            "kg_occurrence_row_sha256",
-            "combined_row_sha256",
-            "graph_row_sha256",
-            "full_row_json",
-        ),
-        "KG row-ledger columns differ",
+    _, tsv = conservation._read_kg_row_ledger(
+        inputs.bytes[refs["kg_full_row_ledger_tsv"]["path"]], ledger
     )
     _require(
         type(node_ledger) is list
@@ -714,9 +698,7 @@ def _combined_kg_accounting(inputs, scope, result):
     expected_incidence: Counter[tuple[str, int, str]] = Counter()
     media_locators = set()
     provider_counts: Counter[str] = Counter()
-    for ordinal, (occurrence, entry, row) in enumerate(
-        zip(occurrences, ledger, tsv, strict=True), 1
-    ):
+    for ordinal, (occurrence, entry) in enumerate(zip(occurrences, ledger, strict=True), 1):
         _keys(
             entry,
             {
@@ -744,12 +726,6 @@ def _combined_kg_accounting(inputs, scope, result):
         _require(
             type(entry["combined_global_row"]) is int and entry["combined_global_row"] > 0,
             "invalid historical combined occurrence position",
-        )
-        _require(
-            conservation._canonical(conservation._json(row["full_row_json"]))
-            == conservation._canonical(entry)
-            and all(row[k] == str(entry[k]) for k in fields[:-1]),
-            "KG ledger JSON/TSV differs",
         )
         for key, payload in (
             ("kg_occurrence_row_sha256", occurrence),
