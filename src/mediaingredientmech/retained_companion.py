@@ -45,7 +45,10 @@ def public_occurrence_path(previous: dict) -> str:
     """Derive the repository locator only from a known archived occurrence."""
     digest = native.content_sha256(native.canonical_json(previous))
     _require(digest in PUBLIC_OCCURRENCES, "unknown archived occurrence")
-    suffix = previous["payload"]["source_payload"]["path"].split("/CultureMech/", 1)[1]
+    path = previous["payload"]["source_payload"]["path"]
+    if not isinstance(path, str) or "/CultureMech/" not in path:
+        raise ValueError("Retained companion: invalid archived occurrence path")
+    suffix = path.split("/CultureMech/", 1)[1]
     return "CultureMech/" + suffix
 
 

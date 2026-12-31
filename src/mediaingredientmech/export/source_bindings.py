@@ -13,6 +13,7 @@ import hashlib
 import io
 import json
 import re
+import subprocess
 import tempfile
 import types
 from collections import Counter, defaultdict
@@ -21,8 +22,11 @@ from typing import Any, Protocol, TypedDict, runtime_checkable
 
 from mediaingredientmech.export import culturemech_replay
 from mediaingredientmech.export import reviewed_sssom as external
+from mediaingredientmech.export import reviewed_sssom_release as release
 from mediaingredientmech.export import source_conservation as conservation
 from mediaingredientmech.export import source_input_selection as source_selection
+from mediaingredientmech.export.sssom_successor import MAPPING as SUCCESSOR_REVIEW
+from mediaingredientmech.export.sssom_withdrawals import MANIFEST as WITHDRAWAL_POLICY
 from mediaingredientmech.mapping_scope import _load_yaml
 from mediaingredientmech.review_claims import payload_sha256
 from mediaingredientmech.stable_ids import (
@@ -75,6 +79,21 @@ PRODUCER_PATHS = (
     "src/mediaingredientmech/export/source_bindings.py",
     "src/mediaingredientmech/export/reviewed_sssom.py",
     "src/mediaingredientmech/additional_mappings.py",
+    "src/mediaingredientmech/export/reviewed_sssom_release.py",
+    "src/mediaingredientmech/export/sssom_current_selection.py",
+    "src/mediaingredientmech/export/sssom_withdrawals.py",
+    "src/mediaingredientmech/validation/frozen_release_proof.py",
+    # The release wrapper imports both routes. Capture their code even when
+    # the source candidate is restricted to the canonical withdrawal review.
+    "src/mediaingredientmech/export/sssom_successor.py",
+    "src/mediaingredientmech/export/release_directory.py",
+    "src/mediaingredientmech/curate/adoption_filesystem.py",
+    "src/mediaingredientmech/curate/publication_guard.py",
+    "src/mediaingredientmech/validation/reviewed_export_route.py",
+    "src/mediaingredientmech/identity_projection_bundle.py",
+    "src/mediaingredientmech/identity_projection_inventory.py",
+    "src/mediaingredientmech/ingredient_bundle_contract.py",
+    "src/mediaingredientmech/retained_companion.py",
     "src/mediaingredientmech/native_acquisition.py",
     "src/mediaingredientmech/stable_ids.py",
     "src/mediaingredientmech/review_claims.py",
@@ -173,6 +192,7 @@ class _Inputs:
         self.root = Path(root).resolve()
         self.hashes: dict[str, str] = {}
         self.bytes: dict[str, bytes] = {}
+        self.absent: set[Path] = set()
         self.reports: dict[str, tuple[dict[str, Any], dict[str, str], dict[str, str]]] = {}
         self.cm_replay = None
         self.cm_required_inputs = {}
@@ -210,6 +230,8 @@ class _Inputs:
     def recheck(self):
         for name, expected in list(self.hashes.items()):
             self._fresh(name, expected)
+        for path in self.absent:
+            _require(not path.exists() and not path.is_symlink(), "input appeared: " + str(path))
         _require_capture().check_context(self.root, self.git_head)
 
 
@@ -1205,10 +1227,44 @@ def _load(root, review_path):
                 },
             }
         )
-    _keys(review["external_review"], {"path", "sha256"})
-    ref = review["external_review"]
+    products, external_manifest = _external_products(inputs, review["external_review"], records)
+    _require(inventory == _inventory(inputs.root), "record inventory changed")
+    inputs.recheck()
+    return inputs, review, results, products, external_manifest, occurrence_count
+
+
+def _external_products(inputs, ref, records):
+    """Use the current release partition when the selected root carries its policy."""
+    _keys(ref, {"path", "sha256"})
     inputs.read(ref["path"], ref["sha256"])
-    loaded = external.load_review(inputs.root, inputs.root / ref["path"])
+    review_path = inputs.root / ref["path"]
+    policy = inputs.root / WITHDRAWAL_POLICY
+    selected_release = ref["path"] in (release.MAPPING_REVIEW, SUCCESSOR_REVIEW)
+    current_release = selected_release or policy.exists() or policy.is_symlink()
+    if current_release:
+        _require(
+            selected_release,
+            "withdrawal policy requires canonical release review",
+        )
+        loaded = release.load_release_review(inputs.root, review_path)
+        _require(loaded["review_sha256"] == ref["sha256"], "external review pin differs")
+    else:
+        committed_policy = subprocess.check_output(
+            [
+                "git",
+                "--no-replace-objects",
+                "ls-tree",
+                "--name-only",
+                inputs.git_head,
+                "--",
+                WITHDRAWAL_POLICY,
+            ],
+            cwd=inputs.root,
+            timeout=30,
+        )
+        _require(not committed_policy, "selected revision requires the release withdrawal policy")
+        inputs.absent.add(policy)
+        loaded = external.load_review(inputs.root, review_path)
     _require(
         loaded["review"]["source_sssom"] == EXTERNAL_SOURCE,
         "external review must cover the current root canonical SSSOM",
@@ -1226,10 +1282,7 @@ def _load(root, review_path):
         all(row["subject_id"] != row["object_id"] for row in loaded["rows"]),
         "external self-loop refused",
     )
-    products, external_manifest = external._products(loaded)
-    _require(inventory == _inventory(inputs.root), "record inventory changed")
-    inputs.recheck()
-    return inputs, review, results, products, external_manifest, occurrence_count
+    return release.products(loaded) if current_release else external._products(loaded)
 
 
 def expected_products(root, review_path, *, _generation_receipt=None):
@@ -1471,10 +1524,17 @@ if not globals().get("_SOURCE_BINDINGS_CAPTURED", False):
     if any(path.is_symlink() for path in (_loader_path, *_loader_path.parents)):
         raise ValueError("Aliased producer loader")
     _loader_raw = _loader_path.read_bytes()
-    _loader = types.ModuleType("_mim_source_loader_" + _uuid.uuid4().hex)
+    _loader: Any = types.ModuleType("_mim_source_loader_" + _uuid.uuid4().hex)
     _loader.__file__ = str(_loader_path)
     _sys.modules[_loader.__name__] = _loader
     exec(compile(_loader_raw, str(_loader_path), "exec"), _loader.__dict__)
+    # Companion and adoption proofs pin the shared loader. Configure only this
+    # private instance with the source candidate's independently captured modules.
+    _loader.MODULES = tuple(
+        path.removeprefix("src/").removesuffix(".py").replace("/", ".")
+        for path in PRODUCER_PATHS
+        if path.endswith(".py") and path != _loader.LOADER
+    )
     _capture, _implementation = _loader.captured_native_modules(_origin_root, _loader_raw)
     for _name, _value in _implementation.__dict__.items():
         if not _name.startswith("__"):

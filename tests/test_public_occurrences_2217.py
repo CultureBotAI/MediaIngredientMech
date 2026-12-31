@@ -15,6 +15,15 @@ OLD = ROOT / "reports/stable_ids_1265_20261108/historical-companion"
 CLAIMS = ROOT / "reports/successor_sssom_20261208/companion-claims.json"
 
 
+@pytest.mark.parametrize("path", [None, 1, "recipe.yaml"])
+def test_archived_path_format_checked_even_for_known_digest(monkeypatch, path):
+    claim = {"payload": {"source_payload": {"path": path}}}
+    digest = content_sha256(canonical_json(claim))
+    monkeypatch.setitem(retained.PUBLIC_OCCURRENCES, digest, "unused")
+    with pytest.raises(ValueError, match="invalid archived occurrence path"):
+        retained.public_occurrence_path(claim)
+
+
 def test_only_exact_withheld_recipe_relocations():
     history = json.loads((OLD / "reports/ingredient_bundle_20260924/claims.json").read_bytes())
     current = {c["claim_id"]: c for c in json.loads(CLAIMS.read_bytes())["claims"]}
