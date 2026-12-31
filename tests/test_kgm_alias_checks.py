@@ -221,35 +221,47 @@ def test_change_during_derivation(tmp_path, monkeypatch, which):
         held.fingerprint()
 
 
-@pytest.mark.parametrize("phase", ["capture", "fingerprint", "runtime"])
-def test_operator_checks_bracket_the_whole_input_set(tmp_path, monkeypatch, phase):
+@pytest.mark.parametrize("phase", ["capture", "fingerprint"])
+@pytest.mark.parametrize("change", ["code", "runtime"])
+def test_operator_checks_bracket_the_whole_input_set(tmp_path, monkeypatch, phase, change):
     table = tmp_path / checks.REDIRECTS
     table.parent.mkdir()
     raw = (ROOT / checks.REDIRECTS).read_bytes()
     table.write_bytes(raw)
-    code = tmp_path / "operator.py"
-    code.write_bytes(b"original")
-    held = checks.AliasInputs.capture([code], tmp_path)
-    if phase != "runtime":
+    modules = [tmp_path / "operator.py", tmp_path / "resolver.py"]
+    for module in modules:
+        module.write_bytes(b"original")
+    held = checks.AliasInputs.capture(modules, tmp_path)
+    if change == "code":
         table.write_bytes(b"invalid")
     original = os.open
     switched = False
+    reads = []
+    verify = FrozenFile.verify
+
+    def track(item):
+        reads.append(item.path)
+        verify(item)
 
     def switch(path, *args, **kwargs):
         nonlocal switched
         if path == table and not switched:
             switched = True
-            if phase == "runtime":
+            if change == "runtime":
                 monkeypatch.setattr(checks, "_runtime", lambda: ("different",))
             else:
-                code.write_bytes(b"modified")
+                modules[0].write_bytes(b"modified")
                 table.write_bytes(raw)
         return original(path, *args, **kwargs)
 
     monkeypatch.setattr(os, "open", switch)
-    with pytest.raises(ValueError):
+    monkeypatch.setattr(FrozenFile, "verify", track)
+    message = "Operator runtime changed" if change == "runtime" else "Captured input changed"
+    with pytest.raises(ValueError, match=message):
         if phase == "capture":
-            checks.AliasInputs.capture([code], tmp_path)
+            checks.AliasInputs.capture(modules, tmp_path)
         else:
             held.fingerprint()
     assert switched
+    forward = [] if phase == "capture" else [*modules, table]
+    assert reads == [*forward, table, *reversed(modules)]
