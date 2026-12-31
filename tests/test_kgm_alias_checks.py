@@ -1,5 +1,6 @@
 """Independent checks on a staged historical lookup (#2137, #2138, #2139)."""
 
+import mmap
 import os
 from pathlib import Path
 
@@ -116,6 +117,46 @@ def test_mixed_versions(tmp_path, monkeypatch, restore_mtime):
         checks.verify_stage(tmp_path, files)
     assert switched
     assert all(os.path.samestat(p.stat(), info) for p, info in initial.items())
+
+
+@pytest.mark.parametrize("mapped", [False, True])
+def test_mixed_versions_with_indistinguishable_timestamps(tmp_path, monkeypatch, mapped):
+    """Same-tick writes and dirty shared pages must not depend on stat resolution."""
+    first, last = tmp_path / "first", tmp_path / "last"
+    first.write_bytes(b"AAAA")
+    last.write_bytes(b"BBBB")
+    files = {p.name: FrozenFile.capture(p) for p in (first, last)}
+    last.write_bytes(b"XXXX")
+    stable = {p.name: p.stat() for p in (first, last)}
+    real_stat, real_open = os.stat, os.open
+
+    def coarse_stat(path, *args, **kwargs):
+        if kwargs.get("dir_fd") is not None and path in stable:
+            return stable[path]
+        return real_stat(path, *args, **kwargs)
+
+    with first.open("r+b") as a, last.open("r+b") as b:
+        with mmap.mmap(a.fileno(), 0) as left, mmap.mmap(b.fileno(), 0) as right:
+            switched = False
+
+            def switch(path, *args, **kwargs):
+                nonlocal switched
+                if path == last and not switched:
+                    if mapped:
+                        left[:] = b"YYYY"
+                        right[:] = b"BBBB"
+                    else:
+                        first.write_bytes(b"YYYY")
+                        last.write_bytes(b"BBBB")
+                    switched = True
+                return real_open(path, *args, **kwargs)
+
+            with monkeypatch.context() as patch:
+                patch.setattr(os, "stat", coarse_stat)
+                patch.setattr(os, "open", switch)
+                with pytest.raises(ValueError, match="changed during verification"):
+                    checks.verify_stage(tmp_path, files)
+            assert switched and left[:] == b"YYYY" and right[:] == b"BBBB"
 
 
 def test_only_exact_relative_members(snapshot):

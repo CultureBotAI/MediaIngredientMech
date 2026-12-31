@@ -89,9 +89,10 @@ def verify_stage(stage: Path, expected: Mapping[str, FrozenFile]) -> None:
     Walk only expected directories and open them relative to retained parent
     descriptors. A failed enumeration or stat is fatal even on the last level.
     FrozenFile verifies the original parent identities and rejects hard links.
-    Bracket the entire byte pass with change metadata, including ctime so that
-    restoring mtime alone cannot hide a same-size write. This relies on the
-    filesystem recording changes and does not lock the stage against writers.
+    Bracket two byte passes with change metadata. A second read catches
+    persistent changes even when a coarse clock or dirty mapped page hides
+    them from stat. Use an offline stage. These checks do not lock out a
+    concurrent writer or provide a filesystem snapshot.
     """
     no_alias(stage)
     if not expected or ".." in stage.parts:
@@ -146,8 +147,15 @@ def verify_stage(stage: Path, expected: Mapping[str, FrozenFile]) -> None:
     before: dict[Path, tuple[int, ...]] = {}
     after: dict[Path, tuple[int, ...]] = {}
     walk(None, Path(), before)
-    for item in expected.values():
+    members = tuple(expected.values())
+    for item in members:
         item.verify()
+    # Revisit the earliest reads last. Do not rely on timestamps alone.
+    for item in reversed(members):
+        try:
+            item.verify()
+        except ValueError as exc:
+            raise ValueError("Stage changed during verification") from exc
     walk(None, Path(), after)
     if before != after:
         raise ValueError("Stage changed during verification")
