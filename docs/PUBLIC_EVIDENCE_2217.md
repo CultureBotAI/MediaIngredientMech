@@ -22,6 +22,14 @@ Writing is restricted to the original Git head. Before a full successor write,
 stage the reviewed occurrence verifier from the cleanup commit. The script
 requires its exact checksum. Always use a separate clean worktree for replay.
 
+The #1999 receipt describes the comparison at `d3a186923`. The later
+integration with main adds content profiles to the browser index. It also
+checks the archived path type in the retained companion verifier (#2231).
+The companion review now pins the revised verifier and the release selector
+pins that review. These two checksum updates leave the claim and decision
+data unchanged. Use the historical comparison commit to reproduce the
+original path projection and the current selector to test the release.
+
 For the successor, the active review pins cover the public source locator,
 its catalogue entry, the two structured review pairs, and the companion inputs.
 Only seven withheld recipe occurrences have different locators. The retained

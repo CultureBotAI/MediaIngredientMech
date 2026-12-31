@@ -30,6 +30,7 @@ from mediaingredientmech.occurrence_coverage import (  # noqa: E402
 )
 from mediaingredientmech.render_ingredient_pages import slug_for  # noqa: E402
 from mediaingredientmech.stable_ids import resolver_url  # noqa: E402
+from mediaingredientmech.content_profile import PROFILE, content_vector, labeled_synonyms  # noqa: E402
 from mediaingredientmech.synonym_policy import is_resolving_synonym  # noqa: E402
 from mediaingredientmech.utils.culturemech_occurrences import (  # noqa: E402
     membership_counts,
@@ -72,8 +73,8 @@ def extract_ingredient_for_browser(
 
     # Synonyms
     synonyms = []
-    for syn in ingredient.get('synonyms') or []:
-        if not is_resolving_synonym(syn or {}):
+    for syn in labeled_synonyms(ingredient.get('synonyms')):
+        if not is_resolving_synonym(syn):
             continue
         synonym_text = syn.get('synonym_text', '')
         if synonym_text and synonym_text not in synonyms:
@@ -124,6 +125,7 @@ def extract_ingredient_for_browser(
         'mapping_quality': mapping_quality,
         'synonyms': synonyms,
         'synonym_count': len(synonyms),
+        'content_vector': content_vector(ingredient),
         **occurrence,
         'last_curated': last_curated,
         'curator': curator,
@@ -226,7 +228,8 @@ def export_ingredients_to_json(
             'unmapped_count': stats['unmapped'],
             'status_counts': {status: sum(r['mapping_status'] == status for r in all_ingredients)
                               for status in sorted({r['mapping_status'] for r in all_ingredients})},
-            'version': '1.0.0'
+            'version': '1.0.0',
+            'content_profile': PROFILE,
         },
         'ingredients': all_ingredients
     }
