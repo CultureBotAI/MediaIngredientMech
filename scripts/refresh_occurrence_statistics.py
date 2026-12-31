@@ -51,14 +51,10 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 from mediaingredientmech.curate.curation_event import record_curation_event
 from mediaingredientmech.curation.ingredient_curator import IngredientCurator
 from mediaingredientmech.utils.culturemech_occurrences import mim_identifier_for_occurrence
+from mediaingredientmech.utils.wide_tsv import wide_tsv_reader
 
 DATA = Path("data/curated/mapped_ingredients.yaml")
 REPORT = Path("reports/occurrence_statistics_refresh.tsv")
-
-# `ingredient_json` carries a whole serialized component, so rows blow past the
-# default 128 KiB field cap.
-csv.field_size_limit(1 << 30)
-
 
 def source_provenance(path: Path, rows: int, recipes: int) -> str:
     """Where these numbers came from, in one line (#486).
@@ -96,7 +92,7 @@ def read_occurrences(path: Path) -> tuple[dict[str, tuple[int, int]], int, int]:
     all_recipes: set[str] = set()
     total_rows = 0
     with path.open(newline="", encoding="utf-8") as fh:
-        reader = csv.DictReader(fh, delimiter="\t")
+        reader = wide_tsv_reader(fh, 1 << 30)
         for field in ("resolved_identifier", "recipe_id"):
             if field not in (reader.fieldnames or []):
                 raise SystemExit(
