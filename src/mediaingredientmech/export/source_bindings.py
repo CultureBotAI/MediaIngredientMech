@@ -103,6 +103,15 @@ SOURCE_FIELDS = (
 )
 
 
+def _physical_git(reader):
+    """Keep replacements out of this candidate's private, byte-pinned Git readers."""
+
+    def read(root, *args):
+        return reader(root, "--no-replace-objects", *args)
+
+    return read
+
+
 def _require(condition, message):
     if not condition:
         raise ValueError("Source identity candidate: " + message)
@@ -887,6 +896,7 @@ if not globals().get("_SOURCE_BINDINGS_CAPTURED", False):
     exec(compile(_loader_raw, str(_loader_path), "exec"), _loader.__dict__)
     # Companion and adoption proofs pin the shared loader. Configure only this
     # private instance with the source candidate's independently captured modules.
+    _loader.git = _physical_git(_loader.git)
     _loader.MODULES = tuple(
         path.removeprefix("src/").removesuffix(".py").replace("/", ".")
         for path in PRODUCER_PATHS
