@@ -29,6 +29,20 @@ def test_candidate_tree_refuses_unknown_paths(tmp_path, extra):
         reader.check_candidate_tree(root, expected)
 
 
+@pytest.mark.parametrize("linked", [False, True])
+def test_candidate_tree_requires_declared_outputs(tmp_path, linked):
+    root = tmp_path / "candidate"
+    root.mkdir()
+    (root / "unlisted.yaml").write_text("unexpected")
+    if linked:
+        alias = tmp_path / "alias"
+        alias.symlink_to(root, target_is_directory=True)
+        root = alias
+    for paths in ([], iter(())):
+        with pytest.raises(ValueError, match="empty candidate outputs"):
+            reader.check_candidate_tree(root, paths)
+
+
 def test_candidate_tree_refuses_symlink_directory(tmp_path):
     (tmp_path / "original").mkdir()
     root = tmp_path / "candidate"

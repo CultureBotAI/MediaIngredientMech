@@ -118,6 +118,7 @@ def check_candidate_tree(directory, paths):
         for part in Path(name).parts:
             expected.setdefault(parent, set()).add(part)
             parent = parent / part
+    check(bool(expected), "empty candidate outputs")
     for parent, children in expected.items():
         api.no_alias(parent)
         check({item.name for item in parent.iterdir()} == children, "unexpected candidate entries")
