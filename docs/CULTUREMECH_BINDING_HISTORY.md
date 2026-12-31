@@ -132,3 +132,68 @@ The full rehearsal produced SHA-256
 `4975d1cdbdb289653eb00a14c6c3482d9317283c03332ef29f18be55f49d4b09` for
 `history.tsv` and `5c622e8df52aa990ced8c7399babfa19d647aea83fd468cc122b462eae9995ef`
 for `positions.tsv`. No registry, source YAML, release pin or mapping changes.
+
+## Which MIM record did the reviewer see?
+
+The optional [migration check](../scripts/adhoc/check_culturemech_mint_history.py)
+reconstructs each historical document from Git. It compares those bytes
+with the source of the [permanent ID migration](../reports/stable_ids_1265_20261108/migration.json)
+and checks the before and after hashes. It looks up the trial document by
+permanent ID, including rejected records. A matching path alone cannot
+establish document identity.
+
+Run from a full MIM checkout containing the four commits in the script
+and migration receipt. The script reads Git objects locally. It requires
+the full case history above and the following retained private inputs.
+
+* `CONTINUITY` is the December `culturemech-material-continuity.tsv`.
+* `COMPARISON` is the 10,186-row `expanded-all.tsv` from
+  [#2175](https://github.com/CultureBotAI/MediaIngredientMech/pull/2175).
+* `TRIAL` is the alias rehearsal root containing the record files and ID
+  ledgers under `data`, the unsigned SSSOM under `mappings`, and the
+  `raw-kgx` manifest, nodes and exclusions.
+
+```bash
+cd "$MIM"
+export PYTHONPATH="$MIM/src:$MIM"
+check=(.venv/bin/python -B -P scripts/adhoc/check_culturemech_mint_history.py
+  --history "$WORK/full-check/history.tsv" --continuity "$CONTINUITY"
+  --comparison "$COMPARISON" --trial "$TRIAL")
+"${check[@]}" --output "$WORK/mint-pilot"
+```
+
+Verify that the pilot traces the one FeSO4 x 7 H2O case to MIM:0001089
+with no assignment authorized. Confirm the summary checks all 10,157
+assertion payloads and positions and the absence of 29 withdrawn triples.
+Then run `"${check[@]}" --full --output "$WORK/mint-check"`.
+
+The full `references.tsv` has one row per case. Its `referenced_record_id`
+identifies the document seen by a reviewer. Never load that column as a
+source crosswalk. Of the 4,384 historical holds, 2,376 cite a record and
+2,008 cite only the source manifest. The 774 records cited on held cases
+include 42 also cited by supported cases. A shared record does not transfer
+support between source keys.
+
+All 623 originally supported cases trace to 367 permanent record IDs.
+For the 164 cases without an earlier continuity ID, the migration receipt
+identifies 41 historical records. Keep these two review queues separate.
+
+| Earlier SSSOM decision on the original exact pair | Cases | Records | Positive occurrences |
+|---|---:|---:|---:|
+| Supported, pair unchanged in the trial | 103 | 30 | 5,984 |
+| Withheld | 61 | 11 | 5,451 |
+
+Review the 61 rows in `prior-exact-holds.tsv` first. They include 28
+unchanged holds, 28 cases with a changed payload and five PIPES cases
+sharing a single withdrawn exact pair. The PIPES trial contains another
+target. It needs its own decision. A trial position does not confer
+support. The `changed_after_mint` and `changed_since_december` fields
+report differences in parsed top-level YAML fields. Inspect the record
+bytes and supporting evidence before judging the significance of any
+change.
+
+The rehearsal SHA-256 digests are
+`b4329aded3464b68fdc7a99d74758e6f7788bdb791982e2b84f3c365e001ff0f`
+for `references.tsv` and
+`57adae6d3465c5c0aa036a54929a38edc26210ce61ff077ae65057cc2251a150`
+for `prior-exact-holds.tsv`.
