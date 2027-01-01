@@ -24,7 +24,8 @@ UNIFIED = "UNIFIED_INGREDIENT_MAPPING.tsv"
 LEDGER = "mappings/unified_mapping_rejections.tsv"
 REVISED_LEDGER = "4d70016301e636ccb4cd6b4887aaf04a231bff5bd15786f084c6024c18e0e12e"
 REVISED_UNIFIED = "f3b612eb069d8088524cdb6c3d99ddec2467194923d5ab9b976bd003a928afcd"
-REVISED_STAMP = "a6ab6cc5887d1931a41a7c5e6d568e7a153f0e16612319c7effaef2f7d313898"
+# #2245: same hydrate output and policy, with the #2217 catalog digest.
+REVISED_STAMP = "35c14725a8686437dea62f83ac5bad95668560bacb2d83792d198738ff0b097f"
 SOURCE = "c3ffb80b39c67ae913eaa417210dcc9b05415909"
 CONSUMER = "2c9d93869bfe6de6364d2154f189d0f5ac330549"
 REGISTRY_INPUTS = {
@@ -162,7 +163,8 @@ def reviewed_groups(root, canary=False):
         "revised unified table or owner policy changed",
     )
     reviewed.check(
-        inputs_digest(root / "data/ingredients") == (reviewed.CATALOG_DIGEST, 9980)
+        (stamp["mim_inputs_digest"], stamp["mim_record_count"]) == (reviewed.CATALOG_DIGEST, 9980)
+        and inputs_digest(root / "data/ingredients") == (reviewed.CATALOG_DIGEST, 9980)
         and reviewed.sha(root / "data/curated/mapped_ingredients.yaml") == reviewed.MAPPED_SHA,
         "reviewed owner inventory or aggregate changed",
     )

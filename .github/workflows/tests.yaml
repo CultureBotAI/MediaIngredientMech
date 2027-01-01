@@ -108,6 +108,7 @@ jobs:
 
       - name: Run pytest
         env:
+          MIM_CI_FAILURE_LOCATIONS: "1"
           CLAW_SRC: ${{ github.workspace }}/.temp/native-claw/src
           MIM_ADDITIONAL_ASSERTION_CLAW_SRC: ${{ github.workspace }}/.temp/additional-assertion-claw/src
         run: >-

@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import hashlib
+import io
 import json
 import os
 import subprocess
@@ -23,10 +25,11 @@ TREE = "00f23dc4a2139d80acf7c400d65bb01bf16d8674"
 COMPANION = ip.REPORT_ROOT + "/companion-review.json"
 
 
-def git(root: Path, *args: str) -> bytes:
+def git(root: Path, *args: str, input_data: bytes | None = None) -> bytes:
     return subprocess.check_output(
-        ["git", "--no-optional-locks", *args],
+        ["git", "--no-replace-objects", "--no-optional-locks", *args],
         cwd=root,
+        input=input_data,
         timeout=120,
         env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"},
     )
@@ -37,9 +40,42 @@ def snapshot_files(root: Path) -> dict[str, bytes]:
         git(root, "rev-parse", REVISION + "^{tree}").decode().strip() == TREE,
         "frozen release tree differs",
     )
-    names = [
-        n.decode() for n in git(root, "ls-tree", "-rz", "--name-only", REVISION).split(b"\0") if n
-    ]
+    # identity_projection is itself pinned by the retained companion proof.
+    # Resolve and verify our selected bytes against this physical tree instead.
+    names = {}
+    for entry in git(root, "ls-tree", "-rz", REVISION).split(b"\0"):
+        if entry:
+            metadata, path = entry.split(b"\t", 1)
+            names[path.decode()] = metadata.split()
+
+    def read_blobs(paths: set[str]) -> dict[str, bytes]:
+        objects = {}
+        for name in sorted(paths):
+            ip.safe_path(root, name)
+            ip.require(
+                name in names and "\n" not in name and "\r" not in name, "invalid historical path"
+            )
+            mode, kind, oid = names[name]
+            ip.require(
+                mode in {b"100644", b"100755"} and kind == b"blob", "nonregular historical input"
+            )
+            objects[name] = oid
+        request = b"".join(oid + b"\n" for oid in objects.values())
+        stream = io.BytesIO(git(root, "cat-file", "--batch", input_data=request))
+        contents = {}
+        for name, oid in objects.items():
+            actual, kind, size = stream.readline().split()
+            ip.require(actual == oid and kind == b"blob", "historical object differs")
+            count = int(size)
+            ip.require(0 <= count <= ip.MAX_BLOB_BYTES, "historical blob exceeds bound")
+            raw = stream.read(count)
+            ip.require(len(raw) == count and stream.read(1) == b"\n", "incomplete historical blob")
+            blob = hashlib.sha1(b"blob " + str(count).encode() + b"\0" + raw)
+            ip.require(blob.hexdigest().encode() == oid, "historical blob content differs: " + name)
+            contents[name] = raw
+        ip.require(not stream.read(1), "extra historical data")
+        return contents
+
     selected = {n for n in names if n.startswith(("data/", "src/", ip.REPORT_ROOT + "/"))}
     selected.update(
         {ip.SOURCE, "MAPPING_SEMANTICS.md", "uv.lock", "pyproject.toml", ".python-version"}
@@ -57,7 +93,7 @@ def snapshot_files(root: Path) -> dict[str, bytes]:
         batch = pending - seen
         if not batch:
             break
-        docs = ip.revision_files(root, REVISION, sorted(batch))
+        docs = read_blobs(batch)
         seen.update(batch)
         selected.update(batch)
         pending = set()
@@ -75,7 +111,7 @@ def snapshot_files(root: Path) -> dict[str, bytes]:
             refs = {n for n in refs if n in names}
             selected.update(refs)
             pending.update(n for n in refs if n.endswith("review.json") and n not in seen)
-    return ip.revision_files(root, REVISION, sorted(selected))
+    return read_blobs(selected)
 
 
 def frozen_root(root: Path) -> Path:
@@ -202,6 +238,7 @@ def run_pinned(captured: Path, action: str, output: Path | None = None) -> dict:
             "PYTHONPATH": str(captured / "src"),
             "PYTHONDONTWRITEBYTECODE": "1",
             "PYTHONNOUSERSITE": "1",
+            "GIT_NO_REPLACE_OBJECTS": "1",
             "GIT_NO_LAZY_FETCH": "1",
             "GIT_TERMINAL_PROMPT": "0",
         },

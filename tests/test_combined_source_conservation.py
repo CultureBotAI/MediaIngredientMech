@@ -8,10 +8,13 @@ create reports, inspect sources, export products or invoke historical replay.
 from __future__ import annotations
 
 import ast
+import csv
 import hashlib
 import io
 import json
 import re
+import subprocess
+import sys
 from collections import Counter, defaultdict
 from copy import deepcopy
 from pathlib import Path
@@ -25,6 +28,47 @@ from mediaingredientmech.export import source_input_selection as source_selectio
 from mediaingredientmech.review_claims import payload_sha256
 from tests.test_source_assembly import canonical, raw_table, rows
 from tests.test_source_input_writer import fixture, nested_count_fixture, pin, raw, select
+
+
+def test_wide_physical_ledger_matches_only_its_own_canonical_evidence(monkeypatch):
+    baseline = csv.field_size_limit()
+    ledger = [{"name": "short"}, {"name": "μ" + "x" * baseline}]
+    fields = ("source_id", "full_row_json")
+    values = [
+        {
+            "source_id": str(i),
+            "full_row_json": json.dumps(entry, sort_keys=True, separators=(",", ":")),
+        }
+        for i, entry in enumerate(ledger)
+    ]
+    raw = raw_table(fields, values)
+    with pytest.raises(csv.Error, match="field larger"):
+        conservation._read_table(raw)
+
+    original_cell = conservation._cell
+
+    def check_cell(value):
+        assert csv.field_size_limit() == baseline
+        return original_cell(value)
+
+    monkeypatch.setattr(conservation, "_cell", check_cell)
+    assert conservation._read_table(raw, full_row_ledger=ledger) == (fields, values)
+    for invalid in (
+        list(reversed(values)),
+        [values[0], {**values[1], "full_row_json": values[1]["full_row_json"].replace("x", "y")}],
+        [values[0], {**values[1], "source_id": values[1]["full_row_json"]}],
+    ):
+        with pytest.raises(ValueError, match="oversized KG evidence differs"):
+            conservation._read_table(raw_table(fields, invalid), full_row_ledger=ledger)
+    assert csv.field_size_limit() == baseline
+
+
+def kg_physical_digest(row):
+    encoded = json.dumps(
+        row, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False
+    )
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src/mediaingredientmech/export/source_bindings.py"
@@ -74,7 +118,9 @@ def function(name):
     return NAMESPACE[name]
 
 
-def combined_fixture(*, nested=False, literal_payload=False, opaque_kg_cell=None):
+def combined_fixture(
+    *, nested=False, literal_payload=False, opaque_kg_cell=None, shift_cases=False
+):
     """Synthetic complete authority/closure, without native Selection or reports."""
     data = (
         nested_count_fixture(
@@ -134,6 +180,7 @@ def combined_fixture(*, nested=False, literal_payload=False, opaque_kg_cell=None
                 "object": row["source_id"],
                 "source_assertion_id": row["source_locator"],
                 "literal_quantity": "0",
+                "source_text": "historical KG μ",
             }
             for row in occurrences
             if row["provider"] == provider
@@ -191,21 +238,21 @@ def combined_fixture(*, nested=False, literal_payload=False, opaque_kg_cell=None
         position = positions[provider]
         member = f"data/transformed/{provider}/edges.tsv"
         graph_row = graph_rows[provider, "edges"][position - 1]
-        combined = {**occurrence, "historical_only": "old CM offset"}
+        combined = {**occurrence, "historical_only": "old CM offset μ"}
         ledger.append(
             {
                 "provider": provider,
                 "source_id": occurrence["source_id"],
                 "kg_occurrence_row": ordinal,
-                "kg_occurrence_row_sha256": payload_sha256(occurrence),
+                "kg_occurrence_row_sha256": kg_physical_digest(occurrence),
                 "occurrence": occurrence,
                 "combined_global_row": 1000 + ordinal,
-                "combined_row_sha256": payload_sha256(combined),
+                "combined_row_sha256": kg_physical_digest(combined),
                 "combined_row": combined,
                 "graph_member": member,
                 "graph_sha256": pin(graph_bytes[member])["sha256"],
                 "graph_row": position,
-                "graph_row_sha256": payload_sha256(graph_row),
+                "graph_row_sha256": kg_physical_digest(graph_row),
                 "graph_full_row": graph_row,
             }
         )
@@ -318,6 +365,20 @@ def combined_fixture(*, nested=False, literal_payload=False, opaque_kg_cell=None
     captured[declaration_path] = canonical(declaration).encode()
     data["controls"]["declaration"]["sha256"] = pin(captured[declaration_path])["sha256"]
     selected = select(data)
+    if shift_cases:
+        # Build a coherently pinned contradiction for the independent native reader.
+        counts = owner["provider_counts"]
+        assert counts["metatraits"]["cases"] == counts["microbedecoder"]["cases"] == 1
+        counts["metatraits"]["cases"] = 0
+        counts["microbedecoder"]["cases"] = 2
+        save_role("kg_source_selection", owner)
+        declaration["original_source_scope"] = deepcopy(scope)
+        captured[declaration_path] = canonical(declaration).encode()
+        selected["cm"].update(
+            declaration=captured[declaration_path],
+            declaration_sha256=pin(captured[declaration_path])["sha256"],
+            selected_scope=scope,
+        )
     args = {
         key: selected[key]
         for key in (
@@ -380,6 +441,58 @@ def run_combined(inputs, review):
     return function("_combined_source_inputs")(
         inputs, review, rows(inputs.bytes[review["source"]["nodes"]])
     )
+
+
+@pytest.mark.parametrize("column", [None, "header", "source_id", "graph_row", "graph_row_sha256"])
+def test_physical_ledger_cli_compares_independently_pinned_files(tmp_path, column):
+    inputs, _, scope, _, _ = combined_fixture()
+    refs = scope["authorities"]
+    ledger = tmp_path / "ledger.json"
+    table = tmp_path / "ledger.tsv"
+    ledger.write_bytes(inputs.bytes[refs["kg_full_row_ledger_json"]["path"]])
+    original = inputs.bytes[refs["kg_full_row_ledger_tsv"]["path"]]
+    data = rows(original)
+    fields = list(data[0])
+    if column == "header":
+        fields[0], fields[1] = fields[1], fields[0]
+    elif column:
+        value = {"source_id": "OTHER:1", "graph_row": "9999", "graph_row_sha256": "0" * 64}
+        assert data[0][column] != value[column]
+        data[0][column] = value[column]
+    table.write_bytes(raw_table(fields, data) if column else original)
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-B",
+            ROOT / "scripts/adhoc/verify_physical_kg_ledger_1619.py",
+            ledger,
+            hashlib.sha256(ledger.read_bytes()).hexdigest(),
+            table,
+            hashlib.sha256(table.read_bytes()).hexdigest(),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    if column:
+        assert result.returncode != 0
+        reason = (
+            "KG row-ledger columns differ" if column == "header" else "KG ledger JSON/TSV differs"
+        )
+        assert reason in result.stderr
+    else:
+        assert result.returncode == 0, result.stderr
+        receipt = json.loads(result.stdout)
+        assert receipt["rows"] == 5
+        assert receipt["historical_row_hashes"] == 15
+
+
+def test_combined_rejects_redistributed_provider_cases_with_unchanged_total():
+    inputs, review, _, _, _ = combined_fixture(shift_cases=True)
+    with pytest.raises(ValueError, match="KG provider case counts differ"):
+        run_combined(inputs, review)
+    assert inputs.combined_conservation is False
 
 
 def test_complete_combined_synthetic_hook_preserves_every_input_and_historical_position():
@@ -652,6 +765,26 @@ def test_converse_incidence_refuses_an_extra_graph_edge_with_coherent_metadata()
         )
 
 
+def test_physical_graph_row_refuses_mim_scientific_digest_for_unicode():
+    inputs, _, scope, candidate, args = combined_fixture()
+    refs = scope["authorities"]
+    json_path = refs["kg_full_row_ledger_json"]["path"]
+    tsv_path = refs["kg_full_row_ledger_tsv"]["path"]
+    ledger = json.loads(inputs.bytes[json_path])
+    evidence = rows(inputs.bytes[tsv_path])
+    first = ledger[0]
+    alternate = payload_sha256(first["graph_full_row"])
+    assert alternate != first["graph_row_sha256"]
+    first["graph_row_sha256"] = evidence[0]["graph_row_sha256"] = alternate
+    evidence[0]["full_row_json"] = canonical(first)
+    inputs.bytes[json_path] = raw(ledger)
+    inputs.bytes[tsv_path] = raw_table(list(evidence[0]), evidence)
+    with pytest.raises(ValueError, match="KG full row hash differs"):
+        function("_combined_kg_accounting")(
+            inputs, scope, conservation.validate_source_conservation(candidate, **args)
+        )
+
+
 @pytest.mark.parametrize("replacement", [1, True, 1.0])
 def test_graph_ordinal_types_and_duplicate_incidence_survive_coherent_tsv_rewrite(replacement):
     inputs, _, scope, candidate, args = combined_fixture()
@@ -907,22 +1040,12 @@ def test_1555_unmarked_explicit_profile_cannot_fall_back_to_ordinary(scope):
 
 
 def test_capture_inventories_include_inverse_selector_codec_but_not_writer():
-    producer = ast.parse((ROOT / "src/mediaingredientmech/export/source_producer.py").read_text())
-    modules = ast.literal_eval(
-        next(
-            n.value
-            for n in producer.body
-            if isinstance(n, ast.Assign)
-            and any(isinstance(t, ast.Name) and t.id == "MODULES" for t in n.targets)
-        )
-    )
-    paths_node = next(
-        n.value
-        for n in TREE.body
-        if isinstance(n, ast.Assign)
-        and any(isinstance(t, ast.Name) and t.id == "PRODUCER_PATHS" for t in n.targets)
-    )
-    paths = {n.value for n in paths_node.elts if isinstance(n, ast.Constant)}
+    from mediaingredientmech.export import source_bindings
+
+    capture = source_bindings._require_capture()
+    modules = set(capture.modules)
+    paths = set(capture.files)
+    assert set(source_bindings.PRODUCER_PATHS) <= paths
     for name in ("source_input_selection", "source_conservation", "culturemech_layout"):
         assert "mediaingredientmech.export." + name in modules
         assert "src/mediaingredientmech/export/" + name + ".py" in paths

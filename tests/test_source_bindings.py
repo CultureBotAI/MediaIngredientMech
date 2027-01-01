@@ -12,6 +12,7 @@ import yaml
 
 from mediaingredientmech.export import reviewed_sssom as external
 from mediaingredientmech.export import source_bindings as binding
+from mediaingredientmech.export.sssom_successor import SELECTION as SUCCESSOR_SELECTION
 from mediaingredientmech.stable_ids import MIM_PREFIX
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -206,7 +207,8 @@ class Fixture:
                     },
                     **{
                         path: external.digest(self.root / path)
-                        for path in self.records if path not in owners
+                        for path in self.records
+                        if path not in owners
                     },
                 },
                 "record_inputs": owners,
@@ -340,6 +342,127 @@ class Fixture:
 @pytest.fixture
 def fixture(tmp_path):
     return Fixture(tmp_path)
+
+
+def _release_owners():
+    registry = binding.parse_registry(
+        (ROOT / binding.REGISTRY_PATH).read_bytes(), (ROOT / binding.LIFECYCLE_PATH).read_bytes()
+    )
+    return {entry.mim_id: {"mim_id": entry.mim_id} for entry in registry.entries}
+
+
+def test_projected_review_cannot_fall_back_to_successor():
+    from mediaingredientmech.export import reviewed_sssom_release as release
+
+    name = release.MAPPING_REVIEW
+    ref = {"path": name, "sha256": external.digest(ROOT / name)}
+    with pytest.raises(ValueError, match="release refuses zero supported rows"):
+        binding._external_products(binding._Inputs(ROOT), ref, _release_owners())
+
+
+def test_canonical_external_tables_match_the_complete_current_release():
+    from mediaingredientmech.export import reviewed_sssom_release as release
+    from mediaingredientmech.export import sssom_successor as successor
+
+    inputs = binding._Inputs(ROOT)
+    name = successor.MAPPING
+    ref = {"path": name, "sha256": external.digest(ROOT / name)}
+    inputs.cm_external_proof = binding._external_proof(inputs, ref)
+    _, _, review_inputs = inputs.cm_external_proof
+    actual, embedded = binding._external_products(inputs, ref, _release_owners())
+    expected, standalone = release.expected_products(ROOT, Path(name))
+    assert actual == expected
+    assert embedded == standalone
+    selection = standalone["successor_selection"]
+    assert review_inputs[successor.SELECTION] == selection["selection_sha256"]
+    assert review_inputs[successor.PAIRED] == selection["companion_review_sha256"]
+    assert review_inputs[successor.POLICY_REVIEW] == selection["policy_review_sha256"]
+    assert inputs.hashes[successor.SELECTION] == selection["selection_sha256"]
+    assert inputs.hashes[successor.PAIRED] == selection["companion_review_sha256"]
+    assert inputs.hashes[successor.POLICY_REVIEW] == selection["policy_review_sha256"]
+    policy = standalone["withdrawals"]
+    assert review_inputs[policy["manifest"]] == policy["manifest_sha256"]
+    assert all(review_inputs[path] == digest for path, digest in policy["evidence"].items())
+    assert inputs.hashes[policy["manifest"]] == policy["manifest_sha256"]
+    assert all(inputs.hashes[path] == digest for path, digest in policy["evidence"].items())
+    inputs.recheck()
+
+
+@pytest.mark.parametrize("name", [binding.WITHDRAWAL_POLICY, SUCCESSOR_SELECTION])
+@pytest.mark.parametrize("symlink", [False, True])
+def test_policy_refuses_an_alternate_external_review(fixture, name, symlink):
+    policy = fixture.root / name
+    policy.parent.mkdir(exist_ok=True, parents=True)
+    if symlink:
+        policy.symlink_to("absent.json")
+    else:
+        policy.write_text("{}")
+    with pytest.raises(
+        ValueError,
+        match="successor selection or withdrawal policy requires canonical release review",
+    ):
+        binding.export_candidate(fixture.root, fixture.review_path, fixture.output)
+    assert not fixture.output.exists()
+
+
+@pytest.mark.parametrize("name", [binding.WITHDRAWAL_POLICY, SUCCESSOR_SELECTION])
+@pytest.mark.parametrize("replace_head", [False, True], ids=["deleted", "replaced"])
+def test_removed_committed_policy_refuses_an_alternate_external_review(
+    fixture, replace_head, monkeypatch, name
+):
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=fixture.root, text=True).strip()
+
+    policy = fixture.root / name
+    policy.parent.mkdir(exist_ok=True, parents=True)
+    policy.write_text("{}")
+    git("add", name)
+    git("commit", "-m", "Fixture release policy")
+    policy.unlink()
+    if replace_head:
+        monkeypatch.delenv("GIT_NO_REPLACE_OBJECTS", raising=False)
+        head = git("rev-parse", "HEAD")
+        git("replace", head, git("rev-parse", "HEAD^"))
+        lookup = ("ls-tree", "--name-only", head, "--", name)
+        assert git("--no-replace-objects", *lookup) == name
+        assert git(*lookup) == ""
+
+    with pytest.raises(
+        ValueError, match="selected revision requires the release withdrawal policy"
+    ):
+        binding.export_candidate(fixture.root, fixture.review_path, fixture.output)
+    assert not fixture.output.exists()
+
+
+def test_late_successor_selection_invalidates_historical_proof(fixture):
+    inputs = binding._Inputs(fixture.root)
+    ref = json.loads(fixture.review_path.read_text())["external_review"]
+    binding._external_proof(inputs, ref)
+    selection = fixture.root / SUCCESSOR_SELECTION
+    selection.parent.mkdir(exist_ok=True, parents=True)
+    selection.write_text("{}")
+    with pytest.raises(ValueError, match="input appeared"):
+        inputs.recheck()
+
+
+@pytest.mark.parametrize(
+    "variable",
+    [
+        "GIT_DIR",
+        "GIT_WORK_TREE",
+        "GIT_COMMON_DIR",
+        "GIT_OBJECT_DIRECTORY",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    ],
+)
+def test_source_readers_reject_repository_overrides(fixture, monkeypatch, variable):
+    inputs = binding._Inputs(fixture.root)
+    ref = json.loads(fixture.review_path.read_text())["external_review"]
+    monkeypatch.setenv(variable, str(ROOT / ".git"))
+    with pytest.raises(ValueError, match="Git repository override"):
+        binding._external_proof(inputs, ref)
+    with pytest.raises(ValueError, match="Git repository override"):
+        binding._Inputs(fixture.root)
 
 
 def test_complete_candidate_preserves_external_predicates_and_mim_only(fixture):
@@ -751,6 +874,50 @@ def test_cached_native_reports_still_recheck_changed_inputs(fixture, monkeypatch
     assert len(calls) == 2
 
 
+def test_native_review_refuses_replacement_for_mismatched_committed_blob(fixture, monkeypatch):
+    monkeypatch.delenv("GIT_NO_REPLACE_OBJECTS", raising=False)
+
+    def git(*args, data=None):
+        return subprocess.check_output(["git", *args], cwd=fixture.root, input=data)
+
+    source = fixture.root / "primary-source.txt"
+    original = source.read_bytes()
+    source.write_bytes(original + b"\n")
+    git("add", "-A")
+    git("commit", "-m", "Synthetic baseline")
+    source.write_bytes(original)
+    fixture.seal(alter=lambda role, report: report["source"].update(state="git_commit"))
+    old = git("rev-parse", "HEAD:primary-source.txt").decode().strip()
+    new = git("hash-object", "-w", "--stdin", data=original).decode().strip()
+    git("replace", old, new)
+    assert git("cat-file", "blob", old) == original
+    assert git("--no-replace-objects", "cat-file", "blob", old) != original
+
+    with pytest.raises(ValueError, match="invalid native report provenance"):
+        binding.export_candidate(fixture.root, fixture.review_path, fixture.output)
+    assert not fixture.output.exists()
+
+
+def test_producer_receipt_ignores_replaced_head_tree(fixture, monkeypatch):
+    monkeypatch.delenv("GIT_NO_REPLACE_OBJECTS", raising=False)
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=fixture.root, text=True).strip()
+
+    args = fixture.root, fixture.review_path
+    before = binding.expected_products(*args)[1]["producer"]["selected_context"]
+    assert before["state"] == "working_tree"
+    tree = git("rev-parse", "HEAD^{tree}")
+    git("add", "-A")
+    git("replace", tree, git("write-tree"))
+    lookup = ("ls-tree", "HEAD", "primary-source.txt")
+    assert git(*lookup) and not git("--no-replace-objects", *lookup)
+
+    after = binding.export_candidate(*args, fixture.output)
+    assert binding.validate_candidate(*args, fixture.output) == after
+    assert after["producer"]["selected_context"] == before
+
+
 def test_producer_receipt_binds_exact_code_lock_git_and_runtime(fixture):
     """#1305 keeps producer provenance distinct from scientific review."""
     manifest = binding.export_candidate(fixture.root, fixture.review_path, fixture.output)
@@ -829,11 +996,11 @@ def test_mid_execution_context_drift_refused(fixture, monkeypatch, change):
         binding.expected_products(fixture.root, fixture.review_path)
 
 
-def _private_python(fixture, code):
+def _private_python(fixture, code, *args):
     import sys
 
     return subprocess.run(
-        [sys.executable, "-c", code, str(fixture.root)],
+        [sys.executable, "-c", code, str(fixture.root), *args],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -895,8 +1062,18 @@ print(json.dumps({'private':'new','public':'old','candidate':manifest['semantic_
     }
 
 
-def test_loaded_capture_refuses_origin_disk_change(fixture):
-    """#1305: later disk bytes cannot masquerade as the already compiled source."""
+@pytest.mark.parametrize(
+    "module",
+    [
+        "export/source_bindings.py",
+        "export/sssom_successor.py",
+        "export/sssom_withdrawals.py",
+        "curate/publication_guard.py",
+        "export/source_conservation.py",
+    ],
+)
+def test_loaded_capture_refuses_origin_disk_change(fixture, module):
+    """#1305 and #2232 bind the producer and its release and source dependencies."""
     result = _private_python(
         fixture,
         """
@@ -905,15 +1082,19 @@ from pathlib import Path
 root=Path(sys.argv[1]);source=root/'src/mediaingredientmech/export/source_bindings.py'
 spec=importlib.util.spec_from_file_location('isolated_source_api',source)
 api=importlib.util.module_from_spec(spec);spec.loader.exec_module(api)
-source.write_bytes(source.read_bytes()+b'\\n# Drift after captured compilation\\n')
+target=root/'src/mediaingredientmech'/sys.argv[2]
+target.write_bytes(target.read_bytes()+b'\\n# Drift after captured compilation\\n')
 try: api.expected_products(root,root/'source-review.json')
 except ValueError as exc:
  assert 'executed producer/dependency changed' in str(exc)
  print(json.dumps({'refused':str(exc)}))
 else: raise AssertionError('stale compiled producer accepted')
 """,
+        module,
     )
-    assert "executed producer/dependency changed" in json.loads(result.stdout)["refused"]
+    refused = json.loads(result.stdout)["refused"]
+    assert "executed producer/dependency changed" in refused
+    assert module in refused
 
 
 @pytest.mark.parametrize("role", ["primary", "skeptic"])

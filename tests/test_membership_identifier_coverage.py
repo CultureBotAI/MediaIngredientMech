@@ -1,5 +1,6 @@
 """Regression checks for material-only coverage on the paired December profiles (#2034)."""
 
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -90,3 +91,19 @@ def test_changed_freshness_stamp_cannot_select_the_revised_profile(tmp_path):
     modified.write_bytes(original.read_bytes() + b"\n")
     with pytest.raises(ValueError, match="digest changed"):
         coverage.checked_json(modified, coverage.REVISED_STAMP)
+
+
+def test_superseded_stamp_for_same_lookup_is_refused(tmp_path):
+    """#2245: the old and new stamps differ only in the source catalog digest."""
+    name = "UNIFIED_INGREDIENT_MAPPING.provenance.json"
+    current = (ROOT / name).read_bytes()
+    old = current.replace(
+        coverage.reviewed.CATALOG_DIGEST.encode("ascii"),
+        b"ab7108bf283e656799825c62185edcd2f154bb3bbb08ae736d7d35fcc9926d1d",
+    )
+    assert hashlib.sha256(old).hexdigest() == (
+        "a6ab6cc5887d1931a41a7c5e6d568e7a153f0e16612319c7effaef2f7d313898"
+    )
+    (tmp_path / name).write_bytes(old)
+    with pytest.raises(ValueError, match="digest changed"):
+        coverage.checked_json(tmp_path / name, coverage.REVISED_STAMP)

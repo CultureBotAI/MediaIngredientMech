@@ -177,6 +177,38 @@ def test_source_identity_hold_cannot_be_promoted_by_binding_review(native_packag
     assert not output.exists()
 
 
+def test_only_pinned_archive_can_carry_inert_repository_links(
+    native_package, tmp_path, monkeypatch
+):
+    current, package = native_package
+    selected = replay.Selection(FixtureInputs(current.root), package["reference"])
+    archive_key = selected.handoff + "/producer-source.tar.gz"
+    updated = io.BytesIO()
+    with tarfile.open(fileobj=io.BytesIO(selected.consumer_files[archive_key]), mode="r:gz") as old:
+        with tarfile.open(fileobj=updated, mode="w:gz") as new:
+            for item in old.getmembers():
+                new.addfile(item, old.extractfile(item) if item.isfile() else None)
+            for name, target in replay.ACCEPTED_REPOSITORY_LINKS.items():
+                link = tarfile.TarInfo(name)
+                link.type = tarfile.SYMTYPE
+                link.linkname = target
+                new.addfile(link)
+
+    raw = updated.getvalue()
+    selected.consumer_files[archive_key] = raw
+    dest = tmp_path / "replayed-producer"
+    with pytest.raises(ValueError, match="archive links/special members refused"):
+        replay._producer(selected, dest)
+    assert not dest.exists()
+
+    monkeypatch.setattr(replay, "ACCEPTED_PRODUCER_ARCHIVE_SHA", replay.sha(raw))
+    expected = set(selected.source["dependencies"])
+    expected.update("data/normalized_yaml/" + name for name in selected.source["inputs"])
+    assert set(replay._producer(selected, dest)) == expected
+    assert {p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()} == expected
+    assert not any(p.is_symlink() for p in dest.rglob("*"))
+
+
 @pytest.mark.parametrize(
     "member",
     ["src/culturemech/hidden_extra.py", "data/normalized_yaml/bacterial/hidden_extra.yaml"],

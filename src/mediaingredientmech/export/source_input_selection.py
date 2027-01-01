@@ -341,6 +341,14 @@ def select_source_inputs(
         len(kg_cases) == owner["row_counts"]["provider_cases"] == transport["counts"]["kg_cases"],
         "KG provider case denominator differs",
     )
+    provider_cases = Counter(case["source"] for case in kg_cases)
+    _require(
+        all(
+            counts.get("cases") == provider_cases[provider]
+            for provider, counts in owner["provider_counts"].items()
+        ),
+        "KG provider case counts differ",
+    )
     kg = {
         "cases": kg_cases,
         "case_hashes": {case["case_id"]: payload_sha256(case) for case in kg_cases},

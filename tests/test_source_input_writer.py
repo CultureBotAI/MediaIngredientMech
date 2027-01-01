@@ -794,6 +794,13 @@ def count_fixture(field=None, value=None):
     return data
 
 
+def test_writer_rejects_wrong_provider_case_count_before_output(tmp_path):
+    plan = plan_at(tmp_path, count_fixture("provider.cases", 999))
+    with pytest.raises(ValueError, match="KG provider case counts differ"):
+        writer.execute(tmp_path, plan, context(plan), guard)
+    assert not (tmp_path / "output").exists()
+
+
 @pytest.mark.parametrize(
     "field,value",
     [
