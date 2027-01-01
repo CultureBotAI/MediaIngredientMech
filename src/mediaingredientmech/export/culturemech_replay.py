@@ -26,6 +26,11 @@ PREPARATION_SHA = "5ab4397f46c219e0f59f4bce14e31d30342e8486688fa91b9290d0d45e352
 VERIFICATION_SHA = "e9ae17fa6203c2389d181e9608240b3e38ea6d11e24350722d821408b1940254"
 VERIFICATION_REVISION = "53b7237e941534ce53493fce705ef954d143f90d"
 CM_VERIFIER_SHA = "6f03f52a859489682f41935296d576947fd891b8599e9f9e10f249ac03cd21e1"
+ACCEPTED_PRODUCER_ARCHIVE_SHA = "a4538497c868191ad19eb4cddcfb0f416e2a6d4e700953600ba0e8f3d8c64687"
+ACCEPTED_REPOSITORY_LINKS = {
+    "producer/.agents/skills": "../.claude/skills",
+    "producer/CLAUDE.md": "AGENTS.md",
+}
 RESOURCES = tuple(
     CAPSULE + name
     for name in (
@@ -354,6 +359,7 @@ def _materialize(directory, files):
 def _producer(selection, directory):
     """Extract only authenticated regular archive members; never execute extras."""
     archive_bytes = selection.consumer_files[selection.handoff + "/producer-source.tar.gz"]
+    accepted_archive = sha(archive_bytes) == ACCEPTED_PRODUCER_ARCHIVE_SHA
     files = {}
     with tarfile.open(fileobj=io.BytesIO(archive_bytes), mode="r:gz") as archive:
         seen = set()
@@ -364,6 +370,15 @@ def _producer(selection, directory):
                 "duplicate/unsafe archive member",
             )
             seen.add(name)
+            # The accepted v3 archive carries two inert Git metadata entries.
+            # Never follow or materialize them. Every replay input remains a regular file.
+            if (
+                accepted_archive
+                and member.issym()
+                and member.size == 0
+                and ACCEPTED_REPOSITORY_LINKS.get(name) == member.linkname
+            ):
+                continue
             require(member.isdir() or member.isfile(), "archive links/special members refused")
             if member.isfile():
                 stream = archive.extractfile(member)

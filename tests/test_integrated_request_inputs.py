@@ -65,6 +65,16 @@ def _rows(path):
     )
 
 
+def test_integrated_inspection_refuses_a_substituted_release_review(integrated):
+    current, _ = integrated
+    current.save()
+    policy = current.root / binding.WITHDRAWAL_POLICY
+    policy.parent.mkdir(exist_ok=True)
+    policy.write_text("{}")
+    with pytest.raises(ValueError, match="withdrawal policy requires canonical release review"):
+        binding.inspect_candidates(current.root, current.review_path)
+
+
 def test_complete_inputs_preserve_current_holds_and_both_partitions(integrated):
     current, extras = integrated
     _seal(current, extras)

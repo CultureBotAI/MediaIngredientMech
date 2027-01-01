@@ -12,6 +12,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -26,6 +27,7 @@ from mediaingredientmech.export import reviewed_sssom_release as release
 from mediaingredientmech.export import source_conservation as conservation
 from mediaingredientmech.export import source_input_selection as source_selection
 from mediaingredientmech.export.sssom_successor import MAPPING as SUCCESSOR_REVIEW
+from mediaingredientmech.export.sssom_successor import SELECTION as SUCCESSOR_SELECTION
 from mediaingredientmech.export.sssom_withdrawals import MANIFEST as WITHDRAWAL_POLICY
 from mediaingredientmech.mapping_scope import _load_yaml
 from mediaingredientmech.review_claims import payload_sha256
@@ -75,6 +77,21 @@ REPOSITORY = "CultureBotAI/MediaIngredientMech"
 HELPER = "scripts/record_review.py"
 SCHEMA = "schema/record_review.yaml"
 EXTERNAL_SOURCE = "mappings/ingredient_mappings.sssom.tsv"
+# Capture selection runs before private modules load. Specify the capsule here
+# independently of any previously imported public culturemech_replay module.
+PRODUCER_RESOURCES = tuple(
+    "src/mediaingredientmech/export/_culturemech_capsule/v1/" + name
+    for name in (
+        "manifest.json",
+        "intake.culturemech.py.txt",
+        "intake.culturemech_review.py.txt",
+        "export.reviewed_sssom.py.txt",
+        "curie.py.txt",
+        "review_claims.py.txt",
+        "sssom_metadata.py.txt",
+        "synonym_policy.py.txt",
+    )
+)
 PRODUCER_PATHS = (
     "src/mediaingredientmech/export/source_bindings.py",
     "src/mediaingredientmech/export/reviewed_sssom.py",
@@ -83,8 +100,7 @@ PRODUCER_PATHS = (
     "src/mediaingredientmech/export/sssom_current_selection.py",
     "src/mediaingredientmech/export/sssom_withdrawals.py",
     "src/mediaingredientmech/validation/frozen_release_proof.py",
-    # The release wrapper imports both routes. Capture their code even when
-    # the source candidate is restricted to the canonical withdrawal review.
+    # Capture both routes even though the caller explicitly selects just one.
     "src/mediaingredientmech/export/sssom_successor.py",
     "src/mediaingredientmech/export/release_directory.py",
     "src/mediaingredientmech/curate/adoption_filesystem.py",
@@ -108,7 +124,7 @@ PRODUCER_PATHS = (
     "src/mediaingredientmech/export/source_input_selection.py",
     "src/mediaingredientmech/export/source_conservation.py",
     "src/mediaingredientmech/export/culturemech_layout.py",
-    *culturemech_replay.RESOURCES,
+    *PRODUCER_RESOURCES,
 )
 PRODUCER_AUXILIARY = ("uv.lock", "pyproject.toml", ".python-version")
 ALGORITHM = "mim-source-identity-sha256-v1"
@@ -124,6 +140,28 @@ SOURCE_FIELDS = (
     "mapping_justification",
     "comment",
 )
+
+
+def _require_checkout_git():
+    """Linked checkouts select their own Git directory and object database."""
+    for variable in (
+        "GIT_DIR",
+        "GIT_COMMON_DIR",
+        "GIT_WORK_TREE",
+        "GIT_OBJECT_DIRECTORY",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    ):
+        _require(variable not in os.environ, "Git repository override: " + variable)
+
+
+def _physical_git(reader):
+    """Keep replacements out of this candidate's private, byte-pinned Git readers."""
+
+    def read(root, *args):
+        _require_checkout_git()
+        return reader(root, "--no-replace-objects", *args)
+
+    return read
 
 
 def _require(condition, message):
@@ -195,6 +233,7 @@ class _Inputs:
         self.absent: set[Path] = set()
         self.reports: dict[str, tuple[dict[str, Any], dict[str, str], dict[str, str]]] = {}
         self.cm_replay = None
+        self.cm_external_proof = None
         self.cm_required_inputs = {}
         self.combined_conservation = False
         self.git_head = _require_capture().start_context(self.root)
@@ -252,6 +291,7 @@ def _native(inputs):
     module = types.ModuleType("source_identity_native_review")
     module.__file__ = str(inputs.root / HELPER)
     exec(compile(raw, module.__file__, "exec"), module.__dict__)
+    module.__dict__["_git"] = _physical_git(module.__dict__["_git"])
     return module
 
 
@@ -629,22 +669,8 @@ def _combined_kg_accounting(inputs, scope, result):
     nodes = conservation._read_table(inputs.bytes[refs["kg_nodes"]["path"]])[1]
     occurrences = conservation._read_table(inputs.bytes[refs["kg_occurrences"]["path"]])[1]
     node_ledger, ledger = role("kg_full_node_ledger"), role("kg_full_row_ledger_json")
-    fields, tsv = conservation._read_table(inputs.bytes[refs["kg_full_row_ledger_tsv"]["path"]])
-    _require(
-        fields
-        == (
-            "provider",
-            "source_id",
-            "kg_occurrence_row",
-            "combined_global_row",
-            "graph_member",
-            "graph_row",
-            "kg_occurrence_row_sha256",
-            "combined_row_sha256",
-            "graph_row_sha256",
-            "full_row_json",
-        ),
-        "KG row-ledger columns differ",
+    _, tsv = conservation._read_kg_row_ledger(
+        inputs.bytes[refs["kg_full_row_ledger_tsv"]["path"]], ledger
     )
     _require(
         type(node_ledger) is list
@@ -709,9 +735,7 @@ def _combined_kg_accounting(inputs, scope, result):
     expected_incidence: Counter[tuple[str, int, str]] = Counter()
     media_locators = set()
     provider_counts: Counter[str] = Counter()
-    for ordinal, (occurrence, entry, row) in enumerate(
-        zip(occurrences, ledger, tsv, strict=True), 1
-    ):
+    for ordinal, (occurrence, entry) in enumerate(zip(occurrences, ledger, strict=True), 1):
         _keys(
             entry,
             {
@@ -740,18 +764,15 @@ def _combined_kg_accounting(inputs, scope, result):
             type(entry["combined_global_row"]) is int and entry["combined_global_row"] > 0,
             "invalid historical combined occurrence position",
         )
-        _require(
-            conservation._canonical(conservation._json(row["full_row_json"]))
-            == conservation._canonical(entry)
-            and all(row[k] == str(entry[k]) for k in fields[:-1]),
-            "KG ledger JSON/TSV differs",
-        )
         for key, payload in (
             ("kg_occurrence_row_sha256", occurrence),
             ("combined_row_sha256", entry["combined_row"]),
             ("graph_row_sha256", entry["graph_full_row"]),
         ):
-            _require(entry[key] == payload_sha256(payload), "KG full row hash differs")
+            _require(
+                entry[key] == _sha(conservation._kg_physical_row_json(payload).encode("utf-8")),
+                "KG full row hash differs",
+            )
         source, identifier = entry["provider"], entry["source_id"]
         _require(
             source == occurrence["provider"]
@@ -1064,15 +1085,8 @@ def _prepare(root, review_path):
     validate_records(registry, records)
     if "culturemech_intake_replay" in review:
         inputs.cm_replay = culturemech_replay.Selection(inputs, review["culturemech_intake_replay"])
-        _keys(review["external_review"], {"path", "sha256"})
-        ref = review["external_review"]
-        inputs.read(ref["path"], ref["sha256"])
-        historical_external = external.load_review(inputs.root, inputs.root / ref["path"])
-        current_external = {ref["path"]: ref["sha256"]}
-        for path, digest in historical_external["input_snapshot"].items():
-            name = path.relative_to(inputs.root).as_posix()
-            inputs.read(name, digest)
-            current_external[name] = digest
+        inputs.cm_external_proof = _external_proof(inputs, review["external_review"])
+        _, _, current_external = inputs.cm_external_proof
         inputs.cm_required_inputs = {
             **inputs.cm_replay.required_inputs,
             **review["record_inputs"],
@@ -1233,22 +1247,24 @@ def _load(root, review_path):
     return inputs, review, results, products, external_manifest, occurrence_count
 
 
-def _external_products(inputs, ref, records):
-    """Use the current release partition when the selected root carries its policy."""
+def _external_proof(inputs, ref):
+    """Capture the full external evidence used by the partition and the native reports."""
     _keys(ref, {"path", "sha256"})
     inputs.read(ref["path"], ref["sha256"])
     review_path = inputs.root / ref["path"]
-    policy = inputs.root / WITHDRAWAL_POLICY
+    names = (WITHDRAWAL_POLICY, SUCCESSOR_SELECTION)
+    policies = [inputs.root / name for name in names]
     selected_release = ref["path"] in (release.MAPPING_REVIEW, SUCCESSOR_REVIEW)
-    current_release = selected_release or policy.exists() or policy.is_symlink()
+    current_release = selected_release or any(p.exists() or p.is_symlink() for p in policies)
     if current_release:
         _require(
             selected_release,
-            "withdrawal policy requires canonical release review",
+            "successor selection or withdrawal policy requires canonical release review",
         )
         loaded = release.load_release_review(inputs.root, review_path)
         _require(loaded["review_sha256"] == ref["sha256"], "external review pin differs")
     else:
+        _require_checkout_git()
         committed_policy = subprocess.check_output(
             [
                 "git",
@@ -1257,20 +1273,31 @@ def _external_products(inputs, ref, records):
                 "--name-only",
                 inputs.git_head,
                 "--",
-                WITHDRAWAL_POLICY,
+                *names,
             ],
             cwd=inputs.root,
             timeout=30,
         )
-        _require(not committed_policy, "selected revision requires the release withdrawal policy")
-        inputs.absent.add(policy)
+        _require(
+            not committed_policy,
+            "selected revision requires the release withdrawal policy or successor selection",
+        )
+        inputs.absent.update(policies)
         loaded = external.load_review(inputs.root, review_path)
     _require(
         loaded["review"]["source_sssom"] == EXTERNAL_SOURCE,
         "external review must cover the current root canonical SSSOM",
     )
+    evidence = {ref["path"]: ref["sha256"]}
     for path, digest in loaded["input_snapshot"].items():
-        inputs.read(path.relative_to(inputs.root).as_posix(), digest)
+        name = path.relative_to(inputs.root).as_posix()
+        inputs.read(name, digest)
+        evidence[name] = digest
+    return loaded, current_release, evidence
+
+
+def _external_products(inputs, ref, records):
+    loaded, current_release, _ = inputs.cm_external_proof or _external_proof(inputs, ref)
     _require(
         all(
             row["subject_id"] in {record["mim_id"] for record in records.values()}
@@ -1530,11 +1557,13 @@ if not globals().get("_SOURCE_BINDINGS_CAPTURED", False):
     exec(compile(_loader_raw, str(_loader_path), "exec"), _loader.__dict__)
     # Companion and adoption proofs pin the shared loader. Configure only this
     # private instance with the source candidate's independently captured modules.
+    _loader.git = _physical_git(_loader.git)
     _loader.MODULES = tuple(
         path.removeprefix("src/").removesuffix(".py").replace("/", ".")
         for path in PRODUCER_PATHS
         if path.endswith(".py") and path != _loader.LOADER
     )
+    _loader.AUXILIARY = (*_loader.AUXILIARY, *PRODUCER_RESOURCES)
     _capture, _implementation = _loader.captured_native_modules(_origin_root, _loader_raw)
     for _name, _value in _implementation.__dict__.items():
         if not _name.startswith("__"):
