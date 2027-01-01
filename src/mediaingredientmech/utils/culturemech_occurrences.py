@@ -58,6 +58,12 @@ SOURCE_LABEL_IDENTIFIER_OVERRIDES = {
     _source_label_key("NaNO"): "CHEBI:63005",
     _source_label_key("Sodium phosphate dibasic"): "CHEBI:34683",
     _source_label_key("Sodium dihydrogen phosphate"): "CHEBI:37585",
+    # #2256: replay the three owner changes in 0ee56c11a. The old copper ID
+    # also covers an anhydrous label, so only redirect the reviewed forms.
+    _source_label_key("D-Maltose monohydrate"): "NCIT:C80300",
+    _source_label_key("Maltose monohydrate"): "NCIT:C80300",
+    _source_label_key("CeCl3 x 7 H2O"): "cas:18618-55-8",
+    _source_label_key("Cu(NO3)2 x 3 H2O"): "cas:10031-43-3",
     # #1004: only the two reviewed hydrochloride source labels follow the
     # merged exact salt identity; free and L-form source routes stay distinct.
     _source_label_key("Carnitine Hydrochloride"): "NCIT:C216679",
