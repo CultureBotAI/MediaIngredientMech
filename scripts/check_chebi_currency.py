@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Report whether the local ChEBI build is behind, and whether refreshing helps.
+"""Compare ChEBI releases and check archive sizes when the local build is behind.
 
 MIM grounds ingredients against a local semsql ChEBI and publishes those
 groundings to kg-microbe. When the local copy is older than the ChEBI release
@@ -17,14 +17,9 @@ reports ID_NOT_FOUND instead: still fatal, but no longer accusing the id of
 coming from another registry. Either verdict on a recent accession still means
 "check OLS4 first", which is what this script is for.
 
-THE SECOND QUESTION MATTERS AS MUCH AS THE FIRST. Being behind is only actionable
-if a refresh would fix it, and often it would not: the semsql build MIM consumes
-is produced downstream of ChEBI, so it lags. At the time of writing the local
-build and the published one are both release 252 while kg-microbe is on 253 —
-so `just refresh-chebi` would delete ~4.7 GB, re-download ~760 MB, and land back
-on 252. Telling someone to refresh in that state wastes an hour and fixes
-nothing. This script therefore also asks whether the published artifact actually
-differs from the local one, and says so.
+The semsql build can lag ChEBI itself. A HEAD request compares compressed
+sizes without downloading the archive. It cannot identify the published
+release or tell whether refreshing would close the gap (#206).
 
 Advisory and local-only by design: the OAK cache is a multi-gigabyte developer
 artifact CI does not have, so failing a build on it would only teach people to
@@ -152,31 +147,22 @@ def kgmicrobe_release(owl_gz: Path) -> tuple[int | None, str]:
     return int(match.group(1)), ""
 
 
-def refresh_would_help(local_db: Path, timeout: float = 15.0) -> tuple[bool | None, str]:
-    """Would re-downloading the semsql build actually change anything?
-
-    Compares the published artifact's size against the local .gz oaklib keeps
-    beside the decompressed build. Equal size means oaklib would fetch the
-    identical artifact, so a refresh is a no-op — the lag is upstream of us and
-    no amount of downloading fixes it.
-
-    Size equality is a proxy, not a proof: it cannot distinguish two same-sized
-    builds. It is the strongest signal available without downloading 760 MB, and
-    it errs the safe way — a rebuilt artifact of a different size reports "a
-    refresh WOULD change the build", which merely costs a download. See #206.
-    """
+def compare_archive_sizes(local_db: Path, timeout: float = 15.0) -> str:
+    """Report only what the local .gz and the published Content-Length establish."""
     local_gz = Path(str(local_db) + ".gz")
     if not local_gz.is_file():
-        return None, f"no local .gz beside {local_db} to compare against"
+        return f"no local .gz beside {local_db} to compare against"
     try:
         req = urllib.request.Request(SEMSQL_URL, method="HEAD")
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             published = int(resp.headers.get("Content-Length") or 0)
     except (urllib.error.URLError, OSError, ValueError) as exc:
-        return None, f"could not query {SEMSQL_URL} ({exc})"
-    if not published:
-        return None, "published artifact reported no Content-Length"
-    return published != local_gz.stat().st_size, ""
+        return f"could not query {SEMSQL_URL} ({exc})"
+    if published <= 0:
+        return "published artifact reported no Content-Length"
+    if published == local_gz.stat().st_size:
+        return "the archives have the same size, which leaves their contents unverified"
+    return "the archives have different sizes, but both may contain the same release"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -216,20 +202,7 @@ def main(argv: list[str] | None = None) -> int:
         print("\n  Whether a refresh helps: not checked (--no-network).")
         return 1 if args.strict else 0
 
-    helps, why = refresh_would_help(local_db)
-    if helps is None:
-        print(f"\n  Whether a refresh helps: unknown — {why}.")
-    elif helps:
-        print("\n  A refresh WOULD change the build: run `just refresh-chebi`.")
-    else:
-        print(
-            "\n  A refresh would NOT help. The published semsql build is byte-identical to the\n"
-            "  local one, so oaklib would re-download the same release. This lag is UPSTREAM of\n"
-            f"  MIM — the semsql build simply has not caught up to ChEBI {upstream} yet.\n"
-            "  Do not spend ~760 MB discovering that. Until it does, treat a missing-id verdict\n"
-            "  on a high accession as unproven rather than as a bogus id: check the id against\n"
-            "  OLS4 before demoting anything."
-        )
+    print(f"\n  Whether a refresh helps remains unknown — {compare_archive_sizes(local_db)}.")
     return 1 if args.strict else 0
 
 

@@ -408,7 +408,7 @@ refresh-chebi:
     # recipe used to delete 4.7 GB to discover that.
     if ! uv run python scripts/check_chebi_currency.py --strict; then
       echo ""
-      echo "Refresh anyway? Only worth it if the message above says a refresh WOULD help."
+      echo "The archive size cannot tell us whether a refresh will install a newer release."
       echo "Re-run with FORCE=1 to proceed: FORCE=1 just refresh-chebi"
       [ "${FORCE:-}" = "1" ] || exit 1
     fi
