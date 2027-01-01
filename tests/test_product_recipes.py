@@ -1,0 +1,22 @@
+"""Dependency and reporting contracts for MIM's local just recipes."""
+
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+
+def recipe(name):
+    if not shutil.which("just"):
+        pytest.skip("just is required to inspect the expanded recipe")
+    return subprocess.run(
+        ["just", "--dry-run", name], cwd=Path(__file__).parents[1],
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=True,
+    ).stdout
+
+
+def test_pytest_recipes_provide_the_coverage_plugin():
+    for name in ("test", "test-cov", "curie-validate", "test-record-reviews"):
+        command, = (line for line in recipe(name).splitlines() if " pytest " in line)
+        assert "--extra dev" in command or "--with pytest-cov" in command, name

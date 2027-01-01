@@ -836,7 +836,7 @@ curie-verify-micro:
 [group('QC')]
 curie-validate:
     uv run python scripts/validate_published_curies.py
-    uv run python -m pytest tests/test_curie_normalizer.py -q --no-cov
+    uv run --with pytest --with pytest-cov python -m pytest tests/test_curie_normalizer.py -q --no-cov
 
 # =============================================================================
 # Curation history (append-only provenance)
