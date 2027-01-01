@@ -22,7 +22,7 @@ def test_stable_sssom_owner_retains_legacy_registry_mapping(tmp_path, monkeypatc
         'identifier': 'kgmicrobe.ingredient:old_identity', 'preferred_term': 'Renamed',
         'legacy_identifiers': ['MIM:Original_name'], 'mapping_status': 'MAPPED'}))
     monkeypatch.setattr(mod, 'INGREDIENTS_DIR', tmp_path)
-    assert mod._subject_to_path() == {'MIM:0000001': path}
+    assert mod._Records().paths == {'MIM:0000001': path}
     rows = [{'subject_id': 'MIM:0000001', 'predicate_id': 'skos:exactMatch',
              'object_id': 'kgmicrobe.ingredient:old_identity'}]
     assert mod._has_registry_row(rows, 'MIM:0000001')
@@ -95,12 +95,13 @@ def test_ambiguous_legacy_alias_cannot_transfer_synonym_waiver(tmp_path, monkeyp
         paths.append((f'MIM:{number:07d}', path))
     if reverse:
         paths.reverse()
-    monkeypatch.setattr(mod, '_subject_to_path', lambda: dict(paths))
+    records = mod._Records()
+    records.paths = dict(paths)
     baseline = tmp_path / 'baseline.tsv'
     baseline.write_text('subject_id\ttoken\nMIM:Legacy\tOther substance\n')
     monkeypatch.setattr(mod, 'OTHER_BASELINE', baseline)
-    assert ('MIM:0000001', 'other substance') not in mod._other_baseline()
-    assert ('MIM:0000002', 'other substance') not in mod._other_baseline()
+    assert ('MIM:0000001', 'other substance') not in mod._other_baseline(records)
+    assert ('MIM:0000002', 'other substance') not in mod._other_baseline(records)
 
 
 def test_embedding_record_identity_survives_label_mapping_filename_and_directory_changes(tmp_path):
