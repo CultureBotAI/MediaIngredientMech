@@ -11,6 +11,43 @@ from mediaingredientmech.validation import frozen_release_proof as proof
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_frozen_capture_ignores_replaced_version_blob(tmp_path, monkeypatch):
+    monkeypatch.delenv("GIT_NO_REPLACE_OBJECTS", raising=False)
+    objects = proof.git(ROOT, "rev-parse", "--path-format=absolute", "--git-path", "objects")
+    subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True)
+    (tmp_path / ".git/objects/info/alternates").write_bytes(objects)
+
+    def git(*args, data=None):
+        return subprocess.check_output(["git", *args], cwd=tmp_path, input=data)
+
+    ref = proof.REVISION + ":.python-version"
+    original = git("--no-replace-objects", "show", ref)
+    old = git("rev-parse", ref).decode().strip()
+    new = git("hash-object", "-w", "--stdin", data=original + b"\n").decode().strip()
+    git("replace", old, new)
+    assert git("show", ref) == original + b"\n"
+
+    captured = proof.frozen_root(tmp_path)
+    assert (captured / ".python-version").read_bytes() == original
+
+
+def test_frozen_capture_checks_payload_even_if_batch_header_matches(monkeypatch):
+    oid = proof.git(ROOT, "rev-parse", proof.REVISION + ":.python-version").strip()
+    check_output = subprocess.check_output
+
+    def substitute(cmd, **kwargs):
+        result = check_output(cmd, **kwargs)
+        header = oid + b" blob "
+        if "cat-file" in cmd and header in result:
+            start = result.index(b"\n", result.index(header)) + 1
+            return result[:start] + bytes([result[start] ^ 1]) + result[start + 1 :]
+        return result
+
+    monkeypatch.setattr(subprocess, "check_output", substitute)
+    with pytest.raises(ValueError, match="historical blob content differs"):
+        proof.snapshot_files(ROOT)
+
+
 def test_working_tree_checker_cannot_replace_saved_checker(monkeypatch):
     def working_checker(*args, **kwargs):
         raise AssertionError("working-tree checker was executed")
