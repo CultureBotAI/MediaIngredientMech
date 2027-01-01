@@ -176,6 +176,25 @@ def test_existing_output_is_never_replaced(corpus, tmp_path):
     assert (output / "mim-kgx.tar.gz").read_bytes() == b"previous accepted archive"
 
 
+def test_late_directory_is_never_replaced(corpus, tmp_path, monkeypatch):
+    output = tmp_path / "release"
+    original = kgx.build_graph
+    created = []
+
+    def build(*args, **kwargs):
+        result = original(*args, **kwargs)
+        output.mkdir()
+        created.append(output.stat().st_ino)
+        return result
+
+    monkeypatch.setattr(kgx, "build_graph", build)
+    with pytest.raises(FileExistsError):
+        kgx.export_graph(corpus, output)
+    assert created == [output.stat().st_ino]
+    assert not list(output.iterdir())
+    assert not list(tmp_path.glob(".mim-kgx-*"))
+
+
 def test_collection_drift_fails_before_publication(corpus, tmp_path):
     path = corpus / "data/ingredients/mapped/Water_A.yaml"
     record = yaml.safe_load(path.read_text())

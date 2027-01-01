@@ -285,6 +285,7 @@ def build_graph(
         Path(__file__),
         DEFAULT_SCHEMA_PATH,
         DEFAULT_SCHEMA_PATH.with_name("mech_shared.yaml"),
+        package / "curate/adoption_filesystem.py",
         package / "sssom_grading.py",
         package / "stable_ids.py",
         package / "validation/component_partonomy.py",
@@ -638,7 +639,19 @@ def export_graph(root: Path, output: Path, review_ledger: Path | None = None) ->
         for name, before in manifest["implementation"].items():
             if digest(Path(__file__).parents[1] / name) != before:
                 raise ValueError(f"Exporter implementation changed during export: {name}")
-        os.rename(staging, output)
+        # A competing writer can create even an empty directory during the build.
+        # Only Windows makes os.rename itself refuse an existing destination.
+        if os.name == "nt":
+            os.rename(staging, output)
+        else:
+            from mediaingredientmech.curate.adoption_filesystem import _rename_exclusive
+
+            parent = os.open(output.parent, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                source = str(staging.relative_to(output.parent))
+                _rename_exclusive(parent, source, parent, output.name)
+            finally:
+                os.close(parent)
     return manifest
 
 
