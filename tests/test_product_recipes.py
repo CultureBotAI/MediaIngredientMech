@@ -28,3 +28,7 @@ def test_product_totals_explain_the_two_csv_targets():
         assert "mapped_ingredients.csv" in body
         assert "ontology_label" in body and "preferred_term" in body
         assert body.index("mapped_ingredients.csv") < body.index("validate_id_label_correspondence.py")
+
+
+def test_roundtrip_checks_indexes_without_publishing():
+    assert "generate_index_files.py --check" in recipe("qc-roundtrip")
