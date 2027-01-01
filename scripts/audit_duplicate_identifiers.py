@@ -321,6 +321,9 @@ def main() -> int:
             print("\nSHRANK/GONE entries are usually progress — but losing records wholesale "
                   "looks identical here, so refresh the baseline deliberately rather than "
                   "letting this pass silently.")
+        if any(collection == "mapped" for _, collection in new + grew + swapped):
+            print("\nBefore changing a mapping, use scripts/reground_mapped_record.py. "
+                  "It refuses a destination already held by another active record.")
         print("\nTwo records sharing an identifier both claim to BE that term. Merge them, "
               "give one a distinct identifier, or refresh the baseline deliberately:\n"
               "  uv run python scripts/audit_duplicate_identifiers.py --write-baseline")
