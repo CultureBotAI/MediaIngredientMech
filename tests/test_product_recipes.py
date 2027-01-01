@@ -20,3 +20,11 @@ def test_pytest_recipes_provide_the_coverage_plugin():
     for name in ("test", "test-cov", "curie-validate", "test-record-reviews"):
         command, = (line for line in recipe(name).splitlines() if " pytest " in line)
         assert "--extra dev" in command or "--with pytest-cov" in command, name
+
+
+def test_product_totals_explain_the_two_csv_targets():
+    for name in ("validate-products", "report-label-drift"):
+        body = recipe(name)
+        assert "mapped_ingredients.csv" in body
+        assert "ontology_label" in body and "preferred_term" in body
+        assert body.index("mapped_ingredients.csv") < body.index("validate_id_label_correspondence.py")

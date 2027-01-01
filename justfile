@@ -322,15 +322,19 @@ validate-terms-all:
     echo "  - Engine A skipped $skipped file(s) with non-OBO ontology prefixes (covered by validate-products)"
     exit $rc
 
+product_counts := "Totals count label checks. Each mapped_ingredients.csv row is checked twice, once for ontology_label and once for preferred_term."
+
 # id↔label gate (Engine B): verify (id,label) pairs in DATA PRODUCTS
 # (SSSOM/CSV/review TSVs) correspond to the ontology. canonical_or_synonym
 # for product surface labels. Exits 2 on any mismatch / unknown id.
 validate-products:
+    @echo "{{product_counts}}"
     uv run python scripts/validate_id_label_correspondence.py -c conf/id_label_targets.yaml
 
 # Baseline (non-failing): write a unified id↔label drift report across YAML
 # data + products to reports/label_drift.tsv. Use before enforcing.
 report-label-drift:
+    @echo "{{product_counts}}"
     uv run python scripts/validate_id_label_correspondence.py -c conf/id_label_targets.yaml --report reports/label_drift.tsv
 
 # NOTE: the id↔label validator + its shared tests are governed byte-identically
