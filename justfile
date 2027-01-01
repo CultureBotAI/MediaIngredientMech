@@ -226,6 +226,7 @@ rebuild-unified CLAW="../../KG-Hub/KG-Microbe/culturebotai-claw" CULTUREMECH="..
     CULTUREMECH_ROOT="$(cd {{CULTUREMECH}} && pwd)" MEDIAINGREDIENTMECH_ROOT="$(pwd)" \
         {{CLAW}}/.venv/bin/python {{CLAW}}/scripts/build_unified_ingredient_mapping.py \
         --culturemech {{CULTUREMECH}} --mim . \
+        --mim-stable-id-contract-sha256 9261173f4a9f5d9ed52f034d5a27308e1a44978aa58a9b47aa5a2294c2ce1e1b \
         --output {{OUTPUT}} --format tsv
     just check-unified-rejections
     just stamp-unified-freshness

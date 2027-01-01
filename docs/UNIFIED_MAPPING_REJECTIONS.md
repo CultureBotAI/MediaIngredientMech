@@ -29,8 +29,12 @@ identity, synonyms, or metadata. It does not mint an identity or change YAML,
 SSSOM, or the policy for unreviewed candidate alternatives. Source occurrence
 counts and example media remain available. The original source identifier remains in this ledger
 and in the CultureMech source recipes as provenance, outside the export's active
-identity columns. The TSV schema is unchanged. Other cross-ontology disagreements
-retain the existing publication policy until reviewed.
+identity columns. Other cross-ontology disagreements retain the existing
+publication policy until reviewed.
+
+`just rebuild-unified` passes the [reviewed SHA-256](../reports/stable_ids_1265_20261108/package-and-alias-regressions.json)
+of `src/mediaingredientmech/stable_ids.py` via `--mim-stable-id-contract-sha256`
+so Claw can verify the owner IDs before appending `mim_record_id` to the TSV.
 
 After changing the ledger, rebuild with an updated claw checkout, run
 `just check-unified-rejections`, and commit the generated TSV and provenance
