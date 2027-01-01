@@ -809,6 +809,50 @@ def test_cached_native_reports_still_recheck_changed_inputs(fixture, monkeypatch
     assert len(calls) == 2
 
 
+def test_native_review_refuses_replacement_for_mismatched_committed_blob(fixture, monkeypatch):
+    monkeypatch.delenv("GIT_NO_REPLACE_OBJECTS", raising=False)
+
+    def git(*args, data=None):
+        return subprocess.check_output(["git", *args], cwd=fixture.root, input=data)
+
+    source = fixture.root / "primary-source.txt"
+    original = source.read_bytes()
+    source.write_bytes(original + b"\n")
+    git("add", "-A")
+    git("commit", "-m", "Synthetic baseline")
+    source.write_bytes(original)
+    fixture.seal(alter=lambda role, report: report["source"].update(state="git_commit"))
+    old = git("rev-parse", "HEAD:primary-source.txt").decode().strip()
+    new = git("hash-object", "-w", "--stdin", data=original).decode().strip()
+    git("replace", old, new)
+    assert git("cat-file", "blob", old) == original
+    assert git("--no-replace-objects", "cat-file", "blob", old) != original
+
+    with pytest.raises(ValueError, match="invalid native report provenance"):
+        binding.export_candidate(fixture.root, fixture.review_path, fixture.output)
+    assert not fixture.output.exists()
+
+
+def test_producer_receipt_ignores_replaced_head_tree(fixture, monkeypatch):
+    monkeypatch.delenv("GIT_NO_REPLACE_OBJECTS", raising=False)
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=fixture.root, text=True).strip()
+
+    args = fixture.root, fixture.review_path
+    before = binding.expected_products(*args)[1]["producer"]["selected_context"]
+    assert before["state"] == "working_tree"
+    tree = git("rev-parse", "HEAD^{tree}")
+    git("add", "-A")
+    git("replace", tree, git("write-tree"))
+    lookup = ("ls-tree", "HEAD", "primary-source.txt")
+    assert git(*lookup) and not git("--no-replace-objects", *lookup)
+
+    after = binding.export_candidate(*args, fixture.output)
+    assert binding.validate_candidate(*args, fixture.output) == after
+    assert after["producer"]["selected_context"] == before
+
+
 def test_producer_receipt_binds_exact_code_lock_git_and_runtime(fixture):
     """#1305 keeps producer provenance distinct from scientific review."""
     manifest = binding.export_candidate(fixture.root, fixture.review_path, fixture.output)
