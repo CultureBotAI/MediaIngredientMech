@@ -190,13 +190,12 @@ stable-sssom-apply stage acceptance receipt *args:
 stable-sssom-verify stage receipt:
     uv run --frozen python -m mediaingredientmech.curate.stable_sssom_publication verify --root . --stage "$1" --receipt "$2"
 
-# UNIFIED_INGREDIENT_MAPPING.tsv is built by claw from MIM's records plus
+# UNIFIED_INGREDIENT_MAPPING.tsv is built by claw from MIM's records and label index plus
 # CultureMech's recipes and committed here. Nothing recorded what it was built
 # from, so it went three weeks and forty PRs stale unnoticed (#359) and ended up
 # disagreeing with the SSSOM about record identity (#624). A rebuild needs three
-# checkouts, but staleness is visible from MIM alone: the snapshot is stale
-# exactly when data/ingredients has moved since it was built. The check is a
-# drift budget, not absolute freshness: failing on a single edited record would
+# checkouts. New stamps track docs/data/label_index.csv separately. For
+# data/ingredients the check uses a drift budget. Failing on a single edit would
 # red-light every curation PR, and the only remedy needs three checkouts (#654).
 # Pass --max-drift to change the budget.
 #
