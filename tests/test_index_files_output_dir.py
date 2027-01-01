@@ -42,3 +42,27 @@ def test_output_dir_receives_every_index_and_curated_is_untouched(tmp_path, monk
     assert sorted(p.name for p in curated.iterdir()) == before
     assert "NaCl" in (out / "ALL_INGREDIENTS.md").read_text(encoding="utf-8")
     assert "Calf brains" in (out / "UNMAPPED_INGREDIENTS.md").read_text(encoding="utf-8")
+
+
+def test_check_names_stale_missing_and_extra_indexes_without_writing(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    curated = Path("data/curated")
+    for group in ("mapped", "unmapped"):
+        _collection(curated / f"{group}_ingredients.yaml", [
+            {"identifier": f"test:{group}", "preferred_term": group, "mapping_status": group.upper()}
+        ])
+    main([])
+    (curated / "UNMAPPED_OTHER.md").write_text("unrelated report")
+    assert main(["--check"]) == 0
+    capsys.readouterr()
+
+    (curated / "MAPPED_INGREDIENTS.md").write_bytes(b"stale")
+    (curated / "all_ingredients_index.csv").unlink()
+    (curated / "old_ingredients_index.json").write_bytes(b"obsolete")
+    before = {p: p.read_bytes() for p in curated.iterdir()}
+    assert main(["--check"]) == 1
+    errors = capsys.readouterr().err
+    for name in ("MAPPED_INGREDIENTS.md", "all_ingredients_index.csv", "old_ingredients_index.json"):
+        assert name in errors
+    assert "UNMAPPED_OTHER.md" not in errors
+    assert {p: p.read_bytes() for p in curated.iterdir()} == before

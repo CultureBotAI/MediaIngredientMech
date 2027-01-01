@@ -112,7 +112,7 @@ def check_freshness() -> int:
     return 0
 
 
-def curated_labels(collections_: tuple[str, ...]) -> dict[str, list[str]]:
+def curated_labels(collections_: tuple[str, ...], *, label_index: bool = False) -> dict[str, list[str]]:
     """label -> identifier(s) answering to it, using the exporter's own rule for
     which synonyms are publishable so the two cannot drift apart."""
     sys.path.insert(0, str(ROOT / "scripts"))
@@ -128,14 +128,22 @@ def curated_labels(collections_: tuple[str, ...]) -> dict[str, list[str]]:
             f"cannot import {EXPORTER.name} ({exc}). Install its dependencies: "
             "pip install pyyaml click rich")) from exc
 
-    out: dict[str, list[str]] = {}
+    records = []
     for name in collections_:
         doc = yaml.safe_load((CURATED / name).read_text()) or {}
-        for rec in doc.get("ingredients") or []:
-            ident = str(rec.get("identifier", "?"))
-            for lab in [rec.get("preferred_term"), *mod._synonyms(rec)]:
-                if lab:
-                    out.setdefault(lab, []).append(ident)
+        records.extend(doc.get("ingredients") or [])
+    # The record CSVs still preserve the tombstone's own labels. Only the
+    # resolution index excludes those rejected by its survivor (#816).
+    rejected = mod._survivor_rejections(records) if label_index else set()
+    out: dict[str, list[str]] = {}
+    for rec in records:
+        ident = str(rec.get("identifier", "?"))
+        for lab in [rec.get("preferred_term"), *mod._synonyms(rec)]:
+            if not lab:
+                continue
+            if rec.get("mapping_status") == "REJECTED" and (ident, lab.strip().lower()) in rejected:
+                continue
+            out.setdefault(lab, []).append(ident)
     return out
 
 
@@ -158,7 +166,7 @@ def published_labels(path: Path) -> tuple[set[str], dict[str, set[str]]]:
 
 
 def check_label_index(limit: int) -> int:
-    """Every curated label must appear in label_index.csv.
+    """Every resolvable curated label must appear in label_index.csv.
 
     Freshness compares the artifact against the SAME producer, so it structurally
     cannot catch a producer that consistently drops labels — the reason this
@@ -176,7 +184,7 @@ def check_label_index(limit: int) -> int:
             return fail(f"{path.relative_to(ROOT)} is missing column(s): "
                         f"{', '.join(sorted(missing_cols))}")
         indexed = {r["label"] for r in reader if r.get("label")}
-    curated = curated_labels(("mapped_ingredients.yaml", "unmapped_ingredients.yaml"))
+    curated = curated_labels(("mapped_ingredients.yaml", "unmapped_ingredients.yaml"), label_index=True)
     missing = sorted(lab for lab in curated if lab not in indexed)
     print(f"coverage: {'label_index.csv':26} {len(curated) - len(missing)}/{len(curated)} "
           "curated label(s) indexed")
