@@ -406,3 +406,45 @@ def test_tree_category_labels_preserve_bookmarks(corpus, builder, tmp_path):
     category, member = json.loads(result.stdout)
     assert category == {"id": "UNDEFINED_MIXTURE", "label": "Undefined mixture", "count": 1}
     assert member == "MIM:0000001"
+
+
+@pytest.mark.parametrize("fields", [{}, {"preferred_term": " \t "}], ids=["absent", "blank"])
+def test_tree_falls_back_to_permanent_id_and_keeps_safe_text(corpus, builder, tmp_path, fields):
+    repo, _ = corpus
+    registry = Registry(
+        (Mint("MIM:0000001", "Tea", "2026-11-08"), Mint("MIM:0000002", "Mint", "2026-11-08"))
+    )
+    (repo / REGISTRY_PATH).write_bytes(dump_registry(registry))
+    (repo / LIFECYCLE_PATH).write_bytes(dump_lifecycle(registry))
+    source = repo / "data/ingredients/unmapped/Mint + salt.yaml"
+    source.parent.mkdir()
+    source.write_text(yaml.safe_dump({"mim_id": "MIM:0000002", "identifier": "TEST:2", **fields}))
+    output = tmp_path / "site"
+    builder.build_site(repo, output)
+    tree = (output / "tree.html").read_text()
+    payload = re.search(r'<script id="tree-records" type="application/json">(.*?)</script>', tree, re.S)
+    assert payload and "<script>" not in payload[1]
+    rows = json.loads(payload[1])
+    assert rows == [
+        {
+            "id": "MIM:0000001",
+            "label": "Tea <script>alert(1)</script>",
+            "group": "Ingredients",
+            "categories": ["UNDEFINED_MIXTURE"],
+            "url": "records/ingredient/mapped/Mix_tea.html",
+        },
+        {
+            "id": "MIM:0000002",
+            "label": "MIM:0000002",
+            "group": "Ingredients",
+            "categories": ["Unassigned ingredient type"],
+            "url": "records/ingredient/unmapped/Mint_salt.html",
+        },
+    ]
+    for row in rows:
+        detail = (output / row["url"]).read_text()
+        assert row["id"] in detail and 'href="../../../tree.html"' in detail
+    assert 'href="browser.html"' in tree
+    assert 'href="tree.html"' in (output / "browser.html").read_text()
+    index = (output / "records/index.html").read_text()
+    assert 'href="ingredient/unmapped/Mint_salt.html">MIM:0000002</a>' in index

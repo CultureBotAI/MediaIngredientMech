@@ -69,7 +69,7 @@ def resolver_documents(repo: Path) -> dict[str, str]:
         page = f"ingredient/{entry.mim_id.replace(':', '_')}/index.html"
         documents[page] = template.render(
             mim_id=entry.mim_id,
-            label=record["preferred_term"] if status == "active" else entry.label_at_minting,
+            label=render.ingredient_label(record) if status == "active" else entry.label_at_minting,
             status=status,
             canonical_url=resolver_url(entry.mim_id),
             detail_href=f"../../records/ingredient/{render.slug_for(record, source)}.html",
@@ -270,8 +270,10 @@ def build_site(repo: Path, output: Path) -> int:
             }
             successful.append({"ingredient": ingredient, "slug": slug})
             tree_rows.append({
-                "id": ingredient["mim_id"], "label": ingredient.get("preferred_term") or ingredient["mim_id"],
-                "group": "Ingredients", "categories": [ingredient.get("ingredient_type") or "Unassigned ingredient type"],
+                "id": ingredient["mim_id"],
+                "label": render.ingredient_label(ingredient),
+                "group": "Ingredients",
+                "categories": [ingredient.get("ingredient_type") or "Unassigned ingredient type"],
                 "url": page,
             })
         render.write_index(index, successful)

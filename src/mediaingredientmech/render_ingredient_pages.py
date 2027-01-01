@@ -238,6 +238,12 @@ def _section(prefix: str, items: list[tuple[str, str, str, str]]) -> str:
     )
 
 
+def ingredient_label(ingredient: dict) -> str:
+    """Keep the published name, falling back to the permanent ID for blank labels."""
+    name = ingredient.get("preferred_term")
+    return name if name and name.strip() else ingredient.get("mim_id", "")
+
+
 def write_index(out_dir: Path, all_records: list[dict]) -> None:
     by_prefix: dict[str, list[tuple[str, str, str, str]]] = {}
     for r in all_records:
@@ -247,7 +253,7 @@ def write_index(out_dir: Path, all_records: list[dict]) -> None:
             (
                 ident,
                 r["slug"],
-                r["ingredient"].get("preferred_term") or r["slug"],
+                ingredient_label(r["ingredient"]) or r["slug"],
                 content_vector(r["ingredient"]),
             )
         )
