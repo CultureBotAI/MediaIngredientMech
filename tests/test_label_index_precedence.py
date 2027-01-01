@@ -104,6 +104,22 @@ def test_owning_tombstone_beats_another_records_synonym(tmp_path):
     assert got["feso4 x 7h2o"]["identifier"] == "CHEBI:75836"
 
 
+def test_survivor_rejection_blocks_only_its_tombstone_rows(tmp_path):
+    survivor = _record("X:1", "Current")
+    survivor["synonyms"] = [
+        {"synonym_type": "REJECTED_LABEL", "synonym_text": text}
+        for text in ("Old", " Alias ", "Old term")
+    ]
+    tombstone = _record("X:1", "Old", status="REJECTED", synonyms=["ALIAS", "Keep"],
+                        ontology_label="Old term")
+    other = _record("X:2", "Other", synonyms=["ALIAS"])
+    for records in ([tombstone, survivor, other], [other, survivor, tombstone]):
+        rows = _rows(tmp_path, records)
+        assert [r["label"] for r in rows if r["mapping_status"] == "REJECTED"] == ["Keep"]
+        alias, = [r for r in rows if r["label"] == "ALIAS"]
+        assert (alias["identifier"], alias["ambiguity"]) == ("X:2", "unique")
+
+
 def test_a_dangling_tombstone_does_not_win_on_ownership(tmp_path):
     """Ownership only jumps the queue when the owner actually resolves.
 

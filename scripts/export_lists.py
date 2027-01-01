@@ -261,6 +261,17 @@ def export_to_csv(
     return len(ingredients)
 
 
+def _survivor_rejections(ingredients: list[dict]) -> set[tuple[str, str]]:
+    """Labels a live record explicitly rejects for its own identifier (#816)."""
+    return {
+        (ing["identifier"], syn["synonym_text"].strip().lower())
+        for ing in ingredients
+        if ing.get("mapping_status") == "MAPPED" and ing.get("identifier")
+        for syn in ing.get("synonyms") or []
+        if syn and syn.get("synonym_type") == "REJECTED_LABEL" and syn.get("synonym_text")
+    }
+
+
 def export_label_index(ingredients: list[dict], output_path: Path):
     """One row per (label, record) with how the label matched — #232.
 
@@ -314,6 +325,14 @@ def export_label_index(ingredients: list[dict], output_path: Path):
             rows.append({"label": onto_label, "match_type": "ontology_label",
                          "identifier": ident, "mim_id": ing.get("mim_id", ""), "preferred_term": preferred,
                          "ontology_id": ont, "mapping_status": status})
+    # Tombstones resolve through the live identifier. Apply its explicit veto
+    # to every match type before ranking or computing ambiguity (#816).
+    rejected = _survivor_rejections(ingredients)
+    rows = [
+        row for row in rows
+        if row["mapping_status"] != "REJECTED"
+        or (row["identifier"], row["label"].strip().lower()) not in rejected
+    ]
     # Order within a label, most significant first:
     #   0. OWNERSHIP. A record whose own `preferred_term` IS this label makes a
     #      claim about exactly this string; a synonym or term-label on some
