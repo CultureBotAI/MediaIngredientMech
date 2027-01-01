@@ -764,9 +764,19 @@ snapshot:
     cp data/curated/*.yaml data/snapshots/$$timestamp/ && \
     echo "Snapshot created: data/snapshots/$$timestamp"
 
+# Run selected pytest cases, keeping the run directory only on failure
+test-native *args:
+    #!/usr/bin/env bash
+    set -eu
+    mkdir -p .temp
+    scratch=$(mktemp -d .temp/pytest.XXXXXXXX)
+    echo "Test scratch directory is $scratch" >&2
+    uv run --frozen --extra dev pytest "$@" --basetemp="$scratch"
+    rm -rf -- "$scratch"
+
 # Run tests
 test:
-    uv run --frozen --extra dev pytest tests/
+    just test-native tests/
     # Enforce the maintained package independently. Report all scripts without
     # coupling their legacy denominator to the package gate (issue #432).
     uv run --frozen --extra dev coverage report --include='src/mediaingredientmech/*' --fail-under=35
@@ -774,7 +784,7 @@ test:
 
 # Run tests with coverage report
 test-cov:
-    uv run --frozen --extra dev pytest tests/ --cov=mediaingredientmech --cov-report=term-missing --cov-report=html
+    just test-native tests/ --cov=mediaingredientmech --cov-report=term-missing --cov-report=html
 
 # Format maintained package code with Black. The legacy generated LinkML module
 # is excluded in pyproject.toml; scripts/ enter this gate as they are promoted
