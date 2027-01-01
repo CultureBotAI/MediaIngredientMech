@@ -234,7 +234,7 @@ def test_sync_individual_warns_before_overwriting_local_edits(tmp_path, monkeypa
         '#!/bin/sh\nwhile [ "$1" != python ]; do shift; done\nshift\n'
         'case "$1" in\n'
         '  scripts/check_record_filename_case.py|scripts/validate_all.py) exit 0;;\n'
-        '  scripts/generate_index_files.py) touch "$3/index"; exit 0;;\n'
+        '  scripts/generate_index_files.py) test "$2" = --check; exit $?;;\n'
         '  scripts/check_visualization_currency.py) exit 0;;\n'
         'esac\nexec "$TEST_PYTHON" "$@"\n'
     )
@@ -245,7 +245,6 @@ def test_sync_individual_warns_before_overwriting_local_edits(tmp_path, monkeypa
     monkeypatch.setenv("TMPDIR", str(tmp_path))
     curated = tmp_path / "data/curated"
     curated.mkdir(parents=True)
-    (curated / "index").touch()
     for category, number in [("mapped", 1), ("unmapped", 2)]:
         record = _record(f"TEST:{number}", "Original", mim_id=f"MIM:{number:07d}")
         record["mapping_status"] = category.upper()
