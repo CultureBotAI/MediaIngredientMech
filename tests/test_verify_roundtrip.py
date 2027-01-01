@@ -212,3 +212,64 @@ def test_duplicate_identifier_with_distinct_terms_still_compares(tmp_path):
 
     assert results["errors"] == []
     assert results["data_diffs"] == 0
+
+
+def test_sync_individual_warns_before_overwriting_local_edits(tmp_path, monkeypatch):
+    import os
+    import shutil
+    import subprocess
+
+    import pytest
+
+    if not shutil.which("just"):
+        pytest.skip("requires just")
+    shutil.copyfile(ROOT / "justfile", tmp_path / "justfile")
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    for name in ("aggregate_records.py", "verify_roundtrip.py", "export_individual_records.py"):
+        shutil.copyfile(ROOT / "scripts" / name, scripts / name)
+    # Run the real round-trip commands with this interpreter, omitting unrelated gates.
+    uv = tmp_path / "uv"
+    uv.write_text(
+        '#!/bin/sh\nwhile [ "$1" != python ]; do shift; done\nshift\n'
+        'case "$1" in\n'
+        '  scripts/check_record_filename_case.py|scripts/validate_all.py) exit 0;;\n'
+        '  scripts/generate_index_files.py) touch "$3/index"; exit 0;;\n'
+        '  scripts/check_visualization_currency.py) exit 0;;\n'
+        'esac\nexec "$TEST_PYTHON" "$@"\n'
+    )
+    uv.chmod(0o755)
+    monkeypatch.setenv("PATH", str(tmp_path) + os.pathsep + os.environ["PATH"])
+    monkeypatch.setenv("TEST_PYTHON", sys.executable)
+    monkeypatch.setenv("PYTHONPATH", str(ROOT / "src"))
+    monkeypatch.setenv("TMPDIR", str(tmp_path))
+    curated = tmp_path / "data/curated"
+    curated.mkdir(parents=True)
+    (curated / "index").touch()
+    for category, number in [("mapped", 1), ("unmapped", 2)]:
+        record = _record(f"TEST:{number}", "Original", mim_id=f"MIM:{number:07d}")
+        record["mapping_status"] = category.upper()
+        _write_collection(curated / f"{category}_ingredients.yaml", [record])
+        path = tmp_path / f"data/ingredients/{category}/Sample.yaml"
+        path.parent.mkdir(parents=True)
+        path.write_text(yaml.safe_dump(record))
+
+    def run(recipe):
+        return subprocess.run(
+            ["just", recipe], cwd=tmp_path, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+        )
+
+    path = tmp_path / "data/ingredients/mapped/Sample.yaml"
+    path.write_text(path.read_text().replace("Original", "Edited"))
+    before = path.read_bytes()
+    check = run("qc-roundtrip")
+    assert check.returncode != 0 and "preferred_term" in check.stdout, check.stdout
+    assert path.read_bytes() == before
+    sync = run("sync-individual")
+    assert sync.returncode == 0, sync.stdout
+    assert yaml.safe_load(path.read_text())["preferred_term"] == "Original"
+    warning, started, _ = sync.stdout.partition("Export Individual Ingredient Records")
+    assert started
+    assert "WARNING" in warning and "overwrite" in warning
+    assert "data/curated" in warning and "data/ingredients" in warning
+    assert "just sync-curated" in warning and "just qc-roundtrip" in warning

@@ -751,12 +751,10 @@ apply-role-research-results batch *args="":
 score-causal-graph-readiness *args="":
     uv run python scripts/score_causal_graph_readiness.py {{args}}
 
-# Project data/curated/ onto the per-record tree, validate, and verify they agree
+# Overwrite individual records from data/curated/ and validate the result
 sync-individual:
-    # Treats the COLLECTION as the source of truth, so it OVERWRITES anything
-    # edited directly under data/ingredients/. `just sync-curated` is the
-    # opposite direction and is what you want after a script edited per-record
-    # files.
+    @echo 'WARNING — exporting data/curated/ will overwrite unsynced edits under data/ingredients/.' >&2
+    @echo 'Use just qc-roundtrip to check first or just sync-curated to keep individual edits.' >&2
     just export-individual && just validate-individual && just qc-roundtrip
 
 # Create snapshot of current data
