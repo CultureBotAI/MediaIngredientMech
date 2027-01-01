@@ -26,6 +26,14 @@
 <script>
   const records = JSON.parse(document.getElementById("tree-records").textContent);
   const adapter = createPortableTree({title: "Ingredient Tree", records});
+  // Keep the native type IDs for bookmarks and record lookups.
+  for (const group of adapter.groups()) {
+    for (const category of group.children) {
+      if (category.id.includes("_")) {
+        category.label = category.id[0] + category.id.slice(1).toLowerCase().replaceAll("_", " ");
+      }
+    }
+  }
   adapter.relationshipsNote = "This tree shows catalogue classifications. Open the full record for annotations and links.";
   MechTree.mount(document.getElementById("mech-tree"), adapter);
   document.querySelector(".mt-skip").addEventListener("click", event => {

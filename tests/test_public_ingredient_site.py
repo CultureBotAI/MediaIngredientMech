@@ -364,3 +364,45 @@ def test_tree_navigation_from_catalogue_maps_and_records(corpus, builder, tmp_pa
             rf'<a href="{re.escape(href)}"[^>]*>Ingredient Tree</a>', path.read_text()
         ), page
         assert (path.parent / href).resolve() == output / "tree.html"
+
+
+def test_tree_category_labels_preserve_bookmarks(corpus, builder, tmp_path):
+    import shutil
+    import subprocess
+
+    if not shutil.which("node"):
+        pytest.skip("Node.js runs the local tree adapter")
+    repo, _ = corpus
+    output = tmp_path / "site"
+    builder.build_site(repo, output)
+    tree = (output / "tree.html").read_text()
+    # Use the actual wrapper and portable adapter, stopping where the viewer mounts.
+    payload = re.search(r'<script id="tree-records" type="application/json">(.*?)</script>', tree, re.S)
+    wrapper = re.findall(r"<script>(.*?)</script>", tree, re.S)[-1]
+    adapter = (builder.render.TEMPLATES_DIR / "mech_tree/portable-adapter.js").read_text()
+    result = subprocess.run(
+        [
+            "node",
+            "-e",
+            """
+            const document = {
+              getElementById: () => ({textContent: process.argv[1]}),
+              querySelector: () => ({addEventListener() {}}),
+            };
+            const MechTree = {mount(_, adapter) {
+              const group = adapter.groups()[0];
+              const rows = adapter.records('Ingredients', 'UNDEFINED_MIXTURE');
+              console.log(JSON.stringify([group.children[0], rows.items[0].id]));
+            }};
+            """
+            + adapter
+            + wrapper,
+            payload[1],
+        ],
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    category, member = json.loads(result.stdout)
+    assert category == {"id": "UNDEFINED_MIXTURE", "label": "Undefined mixture", "count": 1}
+    assert member == "MIM:0000001"
