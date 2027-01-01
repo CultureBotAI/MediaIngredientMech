@@ -761,7 +761,7 @@ test-native *args:
     mkdir -p .temp
     scratch=$(mktemp -d .temp/pytest.XXXXXXXX)
     echo "Test scratch directory is $scratch" >&2
-    uv run --frozen --extra dev pytest "$@" --basetemp="$scratch"
+    uv run --frozen --extra dev pytest "$@" --basetemp="$scratch" -o tmp_path_retention_policy=failed
     rm -rf -- "$scratch"
 
 # Run tests
