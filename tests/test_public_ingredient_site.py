@@ -328,3 +328,15 @@ def test_site_refuses_unknown_record_id(corpus, builder, tmp_path):
     source.write_text(source.read_text().replace("MIM:0000001", "MIM:0000099"))
     with pytest.raises(ValueError, match="unknown or retired"):
         builder.build_site(repo, tmp_path / "site")
+
+
+def test_tree_noscript_reaches_a_native_record(corpus, builder, tmp_path):
+    repo, _ = corpus
+    output = tmp_path / "site"
+    builder.build_site(repo, output)
+    tree = (output / "tree.html").read_text()
+    fallback = re.search(r'<noscript>.*?<a href="([^"]+)"', tree, re.S)
+    assert fallback and fallback[1] == "records/index.html"
+    index = output / fallback[1]
+    record = re.search(r'<a href="(ingredient/[^"]+\.html)"', index.read_text())
+    assert record and "MIM:0000001" in (index.parent / record[1]).read_text()
