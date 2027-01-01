@@ -6,9 +6,14 @@ Build and check it with:
 
 ```bash
 just export-kgx output/mim-kgx-710-full
-just export-supported-kgx reports/semantic_review_20260921/resolution/current-review.json output/mim-kgx-710-supported
-just qc-supported-kgx reports/semantic_review_20260921/resolution/current-review.json output/mim-kgx-710-supported
+just export-supported-kgx reports/stable_ids_1265_20261108/semantic-review.json output/mim-kgx-710-supported
+just qc-supported-kgx reports/stable_ids_1265_20261108/semantic-review.json output/mim-kgx-710-supported
 ```
+
+The supported graph and its SSSOM subset apply the same
+[withdrawals](../conf/sssom-release-withdrawals.json) as the standalone SSSOM
+release. Each withdrawal must match the reviewed row and full graph assertion.
+Withdrawn mappings remain in the backlog with the reason and evidence.
 
 The supported output includes its own SSSOM subset and a separate
 `unsupported-backlog.json`. PASS applies to that reviewed subset. The complete

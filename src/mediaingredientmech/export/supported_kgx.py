@@ -78,6 +78,37 @@ def _supported(edge):
         )
 
 
+def _apply_mapping_withdrawals(root, report, edges, decisions):
+    """Apply the release holds only to the projection whose row numbers they bind."""
+    if "identity_projection" not in report:
+        return None
+    from mediaingredientmech import identity_projection
+    from mediaingredientmech.export.sssom_withdrawals import apply_withdrawals
+
+    review = identity_projection.load_projected_mapping_review(
+        root, root / report["mapping_review"]
+    )
+    held = apply_withdrawals(root, review)
+    mappings = {_key(edge): edge for edge in edges if edge["assertion_type"] == "mapping"}
+    for position in held["withdrawals"]["positions"]:
+        key = identity_projection.SOURCE, "mapping", str(position)
+        edge = mappings.get(key)
+        require(
+            edge is not None and json.loads(edge["assertion_json"]) == held["rows"][position - 1],
+            f"SSSOM withdrawal {position}: missing or changed graph mapping",
+        )
+        prior = decisions[key]
+        require(prior["resolution_status"] == "APPROVED", f"Stale graph withdrawal {position}")
+        decision = held["decisions"][position - 1]
+        decisions[key] = dict(
+            prior,
+            resolution_status="OPEN",
+            review_reason=decision["review_reason"],
+            review_evidence=decision["review_evidence"],
+        )
+    return dict(held["withdrawals"], scope="Supported KGX and its SSSOM subset only")
+
+
 def _state(root: Path, report_path: Path):
     verdict = validate_full_review(root, report_path)
     report = json.loads(report_path.read_text())
@@ -87,6 +118,7 @@ def _state(root: Path, report_path: Path):
     dispositions = rows(local(root, report["assertion_dispositions"]))
     decisions = {_key(row): row for row in dispositions}
     require(len(decisions) == len(dispositions), "Duplicate current assertion decision")
+    withdrawals = _apply_mapping_withdrawals(root, report, edges, decisions)
     selected, excluded = [], []
     for edge in edges:
         decision = decisions[_key(edge)]
@@ -96,7 +128,7 @@ def _state(root: Path, report_path: Path):
         else:
             excluded.append({"edge": edge, "review": decision})
     require(bool(selected), "Cannot publish an empty approved assertion subset")
-    return report, verdict, nodes, selected, excluded
+    return report, verdict, nodes, selected, excluded, withdrawals
 
 
 def _safe_nodes(nodes, selected):
@@ -183,7 +215,7 @@ def _expected(root: Path, report_path: Path) -> tuple[dict, dict[str, bytes]]:
     root = root.resolve()
     report_path = (root / report_path).resolve()
     require(report_path.is_relative_to(root), "Full review report must be inside the repository")
-    report, verdict, full_nodes, selected, excluded = _state(root, report_path)
+    report, verdict, full_nodes, selected, excluded, withdrawals = _state(root, report_path)
     selected = sorted(selected, key=lambda edge: edge["id"])
     safe_nodes = _safe_nodes(full_nodes, selected)
     sssom, mapping_count, mapping_set_id = _supported_sssom(root, selected)
@@ -264,6 +296,8 @@ def _expected(root: Path, report_path: Path) -> tuple[dict, dict[str, bytes]]:
             "Excluded assertions and all original raw node annotations are retained in the separate hash-bound backlog, outside the graph archive.",
         ],
     }
+    if withdrawals is not None:
+        manifest["withdrawals"] = withdrawals
     files["manifest.json"] = _json(manifest)
     return manifest, files
 
