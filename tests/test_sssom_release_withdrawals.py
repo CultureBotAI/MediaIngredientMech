@@ -53,13 +53,23 @@ def layer(tmp_path, original):
         (lambda m: m["entries"][0].update(source_position=1), "unlisted position"),
         (lambda m: m["entries"][0].update(source_position=True), "unlisted position"),
         (lambda m: m["entries"].append(deepcopy(m["entries"][0])), "duplicate position"),
-        (lambda m: m["entries"].pop(), "missing required withdrawal"),
-        (lambda m: m["entries"][0].update(row_sha256="0" * 64), "row or owner binding"),
+        (lambda m: m["entries"].pop(), "Missing entry at source position 2289."),
+        (
+            lambda m: (m["entries"].pop(11), m["entries"].pop(4)),
+            "Missing entries at source positions 787, 1614.",
+        ),
+        (
+            lambda m: m["entries"][0].update(row_sha256="0" * 64),
+            "source position 276. The mapping row no longer matches.",
+        ),
         (
             lambda m: m["entries"][0].update(owner_record="data/ingredients/mapped/Other.yaml"),
-            "row or owner binding",
+            "source position 276. The owner file path no longer matches.",
         ),
-        (lambda m: m["entries"][0].update(owner_record_sha256="0" * 64), "changed owner bytes"),
+        (
+            lambda m: m["entries"][0].update(owner_record_sha256="0" * 64),
+            "source position 276. The owner file checksum no longer matches.",
+        ),
         (lambda m: m.update(review_sha256="0" * 64), "stale review or source"),
         (lambda m: m.update(source_sha256="0" * 64), "stale review or source"),
         (lambda m: m["entries"][0]["evidence"].update(sha256="0" * 64), "stale evidence"),
@@ -72,22 +82,27 @@ def test_each_invalid_selection_is_refused(layer, change, reason):
     root, loaded, path, manifest = layer
     change(manifest)
     write(path, manifest)
-    with pytest.raises(ValueError, match=reason):
+    with pytest.raises(ValueError) as exc:
         withdrawals.apply_withdrawals(root, loaded)
+    message = str(exc.value)
+    assert reason in message
+    if "source position" in reason:
+        assert withdrawals.MANIFEST in message
+        assert "Compare with the pinned review and restore" in message
 
 
 def test_changed_owner_bytes_are_refused(layer):
     root, loaded, _, manifest = layer
     owner = root / manifest["entries"][0]["owner_record"]
     owner.write_bytes(owner.read_bytes() + b"\n# changed source bytes\n")
-    with pytest.raises(ValueError, match="changed owner bytes"):
+    with pytest.raises(ValueError, match="owner file checksum no longer matches"):
         withdrawals.apply_withdrawals(root, loaded)
 
 
 def test_changed_row_even_with_stale_original_decision_is_refused(layer):
     root, loaded, _, _ = layer
     loaded["rows"][275]["other"] += "|invented alias"
-    with pytest.raises(ValueError, match="row or owner binding"):
+    with pytest.raises(ValueError, match="mapping row no longer matches"):
         withdrawals.apply_withdrawals(root, loaded)
 
 
@@ -170,7 +185,7 @@ def test_ordinary_reviews_are_unchanged():
     assert withdrawals.apply_withdrawals(ROOT, original) is original
 
 
-@pytest.mark.parametrize("change", ["none", "manifest", "edge", "absent"])
+@pytest.mark.parametrize("change", ["none", "manifest", "missing", "edge", "absent"])
 def test_graph_selection_checks_each_withdrawn_row(layer, monkeypatch, change):
     root, loaded, path, manifest = layer
     report = root / "graph.json"
@@ -206,7 +221,10 @@ def test_graph_selection_checks_each_withdrawn_row(layer, monkeypatch, change):
         }
     )
     if change == "manifest":
-        manifest["entries"][0]["row_sha256"] = "0" * 64
+        manifest["entries"][11]["row_sha256"] = "0" * 64
+        write(path, manifest)
+    if change == "missing":
+        manifest["entries"].pop(4)
         write(path, manifest)
     if change == "edge":
         row = json.loads(edges[0]["assertion_json"])
@@ -217,8 +235,14 @@ def test_graph_selection_checks_each_withdrawn_row(layer, monkeypatch, change):
     files = {"mim_edges.tsv": edges, "mim_nodes.tsv": [], "decisions.tsv": decisions}
     monkeypatch.setattr(supported_kgx, "rows", lambda path, **kw: files[path.name])
     if change != "none":
-        with pytest.raises(ValueError, match="withdrawal"):
+        with pytest.raises(ValueError, match="withdrawal") as exc:
             supported_kgx._state(root, report)
+        if change in {"manifest", "missing"}:
+            message = str(exc.value)
+            assert withdrawals.MANIFEST in message
+            position = 1614 if change == "manifest" else 787
+            assert f"source position {position}." in message
+            assert "Compare with the pinned review and restore the entry." in message
         return
     _, _, _, selected, excluded, policy = supported_kgx._state(root, report)
     assert policy["positions"] == positions

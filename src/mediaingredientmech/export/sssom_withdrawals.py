@@ -12,6 +12,7 @@ from pathlib import Path
 from mediaingredientmech.identity_projection import MAPPING_REVIEW, document, safe_path, sha
 
 MANIFEST = "conf/sssom-release-withdrawals.json"
+RESTORE_ENTRY = "Compare with the pinned review and restore the entry."
 POSITIONS = frozenset(
     (276, 403, 427, 431, 787, 809, 828, 830, 1413, 1487, 1570, 1614, 1704, 2152, 2155, 2289)
 )
@@ -91,16 +92,20 @@ def apply_withdrawals(root: Path, loaded: dict, *, policy_root: Path | None = No
             decision["source_position"] == position and decision["disposition"] == "SUPPORTED",
             "stale prior decision",
         )
+        location = f"{MANIFEST}, source position {position}."
         require(
-            entry["owner_record"] == owner
-            and entry["row_sha256"] == decision["row_sha256"] == row_sha256(row),
-            "row or owner binding differs",
+            entry["owner_record"] == owner,
+            f"{location} The owner file path no longer matches. {RESTORE_ENTRY}",
+        )
+        require(
+            entry["row_sha256"] == decision["row_sha256"] == row_sha256(row),
+            f"{location} The mapping row no longer matches. {RESTORE_ENTRY}",
         )
         require(
             entry["owner_record_sha256"]
             == loaded["review"]["record_inputs"][owner]
             == sha(safe_path(root, owner).read_bytes()),
-            "changed owner bytes",
+            f"{location} The owner file checksum no longer matches. {RESTORE_ENTRY}",
         )
         evidence = entry["evidence"]
         require(
@@ -135,7 +140,15 @@ def apply_withdrawals(root: Path, loaded: dict, *, policy_root: Path | None = No
             review_evidence=evidence["path"],
             evidence_key=evidence["key"],
         )
-    require(seen == POSITIONS, "missing required withdrawal")
+    missing = sorted(POSITIONS - seen)
+    positions = ", ".join(map(str, missing))
+    require(
+        seen == POSITIONS,
+        f"{MANIFEST}. Missing entry at source position {positions}. {RESTORE_ENTRY}"
+        if len(missing) == 1
+        else f"{MANIFEST}. Missing entries at source positions {positions}. "
+        "Compare with the pinned review and restore each entry.",
+    )
     result = dict(loaded, decisions=decisions, input_snapshot=snapshots)
     result["withdrawals"] = {
         "kind": KIND,
