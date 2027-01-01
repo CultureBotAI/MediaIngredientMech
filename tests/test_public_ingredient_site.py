@@ -340,3 +340,27 @@ def test_tree_noscript_reaches_a_native_record(corpus, builder, tmp_path):
     index = output / fallback[1]
     record = re.search(r'<a href="(ingredient/[^"]+\.html)"', index.read_text())
     assert record and "MIM:0000001" in (index.parent / record[1]).read_text()
+
+
+def test_tree_navigation_from_catalogue_maps_and_records(corpus, builder, tmp_path):
+    repo, _ = corpus
+    text_map = (builder.render.TEMPLATES_DIR / "text_map.html").read_text()
+    (repo / "docs/text_map.html").write_text(text_map.replace("__MAP_DATA_JSON__", "{}"))
+    output = tmp_path / "site"
+    builder.build_site(repo, output)
+    pages = {
+        "index.html": "tree.html",
+        "browser.html": "tree.html",
+        "text_map.html": "tree.html",
+        "ingredient_umap.html": "tree.html",
+        "ingredient_graph.html": "tree.html",
+        "records/index.html": "../tree.html",
+        "records/ingredient/mapped/Mix_tea.html": "../../../tree.html",
+        "ingredient/MIM_0000001/index.html": "../../tree.html",
+    }
+    for page, href in pages.items():
+        path = output / page
+        assert re.search(
+            rf'<a href="{re.escape(href)}"[^>]*>Ingredient Tree</a>', path.read_text()
+        ), page
+        assert (path.parent / href).resolve() == output / "tree.html"
