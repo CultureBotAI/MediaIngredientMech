@@ -144,10 +144,12 @@ def apply_withdrawals(root: Path, loaded: dict, *, policy_root: Path | None = No
     positions = ", ".join(map(str, missing))
     require(
         seen == POSITIONS,
-        f"{MANIFEST}. Missing entry at source position {positions}. {RESTORE_ENTRY}"
-        if len(missing) == 1
-        else f"{MANIFEST}. Missing entries at source positions {positions}. "
-        "Compare with the pinned review and restore each entry.",
+        (
+            f"{MANIFEST}. Missing entry at source position {positions}. {RESTORE_ENTRY}"
+            if len(missing) == 1
+            else f"{MANIFEST}. Missing entries at source positions {positions}. "
+            "Compare with the pinned review and restore each entry."
+        ),
     )
     result = dict(loaded, decisions=decisions, input_snapshot=snapshots)
     result["withdrawals"] = {
