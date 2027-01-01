@@ -6,10 +6,8 @@
 <title>Ingredient Tree · MediaIngredientMech</title>
 <script src="theme-toggle.js"></script>
 <!-- Shared viewer and portable adapter, vendored from ProteinTraitsMech revision
-9352c9602571c3e74a8eecfc0b5a45dbd8f11bc5. See the upstream BSD licence below.
-{% include "mech_tree/LICENSE-CODE" %}
--->
-<style>{% include "mech_tree/mech-tree.css" %}</style>
+9352c9602571c3e74a8eecfc0b5a45dbd8f11bc5. -->
+<link rel="stylesheet" href="mech_tree/mech-tree.css">
 </head>
 <body class="mt-page">
 <a class="mt-skip" href="#main">Skip to tree</a>
@@ -19,10 +17,11 @@
 <div class="mt-intro"><h1>Ingredient Tree</h1><p>Browse ingredients by their recorded ingredient type. Each entry links to its native record.</p></div>
 <div id="mech-tree"></div>
 <noscript><p><a href="records/index.html">Browse the static record index</a>.</p></noscript>
+<p class="mt-muted">Tree viewer and adapter from ProteinTraitsMech · <a href="mech_tree/LICENSE-CODE">BSD licence</a></p>
 </main>
 <script id="tree-records" type="application/json">{{ tree_rows|tojson }}</script>
-<script>{% include "mech_tree/mech-tree.js" %}</script>
-<script>{% include "mech_tree/portable-adapter.js" %}</script>
+<script src="mech_tree/mech-tree.js"></script>
+<script src="mech_tree/portable-adapter.js"></script>
 <script>
   const records = JSON.parse(document.getElementById("tree-records").textContent);
   const adapter = createPortableTree({title: "Ingredient Tree", records});

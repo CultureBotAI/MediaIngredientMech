@@ -448,3 +448,30 @@ def test_tree_falls_back_to_permanent_id_and_keeps_safe_text(corpus, builder, tm
     assert 'href="tree.html"' in (output / "browser.html").read_text()
     index = (output / "records/index.html").read_text()
     assert 'href="ingredient/unmapped/Mint_salt.html">MIM:0000002</a>' in index
+
+
+def test_tree_ships_viewer_assets_literally(corpus, builder, tmp_path, monkeypatch):
+    import shutil
+
+    repo, _ = corpus
+    templates = tmp_path / "templates"
+    shutil.copytree(builder.render.TEMPLATES_DIR, templates)
+    monkeypatch.setattr(builder.render, "TEMPLATES_DIR", templates)
+    assets = templates / "mech_tree"
+    for name, close in [
+        ("mech-tree.js", "</script>"),
+        ("portable-adapter.js", "</script>"),
+        ("mech-tree.css", "</style>"),
+        ("LICENSE-CODE", "-->"),
+    ]:
+        with (assets / name).open("ab") as stream:
+            stream.write(b"\n/* literal fixture {{ harmless }} " + close.encode() + b" */\n")
+    output = tmp_path / "site"
+    builder.build_site(repo, output)
+    tree = (output / "tree.html").read_text()
+    assert "ProteinTraitsMech" in tree
+    assert "literal fixture" not in tree
+    for source in assets.iterdir():
+        relative = f"mech_tree/{source.name}"
+        assert f'"{relative}"' in tree
+        assert (output / relative).read_bytes() == source.read_bytes()
