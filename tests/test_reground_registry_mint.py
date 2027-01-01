@@ -192,9 +192,15 @@ def test_parent_label_does_not_bypass_local_oak_lookup(tmp_path, monkeypatch):
         mod.ontology_label("CHEBI:999999", "bogus")
 
 
-def test_parent_label_checks_micro_allowlist():
-    with pytest.raises(SystemExit, match=re.escape("MICRO:0002390 failed CURIE validation")):
+def test_parent_label_checks_pinned_micro_label():
+    assert mod.ontology_label("MICRO:0002390") == "Oxoid Blood Agar Base No. 2"
+    with pytest.raises(SystemExit, match="label differs from the pinned MICRO source"):
         mod.ontology_label("MICRO:0002390", "unreviewed term")
+
+
+def test_parent_label_checks_micro_allowlist():
+    with pytest.raises(SystemExit, match=re.escape("MICRO:9999999 failed CURIE validation")):
+        mod.ontology_label("MICRO:9999999", "unreviewed term")
 
 
 def test_source_backed_micro_label_is_resolved_and_checked():

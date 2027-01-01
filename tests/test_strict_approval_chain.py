@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.pre_mint_state import pre_mint_catalogue  # noqa: F401
+from tests.pre_mint_state import pre_mint_catalogue as pre_mint_catalogue
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSEMBLER_PATH = ROOT / "reports/sssom_completion_20260921/assemble_review.py"
@@ -16,8 +16,69 @@ assembler = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(assembler)
 
 
+@pytest.fixture
+def complete_pre_mint_catalogue(monkeypatch, pre_mint_catalogue):
+    """Discover the same complete fixed-base inventory whose bytes are overlaid.
+
+    Later owners must not enter the historical replay, and a renamed or removed
+    historical path remains present in this read-only view. The authenticated
+    selection comes from the existing fixed-commit Git reader, not current rows
+    or a hand-picked subset that could omit a competing historical owner.
+    """
+    directory = ROOT / "data/ingredients"
+    owners = tuple(
+        sorted(
+            ROOT / name
+            for name in pre_mint_catalogue
+            if name.startswith("data/ingredients/") and name.endswith(".yaml")
+        )
+    )
+    owner_set = set(owners)
+    original_rglob = Path.rglob
+    original_is_file = Path.is_file
+
+    def rglob(path, pattern, *args, **kwargs):
+        if path == directory and pattern == "*.yaml":
+            return iter(owners)
+        return original_rglob(path, pattern, *args, **kwargs)
+
+    def is_file(path, *args, **kwargs):
+        if path.is_relative_to(directory):
+            return path in owner_set
+        return original_is_file(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "rglob", rglob)
+    monkeypatch.setattr(Path, "is_file", is_file)
+    return pre_mint_catalogue
+
+
+def test_complete_historical_selection_binds_corrected_identity_owners(complete_pre_mint_catalogue):
+    """Check the original prerequisites, without replaying unrelated later reviews."""
+    assert assembler.digest(ROOT / assembler.SOURCE) == assembler.REVIEWED_SOURCE
+    _, _, mappings = assembler.read_sssom(ROOT / assembler.SOURCE)
+    owners, _ = assembler._owners(ROOT, mappings)
+    chain = assembler.verify_mapping_chain(ROOT)
+    refreshes = assembler.RecordRefreshes(ROOT)
+    reviewed = {
+        entry["source_record"]: entry["after_yaml_sha256"]
+        for entry in assembler.read("trait_synonyms/decisions.json")["records"]
+    }
+    for position, stem in ((437, "Aromatic_Compound"), (439, "Arsenate")):
+        owner = f"data/ingredients/mapped/{stem}.yaml"
+        current_position = chain["forward"][position - 1]
+        assert current_position is not None
+        assert mappings[current_position - 1]["subject_id"] == f"MIM:{stem}"
+        assert owners[current_position - 1] == owner
+        assert reviewed[owner] == hashlib.sha256(
+            complete_pre_mint_catalogue[owner]
+        ).hexdigest()
+        assert refreshes.matches(owner, reviewed[owner])
+
+
 @pytest.mark.parametrize("stem", ["Aromatic_Compound", "Arsenate"])
-def test_mapping_change_receipt_cannot_renew_corrected_identity_approval(monkeypatch, stem, pre_mint_catalogue):
+def test_mapping_change_receipt_cannot_renew_corrected_identity_approval(
+    monkeypatch, stem, complete_pre_mint_catalogue
+):
     """Keep the row and parsed record unchanged, but change its exact YAML bytes.
 
     A later mapping-change receipt can account for the new owner hash in the
