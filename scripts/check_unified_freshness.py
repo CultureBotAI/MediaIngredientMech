@@ -2,7 +2,8 @@
 """Freshness gate for UNIFIED_INGREDIENT_MAPPING.tsv (#359).
 
 The unified snapshot is built by claw's `build_unified_ingredient_mapping.py`
-from MIM's `data/ingredients/` tree plus CultureMech's normalized recipes, and
+from MIM's `data/ingredients/` tree and `docs/data/label_index.csv` plus
+CultureMech's normalized recipes, and
 is committed here as a tracked cross-repo artifact. Nothing recorded what it was
 built from, so it went three weeks and forty PRs stale without a single check
 going red (#359), and by the time anyone looked the snapshot and the SSSOM
@@ -92,6 +93,12 @@ def inputs_digest(inputs: Path = INPUTS) -> tuple[str, int]:
     return accumulator.hexdigest(), len(records)
 
 
+def _label_index_sha256(inputs: Path) -> str | None:
+    """Keep the builder's lookup table separate from the #1265 record digest."""
+    index = inputs.parent.parent / "docs/data/label_index.csv"
+    return _sha256(index) if index.is_file() else None
+
+
 def _git_rev(root: Path) -> str:
     """
     Return a rev to stamp: the merge-base with origin/main, else HEAD.
@@ -136,6 +143,7 @@ def stamp(artifact: Path, provenance: Path, inputs: Path) -> dict:
         "artifact_sha256": _sha256(artifact),
         "artifact_rows": rows,
         "mim_inputs_digest": digest,
+        "mim_label_index_sha256": _label_index_sha256(inputs),
         "mim_record_count": count,
         "mim_rev": _git_rev(_REPO),
         "stamped_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -239,6 +247,12 @@ def check(
             f"({recorded.get('artifact_sha256', '')[:12]} -> {actual_sha[:12]}). "
             f"This file is generated; edit the records and rebuild instead."
         )
+
+    # Only a rebuild can establish the index used by an older snapshot.
+    if "mim_label_index_sha256" not in recorded:
+        print("NOTE: docs/data/label_index.csv will be tracked from the next rebuild.")
+    elif _label_index_sha256(inputs) != recorded["mim_label_index_sha256"]:
+        problems.append("docs/data/label_index.csv has changed since the snapshot was stamped.")
 
     digest, count = inputs_digest(inputs)
     if digest == recorded.get("mim_inputs_digest"):
