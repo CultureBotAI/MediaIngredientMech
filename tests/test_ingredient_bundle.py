@@ -9,7 +9,6 @@ import pytest
 import yaml
 
 from mediaingredientmech.export.ingredient_bundle import export_bundle
-from mediaingredientmech.validation.frozen_release_proof import frozen_root
 from mediaingredientmech.ingredient_bundle_contract import (
     ARTIFACTS,
     CAPABILITIES,
@@ -24,11 +23,27 @@ from mediaingredientmech.ingredient_bundle_contract import (
     validate_bundle,
     validate_payload,
 )
+from mediaingredientmech.validation.frozen_release_proof import frozen_root
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = Path("reports/stable_ids_1265_20261108/companion-review.json")
+CURRENT_REVIEW = Path("reports/successor_sssom_20261208/companion-review.json")
 HISTORICAL_REVIEW = Path("reports/owned_name_deferred_669_20261103/companion-review.json")
 ARCHIVE = ROOT / "reports/stable_ids_1265_20261108/historical-companion"
+
+
+def test_current_corpus_companion_matches_release_workflow():
+    workflow = yaml.safe_load((ROOT / ".github/workflows/qc-reviewed-sssom.yaml").read_text())
+    exports = [
+        step["run"]
+        for step in workflow["jobs"]["reviewed-sssom"]["steps"]
+        if "-m mediaingredientmech.export.ingredient_bundle export" in step.get("run", "")
+    ]
+    assert len(exports) == 1
+    command = shlex.split(exports[0].replace("\\\n", " "))
+    assert command.count("--review") == 1
+    assert command[command.index("--review") + 1] == CURRENT_REVIEW.as_posix()
+    assert command[command.index("--output") + 1] == "output/mim-reviewed-ingredient-bundle"
 
 
 def test_historical_companion_matches_frozen_release_workflow():
@@ -40,8 +55,12 @@ def test_historical_companion_matches_frozen_release_workflow():
     ]
     assert len(exports) == 1
     command = shlex.split(exports[0].replace("\\\n", " "))
+    assert command[command.index("-m") + 1] == "mediaingredientmech.validation.frozen_release_proof"
     assert command.count("--companion-review") == 1
     assert command[command.index("--companion-review") + 1] == REVIEW.as_posix()
+    assert (
+        command[command.index("--export-companion") + 1] == "output/mim-historical-ingredient-proof"
+    )
 
 
 @pytest.fixture(scope="module")

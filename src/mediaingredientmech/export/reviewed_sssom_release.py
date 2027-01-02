@@ -11,6 +11,8 @@ import json
 from pathlib import Path
 
 from mediaingredientmech.export import reviewed_sssom as native
+from mediaingredientmech.export import sssom_successor
+from mediaingredientmech.export.release_directory import staged_release
 from mediaingredientmech.export.sssom_current_selection import select_current
 from mediaingredientmech.export.sssom_withdrawals import apply_withdrawals, require
 from mediaingredientmech.identity_projection import MAPPING_REVIEW
@@ -29,6 +31,8 @@ def load_historical_release(root: Path) -> dict:
 
 def load_release_review(root: Path, review_path: Path) -> dict:
     selected = review_path if review_path.is_absolute() else root / review_path
+    if selected.absolute() == (root / sssom_successor.MAPPING).absolute():
+        return sssom_successor.load_successor(root, load_historical_release(root))
     require(selected.resolve() == (root / MAPPING_REVIEW).resolve(), "unexpected release review")
     return select_current(root, load_historical_release(root))
 
@@ -39,6 +43,8 @@ def products(loaded: dict) -> tuple[dict[str, bytes], dict]:
     manifest["withdrawals"] = loaded["withdrawals"]
     if "current_selection" in loaded:
         manifest["current_selection"] = loaded["current_selection"]
+    if "successor_selection" in loaded:
+        manifest["successor_selection"] = loaded["successor_selection"]
     if "frozen_checker" in loaded:
         # Portable checker binding; the local capture directory is not a product identity.
         manifest["frozen_checker"] = {
@@ -70,15 +76,11 @@ def validate_reviewed(root: Path, review_path: Path, output: Path) -> dict:
 def export_reviewed(root: Path, review_path: Path, output: Path) -> dict:
     loaded = load_release_review(root, review_path)
     expected, _ = products(loaded)
-    require(not any(p.is_symlink() for p in (output, *output.parents)), "aliased output")
-    require(not output.exists(), "output must be new; preserve previous attempts")
     native._check_snapshot(loaded)
-    output.mkdir(parents=True, exist_ok=False)
-    for name, raw in expected.items():
-        with (output / name).open("xb") as stream:
-            stream.write(raw)
-    native._check_snapshot(loaded)
-    return validate_reviewed(root, review_path, output)
+    with staged_release(output, expected) as stage:
+        manifest = validate_reviewed(root, review_path, stage)
+        native._check_snapshot(loaded)
+    return manifest
 
 
 def main() -> None:

@@ -15,6 +15,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tests import historical_owner_context as historical
 from tests.stable_id_helpers import current_subject
 
 ROOT = Path(__file__).parent.parent
@@ -317,7 +318,10 @@ def test_late_specific_hydrates_have_single_sssom_exact_rows(sssom_rows, term, c
     assert rows[0]["other"].split("|") == other
 
 
-def test_l_cysteine_solution_keeps_local_identity_on_the_hydrate_parent(records, sssom_rows):
+def test_l_cysteine_solution_keeps_local_identity_on_the_hydrate_parent(
+    historical_owner_records, historical_owner_sssom
+):
+    records, sssom_rows = historical_owner_records, historical_owner_sssom
     record = _by_term(records, "L-Cysteine x HCl x H2O solution")
 
     assert record["identifier"] == ("kgmicrobe.ingredient:l-cysteine_x_hcl_x_h2o_solution")
@@ -377,8 +381,9 @@ def test_variable_ferric_sulfate_hydrate_is_not_moved_to_the_monohydrate(records
     ],
 )
 def test_variable_sulfate_hydrates_are_locally_identified(
-    records, term, identifier, parent, parent_label
+    historical_owner_records, term, identifier, parent, parent_label
 ):
+    records = historical_owner_records
     record = _by_term(records, term)
 
     assert record["identifier"] == identifier
@@ -433,8 +438,9 @@ def test_variable_sulfate_hydrates_publish_parent_and_registry_rows(
     ],
 )
 def test_variable_sulfate_membership_rows_move_to_local_identity(
-    records, membership_rows, term, old, new, expected
+    historical_owner_records, historical_owner_membership, term, old, new, expected
 ):
+    records, membership_rows = historical_owner_records, historical_owner_membership
     assert _by_term(records, term)["identifier"] == new
     new_recipes = {row["recipe_id"] for row in membership_rows if row["mim_identifier"] == new}
     stale_old_recipes = {
@@ -446,7 +452,8 @@ def test_variable_sulfate_membership_rows_move_to_local_identity(
 
 
 @pytest.mark.parametrize("term", sorted(LOCAL_SULFATE_HYDRATES))
-def test_formula_supported_sulfates_have_local_identities(records, term):
+def test_formula_supported_sulfates_have_local_identities(sulfate_case_records, term):
+    records = sulfate_case_records
     identifier, parent, formula, _ = LOCAL_SULFATE_HYDRATES[term]
     record = _by_term(records, term)
     properties = record.get("chemical_properties") or {}
@@ -520,11 +527,38 @@ def test_reviewed_hydrate_memberships_are_split_from_anhydrous_parents(
         stats[identifier][0] += 1
         stats[identifier][1] += int(row["occurrences"])
 
+    magnesium_legacy, _, _, _ = LOCAL_SULFATE_HYDRATES["MgSO4 x 6 H2O"]
     for identifier, _, _, count in LOCAL_SULFATE_HYDRATES.values():
-        assert tuple(stats[identifier]) == (count, count)
+        endpoint = "MIM:0001680" if identifier == magnesium_legacy else identifier
+        assert tuple(stats[endpoint]) == (count, count)
 
     assert tuple(stats["CHEBI:31404"]) == (12, 12)
     assert tuple(stats["CHEBI:30769"]) == (113, 116)
+
+
+def test_magnesium_hexahydrate_memberships_follow_the_reviewed_owner(membership_rows):
+    legacy, parent, _, count = LOCAL_SULFATE_HYDRATES["MgSO4 x 6 H2O"]
+    old_rows = historical.rows(historical.context_bytes()[historical.MEMBERSHIP])
+    old_members = sorted(
+        (row["recipe_id"], int(row["occurrences"]))
+        for row in old_rows
+        if row["mim_identifier"] == legacy
+    )
+    current_members = sorted(
+        (row["recipe_id"], int(row["occurrences"]))
+        for row in membership_rows
+        if row["mim_identifier"] == "MIM:0001680"
+    )
+    recipes = {recipe for recipe, _ in old_members}
+    assert len(recipes) == len(old_members) == count
+    assert all(occurrences == 1 for _, occurrences in old_members)
+    assert current_members == old_members
+    assert not any(row["mim_identifier"] == legacy for row in membership_rows)
+    # The reviewed cohort has no independent anhydrous assignment in these recipes.
+    for rows in (old_rows, membership_rows):
+        assert not any(
+            row["mim_identifier"] == parent and row["recipe_id"] in recipes for row in rows
+        )
 
 
 def test_citric_bullet_duplicate_is_merged_into_monohydrate(records, sssom_rows):

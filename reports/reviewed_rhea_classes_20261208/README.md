@@ -1,0 +1,9 @@
+# Source-defined chemical classes
+
+This draft extends the 8,818-owner MIM inventory with a native `CHEMICAL_CLASS` record type. It records the scope of a ChEBI class named by a Rhea chemical-input identifier. One permanent ID represents the class. An individual class member or a particular mixture would require its own identity evidence.
+
+The first case is fatty acid methyl ester, CHEBI:4986. The original Rhea material input supplies this accession. KGM obtained the display name for this accession from an ontology lookup. ChEBI's definition and 177 subclasses support the class interpretation. The native record carries the material source, the class definition digest and the reviewed identity digest. Its chemical properties remain empty. The [source checksum catalog](review-authorities.json) identifies the reviewed inputs for each authorized native stage.
+
+The initial M5 readback identified the native class and source category among 8,819 KGM registry rows, with receipt SHA-256 `2fa10ddf81a66ce2063a4f41c9a7712873f8ae05f27075e461a21678894b8b95`. Independent review identified 618 new defined chemical classes and two existing owners with conflicting historical properties. The [four stereochemical cases](four-class-stereo-scope.json) each have narrower children and two to six unspecified stereochemical elements. Their broad source concepts retain their class scope.
+
+The [existing historical owner properties](historical-class-fields.json) are preserved pending scientific adjudication. Sterol has a fixed InChI and a single molecular weight. Beta-D-galactoside also has a single molecular weight despite a variable substituent. Neither existing owner receives a type or category change here. [Sterol issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/1674) · [Beta-D-galactoside issue](https://github.com/CultureBotAI/MediaIngredientMech/issues/1675)

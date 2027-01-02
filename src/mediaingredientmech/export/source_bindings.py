@@ -12,6 +12,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -25,6 +26,8 @@ from mediaingredientmech.export import reviewed_sssom as external
 from mediaingredientmech.export import reviewed_sssom_release as release
 from mediaingredientmech.export import source_conservation as conservation
 from mediaingredientmech.export import source_input_selection as source_selection
+from mediaingredientmech.export.sssom_successor import MAPPING as SUCCESSOR_REVIEW
+from mediaingredientmech.export.sssom_successor import SELECTION as SUCCESSOR_SELECTION
 from mediaingredientmech.export.sssom_withdrawals import MANIFEST as WITHDRAWAL_POLICY
 from mediaingredientmech.mapping_scope import _load_yaml
 from mediaingredientmech.review_claims import payload_sha256
@@ -92,10 +95,21 @@ PRODUCER_RESOURCES = tuple(
 PRODUCER_PATHS = (
     "src/mediaingredientmech/export/source_bindings.py",
     "src/mediaingredientmech/export/reviewed_sssom.py",
+    "src/mediaingredientmech/additional_mappings.py",
     "src/mediaingredientmech/export/reviewed_sssom_release.py",
     "src/mediaingredientmech/export/sssom_current_selection.py",
     "src/mediaingredientmech/export/sssom_withdrawals.py",
     "src/mediaingredientmech/validation/frozen_release_proof.py",
+    # Capture both routes even though the caller explicitly selects just one.
+    "src/mediaingredientmech/export/sssom_successor.py",
+    "src/mediaingredientmech/export/release_directory.py",
+    "src/mediaingredientmech/curate/adoption_filesystem.py",
+    "src/mediaingredientmech/curate/publication_guard.py",
+    "src/mediaingredientmech/validation/reviewed_export_route.py",
+    "src/mediaingredientmech/identity_projection_bundle.py",
+    "src/mediaingredientmech/identity_projection_inventory.py",
+    "src/mediaingredientmech/ingredient_bundle_contract.py",
+    "src/mediaingredientmech/retained_companion.py",
     "src/mediaingredientmech/native_acquisition.py",
     "src/mediaingredientmech/stable_ids.py",
     "src/mediaingredientmech/review_claims.py",
@@ -128,10 +142,23 @@ SOURCE_FIELDS = (
 )
 
 
+def _require_checkout_git():
+    """Linked checkouts select their own Git directory and object database."""
+    for variable in (
+        "GIT_DIR",
+        "GIT_COMMON_DIR",
+        "GIT_WORK_TREE",
+        "GIT_OBJECT_DIRECTORY",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    ):
+        _require(variable not in os.environ, "Git repository override: " + variable)
+
+
 def _physical_git(reader):
     """Keep replacements out of this candidate's private, byte-pinned Git readers."""
 
     def read(root, *args):
+        _require_checkout_git()
         return reader(root, "--no-replace-objects", *args)
 
     return read
@@ -1225,18 +1252,19 @@ def _external_proof(inputs, ref):
     _keys(ref, {"path", "sha256"})
     inputs.read(ref["path"], ref["sha256"])
     review_path = inputs.root / ref["path"]
-    policy = inputs.root / WITHDRAWAL_POLICY
-    current_release = (
-        ref["path"] == release.MAPPING_REVIEW or policy.exists() or policy.is_symlink()
-    )
+    names = (WITHDRAWAL_POLICY, SUCCESSOR_SELECTION)
+    policies = [inputs.root / name for name in names]
+    selected_release = ref["path"] in (release.MAPPING_REVIEW, SUCCESSOR_REVIEW)
+    current_release = selected_release or any(p.exists() or p.is_symlink() for p in policies)
     if current_release:
         _require(
-            ref["path"] == release.MAPPING_REVIEW,
-            "withdrawal policy requires canonical release review",
+            selected_release,
+            "successor selection or withdrawal policy requires canonical release review",
         )
         loaded = release.load_release_review(inputs.root, review_path)
-        _require(loaded["review_sha256"] == ref["sha256"], "frozen external review pin differs")
+        _require(loaded["review_sha256"] == ref["sha256"], "external review pin differs")
     else:
+        _require_checkout_git()
         committed_policy = subprocess.check_output(
             [
                 "git",
@@ -1245,13 +1273,16 @@ def _external_proof(inputs, ref):
                 "--name-only",
                 inputs.git_head,
                 "--",
-                WITHDRAWAL_POLICY,
+                *names,
             ],
             cwd=inputs.root,
             timeout=30,
         )
-        _require(not committed_policy, "selected revision requires the release withdrawal policy")
-        inputs.absent.add(policy)
+        _require(
+            not committed_policy,
+            "selected revision requires the release withdrawal policy or successor selection",
+        )
+        inputs.absent.update(policies)
         loaded = external.load_review(inputs.root, review_path)
     _require(
         loaded["review"]["source_sssom"] == EXTERNAL_SOURCE,

@@ -1,9 +1,9 @@
 # Mapped Ingredients Index
-**Total Records**: 2681
-**Mapped**: 2611 (97.4%)
+**Total Records**: 9761
+**Mapped**: 9691 (99.3%)
 **Unmapped**: 0 (0.0%)
-**Other statuses**: 70 (2.6%) — REJECTED, NEEDS_EXPERT, PENDING_REVIEW, IN_PROGRESS, AMBIGUOUS
-**Total Occurrences**: 222,468
+**Other statuses**: 70 (0.7%) — REJECTED, NEEDS_EXPERT, PENDING_REVIEW, IN_PROGRESS, AMBIGUOUS
+**Known-count occurrence subtotal**: 222,525; **owners without known counts**: 6921
 
 ---
 
@@ -78,7 +78,7 @@
 | CHEBI:19475 | 2-aminopentanoic Acid | CHEBI:19475 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:31306 | 2-bromo-2-nitro-1,3-propanediol | CHEBI:31306 | CHEBI | CAS_RN_LOOKUP | 0 |
 | kgmicrobe.ingredient:2_butanol_co2 | 2-butanol+CO2 | kgmicrobe.ingredient:2_butanol_co2 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
-| CHEBI:15930 | 2-chloro-4ethylamino-6-isopropylamino-1,3,5-triazine | CHEBI:15930 | CHEBI | EXACT_MATCH | 2 |
+| CHEBI:15930 | 2-chloro-4ethylamino-6-isopropylamino-1,3,5-triazine | CHEBI:15930 | CHEBI | SYNONYM_MATCH | 2 |
 | CHEBI:16808 | 2-dehydro-D-gluconate | CHEBI:16808 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:17256 | 2-deoxyadenosine | CHEBI:17256 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:28997 | 2'-Deoxyinosine | CHEBI:28997 | CHEBI | CAS_RN_LOOKUP | 4 |
@@ -251,11 +251,11 @@
 | CHEBI:28987 | Abietic Acid | CHEBI:28987 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:210557 | Abikoviromycin | CHEBI:210557 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:2365 | Abscisic acid | CHEBI:2365 | CHEBI | CAS_RN_LOOKUP | 0 |
-| kgmicrobe.compound:aburamycin_a | Aburamycin A | kgmicrobe.compound:aburamycin_a | kgmicrobe.compound | PLACEHOLDER | 0 |
-| kgmicrobe.compound:abyssomicin_b | Abyssomicin B | kgmicrobe.compound:abyssomicin_b | kgmicrobe.compound | PLACEHOLDER | 0 |
+| CHEBI:202873 | Aburamycin A | CHEBI:202873 | CHEBI | MANUAL_CURATION | 0 |
+| kgmicrobe.compound:abyssomicin_b | Abyssomicin B | kgmicrobe.compound:abyssomicin_b | kgmicrobe.compound | FALLBACK_REGISTRY | 0 |
 | mesh:C512805 | Abyssomicin D | mesh:C512805 | MESH | EXACT_MATCH | 0 |
-| kgmicrobe.compound:abyssomicin_g | Abyssomicin G | kgmicrobe.compound:abyssomicin_g | kgmicrobe.compound | PLACEHOLDER | 0 |
-| kgmicrobe.compound:abyssomicin_h | Abyssomicin H | kgmicrobe.compound:abyssomicin_h | kgmicrobe.compound | PLACEHOLDER | 0 |
+| kgmicrobe.compound:abyssomicin_g | Abyssomicin G | kgmicrobe.compound:abyssomicin_g | kgmicrobe.compound | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.compound:abyssomicin_h | Abyssomicin H | kgmicrobe.compound:abyssomicin_h | kgmicrobe.compound | FALLBACK_REGISTRY | 0 |
 | CHEBI:15335 | Acacetin | CHEBI:15335 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:15343 | acetaldehyde | CHEBI:15343 | CHEBI | EXACT_MATCH | 1 |
 | CHEBI:27856 | Acetamide | CHEBI:27856 | CHEBI | EXACT_MATCH | 0 |
@@ -272,7 +272,7 @@
 | kgmicrobe.compound:achromoviromycin | Achromoviromycin | kgmicrobe.compound:achromoviromycin | kgmicrobe.compound | PLACEHOLDER | 0 |
 | CHEBI:22210 | Aconitate | CHEBI:22210 | CHEBI | CLOSE_MATCH | 0 |
 | CHEBI:87346 | Acridine orange | CHEBI:87346 | CHEBI | CAS_RN_LOOKUP | 0 |
-| NCIT:C76253 | Acriflavine | NCIT:C76253 | NCIT | EXACT_MATCH | 0 |
+| NCIT:C76253 | Acriflavine | NCIT:C76253 | NCIT | MANUAL_CURATION | 0 |
 | CHEBI:70241 | Actein | CHEBI:70241 | CHEBI | EXACT_MATCH | 0 |
 | kgmicrobe.compound:actinohivin | Actinohivin | kgmicrobe.compound:actinohivin | kgmicrobe.compound | PLACEHOLDER | 0 |
 | kgmicrobe.compound:actinomycetin | Actinomycetin | kgmicrobe.compound:actinomycetin | kgmicrobe.compound | PLACEHOLDER | 0 |
@@ -298,7 +298,7 @@
 | CHEBI:74779 | Al2(SO4)3 x 18 H2O | CHEBI:74779 | CHEBI | EXACT_MATCH | 2 |
 | CHEBI:221124 | alanosine | CHEBI:221124 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:222816 | Alazopeptin | CHEBI:222816 | CHEBI | EXACT_MATCH | 0 |
-| kgmicrobe.compound:alboverticillin | Alboverticillin | kgmicrobe.compound:alboverticillin | kgmicrobe.compound | PLACEHOLDER | 0 |
+| kgmicrobe.compound:alboverticillin | Alboverticillin | kgmicrobe.compound:alboverticillin | kgmicrobe.compound | FALLBACK_REGISTRY | 0 |
 | CHEBI:30114 | AlCl3 | CHEBI:30114 | CHEBI | EXACT_MATCH | 80 |
 | CHEBI:30115 | AlCl3 x 6 H2O | CHEBI:30115 | CHEBI | EXACT_MATCH | 50 |
 | kgmicrobe.ingredient:algal_trace_elements_solution | Algal Trace Elements Solution | MICRO:0000455 | MICRO | NARROW_MATCH | 1 |
@@ -353,7 +353,6 @@
 | CHEBI:65408 | Andrographolide | CHEBI:65408 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:2716 | Anethole | CHEBI:2716 | CHEBI | EXACT_MATCH | 0 |
 | mesh:C002547 | Angolamycin | mesh:C002547 | MESH | EXACT_MATCH | 0 |
-| CHEBI:8612 | Angustmycin | CHEBI:8612 | CHEBI | SYNONYM_MATCH | 0 |
 | CHEBI:201752 | Anhydrotetracycline hydrochloride | CHEBI:201752 | CHEBI | EXACT_MATCH | 0 |
 | NCIT:C221850 | Anisodamine Hydrobromide | NCIT:C221850 | NCIT | EXACT_MATCH | 0 |
 | CHEBI:35298 | Anthracene | CHEBI:35298 | CHEBI | EXACT_MATCH | 0 |
@@ -365,9 +364,9 @@
 | CHEBI:197950 | Antimycin A3 | CHEBI:197950 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:31225 | Antipyrine | CHEBI:31225 | CHEBI | EXACT_MATCH | 3 |
 | CHEBI:2766 | Aphidicolin | CHEBI:2766 | CHEBI | EXACT_MATCH | 0 |
-| mesh:C061361 | Apidaecin IB | mesh:C061361 | MESH | EXACT_MATCH | 0 |
+| mesh:M0170179 | Apidaecin IB | mesh:M0170179 | MESH | MANUAL_CURATION | 0 |
 | CHEBI:18388 | Apigenin | CHEBI:18388 | CHEBI | EXACT_MATCH | 0 |
-| CHEBI:2769 | Apigenin Dimethyl Ether | CHEBI:2769 | CHEBI | EXACT_MATCH | 0 |
+| CHEBI:2769 | Apigenin Dimethyl Ether | CHEBI:2769 | CHEBI | SYNONYM_MATCH | 0 |
 | CHEBI:70353 | Apiole | CHEBI:70353 | CHEBI | EXACT_MATCH | 0 |
 | FOODON:00001059 | Apple Juice | FOODON:00001059 | FOODON | EXACT_MATCH | 1 |
 | CHEBI:2790 | Apramycin | CHEBI:2790 | CHEBI | EXACT_MATCH | 0 |
@@ -381,9 +380,9 @@
 | kgmicrobe.ingredient:arabinoxylan_rye_flour | Arabinoxylan (Rye Flour) | kgmicrobe.ingredient:arabinoxylan_rye_flour | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
 | CHEBI:18403 | Arabitol | CHEBI:18403 | CHEBI | CAS_RN_LOOKUP | 4 |
 | NCIT:C87429 | Arbutin | NCIT:C87429 | NCIT | EXACT_MATCH | 0 |
-| kgmicrobe.compound:ardacin_a | Ardacin A | NCIT:C169786 | NCIT | NARROW_MATCH | 0 |
-| kgmicrobe.compound:ardacin_b | Ardacin B | NCIT:C169786 | NCIT | NARROW_MATCH | 0 |
-| kgmicrobe.compound:ardacin_c | Ardacin C | NCIT:C169786 | NCIT | NARROW_MATCH | 0 |
+| cas:95935-21-0 | Ardacin A | CHEBI:24396 | CHEBI | NARROW_MATCH | 0 |
+| kgmicrobe.compound:ardacin_b | Ardacin B | CHEBI:24396 | CHEBI | NARROW_MATCH | 0 |
+| cas:95935-23-2 | Ardacin C | CHEBI:24396 | CHEBI | NARROW_MATCH | 0 |
 | CHEBI:233150 | Arecoline Hydrobromide | CHEBI:233150 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:29016 | Arginine | CHEBI:29016 | CHEBI | EXACT_MATCH | 44 |
 | CHEBI:49474 | argon | CHEBI:49474 | CHEBI | SYNONYM_MATCH | 3 |
@@ -549,7 +548,7 @@
 | CHEBI:64205 | Ca(NO3)2 | CHEBI:64205 | CHEBI | EXACT_MATCH | 38 |
 | CHEBI:86159 | Ca(NO3)2 x 4 H2O | CHEBI:86159 | CHEBI | EXACT_MATCH | 205 |
 | CHEBI:3312 | CaCl2 | CHEBI:3312 | CHEBI | EXACT_MATCH | 1049 |
-| CHEBI:86158 | CaCl2 x 2 H2O | CHEBI:86158 | CHEBI | EXACT_MATCH | 6250 |
+| CHEBI:86158 | CaCl2 x 2 H2O | CHEBI:86158 | CHEBI | EXACT_MATCH | 6253 |
 | CHEBI:91243 | CaCl2 x 6 H2O | CHEBI:91243 | CHEBI | EXACT_MATCH | 69 |
 | kgmicrobe.compound:cacl2_x_7_h2o | CaCl2 x 7 H2O | CHEBI:3312 | CHEBI | CLOSE_MATCH | 12 |
 | CHEBI:3311 | CaCO3 | CHEBI:3311 | CHEBI | EXACT_MATCH | 330 |
@@ -597,7 +596,7 @@
 | NCIT:C72000 | Carrot | NCIT:C72000 | NCIT | EXACT_MATCH | 5 |
 | kgmicrobe.compound:caryomycin | Caryomycin | kgmicrobe.compound:caryomycin | kgmicrobe.compound | PLACEHOLDER | 0 |
 | CHEBI:10357 | Caryophyllene [T(-)] | CHEBI:10357 | CHEBI | CAS_RN_LOOKUP | 0 |
-| FOODON:03315719 | Casamino acids | FOODON:03315719 | FOODON | CLOSE_MATCH | 1318 |
+| mesh:C017721 | Casamino acids | mesh:C017721 | MESH | EXACT_MATCH | 1313 |
 | kgmicrobe.ingredient:casamino_acids_vitamin_assay | Casamino acids (vitamin assay) | mesh:C017721 | MESH | NARROW_MATCH | 10 |
 | FOODON:03420180 | Casein | FOODON:03420180 | FOODON | EXACT_MATCH | 20 |
 | FOODON:03315719 | Casein peptone | FOODON:03315719 | FOODON | CLOSE_MATCH | 1318 |
@@ -696,7 +695,7 @@
 | CHEBI:3687 | Chrysophanol | CHEBI:3687 | CHEBI | EXACT_MATCH | 0 |
 | kgmicrobe.ingredient:chu_stock_solution | Chu Stock Solution | kgmicrobe.ingredient:chu_stock_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
 | cas:163046-73-9 | Cimicifugoside H1 | cas:163046-73-9 | CAS | FALLBACK_REGISTRY | 0 |
-| kgmicrobe.compound:cinerubin_a | Cinerubin A | kgmicrobe.compound:cinerubin_a | kgmicrobe.compound | PLACEHOLDER | 0 |
+| mesh:C000481 | Cinerubin A | mesh:C000481 | MESH | MANUAL_CURATION | 0 |
 | CHEBI:214436 | Cinerubin R | CHEBI:214436 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:141991 | Cinnamycin | CHEBI:141991 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:3716 | Cinoxacin | CHEBI:3716 | CHEBI | EXACT_MATCH | 0 |
@@ -712,7 +711,7 @@
 | CHEBI:31404 | Citric acid x H2O | CHEBI:31404 | CHEBI | EXACT_MATCH | 12 |
 | CHEBI:17996 | Cl- | CHEBI:17996 | CHEBI | SYNONYM_MATCH | 5 |
 | kgmicrobe.compound:cladomycin | Cladomycin | kgmicrobe.compound:cladomycin | kgmicrobe.compound | PLACEHOLDER | 0 |
-| MICRO:0000520 | Clarified rumen fluid | MICRO:0000520 | MICRO | EXACT_MATCH | 15 |
+| kgmicrobe.ingredient:clarified_rumen_fluid | Clarified rumen fluid | kgmicrobe.ingredient:clarified_rumen_fluid | kgmicrobe.ingredient | FALLBACK_REGISTRY | 6 |
 | CHEBI:3732 | Clarithromycin | CHEBI:3732 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:48947 | Clavulanic Acid | CHEBI:48947 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:3745 | Clindamycin | CHEBI:3745 | CHEBI | EXACT_MATCH | 0 |
@@ -724,7 +723,7 @@
 | CHEBI:86209 | Co(NO3)2 | CHEBI:86209 | CHEBI | EXACT_MATCH | 18 |
 | CHEBI:86214 | Co(NO3)2 x 6 H2O | CHEBI:86214 | CHEBI | EXACT_MATCH | 260 |
 | CHEBI:30411 | Cobalamine | CHEBI:30411 | CHEBI | EXACT_MATCH | 10 |
-| CHEBI:53503 | Cobalt chloride hexahydrate | CHEBI:53503 | CHEBI | CAS_RN_LOOKUP | 3236 |
+| CHEBI:53503 | Cobalt chloride hexahydrate | CHEBI:53503 | CHEBI | CAS_RN_LOOKUP | 3237 |
 | CHEBI:35696 | CoCl2 | CHEBI:35696 | CHEBI | EXACT_MATCH | 177 |
 | kgmicrobe.compound:cocl2_x_2_h2o | CoCl2 x 2 H2O | CHEBI:35696 | CHEBI | NARROW_MATCH | 5 |
 | kgmicrobe.compound:cocl2_x_4_h2o | CoCl2 x 4 H2O | CHEBI:35696 | CHEBI | CLOSE_MATCH | 9 |
@@ -732,26 +731,26 @@
 | CHEBI:183909 | Colchiceine | CHEBI:183909 | CHEBI | EXACT_MATCH | 0 |
 | NCIT:C386 | Colistin Sulfate | NCIT:C386 | NCIT | EXACT_MATCH | 0 |
 | CHEBI:3815 | Collagen | CHEBI:3815 | CHEBI | EXACT_MATCH | 0 |
-| kgmicrobe.compound:collinomycin | Collinomycin | kgmicrobe.compound:collinomycin | kgmicrobe.compound | PLACEHOLDER | 0 |
+| CHEBI:220350 | Collinomycin | CHEBI:220350 | CHEBI | MANUAL_CURATION | 0 |
 | MICRO:0000536 | Columbia agar base | MICRO:0000536 | MICRO | EXACT_MATCH | 52 |
 | CHEBI:27965 | Conessine | CHEBI:27965 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:34653 | Congo red | CHEBI:34653 | CHEBI | EXACT_MATCH | 3 |
 | kgmicrobe.compound:congocidin | Congocidin | kgmicrobe.compound:congocidin | kgmicrobe.compound | PLACEHOLDER | 0 |
 | CHEBI:17745 | coniferyl alcohol | CHEBI:17745 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:16547 | coniferyl aldehyde | CHEBI:16547 | CHEBI | EXACT_MATCH | 0 |
-| FOODON:03305103 | Cooked meat medium | FOODON:03305103 | FOODON | LEXICAL_MATCH | 3 |
+| kgmicrobe.ingredient:cooked_meat_medium_oxoid | Cooked meat medium (Oxoid) | kgmicrobe.ingredient:cooked_meat_medium_oxoid | kgmicrobe.ingredient | FALLBACK_REGISTRY | 2 |
 | kgmicrobe.compound:copper | Copper | kgmicrobe.compound:copper | kgmicrobe.compound | FALLBACK_REGISTRY | 2 |
 | FOODON:03310257 | Corn meal | FOODON:03310257 | FOODON | EXACT_MATCH | 9 |
 | CHEBI:195250 | Corn Oil | CHEBI:195250 | CHEBI | EXACT_MATCH | 0 |
 | kgmicrobe.ingredient:corn_steep_liquor_glucose_fumarate | Corn Steep Liquor + Glucose + Fumarate | kgmicrobe.ingredient:corn_steep_liquor_glucose_fumarate | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
 | CHEBI:53470 | CoSO4 | CHEBI:53470 | CHEBI | EXACT_MATCH | 68 |
-| CHEBI:91244 | CoSO4 x 7 H2O | CHEBI:91244 | CHEBI | EXACT_MATCH | 895 |
+| CHEBI:91244 | CoSO4 x 7 H2O | CHEBI:91244 | CHEBI | EXACT_MATCH | 896 |
 | NCIT:C79997 | Cotarnine Chloride | NCIT:C79997 | NCIT | EXACT_MATCH | 0 |
 | CHEBI:23399 | Coumarate | CHEBI:23399 | CHEBI | EXACT_MATCH | 0 |
 | FOODON:02020891 | Cow's milk | FOODON:02020891 | FOODON | LEXICAL_MATCH | 2 |
 | ENVO:00001998 | CR1 Soil | ENVO:00001998 | ENVO | CLOSE_MATCH | 66 |
-| kgmicrobe.compound:cr2_so43_x_n_h2o | Cr2(SO4)3 x n H2O | CHEBI:53471 | CHEBI | NARROW_MATCH | 3 |
-| cas:7788-99-0 | CrKSO42 x 12 H2O | CHEBI:53471 | CHEBI | CLOSE_MATCH | 0 |
+| cas:15244-38-9 | Cr2(SO4)3 x n H2O | CHEBI:53471 | CHEBI | NARROW_MATCH | 3 |
+| mesh:M0314280 | CrKSO42 x 12 H2O | mesh:M0314280 | MESH | EXACT_MATCH | 0 |
 | CHEBI:86206 | Cr(NO3)3 x 7 H2O | CHEBI:86206 | CHEBI | EXACT_MATCH | 3 |
 | CHEBI:16919 | Creatine | CHEBI:16919 | CHEBI | EXACT_MATCH | 6 |
 | CHEBI:16737 | Creatinine | CHEBI:16737 | CHEBI | EXACT_MATCH | 5 |
@@ -766,7 +765,7 @@
 | cas:10031-43-3 | Cu(NO3)2 x 3 H2O | CHEBI:78036 | CHEBI | NARROW_MATCH | 2 |
 | CHEBI:53472 | CuCl | CHEBI:53472 | CHEBI | EXACT_MATCH | 12 |
 | CHEBI:49553 | CuCl2 | CHEBI:49553 | CHEBI | EXACT_MATCH | 163 |
-| CHEBI:86318 | CuCl2 x 2 H2O | CHEBI:86318 | CHEBI | EXACT_MATCH | 2625 |
+| CHEBI:86318 | CuCl2 x 2 H2O | CHEBI:86318 | CHEBI | EXACT_MATCH | 2626 |
 | CHEBI:91245 | CuCl2 x 5 H2O | CHEBI:91245 | CHEBI | EXACT_MATCH | 39 |
 | kgmicrobe.compound:cucl2_x_6_h2o | CuCl2 x 6 H2O | CHEBI:49553 | CHEBI | CLOSE_MATCH | 9 |
 | CHEBI:78673 | Cumene hydroperoxide | CHEBI:78673 | CHEBI | EXACT_MATCH | 0 |
@@ -776,7 +775,7 @@
 | CHEBI:23414 | CuSO4 | CHEBI:23414 | CHEBI | EXACT_MATCH | 173 |
 | kgmicrobe.compound:cuso4_x_2_h2o | CuSO4 x 2 H2O | CHEBI:23414 | CHEBI | CLOSE_MATCH | 8 |
 | kgmicrobe.compound:cuso4_x_4_h2o | CuSO4 x 4 H2O | CHEBI:23414 | CHEBI | CLOSE_MATCH | 2 |
-| CHEBI:31440 | CuSO4 x 5 H2O | CHEBI:31440 | CHEBI | EXACT_MATCH | 1624 |
+| CHEBI:31440 | CuSO4 x 5 H2O | CHEBI:31440 | CHEBI | EXACT_MATCH | 1626 |
 | CHEBI:91246 | CuSO4 x 6 H2O | CHEBI:91246 | CHEBI | EXACT_MATCH | 5 |
 | CHEBI:17439 | Cyanocobalamin | CHEBI:17439 | CHEBI | EXACT_MATCH | 288 |
 | CHEBI:38028 | Cyanuric acid | CHEBI:38028 | CHEBI | EXACT_MATCH | 2 |
@@ -850,7 +849,7 @@
 | CHEBI:17061 | D-glutamine | CHEBI:17061 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:16659 | D-glycerate | CHEBI:16659 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:27947 | D-histidine | CHEBI:27947 | CHEBI | EXACT_MATCH | 0 |
-| cas:138-86-7 | d-limonene | cas:138-86-7 | CAS | FALLBACK_REGISTRY | 0 |
+| CHEBI:15382 | d-limonene | CHEBI:15382 | CHEBI | MANUAL_CURATION | 0 |
 | CHEBI:15588 | D-malate | CHEBI:15588 | CHEBI | SYNONYM_MATCH | 0 |
 | CHEBI:16899 | D-Mannitol | CHEBI:16899 | CHEBI | EXACT_MATCH | 35 |
 | CHEBI:16024 | D-Mannose | CHEBI:16024 | CHEBI | EXACT_MATCH | 13 |
@@ -915,7 +914,7 @@
 | CHEBI:16583 | Diacetyl | CHEBI:16583 | CHEBI | SYNONYM_MATCH | 0 |
 | CHEBI:4489 | Diallyl sulfide | CHEBI:4489 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:23673 | Diaminopimelic acid | CHEBI:23673 | CHEBI | SYNONYM_MATCH | 6 |
-| CHEBI:91249 | Diammonium molybdate | CHEBI:91249 | CHEBI | CAS_RN_LOOKUP | 215 |
+| CHEBI:91249 | Diammonium molybdate | CHEBI:91249 | CHEBI | CAS_RN_LOOKUP | 216 |
 | CHEBI:63075 | Diammonium tartrate | CHEBI:63075 | CHEBI | SYNONYM_MATCH | 1 |
 | CHEBI:28145 | Dibenzofuran | CHEBI:28145 | CHEBI | EXACT_MATCH | 156 |
 | CHEBI:23681 | Dibenzothiophene | CHEBI:23681 | CHEBI | EXACT_MATCH | 0 |
@@ -948,12 +947,12 @@
 | CHEBI:91260 | Disodium Malate | CHEBI:91260 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:132764 | Disodium oxalate | CHEBI:132764 | CHEBI | SYNONYM_MATCH | 9 |
 | kgmicrobe.ingredient:disodium_phosphate_heptahydrate_~28002_m_stock~29 | Disodium phosphate heptahydrate (0.02 M stock) | CHEBI:34683 | CHEBI | CLOSE_MATCH | 2 |
-| CHEBI:15377 | Distilled water | CHEBI:15377 | CHEBI | EXACT_MATCH | 8181 |
+| CHEBI:15377 | Distilled water | CHEBI:15377 | CHEBI | EXACT_MATCH | 8198 |
 | CHEBI:42160 | Dithionite | CHEBI:42160 | CHEBI | SYNONYM_MATCH | 2 |
 | CHEBI:37070 | DL-2-Methylbutyric acid | CHEBI:37070 | CHEBI | EXACT_MATCH | 77 |
 | NCIT:C61731 | Dl-alanine | NCIT:C61731 | NCIT | EXACT_MATCH | 0 |
 | CHEBI:16494 | (DL)-alpha-Lipoic acid | CHEBI:16494 | CHEBI | EXACT_MATCH | 1830 |
-| CHEBI:22660 | DL-aspartic acid | CHEBI:22660 | CHEBI | EXACT_MATCH | 2 |
+| cas:617-45-8 | DL-aspartic acid | CHEBI:22660 | CHEBI | NARROW_MATCH | 2 |
 | CHEBI:17126 | DL-carnitine | CHEBI:17126 | CHEBI | SYNONYM_MATCH | 2 |
 | CHEBI:18320 | DL-Dithiothreitol | CHEBI:18320 | CHEBI | SYNONYM_MATCH | 130 |
 | CHEBI:27570 | DL-Histidine | CHEBI:27570 | CHEBI | SYNONYM_MATCH | 3 |
@@ -983,7 +982,7 @@
 | kgmicrobe.ingredient:dyv_metal_solution | DYV Metal Solution | kgmicrobe.ingredient:dyv_metal_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 2 |
 | CHEBI:16586 | e-Amino-N-Caproic Acid | CHEBI:16586 | CHEBI | EXACT_MATCH | 0 |
 | cas:13235-36-4 | EDTA tetrasodium tetrahydrate salt | CHEBI:750784 | CHEBI | NARROW_MATCH | 3 |
-| kgmicrobe.compound:e_4_aminostyryl_acetate | E 4 Aminostyryl Acetate | kgmicrobe.compound:e_4_aminostyryl_acetate | kgmicrobe.compound | PLACEHOLDER | 0 |
+| kgmicrobe.compound:e_4_aminostyryl_acetate | (E)-4-Aminostyryl acetate | kgmicrobe.compound:e_4_aminostyryl_acetate | kgmicrobe.compound | FALLBACK_REGISTRY | 0 |
 | CHEBI:77543 | Ebselen | CHEBI:77543 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:4755 | Econazole nitrate salt | CHEBI:4755 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:27592 | Ectoine | CHEBI:27592 | CHEBI | CAS_RN_LOOKUP | 14 |
@@ -1040,11 +1039,11 @@
 | CHEBI:16238 | FAD | CHEBI:16238 | CHEBI | EXACT_MATCH | 8 |
 | ENVO:00005749 | farm soil | ENVO:00005749 | ENVO | EXACT_MATCH | 1 |
 | kgmicrobe.ingredient:fastidious_anaerobe_broth_with_meat_granules | Fastidious Anaerobe Broth With Meat Granules | kgmicrobe.ingredient:fastidious_anaerobe_broth_with_meat_granules | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
-| CHEBI:35366 | Fatty acid mixture (see Medium No. 266) | CHEBI:35366 | CHEBI | EXACT_MATCH | 7 |
-| kgmicrobe.compound:fe2_so43_x_n_h2o | Fe2(SO4)3 x n H2O | CHEBI:53438 | CHEBI | NARROW_MATCH | 41 |
-| CHEBI:132767 | Fe4(PO4)2 | CHEBI:132767 | CHEBI | EXACT_MATCH | 11 |
+| kgmicrobe.ingredient:fatty_acid_mixture_see_medium_no_266 | Fatty acid mixture (see Medium No. 266) | kgmicrobe.ingredient:fatty_acid_mixture_see_medium_no_266 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 4 |
+| cas:15244-10-7 | Fe2(SO4)3 x n H2O | CHEBI:53438 | CHEBI | NARROW_MATCH | 43 |
+| CHEBI:132767 | Ferric pyrophosphate | CHEBI:132767 | CHEBI | EXACT_MATCH | 11 |
 | CHEBI:30729 | Fe(III)-EDTA | CHEBI:30729 | CHEBI | SYNONYM_MATCH | 63 |
-| CHEBI:144421 | Fe(III) citrate | CHEBI:144421 | CHEBI | EXACT_MATCH | 435 |
+| CHEBI:144421 | Fe(III) citrate | CHEBI:144421 | CHEBI | EXACT_MATCH | 436 |
 | CHEBI:131372 | Fe(III)PO4 x 4 H2O | CHEBI:131372 | CHEBI | EXACT_MATCH | 4 |
 | CHEBI:76181 | Fe(NH4)2(SO4)2 x 6 H2O | CHEBI:76181 | CHEBI | EXACT_MATCH | 300 |
 | CHEBI:131378 | Fe(NH4)2(SO4)2 x 7 H2O | CHEBI:131378 | CHEBI | EXACT_MATCH | 36 |
@@ -1072,9 +1071,9 @@
 | CHEBI:75832 | FeSO4 | CHEBI:75832 | CHEBI | SYNONYM_MATCH | 238 |
 | kgmicrobe.compound:feso4_x_5_h2o | FeSO4 x 5 H2O | CHEBI:75832 | CHEBI | NARROW_MATCH | 4 |
 | kgmicrobe.compound:feso4_x_6_h2o | FeSO4 x 6 H2O | CHEBI:75832 | CHEBI | NARROW_MATCH | 24 |
-| CHEBI:75836 | FeSO4 x 7 H2O | CHEBI:75836 | CHEBI | SYNONYM_MATCH | 3118 |
+| CHEBI:75836 | FeSO4 x 7 H2O | CHEBI:75836 | CHEBI | SYNONYM_MATCH | 3120 |
 | CHEBI:75834 | FeSO4 x H2O | CHEBI:75834 | CHEBI | EXACT_MATCH | 15 |
-| NCIT:C113696 | Fetal bovine serum | NCIT:C113696 | NCIT | EXACT_MATCH | 119 |
+| NCIT:C113696 | Fetal bovine serum | NCIT:C113696 | NCIT | EXACT_MATCH | 120 |
 | CHEBI:5054 | Fibrin | CHEBI:5054 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:68590 | Fidaxomicin | CHEBI:68590 | CHEBI | EXACT_MATCH | 0 |
 | NCIT:C71971 | Fig | NCIT:C71971 | NCIT | EXACT_MATCH | 2 |
@@ -1160,7 +1159,7 @@
 | NCIT:C66725 | Ginger | NCIT:C66725 | NCIT | EXACT_MATCH | 3 |
 | CHEBI:5355 | Ginkgolide A | CHEBI:5355 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:166575 | Ginkgotoxin | CHEBI:166575 | CHEBI | EXACT_MATCH | 0 |
-| NCIT:C90636 | Glebomycin | NCIT:C90636 | NCIT | EXACT_MATCH | 0 |
+| NCIT:C90636 | Glebomycin | NCIT:C90636 | NCIT | SYNONYM_MATCH | 0 |
 | cas:11078-31-2 | Glucomannan (konjac) | CHEBI:17020 | CHEBI | NARROW_MATCH | 0 |
 | CHEBI:24265 | Gluconate | CHEBI:24265 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:24266 | Gluconic acid | CHEBI:24266 | CHEBI | EXACT_MATCH | 2 |
@@ -1240,10 +1239,10 @@
 | CHEBI:36272 | H2WO4 | CHEBI:36272 | CHEBI | SYNONYM_MATCH | 33 |
 | CHEBI:26078 | H3PO4 | CHEBI:26078 | CHEBI | SYNONYM_MATCH | 2 |
 | CHEBI:38267 | H3BO2 | CHEBI:38267 | CHEBI | EXACT_MATCH | 4 |
-| CHEBI:33118 | H3BO3 | CHEBI:33118 | CHEBI | EXACT_MATCH | 4464 |
+| CHEBI:33118 | H3BO3 | CHEBI:33118 | CHEBI | EXACT_MATCH | 4467 |
 | cas:202185-84-0 | HOMOPIPES | cas:202185-84-0 | CAS | FALLBACK_REGISTRY | 9 |
 | CHEBI:50385 | Haemin | CHEBI:50385 | CHEBI | EXACT_MATCH | 270 |
-| kgmicrobe.compound:halomicin | Halomicin | kgmicrobe.compound:halomicin | kgmicrobe.compound | PLACEHOLDER | 0 |
+| kgmicrobe.ingredient:halomicin | Halomicin | kgmicrobe.ingredient:halomicin | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
 | kgmicrobe.ingredient:hans_1000x_minerals | Hans 1000x minerals | kgmicrobe.ingredient:hans_1000x_minerals | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
 | kgmicrobe.ingredient:hans_100x_vitamins | Hans 100x vitamins | kgmicrobe.ingredient:hans_100x_vitamins | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
 | CHEBI:28172 | Harmaline | CHEBI:28172 | CHEBI | EXACT_MATCH | 0 |
@@ -1274,13 +1273,13 @@
 | CHEBI:143552 | hexanol | CHEBI:143552 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:18089 | Hippuric acid | CHEBI:18089 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:18295 | Histamine | CHEBI:18295 | CHEBI | EXACT_MATCH | 0 |
-| mesh:C031780 | Hitachimycin | mesh:C031780 | MESH | EXACT_MATCH | 0 |
+| mesh:C031780 | Hitachimycin | mesh:C031780 | MESH | SYNONYM_MATCH | 0 |
 | CHEBI:545959 | homovanillic acid | CHEBI:545959 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:173769 | homovanillyl alcohol | CHEBI:173769 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:51963 | Hopanoid | CHEBI:51963 | CHEBI | EXACT_MATCH | 0 |
 | MICRO:0001235 | Horse serum | MICRO:0001235 | MICRO | EXACT_MATCH | 40 |
 | MICRO:0001234 | Horse blood | MICRO:0001234 | MICRO | EXACT_MATCH | 66 |
-| kgmicrobe.compound:hortesin | Hortesin | kgmicrobe.compound:hortesin | kgmicrobe.compound | PLACEHOLDER | 0 |
+| kgmicrobe.compound:hortesin | Hortesin | kgmicrobe.compound:hortesin | kgmicrobe.compound | FALLBACK_REGISTRY | 0 |
 | kgmicrobe.ingredient:hunters_trace_stock_solution | Hunter's Trace Stock Solution | kgmicrobe.ingredient:hunters_trace_stock_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
 | CHEBI:78330 | Huperzine A | CHEBI:78330 | CHEBI | EXACT_MATCH | 0 |
 | cas:9067-32-7 | Hyaluronic acid sodium salt from Streptococcus equi | CHEBI:201433 | CHEBI | NARROW_MATCH | 0 |
@@ -1312,7 +1311,7 @@
 | CHEBI:471744 | Imipenem | CHEBI:471744 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:51799 | Impenum monohydrate | CHEBI:51799 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:31695 | Indigocarmine | CHEBI:31695 | CHEBI | EXACT_MATCH | 19 |
-| kgmicrobe.compound:indochrome | Indochrome | kgmicrobe.compound:indochrome | kgmicrobe.compound | PLACEHOLDER | 0 |
+| kgmicrobe.ingredient:indochrome | Indochrome | kgmicrobe.ingredient:indochrome | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
 | CHEBI:30854 | Indole-3-acetate | CHEBI:30854 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:33070 | Indole-3-butyric acid | CHEBI:33070 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:43580 | Indole-3-propionic acid | CHEBI:43580 | CHEBI | CAS_RN_LOOKUP | 0 |
@@ -1360,7 +1359,7 @@
 | kgmicrobe.ingredient:k-phosphate_buffer | K-phosphate buffer | kgmicrobe.ingredient:k-phosphate_buffer | kgmicrobe.ingredient | FALLBACK_REGISTRY | 2 |
 | CHEBI:131526 | K2CO3 | CHEBI:131526 | CHEBI | EXACT_MATCH | 10 |
 | CHEBI:75249 | K2CrO4 | CHEBI:75249 | CHEBI | EXACT_MATCH | 3 |
-| CHEBI:131527 | K2HPO4 | CHEBI:131527 | CHEBI | EXACT_MATCH | 4622 |
+| CHEBI:131527 | K2HPO4 | CHEBI:131527 | CHEBI | EXACT_MATCH | 4623 |
 | kgmicrobe.compound:k2hpo4_x_3_h2o | K2HPO4 x 3 H2O | CHEBI:131527 | CHEBI | CLOSE_MATCH | 201 |
 | CHEBI:86466 | K2S4O6 | CHEBI:86466 | CHEBI | EXACT_MATCH | 29 |
 | CHEBI:32036 | K2SO4 | CHEBI:32036 | CHEBI | EXACT_MATCH | 136 |
@@ -1377,7 +1376,7 @@
 | CHEBI:32588 | KCl | CHEBI:32588 | CHEBI | EXACT_MATCH | 4049 |
 | mesh:D007633 | Keratin | mesh:D007633 | MESH | CLOSE_MATCH | 1 |
 | mesh:C008231 | Ketomycin | mesh:C008231 | MESH | EXACT_MATCH | 0 |
-| CHEBI:63036 | KH2PO4 | CHEBI:63036 | CHEBI | EXACT_MATCH | 5782 |
+| CHEBI:63036 | KH2PO4 | CHEBI:63036 | CHEBI | EXACT_MATCH | 5786 |
 | CHEBI:81862 | KHCO3 | CHEBI:81862 | CHEBI | EXACT_MATCH | 27 |
 | CHEBI:8346 | KI | CHEBI:8346 | CHEBI | SYNONYM_MATCH | 195 |
 | CHEBI:220048 | kijanimicin | CHEBI:220048 | CHEBI | EXACT_MATCH | 0 |
@@ -1387,13 +1386,13 @@
 | CHEBI:30951 | KSCN | CHEBI:30951 | CHEBI | EXACT_MATCH | 12 |
 | CHEBI:35619 | L-2-Aminobutyric acid | CHEBI:35619 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:30849 | L-Arabinose | CHEBI:30849 | CHEBI | EXACT_MATCH | 4 |
-| cas:5794-13-8 | L-Asparagine monohydrate | NCIT:C87433 | NCIT | NARROW_MATCH | 0 |
+| NCIT:C87433 | L-Asparagine monohydrate | NCIT:C87433 | NCIT | CAS_RN_LOOKUP | 0 |
 | cas:1115-63-5 | L-Aspartic acid potassium salt | CHEBI:17053 | CHEBI | NARROW_MATCH | 1 |
 | cas:323194-76-9 | L-Aspartic acid sodium salt monohydrate | CHEBI:17053 | CHEBI | NARROW_MATCH | 2 |
 | CHEBI:16347 | L-Carnitine | CHEBI:16347 | CHEBI | SYNONYM_MATCH | 2 |
 | CHEBI:233463 | L-Carnitine hydrochloride | CHEBI:233463 | CHEBI | CAS_RN_LOOKUP | 0 |
 | cas:23537-25-9 | L-Cysteic acid monohydrate | CHEBI:17285 | CHEBI | NARROW_MATCH | 0 |
-| kgmicrobe.ingredient:l-cysteine_x_hcl_x_h2o_solution | L-Cysteine x HCl x H2O solution | CHEBI:91248 | CHEBI | CLOSE_MATCH | 1 |
+| kgmicrobe.ingredient:l-cysteine_x_hcl_x_h2o_solution | L-Cysteine x HCl x H2O solution | CHEBI:91248 | CHEBI | NARROW_MATCH | 1 |
 | CHEBI:74077 | L-Deoxyalliin | CHEBI:74077 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:37618 | L-Galactose | CHEBI:37618 | CHEBI | EXACT_MATCH | 0 |
 | cas:6382-01-0 | L-Glutamic acid monopotassium salt monohydrate | CHEBI:16015 | CHEBI | NARROW_MATCH | 15 |
@@ -1414,7 +1413,6 @@
 | kgmicrobe.compound:l-alanine_4-nitroanilide | L-alanine 4-nitroanilide | kgmicrobe.compound:l-alanine_4-nitroanilide | kgmicrobe.compound | FALLBACK_REGISTRY | 0 |
 | CHEBI:73757 | L-alanylglycine | CHEBI:73757 | CHEBI | SYNONYM_MATCH | 0 |
 | CHEBI:2596 | L-alliin | CHEBI:2596 | CHEBI | CAS_RN_LOOKUP | 0 |
-| CHEBI:86658 | L-alpha-Phosphatidylcholine | CHEBI:86658 | CHEBI | EXACT_MATCH | 4 |
 | CHEBI:16467 | L-Arginine | CHEBI:16467 | CHEBI | EXACT_MATCH | 106 |
 | CHEBI:31235 | L-Arginine x HCl | CHEBI:31235 | CHEBI | EXACT_MATCH | 14 |
 | CHEBI:29073 | L-Ascorbic acid | CHEBI:29073 | CHEBI | EXACT_MATCH | 26 |
@@ -1424,7 +1422,7 @@
 | CHEBI:16349 | L-Citrulline | CHEBI:16349 | CHEBI | CAS_RN_LOOKUP | 16 |
 | CHEBI:17561 | L-Cysteine | CHEBI:17561 | CHEBI | EXACT_MATCH | 131 |
 | CHEBI:91247 | L-Cysteine HCl | CHEBI:91247 | CHEBI | EXACT_MATCH | 340 |
-| CHEBI:91248 | L-Cysteine HCl x H2O | CHEBI:91248 | CHEBI | EXACT_MATCH | 1824 |
+| CHEBI:91248 | L-Cysteine HCl x H2O | CHEBI:91248 | CHEBI | EXACT_MATCH | 1825 |
 | CHEBI:35235 | L-cysteine zwitterion | CHEBI:35235 | CHEBI | EXACT_MATCH | 3 |
 | CHEBI:16283 | L-Cystine | CHEBI:16283 | CHEBI | EXACT_MATCH | 19 |
 | CHEBI:28120 | L-fructose | CHEBI:28120 | CHEBI | EXACT_MATCH | 0 |
@@ -1479,7 +1477,7 @@
 | CHEBI:17716 | Lactose | CHEBI:17716 | CHEBI | EXACT_MATCH | 54 |
 | CHEBI:6359 | Lactulose | CHEBI:6359 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:18411 | Laminaribiose | CHEBI:18411 | CHEBI | CAS_RN_LOOKUP | 0 |
-| CHEBI:6364 | Laminarin from Laminaria digitata | CHEBI:6364 | CHEBI | CAS_RN_LOOKUP | 0 |
+| CHEBI:6364 | Laminarin | CHEBI:6364 | CHEBI | CAS_RN_LOOKUP | 0 |
 | cas:20211-76-1 | Lanthanum (III) chloride | CHEBI:231515 | CHEBI | NARROW_MATCH | 0 |
 | CHEBI:6377 | Lapachol | CHEBI:6377 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:30805 | Lauric acid | CHEBI:30805 | CHEBI | CAS_RN_LOOKUP | 0 |
@@ -1496,7 +1494,7 @@
 | CHEBI:15765 | Levodopa | CHEBI:15765 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:63598 | Levofloxacin | CHEBI:63598 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:15409 | Levomenthol | CHEBI:15409 | CHEBI | CAS_RN_LOOKUP | 0 |
-| mesh:D002174 | Levorin | mesh:D002174 | MESH | EXACT_MATCH | 0 |
+| kgmicrobe.compound:levorin | Levorin | mesh:D002174 | MESH | NARROW_MATCH | 0 |
 | CHEBI:45630 | Levulinic Acid | CHEBI:45630 | CHEBI | CAS_RN_LOOKUP | 1 |
 | kgmicrobe.ingredient:lichenan_icelandic_moss | Lichenan (icelandic moss) | CHEBI:6452 | CHEBI | NARROW_MATCH | 0 |
 | CHEBI:48607 | LiCl | CHEBI:48607 | CHEBI | SYNONYM_MATCH | 16 |
@@ -1513,7 +1511,7 @@
 | CHEBI:16325 | Lithocholic acid | CHEBI:16325 | CHEBI | EXACT_MATCH | 0 |
 | MICRO:0001668 | Liver digest | MICRO:0001668 | MICRO | EXACT_MATCH | 7 |
 | MICRO:0001363 | Liver extract | MICRO:0001363 | MICRO | EXACT_MATCH | 11 |
-| MICRO:0001363 | Liver extract concentrate | MICRO:0001363 | MICRO | LEXICAL_MATCH | 11 |
+| kgmicrobe.ingredient:liver_extract_concentrate | Liver extract concentrate | kgmicrobe.ingredient:liver_extract_concentrate | kgmicrobe.ingredient | FALLBACK_REGISTRY | 10 |
 | MICRO:0001363 | Liver extract infusion | MICRO:0001363 | MICRO | LEXICAL_MATCH | 11 |
 | FOODON:03000441 | liver powder | FOODON:03000441 | FOODON | SYNONYM_MATCH | 2 |
 | FOODON:03413132 | Locust bean gum | FOODON:03413132 | FOODON | EXACT_MATCH | 0 |
@@ -1530,7 +1528,7 @@
 | CHEBI:25094 | Lysine | CHEBI:25094 | CHEBI | EXACT_MATCH | 11 |
 | CHEBI:212437 | Lysocellin | CHEBI:212437 | CHEBI | EXACT_MATCH | 0 |
 | NCIT:C166895 | Lysostaphin | NCIT:C166895 | NCIT | EXACT_MATCH | 0 |
-| kgmicrobe.ingredient:lysozyme | Lysozyme | kgmicrobe.ingredient:lysozyme | kgmicrobe.ingredient | EXACT_MATCH | 0 |
+| kgmicrobe.ingredient:lysozyme | Lysozyme | kgmicrobe.ingredient:lysozyme | kgmicrobe.ingredient | MANUAL_CURATION | 0 |
 | CHEBI:28488 | m-Xylene | CHEBI:28488 | CHEBI | EXACT_MATCH | 2 |
 | kgmicrobe.ingredient:mes_buffer | MES buffer | CHEBI:39010 | CHEBI | NARROW_MATCH | 6 |
 | cas:145224-94-8 | MES Hydrat | CHEBI:39005 | CHEBI | NARROW_MATCH | 4 |
@@ -1558,8 +1556,8 @@
 | FOODON:03301056 | Malt extract | FOODON:03301056 | FOODON | EXACT_MATCH | 283 |
 | kgmicrobe.ingredient:malt_extract_agar | Malt extract agar | FOODON:03301056 | FOODON | CLOSE_MATCH | 1 |
 | kgmicrobe.ingredient:malt_extract_agar_~28nissui~29 | Malt Extract Agar (Nissui) | FOODON:03301056 | FOODON | CLOSE_MATCH | 1 |
-| kgmicrobe.ingredient:malt_extract_agar_~28oxoid~29 | Malt extract agar (Oxoid) | FOODON:03301056 | FOODON | CLOSE_MATCH | 2 |
-| kgmicrobe.ingredient:malt_extract_broth | Malt extract broth | FOODON:03301056 | FOODON | CLOSE_MATCH | 5 |
+| kgmicrobe.ingredient:malt_extract_agar_~28oxoid~29 | Malt extract agar (Oxoid) | kgmicrobe.ingredient:malt_extract_agar_~28oxoid~29 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 2 |
+| kgmicrobe.ingredient:malt_extract_broth | Malt extract broth | kgmicrobe.ingredient:malt_extract_broth | kgmicrobe.ingredient | FALLBACK_REGISTRY | 5 |
 | CHEBI:68428 | Maltitol | CHEBI:68428 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:25140 | Maltodextrin | CHEBI:25140 | CHEBI | EXACT_MATCH | 1 |
 | CHEBI:27445 | Maltohexaose | CHEBI:27445 | CHEBI | EXACT_MATCH | 0 |
@@ -1571,7 +1569,7 @@
 | CHEBI:35825 | Mandelic acid | CHEBI:35825 | CHEBI | EXACT_MATCH | 0 |
 | NCIT:C624 | Manganese | NCIT:C624 | NCIT | EXACT_MATCH | 2 |
 | CHEBI:6682 | Mangiferin | CHEBI:6682 | CHEBI | EXACT_MATCH | 0 |
-| cas:9036-88-8 | Mannan from Saccharomyces cerevisiae | NCIT:C14271 | NCIT | NARROW_MATCH | 0 |
+| cas:9036-88-8 | Mannan from Saccharomyces cerevisiae | CHEBI:28808 | CHEBI | NARROW_MATCH | 0 |
 | CHEBI:29864 | Mannitol | CHEBI:29864 | CHEBI | EXACT_MATCH | 73 |
 | CHEBI:25164 | Mannobiose | CHEBI:25164 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:17369 | Mannose-6-Phosphate | CHEBI:17369 | CHEBI | SYNONYM_MATCH | 0 |
@@ -1601,7 +1599,7 @@
 | cas:1490-04-6 | Menthol | CHEBI:25187 | CHEBI | SYNONYM_MATCH | 0 |
 | CHEBI:31823 | mercury (II) chloride | CHEBI:31823 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:6770 | Meropenem | CHEBI:6770 | CHEBI | SYNONYM_MATCH | 0 |
-| CHEBI:39010 | MES | CHEBI:39010 | CHEBI | EXACT_MATCH | 124 |
+| CHEBI:39010 | MES | CHEBI:39010 | CHEBI | EXACT_MATCH | 125 |
 | CHEBI:39005 | MES [2-(N-morpholino) ethane sulfonic acid] | CHEBI:39005 | CHEBI | SYNONYM_MATCH | 18 |
 | CHEBI:17113 | meso-Erythritol | CHEBI:17113 | CHEBI | SYNONYM_MATCH | 0 |
 | kgmicrobe.ingredient:metall_salt_sol_44 | Metall salt sol. 44 | kgmicrobe.ingredient:metall_salt_sol_44 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
@@ -1649,8 +1647,8 @@
 | kgmicrobe.compound:mgcl2_x_7_h2o | MgCl2 x 7 H2O | CHEBI:6636 | CHEBI | CLOSE_MATCH | 19 |
 | CHEBI:86355 | MgCl2 x H2O | CHEBI:86355 | CHEBI | EXACT_MATCH | 6 |
 | CHEBI:31793 | MgCO3 | CHEBI:31793 | CHEBI | SYNONYM_MATCH | 11 |
-| kgmicrobe.compound:mgso4_x_6_h2o | MgSO4 x 6 H2O | CHEBI:32599 | CHEBI | NARROW_MATCH | 36 |
-| CHEBI:31795 | MgSO4 x 7 H2O | CHEBI:31795 | CHEBI | EXACT_MATCH | 5890 |
+| cas:17830-18-1 | MgSO4 x 6 H2O | CHEBI:32599 | CHEBI | NARROW_MATCH | 36 |
+| CHEBI:31795 | MgSO4 x 7 H2O | CHEBI:31795 | CHEBI | EXACT_MATCH | 5893 |
 | cas:14168-73-1 | MgSO4·H2O | CHEBI:32599 | CHEBI | NARROW_MATCH | 20 |
 | kgmicrobe.ingredient:micronutrient_solution | micronutrient solution | kgmicrobe.ingredient:micronutrient_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
 | CHEBI:27027 | Micronutrients | CHEBI:27027 | CHEBI | SYNONYM_MATCH | 1 |
@@ -1662,7 +1660,7 @@
 | kgmicrobe.ingredient:mineral_3b_solution_minus_nitrogen | Mineral 3B solution minus Nitrogen | kgmicrobe.ingredient:mineral_3b_solution_minus_nitrogen | kgmicrobe.ingredient | FALLBACK_REGISTRY | 5 |
 | kgmicrobe.ingredient:mineral_3b_solution_minus_phosphorus | Mineral 3B solution minus phosphorus | kgmicrobe.ingredient:mineral_3b_solution_minus_phosphorus | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
 | kgmicrobe.ingredient:mineral_salts_base | Mineral salts base | kgmicrobe.ingredient:mineral_salts_base | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
-| kgmicrobe.ingredient:mineral_solution_see_medium_no_976 | Mineral solution see Medium No. 976 | kgmicrobe.ingredient:mineral_solution_see_medium_no_976 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:mineral_solution_see_medium_no_976 | JCM976 mineral solution | kgmicrobe.ingredient:mineral_solution_see_medium_no_976 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
 | FOODON:03301328 | Mineral water | FOODON:03301328 | FOODON | EXACT_MATCH | 3 |
 | CHEBI:46662 | Minerals | CHEBI:46662 | CHEBI | SYNONYM_MATCH | 1 |
 | mesh:C002363 | Minimycin | mesh:C002363 | MESH | EXACT_MATCH | 0 |
@@ -1672,9 +1670,9 @@
 | CHEBI:27504 | Mitomycin C | CHEBI:27504 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:63041 | MnCl2 | CHEBI:63041 | CHEBI | EXACT_MATCH | 153 |
 | CHEBI:131395 | MnCl2 x 2 H2O | CHEBI:131395 | CHEBI | EXACT_MATCH | 42 |
-| CHEBI:86368 | MnCl2 x 4 H2O | CHEBI:86368 | CHEBI | EXACT_MATCH | 3315 |
+| CHEBI:86368 | MnCl2 x 4 H2O | CHEBI:86368 | CHEBI | EXACT_MATCH | 3317 |
 | CHEBI:136511 | MnO2 | CHEBI:136511 | CHEBI | EXACT_MATCH | 6 |
-| CHEBI:86360 | MnSO4 | CHEBI:86360 | CHEBI | EXACT_MATCH | 356 |
+| CHEBI:86360 | MnSO4 | CHEBI:86360 | CHEBI | EXACT_MATCH | 357 |
 | CHEBI:86356 | MnSO4 x 2 H2O | CHEBI:86356 | CHEBI | EXACT_MATCH | 48 |
 | CHEBI:86358 | MnSO4 x 4 H2O | CHEBI:86358 | CHEBI | EXACT_MATCH | 141 |
 | CHEBI:131524 | MnSO4 x 5 H2O | CHEBI:131524 | CHEBI | EXACT_MATCH | 41 |
@@ -1683,7 +1681,7 @@
 | CHEBI:86364 | MnSO4 x H2O | CHEBI:86364 | CHEBI | EXACT_MATCH | 1325 |
 | kgmicrobe.ingredient:modified_cooked_meat_medium | Modified Cooked Meat Medium | kgmicrobe.ingredient:modified_cooked_meat_medium | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
 | kgmicrobe.ingredient:modified_p-iv_chelated_micronutrient_solution | Modified P-IV chelated Micronutrient Solution | kgmicrobe.ingredient:modified_p-iv_chelated_micronutrient_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
-| kgmicrobe.ingredient:modified_trace_vitamins | Modified trace vitamins | kgmicrobe.ingredient:modified_trace_vitamins | kgmicrobe.ingredient | FALLBACK_REGISTRY | 3 |
+| kgmicrobe.ingredient:modified_trace_vitamins | JCM 1158 modified trace vitamins | kgmicrobe.ingredient:modified_trace_vitamins | kgmicrobe.ingredient | FALLBACK_REGISTRY | 3 |
 | kgmicrobe.ingredient:modified_wolfes_minerals | Modified Wolfe's Minerals | kgmicrobe.ingredient:modified_wolfes_minerals | kgmicrobe.ingredient | FALLBACK_REGISTRY | 3 |
 | kgmicrobe.compound:molybdenum | Molybdenum | kgmicrobe.compound:molybdenum | kgmicrobe.compound | FALLBACK_REGISTRY | 2 |
 | CHEBI:201539 | monazomycin | CHEBI:201539 | CHEBI | EXACT_MATCH | 0 |
@@ -1734,7 +1732,7 @@
 | kgmicrobe.ingredient:nldm_metabolites | NLDM_metabolites | kgmicrobe.ingredient:nldm_metabolites | kgmicrobe.ingredient | FALLBACK_REGISTRY | 10 |
 | CHEBI:32850 | N,N,N′,N′-Tetramethylethylenediamine | CHEBI:32850 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:113373 | Na-3-hydroxybutyrate | CHEBI:113373 | CHEBI | EXACT_MATCH | 3 |
-| CHEBI:32954 | Na-acetate | CHEBI:32954 | CHEBI | EXACT_MATCH | 1213 |
+| CHEBI:32954 | Na-acetate | CHEBI:32954 | CHEBI | EXACT_MATCH | 1214 |
 | CHEBI:34535 | Na-ampicillin | CHEBI:34535 | CHEBI | EXACT_MATCH | 13 |
 | CHEBI:113451 | Na-ascorbate | CHEBI:113451 | CHEBI | EXACT_MATCH | 39 |
 | CHEBI:113455 | Na-benzoate | CHEBI:113455 | CHEBI | EXACT_MATCH | 56 |
@@ -1742,28 +1740,28 @@
 | CHEBI:114126 | Na-caproate | CHEBI:114126 | CHEBI | EXACT_MATCH | 13 |
 | MICRO:0001611 | Na-caseinate | MICRO:0001611 | MICRO | SYNONYM_MATCH | 5 |
 | kgmicrobe.compound:na-crotonate | Na-crotonate | CHEBI:41131 | CHEBI | NARROW_MATCH | 11 |
-| CHEBI:62965 | Na-formate | CHEBI:62965 | CHEBI | EXACT_MATCH | 225 |
+| CHEBI:62965 | Na-formate | CHEBI:62965 | CHEBI | EXACT_MATCH | 226 |
 | CHEBI:115197 | Na-gallate | CHEBI:115197 | CHEBI | EXACT_MATCH | 3 |
 | CHEBI:232798 | Na-L-lactate | CHEBI:232798 | CHEBI | EXACT_MATCH | 162 |
 | CHEBI:131839 | Na-laurate | CHEBI:131839 | CHEBI | EXACT_MATCH | 6 |
 | CHEBI:132101 | Na-orotate | CHEBI:132101 | CHEBI | EXACT_MATCH | 3 |
 | kgmicrobe.ingredient:na-phosphate_buffer | Na-phosphate buffer | kgmicrobe.ingredient:na-phosphate_buffer | kgmicrobe.ingredient | FALLBACK_REGISTRY | 6 |
-| CHEBI:132106 | Na-propionate | CHEBI:132106 | CHEBI | EXACT_MATCH | 53 |
+| CHEBI:132106 | Na-propionate | CHEBI:132106 | CHEBI | EXACT_MATCH | 54 |
 | CHEBI:50144 | Na-pyruvate | CHEBI:50144 | CHEBI | EXACT_MATCH | 825 |
 | CHEBI:60720 | Na-silicate | CHEBI:60720 | CHEBI | EXACT_MATCH | 220 |
 | CHEBI:132109 | Na-stearate | CHEBI:132109 | CHEBI | EXACT_MATCH | 3 |
 | CHEBI:86481 | Na-thioglycolate | CHEBI:86481 | CHEBI | EXACT_MATCH | 173 |
 | CHEBI:132748 | Na-vanillate | CHEBI:132748 | CHEBI | EXACT_MATCH | 3 |
 | cas:144-33-2 | Na2-citrate | CHEBI:30769 | CHEBI | NARROW_MATCH | 3 |
-| CHEBI:64734 | Na2-EDTA | CHEBI:64734 | CHEBI | SYNONYM_MATCH | 634 |
+| CHEBI:64734 | Na2-EDTA | CHEBI:64734 | CHEBI | SYNONYM_MATCH | 635 |
 | CHEBI:115156 | Na2-fumarate | CHEBI:115156 | CHEBI | EXACT_MATCH | 139 |
-| CHEBI:91251 | Na2-glyoxalate | CHEBI:91251 | CHEBI | EXACT_MATCH | 3 |
+| CHEBI:91251 | Sodium glyoxylate | CHEBI:91251 | CHEBI | EXACT_MATCH | 3 |
 | kgmicrobe.ingredient:na2hpo4-kh2po4_buffer | Na2HPO4-KH2PO4 buffer | kgmicrobe.ingredient:na2hpo4-kh2po4_buffer | kgmicrobe.ingredient | FALLBACK_REGISTRY | 3 |
 | kgmicrobe.ingredient:na2hpo4-nah2po4_buffer | Na2HPO4-NaH2PO4 buffer | kgmicrobe.ingredient:na2hpo4-nah2po4_buffer | kgmicrobe.ingredient | FALLBACK_REGISTRY | 7 |
 | kgmicrobe.compound:na2_alpha-ketoglutarate | Na2 alpha-ketoglutarate | CHEBI:30915 | CHEBI | NARROW_MATCH | 4 |
 | kgmicrobe.compound:na2_beta-glycerol_po4_x_5_h2o | Na2 beta-glycerol PO4 x 5 H2O | CHEBI:15978 | CHEBI | NARROW_MATCH | 2 |
 | CHEBI:38892 | Na2B4O7 | CHEBI:38892 | CHEBI | EXACT_MATCH | 9 |
-| CHEBI:131366 | Na2B4O7 x 10 H2O | CHEBI:131366 | CHEBI | EXACT_MATCH | 279 |
+| CHEBI:38888 | Na2B4O7 x 10 H2O | CHEBI:38888 | CHEBI | MANUAL_CURATION | 263 |
 | CHEBI:29377 | Na2CO3 | CHEBI:29377 | CHEBI | EXACT_MATCH | 1779 |
 | CHEBI:64758 | Na2EDTA·2H2O | CHEBI:64758 | CHEBI | SYNONYM_MATCH | 190 |
 | cas:13408-09-8 | Na2glycerophosphate•5H2O | CHEBI:17270 | CHEBI | NARROW_MATCH | 6 |
@@ -1775,19 +1773,19 @@
 | kgmicrobe.compound:na2hpo4_x_6_h2o | Na2HPO4 x 6 H2O | CHEBI:34683 | CHEBI | CLOSE_MATCH | 7 |
 | NCIT:C61946 | Na2HPO4 x 7 H2O | NCIT:C61946 | NCIT | EXACT_MATCH | 32 |
 | CHEBI:75215 | Na2MoO4 | CHEBI:75215 | CHEBI | SYNONYM_MATCH | 216 |
-| CHEBI:75213 | Na2MoO4 x 2 H2O | CHEBI:75213 | CHEBI | EXACT_MATCH | 4259 |
+| CHEBI:75213 | Na2MoO4 x 2 H2O | CHEBI:75213 | CHEBI | EXACT_MATCH | 4261 |
 | CHEBI:86473 | Na2MoO4 x 7 H2O | CHEBI:86473 | CHEBI | EXACT_MATCH | 6 |
 | CHEBI:76208 | Na2S | CHEBI:76208 | CHEBI | SYNONYM_MATCH | 61 |
 | CHEBI:132112 | Na2S2O3 | CHEBI:132112 | CHEBI | SYNONYM_MATCH | 125 |
 | CHEBI:32150 | Na2S2O3 x 5 H2O | CHEBI:32150 | CHEBI | EXACT_MATCH | 726 |
 | CHEBI:114786 | Na2S2O5 | CHEBI:114786 | CHEBI | EXACT_MATCH | 6 |
-| CHEBI:76209 | Na2S x 9 H2O | CHEBI:76209 | CHEBI | SYNONYM_MATCH | 2859 |
+| CHEBI:76209 | Na2S x 9 H2O | CHEBI:76209 | CHEBI | SYNONYM_MATCH | 2860 |
 | CHEBI:48843 | Na2SeO3 | CHEBI:48843 | CHEBI | EXACT_MATCH | 198 |
 | CHEBI:131361 | Na2SeO3 x 5 H2O | CHEBI:131361 | CHEBI | EXACT_MATCH | 1662 |
 | CHEBI:77775 | Na2SeO4 | CHEBI:77775 | CHEBI | EXACT_MATCH | 306 |
 | CHEBI:132108 | Na2SiO3 x 9 H2O | CHEBI:132108 | CHEBI | EXACT_MATCH | 64 |
 | CHEBI:86477 | Na2SO3 | CHEBI:86477 | CHEBI | SYNONYM_MATCH | 30 |
-| CHEBI:86477 | Na2SO3 x 5 H2O | CHEBI:86477 | CHEBI | SYNONYM_MATCH | 30 |
+| kgmicrobe.compound:sodium_sulfite_pentahydrate | Na2SO3 x 5 H2O | CHEBI:86477 | CHEBI | NARROW_MATCH | 26 |
 | CHEBI:32149 | Na2SO4 | CHEBI:32149 | CHEBI | EXACT_MATCH | 1340 |
 | CHEBI:32586 | Na2SO4 x 10 H2O | CHEBI:32586 | CHEBI | EXACT_MATCH | 6 |
 | CHEBI:63940 | Na2WO4 | CHEBI:63940 | CHEBI | SYNONYM_MATCH | 144 |
@@ -1797,16 +1795,16 @@
 | CHEBI:35607 | Na3VO4 | CHEBI:35607 | CHEBI | EXACT_MATCH | 7 |
 | CHEBI:64220 | Na glutamate | CHEBI:64220 | CHEBI | EXACT_MATCH | 155 |
 | CHEBI:63004 | NaBr | CHEBI:63004 | CHEBI | EXACT_MATCH | 328 |
-| CHEBI:26710 | NaCl | CHEBI:26710 | CHEBI | EXACT_MATCH | 8281 |
+| CHEBI:26710 | NaCl | CHEBI:26710 | CHEBI | EXACT_MATCH | 8283 |
 | CHEBI:65242 | NaClO3 | CHEBI:65242 | CHEBI | EXACT_MATCH | 16 |
 | CHEBI:28741 | NaF | CHEBI:28741 | CHEBI | EXACT_MATCH | 314 |
 | CHEBI:51919 | Nafcillin sodium salt monohydrate | CHEBI:51919 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:37585 | NaH2PO4 | CHEBI:37585 | CHEBI | SYNONYM_MATCH | 141 |
 | kgmicrobe.compound:nah2po4_x_2_h2o | NaH2PO4 x 2 H2O | CHEBI:37585 | CHEBI | CLOSE_MATCH | 95 |
-| CHEBI:32139 | NaHCO3 | CHEBI:32139 | CHEBI | EXACT_MATCH | 3322 |
+| CHEBI:32139 | NaHCO3 | CHEBI:32139 | CHEBI | EXACT_MATCH | 3323 |
 | CHEBI:26709 | NaHSO3 | CHEBI:26709 | CHEBI | EXACT_MATCH | 5 |
 | cas:3374-05-8 | Nalidixic acid sodium salt | CHEBI:100147 | CHEBI | NARROW_MATCH | 0 |
-| CHEBI:78870 | NaNO2 | CHEBI:78870 | CHEBI | EXACT_MATCH | 30 |
+| CHEBI:78870 | NaNO2 | CHEBI:78870 | CHEBI | EXACT_MATCH | 31 |
 | CHEBI:63005 | NaNO3 | CHEBI:63005 | CHEBI | SYNONYM_MATCH | 698 |
 | CHEBI:32145 | NaOH | CHEBI:32145 | CHEBI | EXACT_MATCH | 1250 |
 | CHEBI:16482 | Naphthalene | CHEBI:16482 | CHEBI | EXACT_MATCH | 4 |
@@ -1833,15 +1831,15 @@
 | CHEBI:63051 | (NH4)2HPO4 | CHEBI:63051 | CHEBI | EXACT_MATCH | 52 |
 | CHEBI:86149 | (NH4)2Ni(SO4)2 | CHEBI:86149 | CHEBI | SYNONYM_MATCH | 156 |
 | CHEBI:86149 | (NH4)2Ni(SO4)2 x 6 H2O | CHEBI:86149 | CHEBI | EXACT_MATCH | 156 |
-| CHEBI:62946 | (NH4)2SO4 | CHEBI:62946 | CHEBI | EXACT_MATCH | 1836 |
+| CHEBI:62946 | (NH4)2SO4 | CHEBI:62946 | CHEBI | EXACT_MATCH | 1837 |
 | CHEBI:63037 | (NH4)3 citrate | CHEBI:63037 | CHEBI | EXACT_MATCH | 64 |
-| CHEBI:31206 | NH4Cl | CHEBI:31206 | CHEBI | EXACT_MATCH | 4758 |
+| CHEBI:31206 | NH4Cl | CHEBI:31206 | CHEBI | EXACT_MATCH | 4760 |
 | CHEBI:62982 | NH4H2PO4 | CHEBI:62982 | CHEBI | EXACT_MATCH | 17 |
 | CHEBI:184335 | NH4HCO3 | CHEBI:184335 | CHEBI | EXACT_MATCH | 31 |
 | CHEBI:149425 | NH4MgPO | CHEBI:149425 | CHEBI | SYNONYM_MATCH | 5 |
 | CHEBI:63038 | (NH4)NO3 | CHEBI:63038 | CHEBI | EXACT_MATCH | 308 |
 | CHEBI:75273 | Niaproof | CHEBI:75273 | CHEBI | SYNONYM_MATCH | 0 |
-| CHEBI:53542 | Nickel (II) chloride hexahydrate | CHEBI:53542 | CHEBI | CAS_RN_LOOKUP | 3456 |
+| CHEBI:53542 | Nickel (II) chloride hexahydrate | CHEBI:53542 | CHEBI | CAS_RN_LOOKUP | 3457 |
 | CHEBI:53437 | Nickel (II) sulfate hexahydrate | CHEBI:53437 | CHEBI | CAS_RN_LOOKUP | 74 |
 | CHEBI:53001 | Nickel Sulfate | CHEBI:53001 | CHEBI | EXACT_MATCH | 8 |
 | CHEBI:34887 | NiCl2 | CHEBI:34887 | CHEBI | EXACT_MATCH | 105 |
@@ -1850,7 +1848,7 @@
 | CHEBI:17154 | Nicotinamide | CHEBI:17154 | CHEBI | EXACT_MATCH | 267 |
 | CHEBI:89640 | Nicotinamide N-oxide | CHEBI:89640 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:18723 | Nicotine (Fluka) | CHEBI:18723 | CHEBI | SYNONYM_MATCH | 1 |
-| CHEBI:15940 | Nicotinic acid | CHEBI:15940 | CHEBI | EXACT_MATCH | 2570 |
+| CHEBI:15940 | Nicotinic acid | CHEBI:15940 | CHEBI | EXACT_MATCH | 2571 |
 | CHEBI:31908 | Niddamycin | CHEBI:31908 | CHEBI | EXACT_MATCH | 0 |
 | cas:28643-80-3 | Nigericin sodium salt | CHEBI:201444 | CHEBI | NARROW_MATCH | 0 |
 | CHEBI:71629 | Nisin | CHEBI:71629 | CHEBI | EXACT_MATCH | 0 |
@@ -1891,10 +1889,10 @@
 | CHEBI:17553 | O-Phosphoryl-Ethanolamine | CHEBI:17553 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:90144 | O-nitrophenyl-beta-D-galactopyranosid | CHEBI:90144 | CHEBI | SYNONYM_MATCH | 0 |
 | kgmicrobe.ingredient:oadc_enrichment | OADC Enrichment | kgmicrobe.ingredient:oadc_enrichment | kgmicrobe.ingredient | FALLBACK_REGISTRY | 2 |
-| mesh:C000366 | O Carbamyl D Serine | mesh:C000366 | MESH | EXACT_MATCH | 0 |
+| mesh:M0040464 | O-carbamyl-D-serine | mesh:M0040464 | MESH | EXACT_MATCH | 0 |
 | FOODON:03301312 | Oat flour B-glucan | FOODON:03301312 | FOODON | LEXICAL_MATCH | 0 |
 | FOODON:03306272 | Oat flakes | FOODON:03306272 | FOODON | EXACT_MATCH | 11 |
-| NCIT:C29298 | Oatmeal | NCIT:C29298 | NCIT | EXACT_MATCH | 23 |
+| kgmicrobe.ingredient:oatmeal | Oatmeal | FOODON:00001189 | FOODON | NARROW_MATCH | 18 |
 | CHEBI:17590 | octane | CHEBI:17590 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:28837 | Octanoic acid | CHEBI:28837 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:37868 | octanol | CHEBI:37868 | CHEBI | EXACT_MATCH | 0 |
@@ -1972,7 +1970,7 @@
 | CHEBI:17642 | Pentachlorophenol | CHEBI:17642 | CHEBI | EXACT_MATCH | 2 |
 | cas:15091-98-2 | Pentasodium tripolyphosphate hexahydrate | FOODON:03530244 | FOODON | NARROW_MATCH | 0 |
 | kgmicrobe.ingredient:peptone_yeast_extract_glucose | Peptone-yeast Extract-glucose | kgmicrobe.ingredient:peptone_yeast_extract_glucose | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
-| MICRO:0000178 | Peptone | MICRO:0000178 | MICRO | EXACT_MATCH | 2267 |
+| mesh:D010461 | Peptone | mesh:D010461 | MESH | EXACT_MATCH | 2255 |
 | kgmicrobe.ingredient:peptone_beef_extract_yeast_extract | Peptone + Beef Extract + Yeast Extract | kgmicrobe.ingredient:peptone_beef_extract_yeast_extract | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
 | kgmicrobe.ingredient:peptone_yeast_extract | Peptone + Yeast Extract | kgmicrobe.ingredient:peptone_yeast_extract | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
 | CHEBI:109544 | Perillic Acid (-) | CHEBI:109544 | CHEBI | EXACT_MATCH | 0 |
@@ -1985,7 +1983,7 @@
 | CHEBI:8055 | Phenazine methosulfate | CHEBI:8055 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:18397 | 2-phenylethylamine | CHEBI:18397 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:15882 | Phenol | CHEBI:15882 | CHEBI | EXACT_MATCH | 8 |
-| CHEBI:31991 | Phenol red | CHEBI:31991 | CHEBI | EXACT_MATCH | 123 |
+| CHEBI:31991 | Phenol red | CHEBI:31991 | CHEBI | EXACT_MATCH | 125 |
 | CHEBI:8075 | Phenoxyacetic acid | CHEBI:8075 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:27446 | Phenoxymethylpenicillin | CHEBI:27446 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:30745 | Phenyl acetic acid | CHEBI:30745 | CHEBI | EXACT_MATCH | 6 |
@@ -2005,7 +2003,7 @@
 | CHEBI:36361 | phosphorous acid | CHEBI:36361 | CHEBI | EXACT_MATCH | 0 |
 | kgmicrobe.compound:phyllomycin | Phyllomycin | kgmicrobe.compound:phyllomycin | kgmicrobe.compound | PLACEHOLDER | 0 |
 | CHEBI:38167 | Physcion | CHEBI:38167 | CHEBI | EXACT_MATCH | 0 |
-| FOODON:03315720 | Phytone | FOODON:03315720 | FOODON | CLOSE_MATCH | 1079 |
+| MICRO:0001795 | Phytone | MICRO:0001795 | MICRO | EXACT_MATCH | 1089 |
 | CHEBI:28747 | Picolinic acid | CHEBI:28747 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:75251 | Picropodophyllin | CHEBI:75251 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:8206 | Picrotoxinin | CHEBI:8206 | CHEBI | EXACT_MATCH | 0 |
@@ -2017,7 +2015,7 @@
 | CHEBI:8233 | Piperacillin sodium salt | CHEBI:8233 | CHEBI | CAS_RN_LOOKUP | 0 |
 | cas:5285-18-7 | Piperic acid | mesh:C017637 | MESH | NARROW_MATCH | 0 |
 | CHEBI:28821 | Piperine | CHEBI:28821 | CHEBI | EXACT_MATCH | 0 |
-| CHEBI:39033 | PIPES | CHEBI:39033 | CHEBI | EXACT_MATCH | 104 |
+| CHEBI:44933 | PIPES | CHEBI:44933 | CHEBI | CAS_RN_LOOKUP | 103 |
 | CHEBI:8241 | Piplartine | CHEBI:8241 | CHEBI | EXACT_MATCH | 0 |
 | kgmicrobe.ingredient:planctomyces_mineral_salts | Planctomyces_mineral_salts | kgmicrobe.ingredient:planctomyces_mineral_salts | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
 | kgmicrobe.ingredient:planctomyces_trace_element_solution | Planctomyces_trace_element_solution | kgmicrobe.ingredient:planctomyces_trace_element_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
@@ -2032,7 +2030,7 @@
 | CHEBI:53259 | Poly(ethylene Terephthalate) | CHEBI:53259 | CHEBI | SYNONYM_MATCH | 0 |
 | CHEBI:78037 | Poly-beta-hydroxyalkanoate | CHEBI:78037 | CHEBI | SYNONYM_MATCH | 0 |
 | CHEBI:53389 | Poly(3-hydroxybutyrate) | CHEBI:53389 | CHEBI | EXACT_MATCH | 3 |
-| cas:29435-48-1 | Poly(3-hydroxybutyric acid) | CHEBI:20067 | CHEBI | NARROW_MATCH | 0 |
+| CHEBI:131525 | Poly[(R)-3-hydroxybutyrate] | CHEBI:131525 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:61490 | poly(L-lysine) polymer | CHEBI:61490 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:53156 | Polychlorobiphenyl | CHEBI:53156 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:46793 | Polyethylene glycol | CHEBI:46793 | CHEBI | CAS_RN_LOOKUP | 3 |
@@ -2041,7 +2039,7 @@
 | CHEBI:59062 | Polymyxin | CHEBI:59062 | CHEBI | EXACT_MATCH | 0 |
 | NCIT:C61894 | Polymyxin B | NCIT:C61894 | NCIT | EXACT_MATCH | 1 |
 | CHEBI:8310 | Polymyxin B sulfate | CHEBI:8310 | CHEBI | EXACT_MATCH | 1 |
-| FOODON:03315306 | Polypeptone | FOODON:03315306 | FOODON | CLOSE_MATCH | 150 |
+| kgmicrobe.ingredient:polypeptone | Polypeptone | mesh:D010461 | MESH | NARROW_MATCH | 135 |
 | CHEBI:18154 | Polysaccharides | CHEBI:18154 | CHEBI | SYNONYM_MATCH | 0 |
 | CHEBI:17246 | Polyvinyl alcohol | CHEBI:17246 | CHEBI | SYNONYM_MATCH | 2 |
 | MICRO:0001238 | Porcine serum | MICRO:0001238 | MICRO | EXACT_MATCH | 3 |
@@ -2099,7 +2097,7 @@
 | CHEBI:8642 | Puromycin dihydrochloride | CHEBI:8642 | CHEBI | EXACT_MATCH | 0 |
 | cas:37331-28-5 | Pustulan (b-1-6 glucan) | mesh:C002076 | MESH | NARROW_MATCH | 0 |
 | CHEBI:17148 | Putrescine | CHEBI:17148 | CHEBI | EXACT_MATCH | 9 |
-| cas:333-93-7 | Putrescine Dihydrochloride | CHEBI:201718 | CHEBI | NARROW_MATCH | 2 |
+| CHEBI:201718 | Putrescine Dihydrochloride | CHEBI:201718 | CHEBI | SYNONYM_MATCH | 2 |
 | CHEBI:8653 | Pyocyanin | CHEBI:8653 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:45285 | Pyrazinamide | CHEBI:45285 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:39106 | Pyrene | CHEBI:39106 | CHEBI | EXACT_MATCH | 0 |
@@ -2110,7 +2108,7 @@
 | CHEBI:131532 | Pyridoxamine Dihydrochloride | CHEBI:131532 | CHEBI | EXACT_MATCH | 22 |
 | CHEBI:131531 | Pyridoxamine hydrochloride | CHEBI:131531 | CHEBI | EXACT_MATCH | 110 |
 | CHEBI:16709 | Pyridoxine | CHEBI:16709 | CHEBI | EXACT_MATCH | 61 |
-| CHEBI:30961 | Pyridoxine hydrochloride | CHEBI:30961 | CHEBI | EXACT_MATCH | 2411 |
+| CHEBI:30961 | Pyridoxine hydrochloride | CHEBI:30961 | CHEBI | EXACT_MATCH | 2412 |
 | CHEBI:189426 | Pyridoxine dihydrochloride | CHEBI:189426 | CHEBI | EXACT_MATCH | 2 |
 | CHEBI:8673 | Pyrimethamine | CHEBI:8673 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:86471 | Pyrite | CHEBI:86471 | CHEBI | EXACT_MATCH | 0 |
@@ -2139,7 +2137,7 @@
 | CHEBI:16634 | Raffinose | CHEBI:16634 | CHEBI | EXACT_MATCH | 8 |
 | CHEBI:29670 | Ramoplanin | CHEBI:29670 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:63247 | Reducing Agent | CHEBI:63247 | CHEBI | EXACT_MATCH | 1 |
-| CHEBI:8806 | Resazurin | CHEBI:8806 | CHEBI | EXACT_MATCH | 3786 |
+| CHEBI:8806 | Resazurin | CHEBI:8806 | CHEBI | EXACT_MATCH | 3787 |
 | CHEBI:29671 | Resistomycin | CHEBI:29671 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:27881 | Resveratrol | CHEBI:27881 | CHEBI | EXACT_MATCH | 0 |
 | cas:39280-21-2 | Rhamnogalacturonan from soy bean pectic fibre | cas:39280-21-2 | CAS | FALLBACK_REGISTRY | 0 |
@@ -2157,13 +2155,13 @@
 | ENVO:00003870 | rice straw | ENVO:00003870 | ENVO | EXACT_MATCH | 1 |
 | CHEBI:45367 | Rifabutin | CHEBI:45367 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:28077 | Rifampicin | CHEBI:28077 | CHEBI | EXACT_MATCH | 10 |
-| CHEBI:26580 | Rifamycin | CHEBI:26580 | CHEBI | EXACT_MATCH | 0 |
+| CHEBI:26580 | Rifamycin | CHEBI:26580 | CHEBI | MANUAL_CURATION | 0 |
 | CHEBI:17876 | Rifamycin B | CHEBI:17876 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:16324 | Rifamycin O | CHEBI:16324 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:34948 | Rifamycin S | CHEBI:34948 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:29673 | Rifamycin Sv | CHEBI:29673 | CHEBI | EXACT_MATCH | 0 |
 | mesh:C016719 | Ristocetin A | mesh:C016719 | MESH | EXACT_MATCH | 0 |
-| kgmicrobe.compound:ristocetin_b | Ristocetin B | CHEBI:85129 | CHEBI | NARROW_MATCH | 0 |
+| kgmicrobe.compound:ristocetin_b | Ristocetin B | kgmicrobe.compound:ristocetin_b | kgmicrobe.compound | FALLBACK_REGISTRY | 0 |
 | mesh:D012313 | Rna | mesh:D012313 | MESH | EXACT_MATCH | 0 |
 | cas:5307-59-5 | Robustic Acid | mesh:C105206 | MESH | NARROW_MATCH | 0 |
 | CHEBI:144218 | Roccellic Acid | CHEBI:144218 | CHEBI | EXACT_MATCH | 0 |
@@ -2182,7 +2180,7 @@
 | CHEBI:28527 | Rutin | CHEBI:28527 | CHEBI | EXACT_MATCH | 0 |
 | FOODON:03311582 | Rye-bran | FOODON:03311582 | FOODON | SYNONYM_MATCH | 3 |
 | CHEBI:11047 | (S)-3-hydroxybutyrate | CHEBI:11047 | CHEBI | EXACT_MATCH | 0 |
-| cas:9789-92-0 | S-adenosyl Homocysteine | cas:9789-92-0 | CAS | FALLBACK_REGISTRY | 0 |
+| CHEBI:16680 | S-adenosyl Homocysteine | CHEBI:16680 | CHEBI | MANUAL_CURATION | 0 |
 | CHEBI:6000 | S-Isocorydine () | CHEBI:6000 | CHEBI | CAS_RN_LOOKUP | 0 |
 | CHEBI:32111 | Saccharin | CHEBI:32111 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:8994 | Safrole | CHEBI:8994 | CHEBI | EXACT_MATCH | 0 |
@@ -2202,12 +2200,12 @@
 | CHEBI:15611 | sarcosine | CHEBI:15611 | CHEBI | EXACT_MATCH | 0 |
 | cas:564-20-5 | Sclareolide | mesh:C109395 | MESH | NARROW_MATCH | 0 |
 | CHEBI:17488 | Scopoletin | CHEBI:17488 | CHEBI | EXACT_MATCH | 0 |
-| NCIT:C75874 | Sea salts | NCIT:C75874 | NCIT | CLOSE_MATCH | 47 |
+| kgmicrobe.ingredient:sea_salts | Sea salts | kgmicrobe.ingredient:sea_salts | kgmicrobe.ingredient | FALLBACK_REGISTRY | 40 |
 | ENVO:00002149 | Seawater | ENVO:00002149 | ENVO | EXACT_MATCH | 314 |
 | CHEBI:41865 | Sebacic acid | CHEBI:41865 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:15075 | Selenate | CHEBI:15075 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:18212 | Selenite | CHEBI:18212 | CHEBI | SYNONYM_MATCH | 0 |
-| CHEBI:17822 | Serine | CHEBI:17822 | CHEBI | EXACT_MATCH | 2 |
+| CHEBI:17822 | Serine | CHEBI:17822 | CHEBI | EXACT_MATCH | 3 |
 | CHEBI:75494 | Serine hydroxamate | CHEBI:75494 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:28790 | Serotonin | CHEBI:28790 | CHEBI | EXACT_MATCH | 0 |
 | UBERON:0001977 | Serum | UBERON:0001977 | UBERON | EXACT_MATCH | 0 |
@@ -2233,7 +2231,7 @@
 | FOODON:03301484 | Skimmed milk | FOODON:03301484 | FOODON | EXACT_MATCH | 24 |
 | kgmicrobe.ingredient:skirrow_supplement | Skirrow supplement | kgmicrobe.ingredient:skirrow_supplement | kgmicrobe.ingredient | FALLBACK_REGISTRY | 3 |
 | ENVO:00002044 | Sludge | ENVO:00002044 | ENVO | EXACT_MATCH | 18 |
-| MICRO:0000521 | Sludge fluid | MICRO:0000521 | MICRO | EXACT_MATCH | 3 |
+| kgmicrobe.ingredient:sludge_fluid | Sludge fluid | kgmicrobe.ingredient:sludge_fluid | kgmicrobe.ingredient | FALLBACK_REGISTRY | 2 |
 | kgmicrobe.compound:sn-glycerol_3-phosphate_lithium_salt | sn-Glycerol 3-phosphate lithium salt | CHEBI:15978 | CHEBI | NARROW_MATCH | 0 |
 | CHEBI:16870 | sn-glycero-3-phosphocholine | CHEBI:16870 | CHEBI | CAS_RN_LOOKUP | 10 |
 | cas:29849-82-9 | sn-Glycerol 3-phosphate bis(cyclohexylammonium) salt | CHEBI:15978 | CHEBI | NARROW_MATCH | 0 |
@@ -2306,12 +2304,12 @@
 | ENVO:00001998 | Soil | ENVO:00001998 | ENVO | EXACT_MATCH | 66 |
 | MICRO:0000457 | Soil extract | MICRO:0000457 | MICRO | EXACT_MATCH | 18 |
 | CHEBI:26718 | Solanesol | CHEBI:26718 | CHEBI | EXACT_MATCH | 0 |
-| kgmicrobe.ingredient:sorbitan_monooleate | Sorbitan Monooleate | kgmicrobe.ingredient:sorbitan_monooleate | kgmicrobe.ingredient | EXACT_MATCH | 2 |
+| kgmicrobe.ingredient:sorbitan_monooleate | Sorbitan Monooleate | kgmicrobe.ingredient:sorbitan_monooleate | kgmicrobe.ingredient | MANUAL_CURATION | 2 |
 | CHEBI:30911 | Sorbitol | CHEBI:30911 | CHEBI | EXACT_MATCH | 22 |
 | CHEBI:27922 | Sorbose | CHEBI:27922 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:61117 | Sorgoleone | CHEBI:61117 | CHEBI | EXACT_MATCH | 0 |
-| FOODON:03302142 | Soy flour | FOODON:03302142 | FOODON | EXACT_MATCH | 2 |
-| FOODON:03315720 | Soy peptone | FOODON:03315720 | FOODON | CLOSE_MATCH | 1079 |
+| FOODON:03302142 | Soy flour | FOODON:03302142 | FOODON | SYNONYM_MATCH | 2 |
+| MICRO:0000181 | Soy peptone | MICRO:0000181 | MICRO | EXACT_MATCH | 1089 |
 | FOODON:03315720 | Soya pepton | FOODON:03315720 | FOODON | CLOSE_MATCH | 1079 |
 | FOODON:03315720 | Soya peptone | FOODON:03315720 | FOODON | CLOSE_MATCH | 1079 |
 | kgmicrobe.ingredient:soyton | Soyton | kgmicrobe.ingredient:soyton | kgmicrobe.ingredient | PLACEHOLDER | 0 |
@@ -2352,7 +2350,7 @@
 | CHEBI:17992 | Sucrose | CHEBI:17992 | CHEBI | EXACT_MATCH | 235 |
 | kgmicrobe.ingredient:sucrose_yeast_extract | Sucrose + Yeast Extract | kgmicrobe.ingredient:sucrose_yeast_extract | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
 | NCIT:C71939 | Sugar | NCIT:C71939 | NCIT | EXACT_MATCH | 2 |
-| FOODON:00003412 | Sugar beet molasses | FOODON:00003412 | FOODON | LEXICAL_MATCH | 3 |
+| FOODON:03543005 | Sugar beet molasses | FOODON:03543005 | FOODON | MANUAL_CURATION | 3 |
 | kgmicrobe.compound:sugars | Sugars | CHEBI:16646 | CHEBI | NARROW_MATCH | 0 |
 | CHEBI:9321 | Sulbactam | CHEBI:9321 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:32161 | Sulfadimethoxine | CHEBI:32161 | CHEBI | EXACT_MATCH | 0 |
@@ -2373,7 +2371,7 @@
 | CHEBI:50519 | Sulfoacetic acid | CHEBI:50519 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:35358 | Sulfonamide | CHEBI:35358 | CHEBI | EXACT_MATCH | 0 |
 | kgmicrobe.ingredient:sulfur-free_dl_minerals | Sulfur-free DL minerals | kgmicrobe.ingredient:sulfur-free_dl_minerals | kgmicrobe.ingredient | FALLBACK_REGISTRY | 6 |
-| CHEBI:33403 | Sulfur | CHEBI:33403 | CHEBI | EXACT_MATCH | 494 |
+| CHEBI:33403 | Sulfur | CHEBI:33403 | CHEBI | MANUAL_CURATION | 494 |
 | CHEBI:26835 | Sulfur compounds | CHEBI:26835 | CHEBI | SYNONYM_MATCH | 0 |
 | kgmicrobe.ingredient:sulfur_free_mineral_mix | Sulfur free mineral mix | kgmicrobe.ingredient:sulfur_free_mineral_mix | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
 | NCIT:C1241 | Sunflower oil | NCIT:C1241 | NCIT | EXACT_MATCH | 0 |
@@ -2434,7 +2432,7 @@
 | CHEBI:45931 | Thiamin pyrophosphate | CHEBI:45931 | CHEBI | SYNONYM_MATCH | 2 |
 | CHEBI:132751 | Thiamine-HCl x 2 H2O | CHEBI:132751 | CHEBI | EXACT_MATCH | 712 |
 | CHEBI:18385 | Thiamine | CHEBI:18385 | CHEBI | SYNONYM_MATCH | 178 |
-| CHEBI:49105 | Thiamine HCl | CHEBI:49105 | CHEBI | EXACT_MATCH | 2117 |
+| CHEBI:49105 | Thiamine HCl | CHEBI:49105 | CHEBI | EXACT_MATCH | 2118 |
 | kgmicrobe.ingredient:thiamine_vitamin_solution | Thiamine Vitamin Solution | MICRO:0000460 | MICRO | CLOSE_MATCH | 14 |
 | CHEBI:9533 | thiamine monophosphate | CHEBI:9533 | CHEBI | SYNONYM_MATCH | 1 |
 | CHEBI:9532 | Thiamine pyrophosphate | CHEBI:9532 | CHEBI | SYNONYM_MATCH | 29 |
@@ -2467,7 +2465,7 @@
 | CHEBI:134606 | Toyocamycin | CHEBI:134606 | CHEBI | EXACT_MATCH | 0 |
 | kgmicrobe.ingredient:trace_element_solution | Trace element solution | NCIT:C896 | NCIT | CLOSE_MATCH | 11 |
 | kgmicrobe.ingredient:trace_element_solution_sl-10 | Trace element solution SL-10 | NCIT:C896 | NCIT | CLOSE_MATCH | 3 |
-| kgmicrobe.ingredient:trace_element_solution_see_medium_no_187 | Trace element solution see Medium No. 187 | NCIT:C896 | NCIT | CLOSE_MATCH | 1 |
+| kgmicrobe.ingredient:trace_element_solution_see_medium_no_187 | JCM 187 trace element solution | NCIT:C896 | NCIT | CLOSE_MATCH | 1 |
 | MICRO:0001349 | Trace metal mix A5 | MICRO:0001349 | MICRO | EXACT_MATCH | 3 |
 | kgmicrobe.ingredient:trace_metal_solution | Trace metal solution | kgmicrobe.ingredient:trace_metal_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 3 |
 | kgmicrobe.ingredient:trace_metals_solution | Trace Metals Solution | kgmicrobe.ingredient:trace_metals_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 4 |
@@ -2506,8 +2504,8 @@
 | MICRO:0000673 | Trypsin (Sigma--Aldrich) | MICRO:0000673 | MICRO | SYNONYM_MATCH | 1 |
 | CHEBI:16765 | Tryptamine | CHEBI:16765 | CHEBI | EXACT_MATCH | 0 |
 | kgmicrobe.ingredient:trypticase_glucose_yeast_extract | Trypticase-glucose-yeast Extract | kgmicrobe.ingredient:trypticase_glucose_yeast_extract | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
-| MICRO:0000175 | Trypticase | MICRO:0000175 | MICRO | CLOSE_MATCH | 797 |
-| MICRO:0000175 | Trypticase peptone | MICRO:0000175 | MICRO | EXACT_MATCH | 797 |
+| MICRO:0000175 | Trypticase | MICRO:0000175 | MICRO | CLOSE_MATCH | 798 |
+| MICRO:0000175 | Trypticase peptone | MICRO:0000175 | MICRO | EXACT_MATCH | 798 |
 | MICRO:0000182 | Tryptone | MICRO:0000182 | MICRO | EXACT_MATCH | 1518 |
 | MICRO:0000182 | Tryptone peptone | MICRO:0000182 | MICRO | EXACT_MATCH | 1518 |
 | kgmicrobe.ingredient:tryptone_yeast_beef_tyb | Tryptone/yeast/beef (tyb) | kgmicrobe.ingredient:tryptone_yeast_beef_tyb | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
@@ -2532,7 +2530,7 @@
 | CHEBI:17568 | Uracil | CHEBI:17568 | CHEBI | EXACT_MATCH | 35 |
 | cas:541-09-3 | Uranyl acetate | mesh:C005460 | MESH | NARROW_MATCH | 2 |
 | cas:6159-44-0 | Uranyl Acetate Dihydrate | mesh:C005460 | MESH | NARROW_MATCH | 0 |
-| CHEBI:16199 | Urea | CHEBI:16199 | CHEBI | EXACT_MATCH | 73 |
+| CHEBI:16199 | Urea | CHEBI:16199 | CHEBI | EXACT_MATCH | 74 |
 | CHEBI:27226 | Uric acid | CHEBI:27226 | CHEBI | EXACT_MATCH | 5 |
 | CHEBI:16704 | Uridine | CHEBI:16704 | CHEBI | CAS_RN_LOOKUP | 16 |
 | cas:3387-36-8 | Uridine 5-monophosphate disodium salt | cas:3387-36-8 | CAS | FALLBACK_REGISTRY | 0 |
@@ -2567,7 +2565,7 @@
 | CHEBI:28384 | Vitamin K | CHEBI:28384 | CHEBI | EXACT_MATCH | 1 |
 | CHEBI:18067 | Vitamin K1 | CHEBI:18067 | CHEBI | EXACT_MATCH | 123 |
 | MICRO:0000460 | Vitamin solution | MICRO:0000460 | MICRO | EXACT_MATCH | 7 |
-| kgmicrobe.ingredient:vitamin_solution_see_medium_no_403 | Vitamin solution see Medium No. 403 | MICRO:0000460 | MICRO | CLOSE_MATCH | 0 |
+| kgmicrobe.ingredient:vitamin_solution_see_medium_no_403 | JCM 403 vitamin solution | MICRO:0000460 | MICRO | CLOSE_MATCH | 0 |
 | kgmicrobe.ingredient:vitamin_solution_~28thermophilic_formulation~29 | Vitamin solution (thermophilic formulation) | MICRO:0000460 | MICRO | CLOSE_MATCH | 0 |
 | CHEBI:33229 | Vitamins | CHEBI:33229 | CHEBI | SYNONYM_MATCH | 4 |
 | kgmicrobe.ingredient:vitamins_solution | Vitamins solution | kgmicrobe.ingredient:vitamins_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 2 |
@@ -2575,7 +2573,7 @@
 | CHEBI:87009 | VOSO4 x 2 H2O | CHEBI:87009 | CHEBI | EXACT_MATCH | 88 |
 | CHEBI:132758 | VOSO4 x 5 H2O | CHEBI:132758 | CHEBI | EXACT_MATCH | 18 |
 | CHEBI:87020 | VOSO4 x n H2O | CHEBI:87020 | CHEBI | SYNONYM_MATCH | 90 |
-| mesh:C012306 | Vulgamycin | mesh:C012306 | MESH | EXACT_MATCH | 0 |
+| mesh:C012306 | Vulgamycin | mesh:C012306 | MESH | SYNONYM_MATCH | 0 |
 | CHEBI:144250 | Vulpinic acid | CHEBI:144250 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:10033 | Warfarin | CHEBI:10033 | CHEBI | EXACT_MATCH | 0 |
 | MICRO:0001723 | washed agar | MICRO:0001723 | MICRO | EXACT_MATCH | 1 |
@@ -2588,7 +2586,7 @@
 | kgmicrobe.ingredient:x10_jamarin_s | X10 Jamarin S | kgmicrobe.ingredient:x10_jamarin_s | kgmicrobe.ingredient | FALLBACK_REGISTRY | 2 |
 | CHEBI:189560 | Xanthan | CHEBI:189560 | CHEBI | EXACT_MATCH | 0 |
 | cas:11138-66-2 | Xanthan from Xanthomonas campestris | mesh:D016959 | MESH | NARROW_MATCH | 0 |
-| CHEBI:17712 | Xanthine | CHEBI:17712 | CHEBI | CAS_RN_LOOKUP | 21 |
+| CHEBI:17712 | Xanthine | CHEBI:17712 | CHEBI | MANUAL_CURATION | 21 |
 | kgmicrobe.compound:xanthocidin | Xanthocidin | kgmicrobe.compound:xanthocidin | kgmicrobe.compound | PLACEHOLDER | 0 |
 | CHEBI:18107 | Xanthosine | CHEBI:18107 | CHEBI | CAS_RN_LOOKUP | 10 |
 | CHEBI:10073 | Xanthyletin | CHEBI:10073 | CHEBI | EXACT_MATCH | 0 |
@@ -2602,7 +2600,7 @@
 | CHEBI:149429 | Xylotriose | CHEBI:149429 | CHEBI | EXACT_MATCH | 0 |
 | FOODON:03411345 | Yeast | FOODON:03411345 | FOODON | EXACT_MATCH | 4 |
 | kgmicrobe.ingredient:yeast_extract_malt_extract_agar | Yeast extract-malt extract agar | FOODON:03301056 | FOODON | CLOSE_MATCH | 3 |
-| FOODON:03315426 | Yeast extract | FOODON:03315426 | FOODON | EXACT_MATCH | 7716 |
+| FOODON:03315426 | Yeast extract | FOODON:03315426 | FOODON | EXACT_MATCH | 7719 |
 | kgmicrobe.ingredient:yeast_extract_gluconate | Yeast Extract + Gluconate | kgmicrobe.ingredient:yeast_extract_gluconate | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
 | kgmicrobe.ingredient:yeast_extract_glucose | Yeast Extract + Glucose | kgmicrobe.ingredient:yeast_extract_glucose | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
 | kgmicrobe.ingredient:yeast_extract_peptone | Yeast Extract + Peptone | kgmicrobe.ingredient:yeast_extract_peptone | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
@@ -2614,14 +2612,7096 @@
 | CHEBI:62984 | Zinc Acetate | CHEBI:62984 | CHEBI | EXACT_MATCH | 7 |
 | CHEBI:32076 | Zinc Pyrithione | CHEBI:32076 | CHEBI | EXACT_MATCH | 0 |
 | CHEBI:35176 | Zinc sulfate | CHEBI:35176 | CHEBI | EXACT_MATCH | 229 |
-| CHEBI:49976 | ZnCl2 | CHEBI:49976 | CHEBI | EXACT_MATCH | 1957 |
+| CHEBI:49976 | ZnCl2 | CHEBI:49976 | CHEBI | EXACT_MATCH | 1958 |
 | CHEBI:132762 | ZnSO4 x 6 H2O | CHEBI:132762 | CHEBI | EXACT_MATCH | 3 |
-| CHEBI:32312 | ZnSO4 x 7 H2O | CHEBI:32312 | CHEBI | EXACT_MATCH | 2756 |
+| CHEBI:32312 | ZnSO4 x 7 H2O | CHEBI:32312 | CHEBI | EXACT_MATCH | 2758 |
 | NCIT:C183132 | Zymosan | NCIT:C183132 | NCIT | EXACT_MATCH | 0 |
 | CHEBI:16113 | cholesterol | CHEBI:16113 | CHEBI | EXACT_MATCH | 4 |
 | CHEBI:41981 | deuterated water | CHEBI:41981 | CHEBI | CAS_RN_LOOKUP | 1 |
 | CHEBI:16610 | spermidine | CHEBI:16610 | CHEBI | CAS_RN_LOOKUP | 14 |
 | cas:66455-27-4 | α1-Acid Glycoprotein from bovine plasma | cas:66455-27-4 | CAS | FALLBACK_REGISTRY | 0 |
+| CHEBI:16469 | 17β-Estradiol | CHEBI:16469 | CHEBI | SYNONYM_MATCH | Unknown |
+| CHEBI:16810 | 2-oxoglutarate(2-) | CHEBI:16810 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49432 | 5-Hydroxyectoine | CHEBI:49432 | CHEBI | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:api_50_chbe_medium | API 50 CHB/E Medium (bioMerieux) | kgmicrobe.ingredient:api_50_chbe_medium | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:atcc1249_component_iii | ATCC 1249 Component III | kgmicrobe.ingredient:atcc1249_component_iii | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:atcc2883_vitamin_b12_01mg_ml_stock | ATCC 2883 vitamin B12 0.1 milligram per ml stock | kgmicrobe.ingredient:atcc2883_vitamin_b12_01mg_ml_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:agar_solution_nbrc1339 | Agar solution (NBRC1339 stock) | kgmicrobe.ingredient:agar_solution_nbrc1339 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:aged_seawater | Aged seawater preparation | kgmicrobe.ingredient:aged_seawater | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| CHEBI:17548 | Alginic acid | CHEBI:17548 | CHEBI | EXACT_MATCH | 0 |
+| mesh:M0141705 | Ammonium ferric sulfate dodecahydrate | mesh:M0141705 | MESH | EXACT_MATCH | Unknown |
+| cas:7803-55-6 | Ammonium metavanadate | CHEBI:47704 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:anaerobe_basal_broth_cm0957 | Anaerobe Basal Broth CM0957 | kgmicrobe.ingredient:anaerobe_basal_broth_cm0957 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:antifoam_si_wako | Antifoam SI (Wako) | kgmicrobe.ingredient:antifoam_si_wako | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| NCIT:C84042 | Apple pectin | NCIT:C84042 | NCIT | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:bd_228950_gc_agar_base | GC Medium Base (BD228950) | kgmicrobe.ingredient:bd_228950_gc_agar_base | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:bd_bbl_columbia_agar_5pct_sheep_blood | Columbia agar with5% sheep blood (BD-BBL) | kgmicrobe.ingredient:bd_bbl_columbia_agar_5pct_sheep_blood | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:bd_difco_bacto_agar | Bacto agar (BD-Difco) | kgmicrobe.ingredient:bd_difco_bacto_agar | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:bd_difco_noble_agar | Noble agar (BD-Difco) | kgmicrobe.ingredient:bd_difco_noble_agar | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_13_bl_agar | BL agar (JCM13 finished preparation) | kgmicrobe.ingredient:jcm_13_bl_agar | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:bacto_heart_infusion_broth | Bacto Heart Infusion Broth | kgmicrobe.ingredient:bacto_heart_infusion_broth | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:bacto_middlebrook_7h10_agar | Middlebrook7H10 agar base (BD-Difco) | kgmicrobe.ingredient:bacto_middlebrook_7h10_agar | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| CHEBI:190439 | barium carbonate | CHEBI:190439 | CHEBI | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:basal_mineral_nacl_medium | Basal mineral NaCl medium (JCM 1079) | kgmicrobe.ingredient:basal_mineral_nacl_medium | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| CHEBI:16971 | benzene-1,2,4-triol | CHEBI:16971 | CHEBI | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:biomaris_seawater | DSMZ 1752 Biomaris seawater | kgmicrobe.ingredient:biomaris_seawater | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| CHEBI:40947 | bis-tris propane | CHEBI:40947 | CHEBI | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:blood_agar_base_difco0045 | Blood Agar Base, Difco 0045 | kgmicrobe.ingredient:blood_agar_base_difco0045 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| MICRO:0002390 | Blood agar No 2 | MICRO:0002390 | MICRO | MANUAL_CURATION | 0 |
+| kgmicrobe.ingredient:dsmz_438_difco_bordet_gengou_prepared_base | Bordet-Gengou prepared base (Difco, DSMZ438) | kgmicrobe.ingredient:dsmz_438_difco_bordet_gengou_prepared_base | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:bottom_layer_jcm628 | Bottom layer (JCM628) | kgmicrobe.ingredient:bottom_layer_jcm628 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:bottom_layer_jcm629 | Bottom layer (JCM629) | kgmicrobe.ingredient:bottom_layer_jcm629 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:bovine_horn_meal | Bovine horn meal | kgmicrobe.ingredient:bovine_horn_meal | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:brewer_anaerobic_agar | Brewer Anaerobic Agar (BD-Difco) | kgmicrobe.ingredient:brewer_anaerobic_agar | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:ccap_pe_salt_solution_stock | CCAP PE salt solution stock | kgmicrobe.ingredient:ccap_pe_salt_solution_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:gibco_042_1545_cmrl_1066 | CMRL 1066 concentrate (historical Gibco042-1545) | kgmicrobe.ingredient:gibco_042_1545_cmrl_1066 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:calf_blood_togo_m2854 | Calf blood (TOGO M2854) | UBERON:0000178 | UBERON | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:calf_thymus_dna_typei_stock_nbrc267 | Calf thymus DNA, Sigma Type I, 0.2% w/v stock (NBRC 267) | kgmicrobe.ingredient:calf_thymus_dna_typei_stock_nbrc267 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| cas:10294-41-4 | cerium(III) nitrate hexahydrate | mesh:M0319657 | MESH | NARROW_MATCH | 0 |
+| kgmicrobe.ingredient:cereal_leaves | Cereal leaves | kgmicrobe.ingredient:cereal_leaves | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:cheese_whey_unspecified | DSMZ 775 and JCM 162 cheese whey | kgmicrobe.ingredient:cheese_whey_unspecified | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:chitin_from_shrimp_shells | Chitin from shrimp shells | kgmicrobe.ingredient:chitin_from_shrimp_shells | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:chloroflexus_medium_modified_dsmz87 | Chloroflexus medium modified (DSMZ87) | kgmicrobe.ingredient:chloroflexus_medium_modified_dsmz87 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| mesh:M0321544 | Chromium(III) nitrate nonahydrate | mesh:M0321544 | MESH | CAS_RN_LOOKUP | Unknown |
+| kgmicrobe.ingredient:chrysalis_extract_nbrc907 | Chrysalis extract (NBRC907) | kgmicrobe.ingredient:chrysalis_extract_nbrc907 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:columbia_blood_agar_base_oxoid_39g_formulation | Columbia blood agar base (Oxoid 39 g formulation) | kgmicrobe.ingredient:columbia_blood_agar_base_oxoid_39g_formulation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:columbia_broth_bbl_togo_m2256 | Columbia broth BBL formulation(TOGO M2256) | kgmicrobe.ingredient:columbia_broth_bbl_togo_m2256 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:complan | Complan | kgmicrobe.ingredient:complan | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:corn_steep_liquor | corn steep liquor | kgmicrobe.ingredient:corn_steep_liquor | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:corn_steep_powder | Corn steep powder | kgmicrobe.ingredient:corn_steep_powder | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:crystalsea_marine_mix | CrystalSea Marine Mix (Marine Enterprises International) | kgmicrobe.ingredient:crystalsea_marine_mix | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| cas:69833-18-7 | DL-Asparagine monohydrate | CHEBI:22653 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:dsmz125_vitamin_k1_solution | DSMZ solution 125 vitamin K1 solution | kgmicrobe.ingredient:dsmz125_vitamin_k1_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:dsmz1783_solution1 | DSMZ1783 Solution1 mineral stock | kgmicrobe.ingredient:dsmz1783_solution1 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:dsmz1783_solution3 | DSMZ1783 Solution3 ferric ammonium citrate stock | kgmicrobe.ingredient:dsmz1783_solution3 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:dsmz1783_solution5 | DSMZ1783 Solution5 Bacto peptone stock | kgmicrobe.ingredient:dsmz1783_solution5 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:dsmz5980_wolins_vitamin_solution_10x | DSMZ solution 5980 Wolin's vitamin solution (10x) | kgmicrobe.ingredient:dsmz5980_wolins_vitamin_solution_10x | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:dsmz_1009_artificial_seawater | DSMZ 1009 Artificial seawater (32 g sea salt per litre water) | kgmicrobe.ingredient:dsmz_1009_artificial_seawater | kgmicrobe.ingredient | FALLBACK_REGISTRY | 2 |
+| kgmicrobe.ingredient:dsmz_161_modified_wolin_mineral_solution | DSMZ 161 modified Wolin mineral solution | kgmicrobe.ingredient:dsmz_161_modified_wolin_mineral_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:dsmz_611_synthetic_seawater_mix | DSMZ 611 Synthetic seawater mix | kgmicrobe.ingredient:dsmz_611_synthetic_seawater_mix | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:dsmz_781_horse_dung_extract | DSMZ 781 Horse dung extract | kgmicrobe.ingredient:dsmz_781_horse_dung_extract | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:dsmz_878_fe_citrate_001m_stock | DSMZ 878 Fe citrate 0.01 M stock | kgmicrobe.ingredient:dsmz_878_fe_citrate_001m_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:dsmz_946a_synthetic_seawater_2x | DSMZ 946a Synthetic seawater (2 x conc.) | kgmicrobe.ingredient:dsmz_946a_synthetic_seawater_2x | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:daigo_imk_medium | Daigo IMK medium (Wako 398-01333) | kgmicrobe.ingredient:daigo_imk_medium | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| MICRO:0002115 | Defibrinated blood (species unspecified) | MICRO:0002115 | MICRO | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:wilkins_chalgren_cm0643_powder | Wilkins-Chalgren medium powder (Oxoid CM0643) | kgmicrobe.ingredient:wilkins_chalgren_cm0643_powder | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:desiccated_ox_bile | Desiccated ox bile | CHEBI:752954 | CHEBI | NARROW_MATCH | 0 |
+| CHEBI:30621 | diarsenic trioxide | CHEBI:30621 | CHEBI | MANUAL_CURATION | Unknown |
+| kgmicrobe.ingredient:diced_potato | Diced potato | kgmicrobe.ingredient:diced_potato | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:dichloran_glycerol_agar_base | Dichloran-glycerol agar base (source2177) | kgmicrobe.ingredient:dichloran_glycerol_agar_base | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:dsmz_1673_1677_1678_magnesium_sulfate_heptahydrate_stock_350g_l | Magnesium sulfate heptahydrate stock 350 g/L (DSMZ 1673/1677/1678) | kgmicrobe.ingredient:dsmz_1673_1677_1678_magnesium_sulfate_heptahydrate_stock_350g_l | kgmicrobe.ingredient | FALLBACK_REGISTRY | 6 |
+| kgmicrobe.ingredient:duchefa_p1001_plant_agar | Plant agar (Duchefa P1001) | kgmicrobe.ingredient:duchefa_p1001_plant_agar | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:ebios | Asahi EBIOS dried-yeast tablets | kgmicrobe.ingredient:ebios | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:ezmix_n_z_amine_a | EZMix N-Z-Amine A | kgmicrobe.ingredient:ezmix_n_z_amine_a | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:eiken_poremedia_bcye_alpha_agar | POREMEDIA B-CYE alpha agar (Eiken) | kgmicrobe.ingredient:eiken_poremedia_bcye_alpha_agar | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| CHEBI:42266 | ethane | CHEBI:42266 | CHEBI | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:ethanol_95_percent_basis_unspecified_stock | Ethanol (95% nominal stock, basis unspecified) | kgmicrobe.ingredient:ethanol_95_percent_basis_unspecified_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| cas:1170-02-1 | Ethylenediamine-di(o-hydroxyphenyl)acetic acid | CHEBI:35692 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:fbs_flow_56c_30min_m2888 | Flow fetal bovine serum heated at 56 C for 30 min (TOGO M2888) | NCIT:C113696 | NCIT | NARROW_MATCH | Unknown |
+| mesh:M0313825 | Fe(III)-EDTA, ammonium salt | mesh:M0313825 | MESH | EXACT_MATCH | Unknown |
+| mesh:M0315963 | Ferric sulfate hexahydrate | mesh:M0315963 | MESH | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:fetal_bovine_serum_56c_60min_m2964 | Fetal bovine serum heated at 56 C for 60 min (TOGO M2964) | NCIT:C113696 | NCIT | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:filtered_rabbit_serum_56c_30min_jcm946 | Filter-sterilized rabbit serum heated at 56 C for 30 min (JCM 946) | MICRO:0002392 | MICRO | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:filtered_tomato_juice_ph7 | filtered tomato juice adjusted to pH 7.0 | MICRO:0000556 | MICRO | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:fish_meat_extract | Fish meat extract | kgmicrobe.ingredient:fish_meat_extract | kgmicrobe.ingredient | FALLBACK_REGISTRY | 3 |
+| kgmicrobe.ingredient:fresh_egg_mixture | Fresh egg mixture (DSMZ 354) | kgmicrobe.ingredient:fresh_egg_mixture | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:gam_broth_mod_powder | GAM Broth mod. powder | kgmicrobe.ingredient:gam_broth_mod_powder | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:gam_broth_powder | GAM Broth powder | kgmicrobe.ingredient:gam_broth_powder | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:gyp_sodium_acetate_mineral_salts_broth_jcm68 | GYP-sodium acetate-mineral salts broth | kgmicrobe.ingredient:gyp_sodium_acetate_mineral_salts_broth_jcm68 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:gamborg_b5_medium_incl_vitamins | Gamborg B5 medium including vitamins (Duchefa G0210) | kgmicrobe.ingredient:gamborg_b5_medium_incl_vitamins | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:gamma_irradiated_fetal_calf_serum_10109_155 | Sterile gamma-irradiated fetal calf serum, Invitrogen 10109-155 | NCIT:C113696 | NCIT | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:gelatin_peptone | Peptone from gelatin | kgmicrobe.ingredient:gelatin_peptone | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:gibco11120_mem_vitamin_solution_100x | Gibco 11120 MEM vitamin solution 100X | kgmicrobe.ingredient:gibco11120_mem_vitamin_solution_100x | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:glucose_20_percent_wv_nominal_stock | Glucose solution (20% w/v nominal stock) | kgmicrobe.ingredient:glucose_20_percent_wv_nominal_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| CHEBI:17750 | glycine betaine | CHEBI:17750 | CHEBI | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:graces_insect_medium | Grace's insect medium (Sigma G8142, 1x) | kgmicrobe.ingredient:graces_insect_medium | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| mesh:M0085998 | N-(hydroxyethyl)ethylenediaminetriacetic acid | mesh:M0085998 | MESH | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:hepes_koh_1m_nominal_stock | HEPES-KOH buffer (1 M nominal stock) | kgmicrobe.ingredient:hepes_koh_1m_nominal_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:hs_medium_base_togo_m2643 | HS medium base (TOGO M2643) | kgmicrobe.ingredient:hs_medium_base_togo_m2643 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.compound:hexaammonium_heptamolybdate_dihydrate | Hexaammonium heptamolybdate dihydrate | CHEBI:35505 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:hipolypepton | Hipolypepton | mesh:D010461 | MESH | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:horikoshi_i_medium | Horikoshi-I medium (JCM 181) | kgmicrobe.ingredient:horikoshi_i_medium | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:horse_serum_56c_30min_atcc243 | Horse serum heated at 56 C for 30 min (ATCC 243) | MICRO:0001235 | MICRO | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:human_serum_56c_30min_dsmz1895 | Human serum heated at 56 C for 30 min (DSMZ 1895) | UBERON:0001977 | UBERON | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:hy_case_amino | Hy-Case Amino | kgmicrobe.ingredient:hy_case_amino | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:hydrochloric_acid_01m_nominal_stock | Hydrochloric acid (0.1 M nominal stock) | kgmicrobe.ingredient:hydrochloric_acid_01m_nominal_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:imdm_prepared_medium_dsmz1193_1198 | IMDM prepared basal medium (DSMZ1193/1198) | kgmicrobe.ingredient:imdm_prepared_medium_dsmz1193_1198 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:isp_1_difco | ISP Medium1 powder (Difco) | kgmicrobe.ingredient:isp_1_difco | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:isp_7_himedia_m362 | ISP 7 medium powder (HiMedia M362) | kgmicrobe.ingredient:isp_7_himedia_m362 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:inactivated_rabbit_serum_gibco03706120m | Inactivated rabbit serum, Gibco 037-06120M | MICRO:0002392 | MICRO | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:inorganic_salts_starch_agar | Inorganic salts-starch agar | kgmicrobe.ingredient:inorganic_salts_starch_agar | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| cas:16399-77-2 | Iron(II) chloride dihydrate | CHEBI:30812 | CHEBI | NARROW_MATCH | Unknown |
+| cas:20908-72-9 | Iron(II) sulfate tetrahydrate | CHEBI:75832 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:iron_precipitate_suspension_jcm_1030 | Ferrihydrite suspension (JCM 1030) | kgmicrobe.ingredient:iron_precipitate_suspension_jcm_1030 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:iron_precipitate_suspension_jcm_411 | Poorly crystalline iron(III) oxide suspension (JCM 411) | kgmicrobe.ingredient:iron_precipitate_suspension_jcm_411 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm1036_ferric_chloride_stock | JCM1036 fresh ferric chloride stock | kgmicrobe.ingredient:jcm1036_ferric_chloride_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm1097_rst_vitamin_solution | JCM 1097 RST vitamin solution | kgmicrobe.ingredient:jcm1097_rst_vitamin_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm1100_vitamin_solution_a_1000x | JCM 1100 vitamin solution A (1000x) | kgmicrobe.ingredient:jcm1100_vitamin_solution_a_1000x | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm1100_vitamin_solution_b_1000x | JCM 1100 vitamin solution B (1000x) | kgmicrobe.ingredient:jcm1100_vitamin_solution_b_1000x | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm1130_vitamin_solution_i | JCM 1130 vitamin solution I | kgmicrobe.ingredient:jcm1130_vitamin_solution_i | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm1267_ferric_sulfate_10_percent_acid_stock | Ferric sulfate 10% stock in 0.01 N sulfuric acid (JCM 1267) | kgmicrobe.ingredient:jcm1267_ferric_sulfate_10_percent_acid_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm1419_modified_a5_stock | JCM1419 Modified A5 stock | kgmicrobe.ingredient:jcm1419_modified_a5_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm1430_ferrous_sulfate_hcl_stock | JCM1430 ferrous sulfate stock in hydrochloric acid | kgmicrobe.ingredient:jcm1430_ferrous_sulfate_hcl_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm296_vitamins_mix_solution | JCM 296 vitamins mix solution | kgmicrobe.ingredient:jcm296_vitamins_mix_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm510_methane_air_50_50 | JCM 510 methane-air 50:50 blend | kgmicrobe.ingredient:jcm510_methane_air_50_50 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm515_vitamin_b12_20ug_ml_stock | JCM 515 vitamin B12 20 microgram per ml stock | kgmicrobe.ingredient:jcm515_vitamin_b12_20ug_ml_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm574_ammonium_chloride_1m_stock | JCM574 ammonium chloride1M stock | kgmicrobe.ingredient:jcm574_ammonium_chloride_1m_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm574_mds_salt_water | JCM 574 MDS salt water | kgmicrobe.ingredient:jcm574_mds_salt_water | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm579_sodium_acetate_1m_stock | JCM579 sodium acetate1M stock | kgmicrobe.ingredient:jcm579_sodium_acetate_1m_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm628_top_layer | JCM 628 freshwater top layer | MICRO:0001408 | MICRO | NARROW_MATCH | 0 |
+| kgmicrobe.ingredient:jcm629_top_layer | JCM 629 saltwater top layer | MICRO:0001408 | MICRO | NARROW_MATCH | 0 |
+| kgmicrobe.ingredient:jcm647_vitamin_b12_2mg_ml_stock | JCM 647 vitamin B12 2 milligram per ml stock | kgmicrobe.ingredient:jcm647_vitamin_b12_2mg_ml_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm830_sodium_lactate_1m_stock | JCM830 sodium lactate1M stock | kgmicrobe.ingredient:jcm830_sodium_lactate_1m_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm898_vitamin_solution | JCM 898 vitamin solution | kgmicrobe.ingredient:jcm898_vitamin_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm915_vitamin_solution | JCM 915 vitamin solution | kgmicrobe.ingredient:jcm915_vitamin_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm923_major_metals_stock | JCM 923 major metals stock | kgmicrobe.ingredient:jcm923_major_metals_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm_1079_trace_element_solution | JCM 1079 trace element solution | kgmicrobe.ingredient:jcm_1079_trace_element_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_1130_mineral_solution_ii | JCM 1130 mineral solution II | kgmicrobe.ingredient:jcm_1130_mineral_solution_ii | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_1269_artificial_seawater_4x | JCM 1269 Artificial seawater (4x) | kgmicrobe.ingredient:jcm_1269_artificial_seawater_4x | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:jcm_1353_mineral_solution_a | JCM 1353 mineral solution A | kgmicrobe.ingredient:jcm_1353_mineral_solution_a | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_1355_modified_trace_minerals | JCM 1355 modified trace minerals | kgmicrobe.ingredient:jcm_1355_modified_trace_minerals | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_1365_selenite_tungustate_solution | JCM 1365 selenite-tungustate solution | kgmicrobe.ingredient:jcm_1365_selenite_tungustate_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_1474_solution_a | JCM 1474 Solution A | kgmicrobe.ingredient:jcm_1474_solution_a | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_1474_solution_b | JCM 1474 Solution B | kgmicrobe.ingredient:jcm_1474_solution_b | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_187_fecl2_solution | JCM 187 FeCl2 solution | kgmicrobe.ingredient:jcm_187_fecl2_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_265_wolfe_mineral_solution | JCM 265 Wolfe mineral solution | kgmicrobe.ingredient:jcm_265_wolfe_mineral_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_401_quinic_acid_5mm_stock | JCM 401 quinic acid 5 mM stock | kgmicrobe.ingredient:jcm_401_quinic_acid_5mm_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_443_lb_agar | LB agar (JCM443 formulation) | kgmicrobe.ingredient:jcm_443_lb_agar | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_492_modified_mj_synthetic_seawater | JCM 492 Modified MJ synthetic seawater | kgmicrobe.ingredient:jcm_492_modified_mj_synthetic_seawater | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:jcm_512_dl_minerals | JCM 512 DL minerals | kgmicrobe.ingredient:jcm_512_dl_minerals | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:jcm_521_reducing_agent_solution | JCM 521 reducing agent solution | kgmicrobe.ingredient:jcm_521_reducing_agent_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_628_modified_wolfe_solution | JCM 628 modified Wolfe solution | kgmicrobe.ingredient:jcm_628_modified_wolfe_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_651_artificial_seawater_05x | JCM 651 Artificial seawater (0.5 x) | kgmicrobe.ingredient:jcm_651_artificial_seawater_05x | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:jcm_852_se_w_solution | JCM 852 Se/W solution | kgmicrobe.ingredient:jcm_852_se_w_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_899_trace_element_solution | JCM 899 trace element solution | kgmicrobe.ingredient:jcm_899_trace_element_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_910_artificial_seawater_1x | JCM 910 Artificial seawater (1.0 x) | kgmicrobe.ingredient:jcm_910_artificial_seawater_1x | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:jcm_915_modified_wolfe_mineral_solution | JCM 915 modified Wolfe mineral solution | kgmicrobe.ingredient:jcm_915_modified_wolfe_mineral_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:junlon_pw110_hobbs_source | Junlon PW110 (Hobbs source product) | kgmicrobe.ingredient:junlon_pw110_hobbs_source | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:kp_buffer_nbrc_857_936 | KP buffer stock (NBRC 857 and 936) | kgmicrobe.ingredient:kp_buffer_nbrc_857_936 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:komodo_485_ore_material | KOMODO485 ore material (pyrite given as example) | kgmicrobe.ingredient:komodo_485_ore_material | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:kyokuto_nutrient_broth_powder_551_02480_7 | Kyokuto Nutrient Broth Powder551-02480-7 | kgmicrobe.ingredient:kyokuto_nutrient_broth_powder_551_02480_7 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:l15_prepared_medium_dsmz1670 | L15 prepared basal medium (DSMZ1670) | kgmicrobe.ingredient:l15_prepared_medium_dsmz1670 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:lb_broth_lennox_difco | LB broth Lennox powder (BD Difco) | kgmicrobe.ingredient:lb_broth_lennox_difco | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| mesh:M0313204 | lanthanum(III) nitrate hexahydrate | mesh:M0313204 | MESH | CAS_RN_LOOKUP | 0 |
+| kgmicrobe.ingredient:lab_lemco_powder | Lab Lemco powder | kgmicrobe.ingredient:lab_lemco_powder | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:laked_horse_blood_hema_m2932 | Laked horse blood, Hema Resource and Supply (TOGO M2932) | MICRO:0001234 | MICRO | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:larch_arabinogalactan | Larch arabinogalactan | CHEBI:27569 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:larchwood_xylan | Larchwood xylan | kgmicrobe.ingredient:larchwood_xylan | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:leptospira_enrichment_emjh_dsmz1113 | Leptospira Enrichment EMJH (DSMZ1113) | kgmicrobe.ingredient:leptospira_enrichment_emjh_dsmz1113 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:leptospira_medium_base_emjh | Leptospira Medium Base EMJH (Difco) | kgmicrobe.ingredient:leptospira_medium_base_emjh | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| cas:12007-60-2 | Li2B4O7 | CHEBI:190479 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:linsmaier_skoog_medium_including_vitamins | Duchefa L0230 Linsmaier and Skoog medium including vitamins | kgmicrobe.ingredient:linsmaier_skoog_medium_including_vitamins | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:mpbiomedical_lipoprotein_concentrate_dsmz1555 | MPBiomedical lipoprotein concentrate (DSMZ1555) | kgmicrobe.ingredient:mpbiomedical_lipoprotein_concentrate_dsmz1555 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:live_pressed_starch_free_bakers_yeast_m2578 | Live pressed starch-free bakers yeast (TOGO M2578 input) | FOODON:03413797 | FOODON | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:m17_scharlau_preparation_m2230 | M17 Scharlau preparation (TOGO M2230) | kgmicrobe.ingredient:m17_scharlau_preparation_m2230 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:m2231_sterile_air | TOGO M2231 sterile air carrier gas | kgmicrobe.ingredient:m2231_sterile_air | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:m2sgc_broth_togo_m2789 | M2SGC broth (TOGO M2789) | kgmicrobe.ingredient:m2sgc_broth_togo_m2789 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:m9_salts_5x_togo_m2790 | M9 salts 5x stock (TOGO M2790) | kgmicrobe.ingredient:m9_salts_5x_togo_m2790 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:mem_nonessential_amino_acids_100x_gibco11140 | MEM non-essential amino acids solution, 100x (Gibco 11140) | kgmicrobe.ingredient:mem_nonessential_amino_acids_100x_gibco11140 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:mkp_medium_mediadive1895 | MKP medium (MediaDive1895 solution6635) | kgmicrobe.ingredient:mkp_medium_mediadive1895 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| cas:17830-05-6 | Magnesium sulfate dihydrate | CHEBI:32599 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:malted_wheat_meal | Malted wheat meal | kgmicrobe.ingredient:malted_wheat_meal | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:mediadive_607_mineral_solution | MediaDive 607 mineral solution | kgmicrobe.ingredient:mediadive_607_mineral_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:mediadive_2154_magnesium_sulfate_heptahydrate_stock | Magnesium sulfate heptahydrate stock 7.5 g/L (MediaDive 2154) | kgmicrobe.ingredient:mediadive_2154_magnesium_sulfate_heptahydrate_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 6 |
+| kgmicrobe.ingredient:medium_d_base_togo_m2241 | Medium D base (TOGO M2241) | kgmicrobe.ingredient:medium_d_base_togo_m2241 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| CHEBI:16007 | methanethiol | CHEBI:16007 | CHEBI | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:methanol_utilizing_bacteria_medium_b_jcm79 | Methanol-utilizing bacteria medium B (JCM79 source recipe) | kgmicrobe.ingredient:methanol_utilizing_bacteria_medium_b_jcm79 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:mineral_medium_base_jcm521 | Mineral medium base (JCM521) | kgmicrobe.ingredient:mineral_medium_base_jcm521 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:modified_chopped_meat_agar_base_atcc1490 | Modified chopped meat agar base (ATCC1490 branch in TOGO M2574/M2618) | kgmicrobe.ingredient:modified_chopped_meat_agar_base_atcc1490 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:mueller_hinton_broth_preparation_m2937 | Mueller-Hinton broth preparation (TOGO M2937) | kgmicrobe.ingredient:mueller_hinton_broth_preparation_m2937 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:mueller_hinton_ii_agar | Mueller Hinton II agar (BD-BBL) | kgmicrobe.ingredient:mueller_hinton_ii_agar | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:murashige_skoog_medium | Murashige and Skoog basal medium (Duchefa M0221) | kgmicrobe.ingredient:murashige_skoog_medium | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:nbrc1020_vitamin_solution | NBRC 1020 vitamin solution | kgmicrobe.ingredient:nbrc1020_vitamin_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:nbrc1226_vitamin_solution | NBRC 1226 vitamin solution | kgmicrobe.ingredient:nbrc1226_vitamin_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:nbrc1321_vitamin_solution | NBRC 1321 vitamin solution | kgmicrobe.ingredient:nbrc1321_vitamin_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:nbrc1339_calcium_chloride_stock | NBRC1339 calcium chloride stock,0.1M | kgmicrobe.ingredient:nbrc1339_calcium_chloride_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:nbrc1339_phenanthrene_dmso_stock | NBRC1339 phenanthrene stock,250mM in DMSO | kgmicrobe.ingredient:nbrc1339_phenanthrene_dmso_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:nbrc1356_mineral_base1_supernatant | NBRC 1356 mineral base 1 supernatant | kgmicrobe.ingredient:nbrc1356_mineral_base1_supernatant | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:nbrc1356_mineral_base_2 | NBRC 1356 mineral base 2 | kgmicrobe.ingredient:nbrc1356_mineral_base_2 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:nbrc1356_vitamin_solution | NBRC 1356 vitamin solution | kgmicrobe.ingredient:nbrc1356_vitamin_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:nbrc361_neutralized_sulfide_stock | NBRC361 neutralized sulfide stock | kgmicrobe.ingredient:nbrc361_neutralized_sulfide_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:nbrc881_tween80_stock | NBRC881 Tween80 stock | kgmicrobe.ingredient:nbrc881_tween80_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:nbrc943_metal_salt_44_stock | NBRC943 Metal salt solution44 | kgmicrobe.ingredient:nbrc943_metal_salt_44_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:nbrc_1096_one_fifth_marine_preparation | 1/5 Marine preparation (NBRC1096 recipe family) | kgmicrobe.ingredient:nbrc_1096_one_fifth_marine_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_1339_10xm9_solution | NBRC 1339 10xM9 solution | kgmicrobe.ingredient:nbrc_1339_10xm9_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_1378_fenaedta_stock | NBRC 1378 FeNaEDTA stock | kgmicrobe.ingredient:nbrc_1378_fenaedta_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_323_solution_a | NBRC 323 Solution A | kgmicrobe.ingredient:nbrc_323_solution_a | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_943_modified_hutner_solution | NBRC 943 modified Hutner solution | kgmicrobe.ingredient:nbrc_943_modified_hutner_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_971_solution_a | NBRC 971 Solution A | kgmicrobe.ingredient:nbrc_971_solution_a | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_971_solution_b | NBRC 971 Solution B | kgmicrobe.ingredient:nbrc_971_solution_b | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_989_c_solution | NBRC 989 C solution | kgmicrobe.ingredient:nbrc_989_c_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_989_k_solution | NBRC 989 K solution | kgmicrobe.ingredient:nbrc_989_k_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_989_m_solution | NBRC 989 M solution | kgmicrobe.ingredient:nbrc_989_m_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nta_ferric_chloride_trace_element_stock_12_8g_recipe | NTA–ferric chloride trace-element stock (12.8 g NTA nominal recipe) | kgmicrobe.ingredient:nta_ferric_chloride_trace_element_stock_12_8g_recipe | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| cas:18662-53-8 | Trisodium nitrilotriacetate monohydrate | CHEBI:132766 | CHEBI | NARROW_MATCH | 0 |
+| CHEBI:100147 | nalidixic acid | CHEBI:100147 | CHEBI | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:nbrc1429_seawater_175pct | NBRC 1429 seawater at stated 1.75 percent salinity | kgmicrobe.ingredient:nbrc1429_seawater_175pct | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc14_corn_fish_feed | NBRC 14 corn and fish meal bird feed | kgmicrobe.ingredient:nbrc14_corn_fish_feed | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc15_treated_v8_supernatant | NBRC 15 calcium-carbonate-treated V8 supernatant | kgmicrobe.ingredient:nbrc15_treated_v8_supernatant | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc355_acid_whey | NBRC 355 acid-precipitated milk supernatant | kgmicrobe.ingredient:nbrc355_acid_whey | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc985_sterilized_natural_seawater | NBRC 985 sterilized natural seawater | kgmicrobe.ingredient:nbrc985_sterilized_natural_seawater | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_seawater_2pct | NBRC seawater at stated 2 percent salinity | kgmicrobe.ingredient:nbrc_seawater_2pct | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_824_neutralized_0_2_m_na_terephthalate_stock | NBRC824 neutralized 0.2 M Na-terephthalate stock | kgmicrobe.ingredient:nbrc_824_neutralized_0_2_m_na_terephthalate_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| cas:13477-89-9 | NdCl3 x 6 H2O | CHEBI:37280 | CHEBI | NARROW_MATCH | 0 |
+| kgmicrobe.ingredient:newborn_calf_serum_komodo1021 | Sterile newborn calf serum (KOMODO1021 selected variant; DSMZ1021) | MICRO:0001709 | MICRO | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:nissui_potato_dextrose_agar | Potato Dextrose Agar (Nissui) | kgmicrobe.ingredient:nissui_potato_dextrose_agar | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:non_nutrient_medium_carrier_mediadive_p4 | Non-Nutrient Medium carrier (MediaDive P4) | kgmicrobe.ingredient:non_nutrient_medium_carrier_mediadive_p4 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:dsmz_585_oxoid_cye_bcye_preparation | Oxoid CYE with BCYE supplement (DSMZ585 preparation) | kgmicrobe.ingredient:dsmz_585_oxoid_cye_bcye_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:oat_spelt_xylan | Oat-spelt xylan preparation | kgmicrobe.ingredient:oat_spelt_xylan | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:organic_peat | Organic Peat | kgmicrobe.ingredient:organic_peat | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:oxoid_liver_broth_cm0077 | Oxoid Liver Broth(CM0077) | kgmicrobe.ingredient:oxoid_liver_broth_cm0077 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:oxoid_peptonised_milk | Oxoid peptonised milk | kgmicrobe.ingredient:oxoid_peptonised_milk | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:oxoid_sr0117_preston_campylobacter_supplement | Oxoid SR0117 Preston Campylobacter selective supplement | kgmicrobe.ingredient:oxoid_sr0117_preston_campylobacter_supplement | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:oxoid_special_peptone | Oxoid Special Peptone | kgmicrobe.ingredient:oxoid_special_peptone | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:penassay_broth_difco | Penassay Broth (Difco Antibiotic Medium3) | kgmicrobe.ingredient:penassay_broth_difco | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| MICRO:0001736 | Pfennig's medium II (DSMZ29) | MICRO:0001736 | MICRO | EXACT_MATCH | 0 |
+| kgmicrobe.ingredient:phosphate_buffer_jcm_1142_1143 | Phosphate buffer stock (JCM 1142 and 1143) | kgmicrobe.ingredient:phosphate_buffer_jcm_1142_1143 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| CHEBI:29069 | Phthalic acid | CHEBI:29069 | CHEBI | EXACT_MATCH | Unknown |
+| FOODON:00004510 | flour | FOODON:00004510 | FOODON | EXACT_MATCH | 0 |
+| kgmicrobe.ingredient:polyvitex_enrichment | PolyViteX enrichment supplement (bioMerieux) | kgmicrobe.ingredient:polyvitex_enrichment | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| cas:61630-98-6 | Poly hexamethylene carbonate | CHEBI:61433 | CHEBI | NARROW_MATCH | 0 |
+| kgmicrobe.ingredient:pooled_sterile_human_urine | Pooled sterile human urine | kgmicrobe.ingredient:pooled_sterile_human_urine | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:pulp_of_sour_stone_cherries | Pulp of sour stone cherries | kgmicrobe.ingredient:pulp_of_sour_stone_cherries | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:r2a_broth_daigo | R2A broth powder (DAIGO) | kgmicrobe.ingredient:r2a_broth_daigo | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| MICRO:0000541 | R2A medium | MICRO:0000541 | MICRO | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:rpmi_invitrogen_preparation_m2958 | RPMI Invitrogen preparation (TOGO M2958) | kgmicrobe.ingredient:rpmi_invitrogen_preparation_m2958 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm_26_r_agar | R agar (JCM26 preparation) | kgmicrobe.ingredient:jcm_26_r_agar | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:rabbit_serum_56c_60min_jcm144 | Rabbit serum heated at 56 C for 60 min (JCM 144) | MICRO:0002392 | MICRO | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:rabbit_serum_pelfreez31125 | Sterile non-hemolyzed young rabbit serum, Pel-Freez 31125 | MICRO:0002392 | MICRO | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:reinforced_clostridial_medium_difco | Reinforced clostridial medium (BD Difco) | kgmicrobe.ingredient:reinforced_clostridial_medium_difco | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| CHEBI:27810 | Resorcinol | CHEBI:27810 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50211 | retinol | CHEBI:50211 | CHEBI | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:riboflavin_solution_see_medium_no_462 | Riboflavin solution (JCM Medium 462) | kgmicrobe.ingredient:riboflavin_solution_see_medium_no_462 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:rice_extract_nbrc1372 | Rice extract (NBRC1372) | kgmicrobe.ingredient:rice_extract_nbrc1372 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:s6_medium | S6 liquid medium (JCM 90) | kgmicrobe.ingredient:s6_medium | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:si_medium_nippon_jozo_kyokai | SI medium powder (Nippon Jozo Kyokai) | kgmicrobe.ingredient:si_medium_nippon_jozo_kyokai | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:sazae_meat_pieces_nbrc1130 | Cut sazae turban-shell meat (NBRC 1130) | kgmicrobe.ingredient:sazae_meat_pieces_nbrc1130 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:schneider_drosophila_gibco_nbrc400 | Schneider Drosophila medium (Gibco; NBRC400) | kgmicrobe.ingredient:schneider_drosophila_gibco_nbrc400 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:selenite_tungstate_solution_see_medium_no_431 | JCM 431 selenite-tungstate solution | kgmicrobe.ingredient:selenite_tungstate_solution_see_medium_no_431 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| cas:7446-08-4 | Selenium dioxide | mesh:D064588 | MESH | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:seven_acid_vfa_mixture_acetate_dominant_recipe | Seven-acid volatile fatty acid mixture (17:6:4:1:1:1:1 nominal recipe) | kgmicrobe.ingredient:seven_acid_vfa_mixture_acetate_dominant_recipe | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:sigma_b5282_bold_modified_basal_50x_stock | Sigma B5282 Bold Modified Basal Freshwater Nutrient Solution50x | kgmicrobe.ingredient:sigma_b5282_bold_modified_basal_50x_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:sigma_d1501_calf_thymus_dna_sodium_salt | Sigma D1501 calf thymus DNA sodium salt | kgmicrobe.ingredient:sigma_d1501_calf_thymus_dna_sodium_salt | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:sigmacell_alpha_type_50 | Sigmacell cellulose Type 50 | kgmicrobe.ingredient:sigmacell_alpha_type_50 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| CHEBI:32130 | silver(1+) nitrate | CHEBI:32130 | CHEBI | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:small_dried_sardine | Small dried sardine | kgmicrobe.ingredient:small_dried_sardine | kgmicrobe.ingredient | FALLBACK_REGISTRY | 3 |
+| cas:7783-13-3 | Sodium ammonium hydrogen phosphate tetrahydrate | CHEBI:37586 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:sodium_hydroxide_1n_nominal_stock | Sodium hydroxide (1 N nominal stock) | kgmicrobe.ingredient:sodium_hydroxide_1n_nominal_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| cas:54-86-4 | Sodium nicotinate | CHEBI:15940 | CHEBI | NARROW_MATCH | Unknown |
+| cas:10102-23-5 | Sodium selenate decahydrate | CHEBI:77775 | CHEBI | NARROW_MATCH | 0 |
+| kgmicrobe.compound:sodium_tungstate_monohydrate | Sodium tungstate monohydrate | CHEBI:63940 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:standard_i_broth | Standard I Broth | kgmicrobe.ingredient:standard_i_broth | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:sterile_bovine_serum_56c_45min_dsmz840 | Sterile bovine serum heated at 56 C for 45 min (DSMZ 840) | UBERON:0001977 | UBERON | NARROW_MATCH | Unknown |
+| CHEBI:747199 | Strontium sulfate | CHEBI:747199 | CHEBI | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:sucrose_20_percent_stock | Sucrose 20% w/v stock (JCM1013) | kgmicrobe.ingredient:sucrose_20_percent_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 1 |
+| kgmicrobe.ingredient:sulfolobus_medium_atcc1256 | Sulfolobus medium (ATCC1256) | kgmicrobe.ingredient:sulfolobus_medium_atcc1256 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| CHEBI:191055 | TAPS | CHEBI:191055 | CHEBI | CAS_RN_LOOKUP | Unknown |
+| kgmicrobe.ingredient:tnm_fh_sigma_t3285 | TNM-FH insect medium1x (Sigma T3285) | kgmicrobe.ingredient:tnm_fh_sigma_t3285 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:togo_1146_1147_crotonic_acid_stock | TOGO 1146/1147 crotonic acid 0.5 M pH 7 stock | kgmicrobe.ingredient:togo_1146_1147_crotonic_acid_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_2262_hepes_naoh_stock | TOGO 2262 HEPES-NaOH 1 M pH 7.5 stock | kgmicrobe.ingredient:togo_2262_hepes_naoh_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_m2228_basal_broth | TOGO M2228 basal broth | kgmicrobe.ingredient:togo_m2228_basal_broth | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_m2554_pyrococcus_basal_preparation | TOGO M2554 Pyrococcus basal preparation | kgmicrobe.ingredient:togo_m2554_pyrococcus_basal_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_m2567_mineral_base_a | TOGO M2567 mineral base A | kgmicrobe.ingredient:togo_m2567_mineral_base_a | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:togo_m2567_mineral_base_b | TOGO M2567 mineral base B | kgmicrobe.ingredient:togo_m2567_mineral_base_b | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:togo_m2567_mineral_base_c | TOGO M2567 mineral base C | kgmicrobe.ingredient:togo_m2567_mineral_base_c | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:togo_m2567_mineral_base_d | TOGO M2567 mineral base D | kgmicrobe.ingredient:togo_m2567_mineral_base_d | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:togo_m3265_hydrochloric_acid_2m_stock | TOGO M3265 hydrochloric acid2M stock | kgmicrobe.ingredient:togo_m3265_hydrochloric_acid_2m_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| cas:7446-07-3 | Tellurium dioxide | CHEBI:33305 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.compound:thiamine_hcl_monohydrate | Thiamine-HCl monohydrate | kgmicrobe.compound:thiamine_hcl_monohydrate | kgmicrobe.compound | FALLBACK_REGISTRY | 6 |
+| kgmicrobe.ingredient:thiamine_solution_see_medium_no_403 | Thiamine Solution (see Medium No. 403) | kgmicrobe.ingredient:thiamine_solution_see_medium_no_403 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:tomato_extract | Tomato extract | kgmicrobe.ingredient:tomato_extract | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm_151_trace_minerals | JCM 151 trace minerals | kgmicrobe.ingredient:jcm_151_trace_minerals | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:jcm_284_trace_vitamins | JCM 284 trace vitamins solution | kgmicrobe.ingredient:jcm_284_trace_vitamins | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:tris_hcl_01m_ph75_nominal_buffer | Tris-HCl buffer (0.1 M, pH 7.5 nominal stock) | kgmicrobe.ingredient:tris_hcl_01m_ph75_nominal_buffer | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:tris_hcl_0_5m_ph_8_jcm_1061 | Tris-HCl 0.5 M pH 8 stock (JCM 1061) | kgmicrobe.ingredient:tris_hcl_0_5m_ph_8_jcm_1061 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:tris_hcl_1m_ph_7_5_dsmz_394_1137 | Tris-HCl 1 M pH 7.5 stock (DSMZ 394 1137) | kgmicrobe.ingredient:tris_hcl_1m_ph_7_5_dsmz_394_1137 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| cas:1185-53-1 | Tris hydrochloride salt | CHEBI:9754 | CHEBI | NARROW_MATCH | Unknown |
+| cas:6858-44-2 | Trisodium citrate pentahydrate | CHEBI:53258 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.compound:trisodium_citrate_trihydrate | Trisodium citrate x 3 H2O | CHEBI:53258 | CHEBI | NARROW_MATCH | 0 |
+| kgmicrobe.ingredient:trypticase_soy_broth_agar_dsmz535 | Trypticase soy broth agar (DSMZ535) | kgmicrobe.ingredient:trypticase_soy_broth_agar_dsmz535 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:tryptose_blood_agar_base_difco | Tryptose blood agar base, Difco | kgmicrobe.ingredient:tryptose_blood_agar_base_difco | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:union_carbide_sag_471 | Union Carbide SAG-471 antifoam | kgmicrobe.ingredient:union_carbide_sag_471 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:vfa_mix_jcm1130 | VFA mix (JCM1130) | kgmicrobe.ingredient:vfa_mix_jcm1130 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:veal_infusion_broth | Veal infusion broth | kgmicrobe.ingredient:veal_infusion_broth | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:vitamin_b12_solution_see_medium_no_403 | JCM 403 vitamin B12 solution | kgmicrobe.ingredient:vitamin_b12_solution_see_medium_no_403 | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| MICRO:0002399 | Water-lysed sheep blood | MICRO:0002399 | MICRO | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:wolfes_mineral_elixir_acidified_14_salt_nominal_recipe | Wolfe's mineral elixir (acidified fourteen-salt nominal recipe) | kgmicrobe.ingredient:wolfes_mineral_elixir_acidified_14_salt_nominal_recipe | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:wolfes_modified_mineral_elixir_nta_cobalt_nitrate_nominal_recipe | Wolfe's modified mineral elixir (NTA/cobalt nitrate nominal recipe) | kgmicrobe.ingredient:wolfes_modified_mineral_elixir_nta_cobalt_nitrate_nominal_recipe | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:allen_m2231_phosphate_stock | Allen M2231 phosphate stock (source K2HPO4·7H2O, 6 g/L) | kgmicrobe.ingredient:allen_m2231_phosphate_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:atcc_1249_component_i | ATCC 1249 Component I | kgmicrobe.ingredient:atcc_1249_component_i | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:atcc_1464_trace_metals | ATCC 1464 trace metals stock | kgmicrobe.ingredient:atcc_1464_trace_metals | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:atcc_1942_sulfide_5pct | ATCC 1942 nitrogen-autoclaved 5% sodium sulfide nonahydrate stock | kgmicrobe.ingredient:atcc_1942_sulfide_5pct | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:atcc_1943_sulfide_25pct | ATCC 1943 anaerobic 2.5% sodium sulfide nonahydrate stock | kgmicrobe.ingredient:atcc_1943_sulfide_25pct | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:atcc_461_castenholz_salts_2x | ATCC 461 Castenholz salts 2x | kgmicrobe.ingredient:atcc_461_castenholz_salts_2x | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:atcc_957_a5_trace_metals | ATCC 957 A5 trace metals stock | kgmicrobe.ingredient:atcc_957_a5_trace_metals | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:atcc_nitrosolobus_6n_naoh | ATCC Nitrosolobus phenol-red preparation 6 N NaOH reagent | kgmicrobe.ingredient:atcc_nitrosolobus_6n_naoh | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:azlocillin_nominal100mg_ml_togo_m2927 | Nominal 100 mg/mL azlocillin stock (KM2; TOGO M2927) | kgmicrobe.ingredient:azlocillin_nominal100mg_ml_togo_m2927 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:bbl_fluid_thioglycollate_bd211260 | BBL Fluid Thioglycollate Medium, BD211260 | kgmicrobe.ingredient:bbl_fluid_thioglycollate_bd211260 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:bd_difco_tc_yeastolate | BD Difco TC Yeastolate | kgmicrobe.ingredient:bd_difco_tc_yeastolate | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:bd_difco_yeast_carbon_base_family | BD Difco yeast carbon base | kgmicrobe.ingredient:bd_difco_yeast_carbon_base_family | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:bd_difco_ynb_without_amino_acids_and_ammonium_sulfate_family | BD Difco yeast nitrogen base without amino acids and ammonium sulfate | kgmicrobe.ingredient:bd_difco_ynb_without_amino_acids_and_ammonium_sulfate_family | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:bd_difco_ynb_without_amino_acids_family | BD Difco yeast nitrogen base without amino acids | kgmicrobe.ingredient:bd_difco_ynb_without_amino_acids_family | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:bicarbonate_basal_medium_togo_m2185 | Bicarbonate basal medium, BBM (TOGO M2185) | kgmicrobe.ingredient:bicarbonate_basal_medium_togo_m2185 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:carbonate_1m_ph10_jcm1452 | 1 M NaHCO3 / Na2CO3 buffer, pH 10.0 (JCM 1452) | kgmicrobe.ingredient:carbonate_1m_ph10_jcm1452 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:carbonate_paired100mm_ph10_nbrc944 | 100 mM NaHCO3 / 100 mM Na2CO3 buffer, pH 10 (NBRC 944) | kgmicrobe.ingredient:carbonate_paired100mm_ph10_nbrc944 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:citric_monohydrate_48gl_stock | Citric acid monohydrate 4.8 g/L stock (TOGO M2231) | kgmicrobe.ingredient:citric_monohydrate_48gl_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:concentrated_sulfuric_acid_assay_unspecified | Concentrated sulfuric acid preparation (assay unspecified) | kgmicrobe.ingredient:concentrated_sulfuric_acid_assay_unspecified | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:deionized_water | Deionized water | CHEBI:15377 | CHEBI | NARROW_MATCH | 0 |
+| kgmicrobe.ingredient:denger2010_racemic_sodium_sulfolactate | Racemic sodium 3-sulfolactate, Denger2010 preparation | CHEBI:38023 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:double_distilled_water | Double-distilled water | CHEBI:15377 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:dried_yeast_material | Dried yeast material | kgmicrobe.ingredient:dried_yeast_material | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:dsmz1245_sugar_stock_s5688 | DSMZ1245 Sugar Stock Solution (MediaDive S5688) | kgmicrobe.ingredient:dsmz1245_sugar_stock_s5688 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:dsmz161_acidified_ferrous_sulfate_stock | DSMZ 161 acidified 0.1% w/v ferrous sulfate heptahydrate stock | kgmicrobe.ingredient:dsmz161_acidified_ferrous_sulfate_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:dsmz40_cde_mixed_preparation | DSMZ 40 mixed C/D/E preparation | kgmicrobe.ingredient:dsmz40_cde_mixed_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:dsmz492_copper_sulfate_hydrate_0_1pct_wv_stock | DSMZ492 copper sulfate hydrate stock (0.1% w/v) | kgmicrobe.ingredient:dsmz492_copper_sulfate_hydrate_0_1pct_wv_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:dsmz498_nickel_ammonium_sulfate_0_1pct_wv_stock | DSMZ498 nickel ammonium sulfate stock (0.1% w/v) | kgmicrobe.ingredient:dsmz498_nickel_ammonium_sulfate_0_1pct_wv_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | 0 |
+| kgmicrobe.ingredient:dsmz88a_sulfuric_acid_1n | DSMZ 88a 1 N sulfuric acid preparation | kgmicrobe.ingredient:dsmz88a_sulfuric_acid_1n | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:dsmz_1033_ferric_chloride_0p17_mm_stock | DSMZ 1033 ferric chloride hexahydrate 0.17 mM stock | kgmicrobe.ingredient:dsmz_1033_ferric_chloride_0p17_mm_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:dsmz_104_8n_naoh | DSMZ 104 pH-adjustment 8 N NaOH reagent | kgmicrobe.ingredient:dsmz_104_8n_naoh | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:dsmz_s777_selenite_tungstate_solution | DSMZ S777 Selenite-tungstate solution | kgmicrobe.ingredient:dsmz_s777_selenite_tungstate_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:dsmz_trace_2n_naoh | DSMZ trace-preparation 2 N NaOH reagent | kgmicrobe.ingredient:dsmz_trace_2n_naoh | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:ferric_ammonium_edta_4mgml_dsmz1132 | Ferric ammonium EDTA4mg/mL stock (DSMZ1132) | kgmicrobe.ingredient:ferric_ammonium_edta_4mgml_dsmz1132 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:ferrous_ammonium_sulfate_heptahydrate_nominal_0_1_percent_wv_stock | Nominal 0.1% w/v ferrous ammonium sulfate heptahydrate stock | kgmicrobe.ingredient:ferrous_ammonium_sulfate_heptahydrate_nominal_0_1_percent_wv_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:ferrous_sulfate_002m_nbrc213 | 0.02 M FeSO4 stock (NBRC213) | kgmicrobe.ingredient:ferrous_sulfate_002m_nbrc213 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:ferrous_sulfate_heptahydrate_02_percent_wv_togo_m2649 | 0.2% w/v ferrous sulfate heptahydrate stock (TOGO M2649) | kgmicrobe.ingredient:ferrous_sulfate_heptahydrate_02_percent_wv_togo_m2649 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:flucloxacillin_nominal100mg_ml_togo_m2927 | Nominal 100 mg/mL flucloxacillin stock (KM2; TOGO M2927) | kgmicrobe.ingredient:flucloxacillin_nominal100mg_ml_togo_m2927 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:hcl_1n_stock | 1 N HCl stock | kgmicrobe.ingredient:hcl_1n_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:hcl_6n_stock | 6 N HCl stock | kgmicrobe.ingredient:hcl_6n_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:hepes_2m_ph7_jcm556_1200 | 2 M HEPES buffer, pH 7.0 (JCM 556 / 1200) | kgmicrobe.ingredient:hepes_2m_ph7_jcm556_1200 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:hepes_50mm_ph7_8_utex | 50 mM HEPES buffer, pH 7.8 (UTEX vitamin stocks) | kgmicrobe.ingredient:hepes_50mm_ph7_8_utex | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm1182_sulfuric_acid_001m | JCM 1182 0.01 M sulfuric acid preparation | kgmicrobe.ingredient:jcm1182_sulfuric_acid_001m | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm1229_1272_solution_a | JCM1229 and JCM1272 Solution A | kgmicrobe.ingredient:jcm1229_1272_solution_a | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm1231_bg_fpc | JCM1231 BG-FPC stock | kgmicrobe.ingredient:jcm1231_bg_fpc | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm1404_cellobiose_solution_10pct | JCM1404 10% cellobiose solution | kgmicrobe.ingredient:jcm1404_cellobiose_solution_10pct | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm149_standard_mineral_base | JCM 149 standard mineral base | kgmicrobe.ingredient:jcm149_standard_mineral_base | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm167_precarbonate_basal_agar | JCM 167 pre-carbonate basal agar | kgmicrobe.ingredient:jcm167_precarbonate_basal_agar | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm378_preaddition_basal_preparation | JCM 378 pre-addition basal preparation | kgmicrobe.ingredient:jcm378_preaddition_basal_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm382_acidified_ferrous_sulfate_solution | JCM 382 acidified ferrous sulfate preparation | kgmicrobe.ingredient:jcm382_acidified_ferrous_sulfate_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm382_basal_salts_preparation | JCM 382 basal salts preparation | kgmicrobe.ingredient:jcm382_basal_salts_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm414_calcium_magnesium_trace_solution | JCM 414 calcium-magnesium trace-metal preparation | kgmicrobe.ingredient:jcm414_calcium_magnesium_trace_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm438_preaddition_basal_preparation | JCM 438 pre-addition basal preparation | kgmicrobe.ingredient:jcm438_preaddition_basal_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm462_463_preaddition_basal_preparation | JCM 462/463 shared pre-addition basal preparation | kgmicrobe.ingredient:jcm462_463_preaddition_basal_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm480_preaddition_basal_preparation | JCM 480 pre-addition basal preparation | kgmicrobe.ingredient:jcm480_preaddition_basal_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm525_mineral_yeast_basal_preparation | JCM 525 mineral-yeast basal preparation | kgmicrobe.ingredient:jcm525_mineral_yeast_basal_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm537_preaddition_basal_preparation | JCM 537 pre-addition basal preparation | kgmicrobe.ingredient:jcm537_preaddition_basal_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm573_preaddition_basal_preparation | JCM 573 pre-addition basal preparation | kgmicrobe.ingredient:jcm573_preaddition_basal_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm600_water_saturated_toluene_stock | JCM600 water-saturated toluene stock, 5.0 mM | kgmicrobe.ingredient:jcm600_water_saturated_toluene_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm665_preaddition_iron_gel_base | JCM 665 pre-addition iron-gel base | kgmicrobe.ingredient:jcm665_preaddition_iron_gel_base | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm687_methanol_solution | JCM687 Methanol solution | kgmicrobe.ingredient:jcm687_methanol_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm706_preaddition_basal_preparation | JCM 706 pre-addition basal preparation | kgmicrobe.ingredient:jcm706_preaddition_basal_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm862_basal_salts_preparation | JCM 862 basal salts preparation | kgmicrobe.ingredient:jcm862_basal_salts_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm866_preaddition_basal_preparation | JCM 866 pre-addition basal preparation | kgmicrobe.ingredient:jcm866_preaddition_basal_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm87_lactic_acid_20percent_titrant | Lactic acid 20% titrant (JCM 87) | kgmicrobe.ingredient:jcm87_lactic_acid_20percent_titrant | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_1013_basal_medium | JCM1013 basal medium | kgmicrobe.ingredient:jcm_1013_basal_medium | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_1088_trace_vitamins | JCM 1088 trace vitamins | kgmicrobe.ingredient:jcm_1088_trace_vitamins | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_1136_548_glucose_1m_stock | JCM 548/1136/1406/1412 glucose 1 M stock | kgmicrobe.ingredient:jcm_1136_548_glucose_1m_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_1209_basal_salts_solution | JCM1209 basal salts solution | kgmicrobe.ingredient:jcm_1209_basal_salts_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_1344_yeast_extract_1_percent_stock | JCM 1344 yeast extract 1% stock | kgmicrobe.ingredient:jcm_1344_yeast_extract_1_percent_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_1353_phosphate_buffered_trace_vitamins | JCM 1353 phosphate-buffered trace vitamins | kgmicrobe.ingredient:jcm_1353_phosphate_buffered_trace_vitamins | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_1389_acc8_conditioned_supernatant | JCM 1389 Acc8 culture supernatant | kgmicrobe.ingredient:jcm_1389_acc8_conditioned_supernatant | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_1435_oxoid_yeast_extract_10_percent_stock | JCM 1435 Oxoid yeast extract 10% stock | kgmicrobe.ingredient:jcm_1435_oxoid_yeast_extract_10_percent_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_1435_trace_element_solution | JCM 1435 trace element solution | kgmicrobe.ingredient:jcm_1435_trace_element_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_167_sl6_trace_elements | JCM 167 SL-6 trace element solution | kgmicrobe.ingredient:jcm_167_sl6_trace_elements | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_221_02n_naoh | JCM 221 reducing-preparation 0.2 N NaOH reagent | kgmicrobe.ingredient:jcm_221_02n_naoh | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_226_czapek_concentrate | JCM 226 Czapek concentrate | kgmicrobe.ingredient:jcm_226_czapek_concentrate | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_301_growth_stimulating_factors | JCM 301 growth stimulating factors | kgmicrobe.ingredient:jcm_301_growth_stimulating_factors | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_340_sl4_trace_elements | JCM 340 SL-4 trace element solution | kgmicrobe.ingredient:jcm_340_sl4_trace_elements | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_431_basal_medium | JCM431 basal medium | kgmicrobe.ingredient:jcm_431_basal_medium | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_574_1m_k2hpo4 | JCM 574 1 M K2HPO4 phosphate-buffer input | kgmicrobe.ingredient:jcm_574_1m_k2hpo4 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_574_1m_kh2po4 | JCM 574 1 M KH2PO4 phosphate-buffer input | kgmicrobe.ingredient:jcm_574_1m_kh2po4 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_576_sl12_trace_metals | JCM 576 SL12 trace metal solution | kgmicrobe.ingredient:jcm_576_sl12_trace_metals | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_629_artificial_saltwater | JCM 629 artificial saltwater | kgmicrobe.ingredient:jcm_629_artificial_saltwater | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_665_sodium_acetate_2m_ph7 | JCM665 sodiumacetate2M pH7 stock | kgmicrobe.ingredient:jcm_665_sodium_acetate_2m_ph7 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_908_sulfide_10pct_wv | JCM 908 sodium sulfide nonahydrate 10% w/v stock | kgmicrobe.ingredient:jcm_908_sulfide_10pct_wv | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_923_sodium_acetate_20mm | JCM923 sodiumacetate20mM stock | kgmicrobe.ingredient:jcm_923_sodium_acetate_20mm | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_933_rst_trace_elements | JCM 933 RST trace elements | kgmicrobe.ingredient:jcm_933_rst_trace_elements | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:jcm_946_korthof_10x_basal_medium | JCM946 Korthof 10x basal medium | kgmicrobe.ingredient:jcm_946_korthof_10x_basal_medium | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:magnesium_sulfate_1m_togo_m2790 | 1 M MgSO4 stock (TOGO M2790 M9) | kgmicrobe.ingredient:magnesium_sulfate_1m_togo_m2790 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:magnesium_sulfate_heptahydrate_6gl_togo_m2231 | 6 g/L magnesium sulfate heptahydrate stock (TOGO M2231) | kgmicrobe.ingredient:magnesium_sulfate_heptahydrate_6gl_togo_m2231 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| cas:15244-36-7 | Manganese(II) sulfate hydrate (variable hydration) | CHEBI:86360 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:mediadive1140_amphotericin_stock_10mg_ml | MediaDive1140 amphotericin stock, 10 mg/mL | kgmicrobe.ingredient:mediadive1140_amphotericin_stock_10mg_ml | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:mediadive1938_homopipes_0_5m_ph5_4 | MediaDive1938 HOMOPIPES stock, 0.5 M, pH 5.4 | kgmicrobe.ingredient:mediadive1938_homopipes_0_5m_ph5_4 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:mediadive_552_thiosulfate_5g_100ml | MediaDive 552 source thiosulfate preparation (5 g in 100 ml water) | kgmicrobe.ingredient:mediadive_552_thiosulfate_5g_100ml | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:methanol_50_percent_vv_jcm_sources | 50% v/v methanol stock (JCM1146/1147/1173/1173-2/1176/1415) | kgmicrobe.ingredient:methanol_50_percent_vv_jcm_sources | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| CHEBI:53448 | methyl cellulose | CHEBI:53448 | CHEBI | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:mohr_salt_02_percent_hcl0037_percent_jcm764 | 0.2% Mohr salt in0.037% HCl stock (JCM764) | kgmicrobe.ingredient:mohr_salt_02_percent_hcl0037_percent_jcm764 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:naoh_01m_stock | 0.1 M NaOH stock | kgmicrobe.ingredient:naoh_01m_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:naoh_10m_stock | 10 M NaOH stock | kgmicrobe.ingredient:naoh_10m_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc1627_ferrous_sulfate_498percent | NBRC 1627 4.98% ferrous sulfate preparation | kgmicrobe.ingredient:nbrc1627_ferrous_sulfate_498percent | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc19_usb_peptic_pepton | NBRC19 USB Peptic Pepton | kgmicrobe.ingredient:nbrc19_usb_peptic_pepton | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc213_manganese_sulfate_001m | NBRC 213 0.01 M manganese sulfate preparation | kgmicrobe.ingredient:nbrc213_manganese_sulfate_001m | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_1050_trace_elements_solution | NBRC 1050 trace elements solution | kgmicrobe.ingredient:nbrc_1050_trace_elements_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_1086_trace_elements_solution | NBRC 1086 trace elements solution | kgmicrobe.ingredient:nbrc_1086_trace_elements_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_1117_sl7_trace_element_solution | NBRC 1117 SL7 trace element solution | kgmicrobe.ingredient:nbrc_1117_sl7_trace_element_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_1169_trace_elements_stock | NBRC 1169 trace elements stock | kgmicrobe.ingredient:nbrc_1169_trace_elements_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_1226_trace_element_solution | NBRC 1226 trace element solution | kgmicrobe.ingredient:nbrc_1226_trace_element_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_1257_1321_trace_element_mixture | NBRC 1257/1321 and JCM 439 trace element mixture | kgmicrobe.ingredient:nbrc_1257_1321_trace_element_mixture | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_1274_trace_elements_solution | NBRC 1274 trace elements solution | kgmicrobe.ingredient:nbrc_1274_trace_elements_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_1308_1356_trace_elements_stock | NTA selenate-tungstate trace elements stock (NBRC 1308/1356) | kgmicrobe.ingredient:nbrc_1308_1356_trace_elements_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_1407_boiled_bakers_yeast_extract | NBRC 1407 boiled baker yeast extract preparation | kgmicrobe.ingredient:nbrc_1407_boiled_bakers_yeast_extract | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_268_trace_salts_solution | NBRC 268 ISP4 trace salts solution | kgmicrobe.ingredient:nbrc_268_trace_salts_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_392_trace_element_solution | NBRC 392 trace element solution | kgmicrobe.ingredient:nbrc_392_trace_element_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_857_936_trace_elements_stock | NBRC 857/936 trace elements stock | kgmicrobe.ingredient:nbrc_857_936_trace_elements_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nbrc_925_trace_elements_solution | NBRC 925 trace elements solution | kgmicrobe.ingredient:nbrc_925_trace_elements_solution | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:nominal20percent_sodium_malate_preparation | Nominal 20% sodium malate preparation (DSMZ221) | kgmicrobe.ingredient:nominal20percent_sodium_malate_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:oxoid_c_difficile_supplement_bhi_togo_m2811 | Oxoid C. difficile supplement for BHI (TOGO M2811) | kgmicrobe.ingredient:oxoid_c_difficile_supplement_bhi_togo_m2811 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:p_aminobenzoic_acid_point3_ug_per_ul_preparation | 0.3 μg/μL p-aminobenzoic acid preparation | kgmicrobe.ingredient:p_aminobenzoic_acid_point3_ug_per_ul_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:pbbm_1m_na2hpo4 | PBBM 1 M Na2HPO4 phosphate-buffer input | kgmicrobe.ingredient:pbbm_1m_na2hpo4 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:pcr_s11_50mm_na2hpo4 | PCR-S11 50 mM Na2HPO4 solution | kgmicrobe.ingredient:pcr_s11_50mm_na2hpo4 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:pcr_s11_50mm_nah2po4 | PCR-S11 50 mM NaH2PO4 solution | kgmicrobe.ingredient:pcr_s11_50mm_nah2po4 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:penicillin_g_100000u_ml_nbrc400 | Penicillin G stock, 100000 U/mL (NBRC 400) | kgmicrobe.ingredient:penicillin_g_100000u_ml_nbrc400 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:polypropylene_glycol_2000 | Polypropylene glycol 2000 (nominal grade) | CHEBI:61615 | CHEBI | NARROW_MATCH | Unknown |
+| kgmicrobe.ingredient:potassium_phosphate_0_1m_ph7_5_dsmz833_jcm753 | 0.1 M potassium phosphate buffer, pH 7.5 (DSMZ 833 / JCM 753) | kgmicrobe.ingredient:potassium_phosphate_0_1m_ph7_5_dsmz833_jcm753 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:potassium_phosphate_0_25m_ph7_jcm1205 | 0.25 M potassium phosphate buffer, pH 7.0 (JCM 1205) | kgmicrobe.ingredient:potassium_phosphate_0_25m_ph7_jcm1205 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:potassium_phosphate_0_5m_ph7_jcm915_918_1430_1431 | 0.5 M potassium phosphate buffer, pH 7.0 (JCM 915 / 918 / 1430 / 1431) | kgmicrobe.ingredient:potassium_phosphate_0_5m_ph7_jcm915_918_1430_1431 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:potassium_phosphate_20mm_ph7_8_mmys_ii | 20 mM potassium phosphate buffer, pH 7.8 (MMYS-II; JCM 194 / NBRC 372) | kgmicrobe.ingredient:potassium_phosphate_20mm_ph7_8_mmys_ii | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:reducing_agent_100x_togo_m3163 | 100x reducing agent (Standard PETC; TOGO M3163) | kgmicrobe.ingredient:reducing_agent_100x_togo_m3163 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:resazurin_0025_percent_atcc_chopped_meat | 0.025% resazurin solution (ATCC chopped-meat medium) | kgmicrobe.ingredient:resazurin_0025_percent_atcc_chopped_meat | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:resazurin_2g_l_togo_m3155 | Resazurin stock, 2 g/L (PETC-MES; TOGO M3155) | kgmicrobe.ingredient:resazurin_2g_l_togo_m3155 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:rm_trace_metals_togo_m3181 | RM trace metals stock (TOGO M3181) | kgmicrobe.ingredient:rm_trace_metals_togo_m3181 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:roscoff_pcrs11_2019_gaffron_se_stock | Roscoff PCR-S11 2019 Gaffron+Se trace metals stock | kgmicrobe.ingredient:roscoff_pcrs11_2019_gaffron_se_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| CHEBI:16982 | (R,R)-butane-2,3-diol | CHEBI:16982 | CHEBI | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:selenate_1mm_stock | 1 mM Na2SeO4 stock | kgmicrobe.ingredient:selenate_1mm_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:sheffield_n_z_amine_type_b | Sheffield N-Z Amine Type B | kgmicrobe.ingredient:sheffield_n_z_amine_type_b | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:silicate_nonahydrate_464gl_stock | Na2SiO3·9H2O 4.64 g/L stock (TOGO M2231) | kgmicrobe.ingredient:silicate_nonahydrate_464gl_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:silicate_pentahydrate_212gl_stock | Na2SiO3·5H2O 21.2 g/L stock (MediaDive2160) | kgmicrobe.ingredient:silicate_pentahydrate_212gl_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:silicone_antifoam_bdh_reported | Silicone antifoam (BDH; reported recipe material) | kgmicrobe.ingredient:silicone_antifoam_bdh_reported | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:sodium_bicarbonate_solution3_jcm414 | Sodium bicarbonate Solution3 (JCM414) | kgmicrobe.ingredient:sodium_bicarbonate_solution3_jcm414 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:sodium_phosphate_0_5m_ph7_3_jcm296_1036 | 0.5 M Na2HPO4-NaH2PO4 buffer, pH 7.3 (JCM 296 / 1036) | kgmicrobe.ingredient:sodium_phosphate_0_5m_ph7_3_jcm296_1036 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:sodium_resazurin_01_percent_wv_jcm363_1023 | 0.1% w/v sodium resazurin stock (JCM363/1023) | kgmicrobe.ingredient:sodium_resazurin_01_percent_wv_jcm363_1023 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| CHEBI:132110 | sodium syringate | CHEBI:132110 | CHEBI | EXACT_MATCH | Unknown |
+| kgmicrobe.ingredient:sulfuric_acid_025n_nbrc1379 | 0.25 N sulfuric acid preparation (NBRC1379) | kgmicrobe.ingredient:sulfuric_acid_025n_nbrc1379 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:sulfuric_acid_10n_named_sources | 10 N sulfuric acid preparation (cited DSMZ/JCM/ATCC/TOGO sources) | kgmicrobe.ingredient:sulfuric_acid_10n_named_sources | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:sulfuric_acid_2m_preparation | 2 M sulfuric acid preparation (solvent unspecified) | kgmicrobe.ingredient:sulfuric_acid_2m_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:sulfuric_acid_2n_dsmz29_40_206_897 | 2 N sulfuric acid preparation (DSMZ29/40/206/897) | kgmicrobe.ingredient:sulfuric_acid_2n_dsmz29_40_206_897 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_2665_koh_solution_unspecified_strength | TOGO M2665 potassium hydroxide solution, strength unspecified | kgmicrobe.ingredient:togo_2665_koh_solution_unspecified_strength | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_2788_vogel_bonner_salts_50x | TOGO M2788 Vogel-Bonner salts 50x | kgmicrobe.ingredient:togo_2788_vogel_bonner_salts_50x | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_2809_ticl3_20_percent_wv_stock | TOGO M2809 TiCl3 20% wt/vol reagent solution | kgmicrobe.ingredient:togo_2809_ticl3_20_percent_wv_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_3181_rm_trace_vitamins | TOGO M3181 RM trace-vitamin stock | kgmicrobe.ingredient:togo_3181_rm_trace_vitamins | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_m2231_calcium_chloride_dihydrate_stock | TOGO M2231 calcium chloride dihydrate stock (2.5 g/L) | kgmicrobe.ingredient:togo_m2231_calcium_chloride_dihydrate_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_m2235_acidified_ferrous_sulfate_stock | TOGO M2235 acidified 2% w/v ferrous sulfate heptahydrate stock | kgmicrobe.ingredient:togo_m2235_acidified_ferrous_sulfate_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_m2491_mrssi_base | TOGO M2491 MRSsi base | kgmicrobe.ingredient:togo_m2491_mrssi_base | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_m2596_anaerobic_sludge_supernatant | TOGO M2596 anaerobic digester sludge supernatant | kgmicrobe.ingredient:togo_m2596_anaerobic_sludge_supernatant | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_m2746_m2305_hydrochloric_acid_25percent | TOGO M2746/M2305 25% hydrochloric acid input | kgmicrobe.ingredient:togo_m2746_m2305_hydrochloric_acid_25percent | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_m2844_bromothymol_blue_koh_stock | TOGO M2844 bromothymol blue 0.5% in 0.2 N KOH | kgmicrobe.ingredient:togo_m2844_bromothymol_blue_koh_stock | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_m3246_sulfuric_acid_01m | TOGO M3246 0.1 M sulfuric acid preparation | kgmicrobe.ingredient:togo_m3246_sulfuric_acid_01m | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togo_m491_preaddition_basal_preparation | TOGO M491 pre-addition basal preparation | kgmicrobe.ingredient:togo_m491_preaddition_basal_preparation | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togomedium_m2405_basal_salts_medium | TogoMedium M2405 basal salts medium | kgmicrobe.ingredient:togomedium_m2405_basal_salts_medium | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togomedium_m2568_sodium_fumarate_1_percent | TogoMedium M2568 sodiumfumarate1% stock | kgmicrobe.ingredient:togomedium_m2568_sodium_fumarate_1_percent | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togomedium_m2653_sodium_formate_20_percent | TogoMedium M2653 sodium formate20% stock | kgmicrobe.ingredient:togomedium_m2653_sodium_formate_20_percent | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togomedium_m2809_sodium_citrate_02m | TogoMedium M2809 sodiumcitrate0.2M stock | kgmicrobe.ingredient:togomedium_m2809_sodium_citrate_02m | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:togomedium_m3118_hcl_3m | TogoMedium M3118 HCl3M reagent | kgmicrobe.ingredient:togomedium_m3118_hcl_3m | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:tpp_vfa_solution_jcm144 | TPP/VFA solution (JCM 144) | kgmicrobe.ingredient:tpp_vfa_solution_jcm144 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:tris_hcl_0_2m_ph7_5_dsmz273 | 0.2 M Tris-HCl buffer, pH 7.5 (DSMZ 273) | kgmicrobe.ingredient:tris_hcl_0_2m_ph7_5_dsmz273 | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:whatman_grade1_filter_paper | Whatman Grade 1 cellulose filter paper | kgmicrobe.ingredient:whatman_grade1_filter_paper | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| kgmicrobe.ingredient:wolin_mineral_05n_naoh | Wolin mineral-preparation 0.5 N NaOH reagent | kgmicrobe.ingredient:wolin_mineral_05n_naoh | kgmicrobe.ingredient | FALLBACK_REGISTRY | Unknown |
+| NCIT:C61629 | α-D-Glucose monohydrate | NCIT:C61629 | NCIT | CAS_RN_LOOKUP | 0 |
+| CHEBI:30860 | methylmalonic acid | CHEBI:30860 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16133 | cyclopentanol | CHEBI:16133 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17378 | D-glyceraldehyde | CHEBI:17378 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32941 | heptacosane | CHEBI:32941 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32940 | hexacosane | CHEBI:32940 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37656 | methyl beta-D-mannoside | CHEBI:37656 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86903 | methyl p-anisate | CHEBI:86903 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63153 | N-acetyl-D-mannosamine | CHEBI:63153 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32943 | octacosane | CHEBI:32943 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32938 | pentacosane | CHEBI:32938 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16464 | salicyl alcohol | CHEBI:16464 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32488 | sedoheptulosan | CHEBI:32488 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32936 | tetracosane | CHEBI:32936 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32934 | tricosane | CHEBI:32934 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:4640 | diphenylamine | CHEBI:4640 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90133 | 4-nitrophenyl alpha-L-arabinoside | CHEBI:90133 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90253 | 4-nitrophenyl alpha-L-fucoside | CHEBI:90253 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90255 | 4-nitrophenyl beta-L-fucoside | CHEBI:90255 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90260 | 4-nitrophenyl beta-lactoside | CHEBI:90260 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:46987 | alpha-L-arabinopyranose | CHEBI:46987 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:42548 | alpha-L-fucose | CHEBI:42548 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28179 | benzamide | CHEBI:28179 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:40538 | benzylamine | CHEBI:40538 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:40656 | beta-D-allose | CHEBI:40656 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50724 | butanamide | CHEBI:50724 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:23012 | carbon disulfide | CHEBI:23012 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74168 | D-ribono-1,4-lactone | CHEBI:74168 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85259 | diethylamine | CHEBI:85259 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86228 | dithionitrobenzoic acid | CHEBI:86228 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15862 | ethylamine | CHEBI:15862 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16101 | ethylbenzene | CHEBI:16101 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90347 | glycine 2-naphthylamide | CHEBI:90347 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:5659 | hentriacontane | CHEBI:5659 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:43098 | heptane | CHEBI:43098 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72688 | hexatriacontane | CHEBI:72688 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16028 | L-2,4-diaminobutyrate | CHEBI:16028 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90611 | L-alanyl-L-alanine 2-naphthylamide | CHEBI:90611 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90426 | L-cysteine 2-naphthylamide | CHEBI:90426 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90727 | L-glutamyl-L-glutamic acid 2-naphthylamide | CHEBI:90727 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90476 | L-leucine 2-naphthylamide | CHEBI:90476 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90478 | L-lysine 2-naphthylamide | CHEBI:90478 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38030 | L-mannitol | CHEBI:38030 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90599 | L-phenylalanine 2-naphthylamide | CHEBI:90599 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90608 | L-valine 2-naphthylamide | CHEBI:90608 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75299 | melibionic acid | CHEBI:75299 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90730 | N-glutaryl-L-phenylalanine 2-naphthylamide | CHEBI:90730 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:7613 | nonacosane | CHEBI:7613 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32927 | nonadecane | CHEBI:32927 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32892 | nonane | CHEBI:32892 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32926 | octadecane | CHEBI:32926 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85645 | p-nitrophenyl palmitate | CHEBI:85645 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27417 | p-xylene | CHEBI:27417 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28897 | pentadecane | CHEBI:28897 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74848 | pentan-1-amine | CHEBI:74848 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37830 | pentane | CHEBI:37830 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73617 | Phe-Ala-Pro | CHEBI:73617 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38184 | picolinate | CHEBI:38184 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16227 | pyridine | CHEBI:16227 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15746 | spermine | CHEBI:15746 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:9307 | succinimide | CHEBI:9307 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132111 | syringate | CHEBI:132111 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:41253 | tetradecane | CHEBI:41253 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87443 | tetratriacontane | CHEBI:87443 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32497 | thioacetamide | CHEBI:32497 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18022 | thiocyanate | CHEBI:18022 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75184 | thiodiglycol | CHEBI:75184 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31006 | triacontane | CHEBI:31006 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62517 | tricarballylate | CHEBI:62517 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35998 | tridecane | CHEBI:35998 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77393 | tripalmitin | CHEBI:77393 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:9751 | tritriacontane | CHEBI:9751 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15760 | tyramine | CHEBI:15760 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:46342 | undecane | CHEBI:46342 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27407 | Kinetin | CHEBI:27407 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52051 | benzyl acetate | CHEBI:52051 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89466 | 1-Hydroxy-2-pentanone | CHEBI:89466 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195186 | 1-L-glutamo-2-N(6-)L-lysinohydrazine(2-) | CHEBI:195186 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139329 | 1-O-(4-aminobenzoyl)-beta-D-glucopyranose | CHEBI:139329 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71498 | 1-O-(4-coumaroyl)-beta-D-glucose | CHEBI:71498 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145301 | 1-O-(4-hydroxybenzoyl)-beta-D-glucopyranose | CHEBI:145301 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81321 | 1-O-feruloyl-beta-D-glucose | CHEBI:81321 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15834 | 1-O-galloyl-beta-D-glucose | CHEBI:15834 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34115 | 1-O-hexadecyl-sn-glycerol | CHEBI:34115 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147296 | 1-O-octadecyl-2-acetyl-sn-glycerol | CHEBI:147296 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74001 | 1-O-octadecyl-sn-glycerol | CHEBI:74001 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76077 | 1-O-palmitoyl-N-acetylsphingosine | CHEBI:76077 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76063 | 1-O-palmityl-2-O-methyl-sn-glycerol | CHEBI:76063 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75936 | 1-O-palmityl-2-acetyl-sn-glycerol | CHEBI:75936 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77787 | 1-O-palmityl-2-desoxy-2-amino-sn-glycero-3-phosphate(1-) | CHEBI:77787 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16546 | 1-O-sinapoyl-beta-D-glucose | CHEBI:16546 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76074 | 1-O-stearoyl-N-acetylsphingosine | CHEBI:76074 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16279 | 1-O-trans-cinnamoyl-beta-D-glucopyranose | CHEBI:16279 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71512 | 1-O-vanilloyl-beta-D-glucose | CHEBI:71512 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133039 | 1-(2-aminophenyl)decane-1,3-dione | CHEBI:133039 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58613 | 1-(2-carboxylatophenylamino)-1-deoxy-D-ribulose 5-phosphate(3-) | CHEBI:58613 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136876 | 1-(3,4-dihydroxybenzoyl)-beta-D-glucopyranose | CHEBI:136876 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146020 | 1-(3,4,5-trihydroxy-7-methoxynaphthalen-2-yl)propan-2-one | CHEBI:146020 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90397 | 1-(3,5-dichloro-2,6-dihydroxy-4-methoxyphenyl)hexan-1-one(1-) | CHEBI:90397 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11222 | 1-[(4-amino-2-methylpyrimidin-5-yl)methyl]pyridinium | CHEBI:11222 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57975 | 1-(4-hydroxy-2-methylpyrimid-5-ylmethyl)-3-(2-hydroxyethyl)-2-methylpyridinium | CHEBI:57975 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58435 | 1-(5-phospho-beta-D-ribosyl)-5-[(5-phospho-beta-D-ribosylamino)methylideneamino]imidazole-4-carboxamide(4-) | CHEBI:58435 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:55458 | 1-(beta-D-ribofuranosyl)-1,4-dihydronicotinamide | CHEBI:55458 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85606 | 1-(methylthio)ribulose 5-phosphate(2-) | CHEBI:85606 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58330 | 1-alpha-D-galactosyl-sn-glycerol 3-phosphate(2-) | CHEBI:58330 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57671 | 1-ammonio-1-deoxy-scyllo-inositol | CHEBI:57671 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58325 | 1-ammonio-1-deoxy-scyllo-inositol 4-phosphate(1-) | CHEBI:58325 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176523 | 1-arsono-3-phospho-D-glycerate(4-) | CHEBI:176523 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19032 | 1-bromo-2-chloroethane | CHEBI:19032 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47105 | 1-bromopropane | CHEBI:47105 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:614 | 1-caffeoyl-beta-D-glucose | CHEBI:614 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78223 | 1-caproyl-sn-glycero-3-phosphate(2-) | CHEBI:78223 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231889 | 1'-carboxy-chondrochloren A(1-) | CHEBI:231889 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231890 | 1'-carboxy-chondrochloren B(1-) | CHEBI:231890 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142864 | 1-carboxybiuret(1-) | CHEBI:142864 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34270 | 1-chloro-2-nitrobenzene | CHEBI:34270 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34718 | 1-chloro-2,4-dinitrobenzene | CHEBI:34718 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82420 | 1-chloro-3-nitrobenzene | CHEBI:82420 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195514 | 1-cyclohexylethanone | CHEBI:195514 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77724 | 1-decanoyl-sn-glycero-3-phosphate(2-) | CHEBI:77724 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234001 | 1-dehydroxybaccatin IV | CHEBI:234001 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70780 | 1-deoxy-11-oxopentalenate | CHEBI:70780 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70779 | 1-deoxy-11beta-hydroxypentalenate | CHEBI:70779 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68828 | 1-deoxy-3-dehydrosphinganine(1+) | CHEBI:68828 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57764 | 1-deoxy-D-altro-heptulose 7-phosphate(2-) | CHEBI:57764 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228165 | (1-deoxy-D-fructos-1-yl)amine(1+) | CHEBI:228165 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58861 | 1-deoxy-D-threo-hexo-2,5-diulose 6-phosphate(2-) | CHEBI:58861 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28354 | 1-deoxy-D-xylulose | CHEBI:28354 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57792 | 1-deoxy-D-xylulose 5-phosphate(2-) | CHEBI:57792 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67177 | 1-deoxymethyl-3-dehydrosphinganine(1+) | CHEBI:67177 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67108 | 1-deoxymethylsphinganine(1+) | CHEBI:67108 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68650 | 1-deoxypentalenate | CHEBI:68650 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67109 | 1-deoxysphinganine(1+) | CHEBI:67109 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77466 | 1-dodecylglycerone 3-phosphate(2-) | CHEBI:77466 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58016 | 1-guanidiniumyl-1-deoxy-scyllo-inositol(1+) | CHEBI:58016 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57656 | 1-guanidino-1-deoxy-scyllo-inositol 4-phosphate(1-) | CHEBI:57656 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84427 | 1-heptadecanoyl-2-lauroyl-sn-glycero-3-phosphate(2-) | CHEBI:84427 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84428 | 1-heptadecanoyl-2-myristoyl-sn-glycero-3-phosphate(2-) | CHEBI:84428 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84430 | 1-heptadecanoyl-2-palmitoyl-sn-glycero-3-phosphate(2-) | CHEBI:84430 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84429 | 1-heptadecanoyl-2-stearoyl-sn-glycero-3-phosphate(2-) | CHEBI:84429 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74554 | 1-heptadecanoyl-sn-glycero-3-phosphate(2-) | CHEBI:74554 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77471 | 1-heptadecylglycerone 3-phosphate(2-) | CHEBI:77471 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72857 | 1-hexadecanoyl-2-octadecanoyl-sn-glycero-3-phosphate(2-) | CHEBI:72857 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72858 | 1-hexadecanoyl-2-tetradecanoyl-sn-glycero-3-phosphate(2-) | CHEBI:72858 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75542 | 1-hexadecanoyl-sn-glycerol | CHEBI:75542 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77679 | 1-hexadecyl-2-acetyl-3-decanoyl-sn-glycerol | CHEBI:77679 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77786 | 1-hexadecyl-2-ammonio-2-deoxy-sn-glycerol | CHEBI:77786 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77580 | 1-hexadecyl-sn-glycero-3-phosphate(2-) | CHEBI:77580 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17770 | 1-hydroxy-2-(beta-D-glucosyloxy)-9,10-anthraquinone | CHEBI:17770 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15992 | 1-hydroxy-2-naphthoate | CHEBI:15992 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195497 | 1-hydroxy-3-methylbutan-2-one | CHEBI:195497 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195451 | 1-hydroxy-4-(methythio)butan-2-one | CHEBI:195451 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195499 | 1-hydroxy-4-methylpentan-2-one | CHEBI:195499 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192366 | 1-hydroxy-6-methoxyphenazine | CHEBI:192366 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192368 | 1-hydroxy-6-methoxyphenazine N(10)-oxide(1-) | CHEBI:192368 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192373 | 1-hydroxy-6-methoxyphenazine N(5),N(10)-dioxide(1-) | CHEBI:192373 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88390 | 1-hydroxybutan-2-one | CHEBI:88390 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62216 | 1-hydroxyphenazine | CHEBI:62216 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80134 | 1'-hydroxytorulene | CHEBI:80134 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74583 | 1-icosanoyl-sn-glycero-3-phosphate(2-) | CHEBI:74583 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16355 | 1-iodo-2-methoxybenzene | CHEBI:16355 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75529 | 1-lauroyl-sn-glycerol | CHEBI:75529 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72682 | 1-lauroyl-sn-glycerol 3-phosphate(2-) | CHEBI:72682 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157705 | 1-methyl-3-phenylurea | CHEBI:157705 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18083 | 1-methyladenine | CHEBI:18083 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28104 | 1-methylimidazole-4-acetaldehyde | CHEBI:28104 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16797 | 1-methylnicotinamide | CHEBI:16797 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27435 | 1-methylpyrrolinium | CHEBI:27435 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141466 | 1-methylthio-D-xylulose 5-phosphate(2-) | CHEBI:141466 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75536 | 1-myristoyl-sn-glycerol | CHEBI:75536 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72683 | 1-myristoyl-sn-glycerol 3-phosphate(2-) | CHEBI:72683 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52367 | 1-naphthaldehyde | CHEBI:52367 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81810 | 1-naphthaleneacetamide | CHEBI:81810 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156230 | 1-naphthaleneacetate | CHEBI:156230 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36298 | 1-naphthoate | CHEBI:36298 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10319 | 1-naphthol | CHEBI:10319 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73802 | 1-nitrocyclohexene | CHEBI:73802 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77472 | 1-octadecylglycerone 3-phosphate(2-) | CHEBI:77472 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142761 | 1-palmitoyl-2-(5-hydroxyvaleroyl)-sn-glycero-3-phosphate(2-) | CHEBI:142761 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142760 | 1-palmitoyl-2-(5-oxovaleroyl)-sn-glycero-3-phosphate(2-) | CHEBI:142760 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77624 | 1-palmitoyl-3-stearoyl-sn-glycerol | CHEBI:77624 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57518 | 1-palmitoyl-sn-glycerol 3-phosphate(2-) | CHEBI:57518 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58303 | 1-palmitoylglycerone 3-phosphate(2-) | CHEBI:58303 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77682 | 1-palmityl-2-acetyl-3-capryloyl-sn-glycerol | CHEBI:77682 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77681 | 1-palmityl-2-acetyl-3-lauroyl-sn-glycerol | CHEBI:77681 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77678 | 1-palmityl-2-acetyl-3-myristoyl-sn-glycerol | CHEBI:77678 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77680 | 1-palmityl-2-acetyl-3-palmitoyl-sn-glycerol | CHEBI:77680 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77677 | 1-palmityl-2-acetyl-3-stearoyl-sn-glycerol | CHEBI:77677 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78385 | 1-palmityl-2-acetyl-sn-glycero-3-phosphate(2-) | CHEBI:78385 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77429 | 1-palmitylglycerone 3-phosphate(2-) | CHEBI:77429 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77469 | 1-pentadecylglycerone 3-phosphate(2-) | CHEBI:77469 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89945 | 1-penten-3-one | CHEBI:89945 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63552 | 1-phenyl-1,2-propanedione | CHEBI:63552 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58186 | 1-phosphonato-alpha-D-galacturonate(3-) | CHEBI:58186 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144897 | 1-piperideinium | CHEBI:144897 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36781 | 1-pyrrolinium | CHEBI:36781 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232348 | 1-seleno-beta-D-galactose(1-) | CHEBI:232348 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232347 | 1-seleno-beta-D-glucose(1-) | CHEBI:232347 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74565 | 1-stearoyl-sn-glycero-3-phosphate(2-) | CHEBI:74565 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75550 | 1-stearoyl-sn-glycerol | CHEBI:75550 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83203 | 1-stearoylglycerone 3-phosphate(2-) | CHEBI:83203 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77467 | 1-tetradecylglycerone 3-phosphate(2-) | CHEBI:77467 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85603 | 1-tuberculosinyladenosine(1+) | CHEBI:85603 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194437 | 10-KOMA(1-) | CHEBI:194437 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:53153 | 10'-apo-beta-carotenal | CHEBI:53153 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234005 | 10-deacetyl-1-deoxybaccatin III | CHEBI:234005 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32897 | 10-deacetyl-2-debenzoylbaccatin III | CHEBI:32897 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18193 | 10-deacetylbaccatin III | CHEBI:18193 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63307 | 10-deoxymethymycin(1+) | CHEBI:63307 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29461 | 10-deoxymethynolide | CHEBI:29461 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11302 | 10-desacetyltaxuyunnanin C | CHEBI:11302 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138045 | (-)-10-epi-cubebol | CHEBI:138045 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62514 | 10-epi-gamma-eudesmol | CHEBI:62514 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138037 | 10-epi-juneol | CHEBI:138037 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232397 | 10-hydroxy-13-deoxycarminomycin(1+) | CHEBI:232397 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232398 | 10-hydroxy-13-deoxydaunorubicin(+1) | CHEBI:232398 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11305 | 10-hydroxycaprate | CHEBI:11305 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15878 | 10-hydroxydihydrosanguinarine | CHEBI:15878 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194436 | 10-keto-(11E)-octadecenoate(1-) | CHEBI:194436 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58022 | 10-oxocaprate | CHEBI:58022 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194438 | (10E)-octadecenoate | CHEBI:194438 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132003 | (10aS)-10,10a-dihydrophenazine-1-carboxylate | CHEBI:132003 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50436 | 10beta-hydroxytaxa-4(20),11-dien-5alpha-yl acetate | CHEBI:50436 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63663 | 10beta,14beta-dihydroxytaxa-4(20),11-dien-5alpha-yl acetate | CHEBI:63663 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34134 | 11-Ketoandrosterone | CHEBI:34134 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:166773 | 11-Ketoprogesterone | CHEBI:166773 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194354 | 11-O-acetylcyathatriol | CHEBI:194354 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194355 | 11-O-acetylcyathin A3 | CHEBI:194355 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78600 | 11-dehydrocorticosterone | CHEBI:78600 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16973 | 11-deoxycorticosterone | CHEBI:16973 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28324 | 11-deoxycortisol | CHEBI:28324 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34031 | 1,1-dichloroethene | CHEBI:34031 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138942 | 11-hydroxyferruginol | CHEBI:138942 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138962 | 11-hydroxysugiol | CHEBI:138962 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234449 | 11-keto-5alpha-androstane-3alpha,17beta-diol | CHEBI:234449 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234453 | 11-keto-5alpha-androstane-3beta,17beta-diol | CHEBI:234453 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234450 | 11-ketoepiandrosterone | CHEBI:234450 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234448 | 11-oxo-5alpha-dihydrotestosterone | CHEBI:234448 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63184 | 11-oxo-beta-amyrin | CHEBI:63184 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138973 | 11-oxocucurbitadienol | CHEBI:138973 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167496 | 11-oxomiltiradiene | CHEBI:167496 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34133 | 11-oxotestosterone | CHEBI:34133 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177848 | 1,12-Dihydroxy-1,6,12,17-tetraazacyclodocosane-2,5,13,16-tetrone | CHEBI:177848 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138965 | 11,20-dihydroxyferruginol | CHEBI:138965 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138963 | 11,20-dihydroxysugiol | CHEBI:138963 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78601 | 11,21-dioxoprogesterone | CHEBI:78601 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195244 | 1,16-hexadecanediol | CHEBI:195244 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64691 | (11R)-dihydroartemisinic aldehyde | CHEBI:64691 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194506 | (11R)-methyl carlactonoate | CHEBI:194506 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144646 | 11a-hydroxy-oxytetracycline zwitterion | CHEBI:144646 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142709 | 11a-hydroxytigecycline(1+) | CHEBI:142709 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63177 | 11alpha-hydroxy-beta-amyrin | CHEBI:63177 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63662 | 11alpha-hydroxy-ent-cassa-12,15-diene | CHEBI:63662 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235402 | 11alpha-hydroxycorticosterone | CHEBI:235402 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138972 | 11alpha-hydroxycucurbitadienol | CHEBI:138972 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16076 | 11alpha-hydroxyprogesterone | CHEBI:16076 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79808 | 11alpha,17beta-Dihydroxyandrost-4-en-3-one | CHEBI:79808 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27967 | 11beta-hydroxyandrost-4-ene-3,17-dione | CHEBI:27967 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28247 | 11beta-hydroxyprogesterone | CHEBI:28247 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81481 | 11beta-hydroxytestosterone | CHEBI:81481 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17253 | 1,2-benzoquinone | CHEBI:17253 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84900 | 12-deoxynogalonate(1-) | CHEBI:84900 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27993 | 1,2-di-O-sinapoyl-beta-D-glucose | CHEBI:27993 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28534 | 1,2-dibromoethane | CHEBI:28534 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78227 | 1,2-dicapryl-sn-glycero-3-phosphate(2-) | CHEBI:78227 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90340 | 1,2-didodecanoyl-3-beta-D-galactosyl-sn-glycerol | CHEBI:90340 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72859 | 1,2-dihexadecanoyl-sn-glycerol-3-phosphate(2-) | CHEBI:72859 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140526 | 1,2-dihexanoyl-sn-glycerol | CHEBI:140526 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16850 | 1,2-dihydro-alpha-santonin | CHEBI:16850 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49252 | 1,2-dihydroxy-5-(methylthio)pent-1-en-3-one | CHEBI:49252 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17212 | 1,2-dihydroxydibenzothiophene | CHEBI:17212 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82921 | 1,2-dioctadecanoyl-sn-glycerol-3-phosphate(2-) | CHEBI:82921 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:41847 | 1,2-dioctadecanoyl-sn-glycerol | CHEBI:41847 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90453 | 1,2-dioctanoyl-3-beta-D-galactosyl-sn-glycerol | CHEBI:90453 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78229 | 1,2-dioctanoyl-sn-glycero-3-phosphate(2-) | CHEBI:78229 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76979 | 1,2-dioctanoyl-sn-glycerol | CHEBI:76979 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82929 | 1,2-dipalmitoyl-sn-glycerol | CHEBI:82929 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83550 | 1,2-ditetradecanoyl-sn-glycerol-3-phosphate(2-) | CHEBI:83550 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80651 | 1,2-ditetradecanoyl-sn-glycerol | CHEBI:80651 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15716 | 12-hydroxydihydrochelirubine | CHEBI:15716 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36204 | 12-hydroxylaurate | CHEBI:36204 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34055 | 1,2-naphthoquinone | CHEBI:34055 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144067 | 12-oxododecanoate | CHEBI:144067 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145902 | 1,2,3,4,6-pentakis-O-galloyl-beta-D-glucose(1-) | CHEBI:145902 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16746 | 1,2,3,5-tetrahydroxybenzene | CHEBI:16746 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17527 | 1,2,3,6-tetrakis-O-galloyl-beta-D-glucose | CHEBI:17527 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28222 | 1,2,4-trichlorobenzene | CHEBI:28222 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194417 | 12R(13S)-epoxy-10R-hydroperoxy-(8E)-octadecenoate(1-) | CHEBI:194417 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194375 | (12S,13R)-epoxy-(10R)-hydroxy-(8E)-octadecenoate(1-) | CHEBI:194375 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193152 | 12alpha-hydroxy-3-oxochola-4-en-24-oate(1-) | CHEBI:193152 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58804 | 12alpha-hydroxy-3-oxochola-4,6-dien-24-oate | CHEBI:58804 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:53175 | 13-apo-beta-carotenone | CHEBI:53175 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140329 | 13-deoxycarminomycin(1+) | CHEBI:140329 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75297 | 13-deoxydaunorubicin(1+) | CHEBI:75297 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142865 | 1,3-dicarboxyurea(2-) | CHEBI:142865 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137978 | 1,3-dichloropropane | CHEBI:137978 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30306 | 1,3-dihydroxy-N-methylacridone | CHEBI:30306 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51397 | 1,3-dinitrobenzene | CHEBI:51397 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18921 | 1,3-dinitroglycerol | CHEBI:18921 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77619 | 1,3-dipalmitoylglycerol | CHEBI:77619 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76944 | 13-epi-manool | CHEBI:76944 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71034 | 13-methyltetradecanal | CHEBI:71034 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133411 | 13,14-dihydro-15-keto-PGF1alpha(1-) | CHEBI:133411 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133408 | 13,14-dihydro-15-oxoprostaglandin E1(1-) | CHEBI:133408 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145746 | 1,3,3'-tri-O-methyl-4alpha-mannobiose | CHEBI:145746 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31038 | 1,3,5-trimethoxybenzene | CHEBI:31038 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139388 | 1,3,7,9-tetramethyluric acid | CHEBI:139388 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63683 | (13E)-labda-7,13-dien-15-ol | CHEBI:63683 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140330 | (13R)-13-dihydrocarminomycin(1+) | CHEBI:140330 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63178 | (13R)-edaxadiene | CHEBI:63178 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138224 | (13R)-epi-8,13-epoxylabd-14-ene | CHEBI:138224 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138234 | (13R)-manoyl oxide | CHEBI:138234 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63180 | (13S)-edaxadiene | CHEBI:63180 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76954 | (13S)-vitexifolin A | CHEBI:76954 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:179261 | 1,4-Dimethoxybenzene | CHEBI:179261 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17457 | 14'-apo-beta-carotenal | CHEBI:17457 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16509 | 1,4-benzoquinone | CHEBI:16509 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:326268 | 1,4-butanediammonium | CHEBI:326268 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80788 | 1,4-cineole | CHEBI:80788 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149667 | 14-deacetyl astellolide A | CHEBI:149667 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149668 | 14-deacetyl astellolide B | CHEBI:149668 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18364 | 14-demethyllanosterol | CHEBI:18364 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57848 | 1,4-diguanidiniumylbutane | CHEBI:57848 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11173 | 1,4-dihydroxy-2-naphthoate | CHEBI:11173 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64254 | 1,4-dihydroxy-6-naphthoate | CHEBI:64254 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51398 | 1,4-dinitrobenzene | CHEBI:51398 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77033 | 14-hydroxymyristate | CHEBI:77033 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87842 | 1,4-naphthoquinone-2-carboxylate | CHEBI:87842 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57777 | 1,4,5,6-tetrahydro-6-oxonicotinate | CHEBI:57777 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80541 | 14alpha-Hydroxy-5beta-cholest-7-ene-3,6-dione | CHEBI:80541 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231330 | 15-O-(beta-D-glucuronosyl)-prostaglandin B1(2-) | CHEBI:231330 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195275 | 1,5-anhydro-D-erythro-hex-1-en-3-ulose | CHEBI:195275 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16715 | 1,5-anhydro-D-fructose | CHEBI:16715 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16070 | 1,5-anhydro-D-glucitol | CHEBI:16070 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49182 | 1,5-anhydro-D-mannitol | CHEBI:49182 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57401 | 15-dehydro-prostaglandin E1(1-) | CHEBI:57401 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57407 | 15-dehydro-prostaglandin I2(1-) | CHEBI:57407 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85072 | 15-dehydroprostaglandin A1(1-) | CHEBI:85072 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84203 | 15-hydroxypentadecanoate | CHEBI:84203 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79072 | 15-ketoprostaglandin F1alpha(1-) | CHEBI:79072 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70991 | 15-methylhexadecasphing-4-enine 1-phosphate(1-) | CHEBI:70991 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70771 | 15-methylhexadecasphing-4-enine(1+) | CHEBI:70771 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71030 | 15-methylhexadecasphinganine 1-phosphate(1-) | CHEBI:71030 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70829 | 15-methylhexadecasphinganine(1+) | CHEBI:70829 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79866 | 15alpha-Hydroxyprogesterone | CHEBI:79866 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232766 | 15alpha-hydroxyandrost-4-ene-3,17-dione | CHEBI:232766 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87593 | 15alpha-hydroxyestradiol | CHEBI:87593 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87618 | 15alpha-hydroxyestrone | CHEBI:87618 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34161 | 15alpha-hydroxytestosterone | CHEBI:34161 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59418 | 15beta-hydroxyprogesterone | CHEBI:59418 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144062 | 16-(beta-D-glucopyranosyloxy)hexadecanoate | CHEBI:144062 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58690 | 1,6-anhydro-N-acetyl-beta-muramate | CHEBI:58690 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15723 | 1,6-bis-O-galloyl-beta-D-glucose | CHEBI:15723 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234555 | 16-dehydroxyvinigrol | CHEBI:234555 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192365 | 1,6-dihydroxyphenazine | CHEBI:192365 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192371 | 1,6-dihydroxyphenazine N(5)-oxide(1-) | CHEBI:192371 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192372 | 1,6-dihydroxyphenazine N(5),N(10)-dioxide(2-) | CHEBI:192372 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192367 | 1,6-dimethoxyphenazine | CHEBI:192367 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192369 | 1,6-dimethoxyphenazine N(5)-oxide | CHEBI:192369 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192374 | 1,6-dimethoxyphenazine N(5),N(10)-dioxide | CHEBI:192374 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:55331 | 16-feruloyloxypalmitate | CHEBI:55331 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:55329 | 16-hydroxyhexadecanoate | CHEBI:55329 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64835 | 1,6-kestotetraose | CHEBI:64835 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84911 | 16-methylheptadecan-1-ol | CHEBI:84911 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144068 | 16-oxohexadecanoate | CHEBI:144068 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27486 | 16,17-didehydropregnenolone | CHEBI:27486 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145050 | 16,17-didehydropregnenolone 3-beta-D-glucoside | CHEBI:145050 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18204 | 16,17-didehydroprogesterone | CHEBI:18204 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191938 | (16S,22S)-dihydroxycholesterol | CHEBI:191938 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140655 | 16alpha-hydroxy-beta-amyrin | CHEBI:140655 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231830 | 16alpha-hydroxy-ent-kaurene | CHEBI:231830 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27582 | 16alpha-hydroxyandrost-4-ene-3,17-dione | CHEBI:27582 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27771 | 16alpha-hydroxydehydroepiandrosterone | CHEBI:27771 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87538 | 16alpha-hydroxydehydroepiandrosterone 3-sulfate(1-) | CHEBI:87538 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:776 | 16alpha-hydroxyestrone | CHEBI:776 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167134 | 16alpha-hydroxygypsogenate(2-) | CHEBI:167134 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167135 | 16alpha-hydroxygypsogenate 28-beta-D-glucoside(1-) | CHEBI:167135 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15826 | 16alpha-hydroxyprogesterone | CHEBI:15826 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34172 | 16alpha-hydroxytestosterone | CHEBI:34172 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137049 | 16alpha,17alpha-dihydroxypregnenolone | CHEBI:137049 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87620 | 16beta-hydroxyestradiol | CHEBI:87620 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83027 | 16beta-hydroxytestosterone | CHEBI:83027 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:91233 | 17-(4-hydroxyphenyl)heptadecanoate | CHEBI:91233 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:42156 | 17-epiestriol | CHEBI:42156 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18093 | 17,21-dihydroxy-5beta-pregnane-3,11,20-trione | CHEBI:18093 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62457 | (17Z)-protosta-17(20),24-dien-3beta-ol | CHEBI:62457 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73194 | 17alpha-(N-acetyl-alpha-D-glucosaminyl)estradiol 3-glucosiduronate | CHEBI:73194 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17160 | 17alpha-estradiol | CHEBI:17160 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:4903 | 17alpha-ethynylestradiol | CHEBI:4903 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133978 | 17alpha-ethynylestradiol 3-sulfate(1-) | CHEBI:133978 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233652 | 17alpha-hydroxy-5alpha-pregnan-3,11,20-trione | CHEBI:233652 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28750 | 17alpha-hydroxypregnenolone | CHEBI:28750 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133742 | 17alpha-hydroxypregnenolone 3-sulfate(1-) | CHEBI:133742 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17252 | 17alpha-hydroxyprogesterone | CHEBI:17252 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193027 | 17alpha-hydroxywithaferin A | CHEBI:193027 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193029 | 17alpha-sitoindoside IX | CHEBI:193029 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190469 | 17beta-estradiol 17-sulfate(1-) | CHEBI:190469 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136582 | 17beta-estradiol 3-sulfate(1-) | CHEBI:136582 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141179 | 17beta-hydroxy-5-androsten-3-one | CHEBI:141179 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16330 | 17beta-hydroxy-5alpha-androstan-3-one | CHEBI:16330 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137110 | 17beta-hydroxy-5alpha-estr-1(10)-en-3-one | CHEBI:137110 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87331 | 17beta-hydroxy-5beta-androst-1-en-3-one | CHEBI:87331 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87333 | 17beta-hydroxy-5beta-estran-3-one | CHEBI:87333 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157749 | 17beta-hydroxyandrostan-1,3-dione | CHEBI:157749 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27961 | 1,8-cineole | CHEBI:27961 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195179 | 18-hydroxy-11-deoxycortisol | CHEBI:195179 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137037 | 18-hydroxy-5alpha-dihydrotestosterone | CHEBI:137037 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16485 | 18-hydroxycorticosterone | CHEBI:16485 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89455 | 18-hydroxycortisol | CHEBI:89455 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195166 | 18-hydroxydeoxycorticosterone | CHEBI:195166 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86046 | 18-hydroxyoctadecanoate | CHEBI:86046 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84914 | 18-methylnonadecan-1-ol | CHEBI:84914 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89213 | 18-oxocortisol | CHEBI:89213 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:174650 | 19-Oxo-deoxycorticosterone | CHEBI:174650 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:91236 | 19-(4-hydroxyphenyl)nonadecanoate | CHEBI:91236 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195167 | 19-hydroxy-11-deoxycorticosterone | CHEBI:195167 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137031 | 19-hydroxy-5alpha-dihydrotestosterone | CHEBI:137031 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27576 | 19-hydroxyandrost-4-ene-3,17-dione | CHEBI:27576 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:798 | 19-hydroxytestosterone | CHEBI:798 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137032 | 19-oxo-5alpha-dihydrotestosterone | CHEBI:137032 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75308 | 19-oxotestosterone | CHEBI:75308 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232481 | 19beta-hydroxyisomotiol | CHEBI:232481 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18427 | 1D-1-O-methyl-myo-inositol | CHEBI:18427 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58291 | 1D-1-guanidiniumyl-1-deoxy-3-dehydro-scyllo-inositol(1+) | CHEBI:58291 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28310 | 1D-3-O-methyl-myo-inositol | CHEBI:28310 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58035 | 1D-3-ammmonio-1-guanidiniumyl-1,3-dideoxy-scyllo-inositol(2+) | CHEBI:58035 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18266 | 1D-4-O-methyl-myo-inositol | CHEBI:18266 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15975 | 1D-5-O-methyl-myo-inositol | CHEBI:15975 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27372 | 1D-chiro-inositol | CHEBI:27372 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58433 | 1D-myo-inositol 1-phosphate(2-) | CHEBI:58433 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195539 | 1D-myo-inositol 1,2-bisphosphate(4-) | CHEBI:195539 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195536 | 1D-myo-inositol 1,2,3-trisphosphate(6-) | CHEBI:195536 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177294 | 1D-myo-inositol 1,2,3,4,5-pentakisphosphate(10-) | CHEBI:177294 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58747 | 1D-myo-inositol 1,2,3,5,6-pentakisphosphate(10-) | CHEBI:58747 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195534 | 1D-myo-inositol 1,2,3,6-tetrakisphosphate(8-) | CHEBI:195534 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57798 | 1D-myo-inositol 1,2,4,5,6-pentakisphosphate(10-) | CHEBI:57798 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195535 | 1D-myo-inositol 1,2,5,6-tetrakisphosphate(8-) | CHEBI:195535 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195537 | 1D-myo-inositol 1,2,6-trisphosphate(6-) | CHEBI:195537 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83242 | 1D-myo-inositol 1,3-biphosphate(4-) | CHEBI:83242 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58414 | 1D-myo-inositol 1,3,4-trisphosphate(6-) | CHEBI:58414 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57895 | 1D-myo-inositol 1,3,4,5-tetrakisphosphate(8-) | CHEBI:57895 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58282 | 1D-myo-inositol 1,4-bisphosphate(4-) | CHEBI:58282 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:203600 | 1D-myo-inositol 1,4,5-trisphosphate(6-) | CHEBI:203600 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57627 | 1D-myo-inositol 1,4,5,6-tetrakisphosphate(8-) | CHEBI:57627 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58887 | 1D-myo-inositol 2-(L-cysteiniumylamino)-2-deoxy-alpha-D-glucopyranoside | CHEBI:58887 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52442 | 1D-myo-inositol 2-acetamido-2-deoxy-alpha-D-glucopyranoside | CHEBI:52442 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58892 | 1D-myo-inositol 2-acetamido-2-deoxy-alpha-D-glucopyranoside 3-phosphate(2-) | CHEBI:58892 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58886 | 1D-myo-inositol 2-ammonio-2-deoxy-alpha-D-glucopyranoside | CHEBI:58886 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84142 | 1D-myo-inositol 2-phosphate(2-) | CHEBI:84142 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195538 | 1D-myo-inositol 2,3-bisphosphate(4-) | CHEBI:195538 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177295 | 1D-myo-inositol 2,3,4,5-tetrakisphosphate(8-) | CHEBI:177295 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177296 | 1D-myo-inositol 2,4,5-triphosphate(6-) | CHEBI:177296 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177297 | 1D-myo-inositol 2,5-bisphosphate(4-) | CHEBI:177297 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58401 | 1D-myo-inositol 3-phosphate(2-) | CHEBI:58401 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83241 | 1D-myo-inositol 3,4-biphosphate(4-) | CHEBI:83241 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57539 | 1D-myo-inositol 3,4,5,6-tetrakisphosphate(8-) | CHEBI:57539 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189099 | 1D-myo-inositol 3,4,6-trisphosphate(6-) | CHEBI:189099 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58469 | 1D-myo-inositol 4-phosphate(2-) | CHEBI:58469 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195540 | 1D-myo-inositol 4,5-bisphosphate(4-) | CHEBI:195540 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84141 | 1D-myo-inositol 5-phosphate(2-) | CHEBI:84141 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64841 | 1D-myo-inositol 6-phosphate(2-) | CHEBI:64841 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138375 | (1E)-2,6-dimethylhepta-1,5-dien-1-yl formate | CHEBI:138375 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57257 | 1L-myo-inositol 1,2,3,4,6-pentakisphosphate(10-) | CHEBI:57257 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141112 | (1R)-1-phenylethanaminium | CHEBI:141112 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132005 | (1R)-1,4,5,10-tetrahydrophenazine-1-carboxylate | CHEBI:132005 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15392 | (1R)-bornane-2,5-dione | CHEBI:15392 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131981 | (1R,10aS)-1,4,10,10a-tetrahydrophenazine-1-carboxylate | CHEBI:131981 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131973 | (1R,10aS)-1,4,10,10a-tetrahydrophenazine-1,6-dicarboxylate | CHEBI:131973 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38140 | (1R,2R)-1,2-dihydronaphthalene-1,2-diol | CHEBI:38140 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19981 | (1R,2R)-3-chlorocyclohexa-3,5-diene-1,2-diol | CHEBI:19981 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10702 | (1R,2R)-cyclohexa-3,5-diene-1,2-diol | CHEBI:10702 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234482 | (1R,2R)-menth-2-en-1-ol | CHEBI:234482 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149674 | (1R,2R)-pseudoephedrine(1+) | CHEBI:149674 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50244 | (1R,2R,4S)-limonene-1,2-diol | CHEBI:50244 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:44343 | (1R,2S)-1,2-dihydronaphthalene-1,2-diol | CHEBI:44343 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58818 | (1R,2S,5S,6S)-2-(3-carboxylatopropanoyl)-5-[(1-carboxylatovinyl)oxy]-6-hydroxycyclohex-3-ene-1-carboxylate | CHEBI:58818 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169926 | (1R,3R,6S,7E,10S,12R)-17-methoxy-3,10,12-trimethyl-16-oxatricyclo[12.2.1.0(1,6)]heptadeca-4,7,14(17)-triene-9,13,15-trione | CHEBI:169926 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169927 | (1R,3R,6S,7E,10S,12R)-3,10,12-trimethyl-9,13,15-trioxo-16-oxatricyclo[12.2.1.0(1,6)]heptadeca-4,7,14(17)-trien-17-olate | CHEBI:169927 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137563 | (1R,4R,5S)-(-)-guaia-6,10(14)-diene | CHEBI:137563 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194028 | (1R,4R,5S)-acoradiene | CHEBI:194028 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50245 | (1R,4S)-1-hydroxylimonen-2-one | CHEBI:50245 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131971 | (1R,5aS,6R)-1,4,5,5a,6,9-hexahydrophenazine-1,6-dicarboxylate | CHEBI:131971 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58689 | (1R,6R)-2-(3-carboxylatopropanoyl)-6-hydroxycyclohexa-2,4-diene-1-carboxylate | CHEBI:58689 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58768 | (1R,6S)-1,6-dihydroxy-4-methylcyclohexa-2,4-diene-1-carboxylate | CHEBI:58768 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60129 | (1R,6S)-1,6-dihydroxycyclohexa-2,4-diene-1-carboxylate | CHEBI:60129 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231478 | (1S)-1-acetoxy-luvungin A | CHEBI:231478 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231477 | (1S)-1-hydroxy-luvungin A | CHEBI:231477 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141108 | (1S)-1-phenylethanaminium | CHEBI:141108 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231479 | (1S)-1,7-diacetoxy-luvungin A | CHEBI:231479 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64894 | [(1S)-4-hydroxy-2,2,3-trimethylcyclopent-3-enyl]acetate | CHEBI:64894 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36776 | (1S)-bornane-2,5-dione | CHEBI:36776 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15565 | (1S,2R)-3-methylcyclohexa-3,5-diene-1,2-diol | CHEBI:15565 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32922 | (1S,2R)-3-phenylcyclohexa-3,5-diene-1,2-diol | CHEBI:32922 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149673 | (1S,2R)-ephedrine(1+) | CHEBI:149673 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28809 | (1S,2S)-1,2-dihydronaphthalene-1,2-diol | CHEBI:28809 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:12855 | (1S,2S)-cyclohexa-3,5-diene-1,2-diol | CHEBI:12855 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18515 | (1S,2S,4R)-limonene-1,2-diol | CHEBI:18515 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62531 | (1S,3R)-3-(2,2-dichlorovinyl)-2,2-dimethylcyclopropanecarboxylate | CHEBI:62531 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155856 | (1S,3R,6R,8R,9R,11R,14S,15S,19R,20R)-8-ethyl-9,15-dihydroxy-3,4,6,20-tetramethyl-21,23-dioxo-24-azapentacyclo[20.2.1.0(1,6).0(11,20).0(14,19)]pentacosa-4,12,22(25)-trien-25-olate | CHEBI:155856 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233181 | (1S,3S,6S,7S,8R)-7-hydroxy-6-[(4-methoxyphenyl)methyl]-3-(methylamino)-5-azatricyclo[6.3.1.0(1,5)]dodecan-9-one(1+) | CHEBI:233181 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233182 | (1S,3S,6S,7S,8S,9S)-6-[(4-methoxyphenyl)methyl]-3-(methylamino)-5-azatricyclo[6.3.1.0(1,5)]dodecane-7,9-diol(1+) | CHEBI:233182 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:165 | (1S,4R)-fenchone | CHEBI:165 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71536 | (1'S,5'R)-5'-hydroxyaverantin | CHEBI:71536 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77900 | (1'S,5'S)-5'-hydroxyaverantin(1-) | CHEBI:77900 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71537 | (1'S,5'S)-averufin | CHEBI:71537 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:173121 | (1S,6S,7R)-sesquipiperitol | CHEBI:173121 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146146 | (1S,7R,8R,14S)-6,9-dioxo-15,17-diazatetracyclo[12.2.2.1(3,7).1(8,12)]icosa-3(20),12(19)-dien-15-ium | CHEBI:146146 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146147 | (1S,8R,14S)-6,9-dioxo-15,17-diazatetracyclo[12.2.2.1(3,7).1(8,12)]icosa-3(20),4,6,10,12(19)-tetraen-17-ium-7-ide | CHEBI:146147 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134629 | (1Z,2S)-2-methylbutanal oxime | CHEBI:134629 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27603 | 1(F)-alpha-D-galactosylraffinose | CHEBI:27603 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133778 | 1alpha-hydroxyandrost-4-ene-3,17-dione | CHEBI:133778 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132358 | 1alpha-hydroxytestosterone | CHEBI:132358 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234305 | 1beta-hydroxytaxusin | CHEBI:234305 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137076 | 1beta-hydroxytestosterone | CHEBI:137076 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16053 | 1beta,3beta,4alpha-p-menthane-3,8-diol | CHEBI:16053 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29934 | (1s,4s)-prephenate(2-) | CHEBI:29934 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58262 | 2-C-methyl-D-erythritol 4-phosphate(2-) | CHEBI:58262 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:172139 | 2-Methoxybenzaldehyde | CHEBI:172139 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65010 | 2'-N-acetylparomamine(2+) | CHEBI:65010 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231961 | 2'-N-hydroxynocardicin C(1-) | CHEBI:231961 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58102 | 2-N,6-O-disulfonato-D-glucosamine(2-) | CHEBI:58102 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231962 | 2'-N,N-dihydroxynocardicin C(1-) | CHEBI:231962 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62478 | 2-O-(4-deoxy-beta-L-threo-hex-4-enopyranuronosyl)-alpha-L-rhamnopyranose(1-) | CHEBI:62478 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60331 | 2-O-(6-phospho-alpha-D-mannosyl)-D-glycerate | CHEBI:60331 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62600 | 2-O-(alpha-D-glucopyranosyl)-3-O-phosphonato-D-glycerate(3-) | CHEBI:62600 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62510 | 2-O-(alpha-D-glucopyranosyl)-D-glycerate | CHEBI:62510 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82766 | 2-O-(alpha-D-glucopyranosyl)glycerol | CHEBI:82766 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87089 | 2-O-(alpha-D-glucosyl)-sn-glycerol 3-phosphate(2-) | CHEBI:87089 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58157 | 2-O-caffeoylglucarate(2-) | CHEBI:58157 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19228 | 2'-O-methylcytidine | CHEBI:19228 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:519567 | 2'-O-methylisoliquiritigenin | CHEBI:519567 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77642 | 2'-O-methyllicodione(1-) | CHEBI:77642 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84041 | 2-O-palmitoyl-alpha,alpha-trehalose | CHEBI:84041 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58793 | 2-O-sinapoyl-D-glucarate(2-) | CHEBI:58793 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142478 | 2-O-sulfo-2'-O-stearoyl-alpha,alpha-trehalose(1-) | CHEBI:142478 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78589 | 2-O,3-dimethylflaviolin-7-olate | CHEBI:78589 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89206 | 2-Oxohexane | CHEBI:89206 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142970 | 2-[(2-aminoethylcarbamoyl)methyl]-2-hydroxybutanedioate | CHEBI:142970 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62890 | 2-(2-carboxy-4-methylthiazol-5-yl)ethyl phosphate(3-) | CHEBI:62890 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133500 | 2-(2-methylthio)propylmaleate(2-) | CHEBI:133500 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193062 | 2-(2,4-dihydroxy-6-oxidobenzoyl)-5-hydroxy-3-methylbenzenolate | CHEBI:193062 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134341 | 2-(3-methylbutanoyl)-4-prenylphloroglucinol | CHEBI:134341 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1879 | 2-(4-hydroxyphenyl)ethanol | CHEBI:1879 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58901 | 2-(E)-O-feruloyl-D-galactarate(2-) | CHEBI:58901 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228142 | 2-[(E)-{[(2R,3S,4R,5R)-2,3,4,5-tetrahydroxyoxan-2-yl]methylidene}amino]acetate | CHEBI:228142 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:153067 | 2-[(E)-caffeoyl]-D-threo-isocitrate(3-) | CHEBI:153067 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142969 | 2-[(L-alanin-3-ylcarbamoyl)methyl]-2-hydroxybutanedioate(2-) | CHEBI:142969 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142971 | 2-[(L-alanin-3-ylcarbamoyl)methyl]-3-(2-aminoethylcarbamoyl)-2-hydroxypropanoate | CHEBI:142971 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57698 | 2-(acetamidomethylidene)succinate(2-) | CHEBI:57698 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58169 | 2-(alpha-D-galactosyl)-sn-glycerol 3-phosphate(2-) | CHEBI:58169 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57541 | 2-(alpha-D-mannosyl)-D-glycerate | CHEBI:57541 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145670 | 2-(beta-D-glucopyranosyloxy)benzoate | CHEBI:145670 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57976 | 2-(carboxylatomethyl)-5-oxo-2,5-dihydrofuran-2-ide-3-carboxylate | CHEBI:57976 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83386 | 2-(dihydroxymethyl)-5-formylfuran | CHEBI:83386 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134616 | 2-(glutathion-S-yl)-1,4-hydroquinone(1-) | CHEBI:134616 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17356 | 2-acetamidofluorene | CHEBI:17356 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73979 | 2-acetamidoglucal | CHEBI:73979 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84511 | 2-all-trans-decaprenylphenol | CHEBI:84511 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84509 | 2-all-trans-heptaprenylphenol | CHEBI:84509 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84510 | 2-all-trans-nonaprenylphenol | CHEBI:84510 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145423 | 2-amino-2-deoxy-6-O-phosphonato-D-glucono-1,5-lactone(2-) | CHEBI:145423 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:172927 | 2-amino-2'-deoxyadenosine 5'-monophosphate(2-) | CHEBI:172927 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231947 | 2-amino-3-oxo-15-methylhexadecane-1-sulfonate | CHEBI:231947 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231946 | 2-amino-3-oxo-octadecane-1-sulfonate | CHEBI:231946 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19452 | 2-amino-4,6-dinitrotoluene | CHEBI:19452 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231523 | 2-amino-4,6-dinitrotoluene beta-D-glucoside | CHEBI:231523 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75051 | 2-amino-5-chlorophenol | CHEBI:75051 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63955 | 2-amino-6-chloro-4-(3-sulfonatoanilino)-1,3,5-triazine | CHEBI:63955 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15942 | 2-aminobenzenesulfonate | CHEBI:15942 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131446 | 2-aminobenzoylacetate | CHEBI:131446 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29010 | 2'-aminobiphenyl-2,3-diol | CHEBI:29010 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18112 | 2-aminophenol | CHEBI:18112 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17293 | 2-aminophenoxazin-3-one | CHEBI:17293 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82904 | 2-aminophenylglyoxylate | CHEBI:82904 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16713 | 2-aminopteridine-4,7-diol | CHEBI:16713 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233077 | 2-ammonio-3-methylbutanal | CHEBI:233077 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58792 | 2-azaniumyl-2-deoxyisochorismate | CHEBI:58792 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747300 | 2-bromo-4-chlorophenol | CHEBI:747300 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47263 | 2-bromoethanol | CHEBI:47263 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149765 | 2-carboxy-L-lyxonate | CHEBI:149765 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58185 | 2-carboxylato-D-arabinitol 1-phosphate(3-) | CHEBI:58185 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58008 | 2-carboxylato-D-arabinitol(1-) | CHEBI:58008 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142283 | 2-chloro-4-nitrotoluene | CHEBI:142283 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147300 | 2-chloro-6-hydroxy-1,4-benzoquinone(1-) | CHEBI:147300 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142281 | 2-chloro-6-nitrotoluene | CHEBI:142281 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231721 | 2'-chloro-deoxyadenosine 5'-monophosphate(2-) | CHEBI:231721 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234507 | 2-chloroacetamide | CHEBI:234507 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73935 | 2-chloroacrylate | CHEBI:73935 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28303 | 2-chlorobenzoate | CHEBI:28303 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28200 | 2-chloroethanol | CHEBI:28200 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231622 | 2-chloromaleylacetate | CHEBI:231622 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47083 | 2-chlorophenol | CHEBI:47083 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232478 | 2-deacetoxyfuscoatroside | CHEBI:232478 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232484 | 2-deacetyl,3-deglucopyranosyl-fuscoatroside | CHEBI:232484 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232479 | 2-deacetylfuscoatroside | CHEBI:232479 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67214 | 2'-deamino-2'-hydroxy-6'-dehydroparomamine(2+) | CHEBI:67214 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67213 | 2'-deamino-2'-hydroxyneamine(3+) | CHEBI:67213 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65071 | 2'-deamino-2'-hydroxyparomamine(2+) | CHEBI:65071 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57569 | 2-dehydro-3-deoxy-6-phosphonato-D-gluconate(3-) | CHEBI:57569 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16699 | 2-dehydro-3-deoxy-D-arabinonate | CHEBI:16699 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58378 | 2-dehydro-3-deoxy-D-fuconate | CHEBI:58378 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57989 | 2-dehydro-3-deoxy-D-galactonate | CHEBI:57989 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58098 | 2-dehydro-3-deoxy-D-glucarate(2-) | CHEBI:58098 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57990 | 2-dehydro-3-deoxy-D-gluconate | CHEBI:57990 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35173 | 2-dehydro-3-deoxy-L-arabinonate | CHEBI:35173 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37448 | 2-dehydro-3-deoxy-L-fuconate | CHEBI:37448 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58371 | 2-dehydro-3-deoxy-L-rhamnonate | CHEBI:58371 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235535 | 2-dehydro-3,6-dideoxy-6-sulfo-D-galactonate(2-) | CHEBI:235535 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88094 | 2-dehydro-3,6-dideoxy-6-sulfo-D-gluconate(2-) | CHEBI:88094 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28023 | 2-dehydro-D-galactonate | CHEBI:28023 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11561 | 2-dehydropantoate | CHEBI:11561 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18395 | 2-dehydropantolactone | CHEBI:18395 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234489 | 2-dehydroxy-2-en-4-oxoafricanol | CHEBI:234489 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84546 | 2-demethylmenaquinol-10 | CHEBI:84546 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84548 | 2-demethylmenaquinol-11 | CHEBI:84548 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84551 | 2-demethylmenaquinol-12 | CHEBI:84551 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84553 | 2-demethylmenaquinol-13 | CHEBI:84553 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84539 | 2-demethylmenaquinol-6 | CHEBI:84539 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64806 | 2-demethylmenaquinol-7 | CHEBI:64806 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61873 | 2-demethylmenaquinol-8 | CHEBI:61873 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84542 | 2-demethylmenaquinol-9 | CHEBI:84542 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48455 | 2-demethylmenaquinone-8 | CHEBI:48455 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229229 | 2-deoxy-2,3-dehydro-N-acetylneuraminate | CHEBI:229229 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232323 | 2-deoxy-4-epi-scyllo-inosose | CHEBI:232323 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57886 | 2'-deoxy-5-methyl-5'-cytidylate(2-) | CHEBI:57886 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145420 | 2-deoxy-6-O-phosphonato-D-glucono-1,5-lactone(2-) | CHEBI:145420 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17281 | 2-deoxy-D-ribono-1,4-lactone | CHEBI:17281 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57259 | 2-deoxy-alpha-D-ribose 1-phosphate(2-) | CHEBI:57259 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190126 | 2-deoxy-alpha-D-ribose 1,5-bisphosphate(4-) | CHEBI:190126 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65003 | 2-deoxy-scyllo-inosamine(1+) | CHEBI:65003 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64796 | 2-deoxy-scyllo-inosose | CHEBI:64796 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58245 | 2'-deoxyadenosine 5'-monophosphate(2-) | CHEBI:58245 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57566 | 2'-deoxycytosine 5'-monophosphate(2-) | CHEBI:57566 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19566 | 2-deoxyecdysone | CHEBI:19566 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147386 | 2-deoxyecdysone 22-phosphate(2-) | CHEBI:147386 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231462 | 2-deoxypolytolypin(2-) | CHEBI:231462 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65069 | 2-deoxystreptamine(2+) | CHEBI:65069 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35811 | 2-endo-hydroxy-1,8-cineole | CHEBI:35811 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84187 | 2-epi-5-epi-valiolone | CHEBI:84187 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84362 | 2-epi-5-epi-valiolone 7-phosphate(2-) | CHEBI:84362 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195258 | (-)-2'-epi-GR24 | CHEBI:195258 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62762 | (+)-2-epi-prezizaene | CHEBI:62762 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131717 | 2-epi-valiolone | CHEBI:131717 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141701 | 2-ethoxyphenol | CHEBI:141701 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149760 | 2-ethyl-L-serine zwitterion | CHEBI:149760 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90956 | 2-exo-hydroxy-1,4-cineole | CHEBI:90956 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16271 | 2-exo-hydroxy-1,8-cineole | CHEBI:16271 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147287 | 2-formamido-N(1)-(5-O-phosphonato-beta-D-ribosyl)acetamidine | CHEBI:147287 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58203 | 2-formylbenzoate | CHEBI:58203 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18033 | 2-formylphenylformamide | CHEBI:18033 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73012 | 2-formylpyridine | CHEBI:73012 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16739 | 2-furoate | CHEBI:16739 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231531 | 2-glutathionyl-4,6-dinitrotoluene(1-) | CHEBI:231531 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157768 | 2-heptyl-1-hydroxy-4(1H)-quinolinone | CHEBI:157768 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157769 | 2-heptyl-1-methoxy-4(1H)-quinolinone | CHEBI:157769 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1107 | 2-hexaprenyl-6-hydroxyphenol | CHEBI:1107 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1110 | 2-hexaprenylphenol | CHEBI:1110 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195467 | 2-hexyl-5-(5-hydroxypentyl)resorcinol | CHEBI:195467 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195469 | 2-hexyl-5-(7-hydroxyheptyl)resorcinol | CHEBI:195469 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195468 | 2-hexyl-5-heptylresorcinol | CHEBI:195468 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195466 | 2-hexyl-5-pentylresorcinol | CHEBI:195466 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28744 | 2-hydroxy-17beta-estradiol | CHEBI:28744 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133942 | 2-hydroxy-17beta-estradiol 3-sulfate(1-) | CHEBI:133942 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131846 | 2-hydroxy-2-methylpropanal | CHEBI:131846 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15348 | 2-hydroxy-2-methylpropanenitrile | CHEBI:15348 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136980 | 2-hydroxy-3-O-methyl estrone | CHEBI:136980 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58346 | 2-hydroxy-3-(3-oxoprop-1-enyl)but-2-enedioate | CHEBI:58346 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188933 | 2-hydroxy-4-methoxybenzoate | CHEBI:188933 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57730 | 2-hydroxy-4-nitrophenolate | CHEBI:57730 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82757 | 2-hydroxy-5-methyl-1-naphthoate | CHEBI:82757 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78282 | 2-hydroxy-7-methoxy-5-methyl-1-naphthoate | CHEBI:78282 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30321 | 2-hydroxyacetamide | CHEBI:30321 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28341 | 2-hydroxyacetophenone | CHEBI:28341 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77800 | 2'-hydroxydaidzein(1-) | CHEBI:77800 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89268 | 2-hydroxyestradiol 3-methyl ether | CHEBI:89268 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1156 | 2-hydroxyestrone | CHEBI:1156 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77687 | 2'-hydroxyformononetin(1-) | CHEBI:77687 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140306 | 2'-hydroxygenistein(1-) | CHEBI:140306 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19641 | 2-hydroxyisobutyrate | CHEBI:19641 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231525 | 2-hydroxylamino-4,6-dinitrotoluene-3C-beta-D-glucoside | CHEBI:231525 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231521 | 2-hydroxylamino-4,6-dinitrotoluene-O-beta-D-glucoside | CHEBI:231521 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19644 | 2-hydroxylamino-4,6-dinitrotoluene | CHEBI:19644 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195220 | 2-hydroxymethyl-3-pentylphenol | CHEBI:195220 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62423 | (2-hydroxyphenyl)acetate | CHEBI:62423 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16706 | 2-iodophenol | CHEBI:16706 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134342 | 2-isobutyryl-4-prenylphloroglucinol | CHEBI:134342 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133419 | 2-isobutyrylphloroglucinol | CHEBI:133419 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58085 | 2-isopropylmaleate(2-) | CHEBI:58085 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38506 | 2-isopropylphenol | CHEBI:38506 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75545 | 2-keto-3-deoxy-L-galactonate | CHEBI:75545 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28955 | 2-methoxy-17beta-estradiol | CHEBI:28955 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:42438 | 2-methoxy-4-vinylphenol | CHEBI:42438 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1189 | 2-methoxyestrone | CHEBI:1189 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78220 | 2-methyl-1-pyrrolinium | CHEBI:78220 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75402 | 2-methyl-6-all-trans-nonaprenyl-1,4-benzoquinone | CHEBI:75402 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75411 | 2-methyl-6-geranylgeranyl-1,4-benzoquinol | CHEBI:75411 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141702 | 2-methylanisole | CHEBI:141702 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27724 | 2-methylbenzyl alcohol | CHEBI:27724 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132750 | 2-methylbutan-2-ol | CHEBI:132750 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58056 | 2-methylideneglutarate(2-) | CHEBI:58056 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61987 | 2-methylisoborneol | CHEBI:61987 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231612 | (2-methylphenoxy)acetate | CHEBI:231612 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57601 | 2-methylpropanaminium | CHEBI:57601 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131845 | 2-methylpropane-1,2-diol | CHEBI:131845 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58131 | 2-methylpropanoyl phosphate(2-) | CHEBI:58131 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19720 | 2-mononitroglycerol | CHEBI:19720 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10432 | 2-naphthol | CHEBI:10432 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167170 | 2-naphthyl sulfate(1-) | CHEBI:167170 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180682 | 2-nitrobutanedioate | CHEBI:180682 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57703 | 2-nitrophenolate | CHEBI:57703 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33098 | 2-nitrotoluene | CHEBI:33098 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87434 | 2-octanone | CHEBI:87434 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90481 | 2-octanoyl-3-(beta-D-galactosyl)-sn-glycerol | CHEBI:90481 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:40407 | 2-octaprenylphenol | CHEBI:40407 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88190 | 2-oxido-5-methylquinone | CHEBI:88190 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58304 | 2-oxo-2H-pyran-4,6-dicarboxylate | CHEBI:58304 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149708 | 2-oxo-3-[(2E,6E)-farnesyl]-6-(pyridin-3-yl)-2H-pyran-4-olate | CHEBI:149708 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65081 | 2-oxo-3-(5-oxofuran-2-ylidene)propanoate | CHEBI:65081 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233602 | 2-oxo-3-(phosphooxy)propyl 8-methyl-3-oxononanoate(2-) | CHEBI:233602 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149707 | 2-oxo-6-(pyridin-3-yl)-2H-pyran-4-olate | CHEBI:149707 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57499 | 2-oxoadipate(2-) | CHEBI:57499 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142579 | 2-oxododecanoate | CHEBI:142579 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231960 | 2-oxoethane-1-sulfonamide | CHEBI:231960 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176593 | 2-oxohexadecanoate | CHEBI:176593 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35177 | 2-oxohexanoate | CHEBI:35177 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72757 | 2'-oxokanamycin(4+) | CHEBI:72757 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17162 | 2-oxooctadecanoate | CHEBI:17162 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176689 | 2-oxooctanoate | CHEBI:176689 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11641 | 2-oxopent-4-enoate | CHEBI:11641 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72701 | 2-oxopimelate(2-) | CHEBI:72701 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57552 | 2-oxopropyl-CoM(1-) | CHEBI:57552 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64792 | 2-oxospirilloxanthin | CHEBI:64792 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177882 | 2-oxosuberate(2-) | CHEBI:177882 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57735 | 2-oxosuccinamate | CHEBI:57735 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75455 | 2-palmitoylglycerol | CHEBI:75455 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16562 | 2-phenylacetamide | CHEBI:16562 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:225237 | 2-phenylethanaminium | CHEBI:225237 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49000 | 2-phenylethanol | CHEBI:49000 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131607 | 2-phenylpropan-2-ol | CHEBI:131607 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58289 | 2-phosphonato-D-glycerate(3-) | CHEBI:58289 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59906 | 2-phosphonato-L-lactate(3-) | CHEBI:59906 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58033 | 2-phosphonatoglycolate(3-) | CHEBI:58033 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147331 | 2-propylphenol | CHEBI:147331 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18325 | 2-succinatobenzoate | CHEBI:18325 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232310 | 2-sulfamoylacetate | CHEBI:232310 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19780 | 2-thiocytidine | CHEBI:19780 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149647 | 2-thiocytidine 5'-monophosphate(2-) | CHEBI:149647 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:91130 | 2-trans-(+)-abscisic aldehyde | CHEBI:91130 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:91126 | 2-trans,4-trans-xanthoxin | CHEBI:91126 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231737 | 2-trans,6-trans,10-trans-geranylgeranyl-triacetate lactone | CHEBI:231737 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16587 | 20-hydroxyecdysone | CHEBI:16587 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147382 | 20-hydroxyecdysone 22-phosphate(2-) | CHEBI:147382 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136663 | 20-hydroxyprostaglandin A1(1-) | CHEBI:136663 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136661 | 20-hydroxyprostaglandin E1(1-) | CHEBI:136661 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84915 | 20-methylhenicosan-1-ol | CHEBI:84915 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71004 | 20,22-dihydrodigoxigenin | CHEBI:71004 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36729 | (20R)-20-hydroxypregn-4-en-3-one | CHEBI:36729 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1294 | (20R,22R)-20,22-dihydroxycholesterol | CHEBI:1294 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16418 | (20S)-17,20-dihydroxypregn-4-en-3-one | CHEBI:16418 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142484 | (20S)-20-O-(beta-D-glucosyl)-3-hydroxydammarene | CHEBI:142484 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28453 | (20S)-20-hydroxypregn-4-en-3-one | CHEBI:28453 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67991 | (20S)-ginsenoside Rg3 | CHEBI:67991 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142487 | (20S)-ginsenoside Rh1 | CHEBI:142487 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77147 | (20S)-ginsenoside Rh2 | CHEBI:77147 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90983 | (20S)-hydroxyvitamin D3 | CHEBI:90983 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75950 | (20S)-protopanaxadiol | CHEBI:75950 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90985 | (20S,24R)-dihydroxyvitamin D3 | CHEBI:90985 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90986 | (20S,24S)-dihydroxyvitamin D3 | CHEBI:90986 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90984 | 20(S),25-dihydroxyvitamin D3 | CHEBI:90984 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235407 | 20beta-dihydro-11-deoxycortisol | CHEBI:235407 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189050 | 20beta-dihydrocorticosterone | CHEBI:189050 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139311 | 20beta-dihydrocortisol | CHEBI:139311 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:178084 | 20beta-hydroxycortisone | CHEBI:178084 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34308 | 21-Deoxycortisone | CHEBI:34308 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231455 | 21-O-acetyl-isomeliandiol | CHEBI:231455 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78595 | 21-dehydrocortisol | CHEBI:78595 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78596 | 21-dehydrocortisone | CHEBI:78596 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231456 | (21S)-21-acetyl-apo-melianone | CHEBI:231456 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33613 | 2,2-bis(4-hydroxyphenyl)propan-1-ol | CHEBI:33613 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232767 | 22-deoxyecdysone | CHEBI:232767 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:91230 | 2',2'-dihydroxy-2-oxospirilloxanthin | CHEBI:91230 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:91228 | 2,2-dihydroxyspirilloxanthin | CHEBI:91228 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38474 | 2,2-dimethyl-2,3-dihydro-1-benzofuran-7-ol | CHEBI:38474 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141557 | 2,2-dimethylpropanal | CHEBI:141557 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191383 | 2,2-dimethylsuccinate(2-) | CHEBI:191383 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64793 | 2,2'-dioxospirilloxanthin | CHEBI:64793 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63950 | 2,2'-disulfonatoazobenzene | CHEBI:63950 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76304 | 22-hydroxydocosanoate | CHEBI:76304 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84916 | 22-methyltricosan-1-ol | CHEBI:84916 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76298 | 22-oxodocosanoate | CHEBI:76298 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80533 | 2,22-dideoxy-3-dehydroecdysone | CHEBI:80533 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80530 | 2,22-dideoxyecdysone | CHEBI:80530 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19290 | 2,22,25-trideoxyecdysone | CHEBI:19290 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79174 | 2,2',3-trihydroxydiphenyl ether(2-) | CHEBI:79174 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232945 | 2,25-dideoxy-3-dehydroecdysone | CHEBI:232945 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67237 | (22R)-22-hydroxycholesterol | CHEBI:67237 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80402 | (22R,23R)-22,23-dihydroxycampest-4-en-3-one | CHEBI:80402 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80401 | (22R,23R)-22,23-dihydroxycampesterol | CHEBI:80401 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72330 | (22S)-22-hydroxycampest-4-en-3-one | CHEBI:72330 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72331 | (22S)-22-hydroxycampesterol | CHEBI:72331 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1301 | (22S)-22-hydroxycholesterol | CHEBI:1301 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:187980 | (22S)-hydroxysitosterol | CHEBI:187980 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73125 | 2,3-bis-O-phytanyl-sn-glycerol 1-phosphate(2-) | CHEBI:73125 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58248 | 2,3-bisphosphonato-D-glycerate(5-) | CHEBI:58248 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90342 | 2,3-di-O-dodecanoyl-1-O-beta-D-galactopyranosyl-sn-glycerol | CHEBI:90342 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34227 | 2,3-di-O-phytanyl-sn-glycerol | CHEBI:34227 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747280 | 2,3-dichlorophenol | CHEBI:747280 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77390 | 2,3-didodecanoyl-sn-glycerol | CHEBI:77390 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77387 | 2,3-dihexanoyl-sn-glycerol | CHEBI:77387 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16965 | 2,3-dihydrogossypetin | CHEBI:16965 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36647 | 2,3-dihydroxy-p-cumate | CHEBI:36647 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58642 | 2,3-dihydroxy-trans-cinnamate | CHEBI:58642 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33565 | 2,3-dihydroxybenzenesulfonate | CHEBI:33565 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36654 | 2,3-dihydroxybenzoate | CHEBI:36654 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57441 | 2,3-diketogulonate | CHEBI:57441 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75412 | 2,3-dimethyl-6-geranylgeranyl-1,4-benzoquinol | CHEBI:75412 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77392 | 2,3-dimyristoyl-sn-glycerol | CHEBI:77392 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142287 | 2,3-dinitrotoluene | CHEBI:142287 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76982 | 2,3-dioctanoyl-sn-glycerol | CHEBI:76982 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84042 | 2,3-dipalmitoyl-alpha,alpha-trehalose | CHEBI:84042 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77394 | 2,3-dipalmitoyl-sn-glycerol | CHEBI:77394 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77395 | 2,3-distearoyl-sn-glycerol | CHEBI:77395 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58466 | 2,3,2',3'-tetrakis(3-hydroxytetradecanoyl)-alpha-D-glucosaminyl-1,6-beta-D-glucosamine 1-phosphate(2-) | CHEBI:58466 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62217 | 23,24-dihydrocucurbitacin B | CHEBI:62217 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144744 | 2',3,4-trihydroxy-trans-chalcone(1-) | CHEBI:144744 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77622 | 2',3,4,4',6'-pentahydroxychalcone 4'-O-beta-D-glucoside(1-) | CHEBI:77622 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77647 | 2,3',4,6-tetrahydroxybenzophenone(1-) | CHEBI:77647 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142788 | 2,3,4,7,9-pentahydroxy-6-methyl-1H-phenalen-1-one(1-) | CHEBI:142788 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747898 | 2,3,5-trihydroxybenzoate | CHEBI:747898 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17185 | 2,3,5-trihydroxytoluene | CHEBI:17185 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57994 | 2,3,5,6-tetrachlorobenzene-1,4-bis(olate) | CHEBI:57994 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59815 | 2,3,5,6-tetrachlorophenolate | CHEBI:59815 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141023 | 2,3,6-trichloro-4-hydroxyphenolate | CHEBI:141023 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747896 | 2,3,6-trihydroxybenzoate | CHEBI:747896 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16683 | 2,3,6-trihydroxypyridine | CHEBI:16683 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:178624 | 2,4-Dimethylbenzaldehyde | CHEBI:178624 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68645 | 2,4-diacetamido-2,4,6-trideoxy-alpha-D-mannopyranose | CHEBI:68645 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63283 | 2,4-diacetamido-2,4,6-trideoxy-beta-L-altrose | CHEBI:63283 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140662 | 2,4-diacetylphloroglucinol(1-) | CHEBI:140662 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34238 | 2,4-dibromophenol | CHEBI:34238 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16738 | 2,4-dichlorophenol | CHEBI:16738 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19351 | (2,4-dichlorophenoxy)acetate | CHEBI:19351 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131847 | 2,4-didehydro-3-deoxy-L-rhamnonate | CHEBI:131847 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155860 | 2,4-dihydroxy-3-methyl-6-(2-oxopropyl)benzaldehyde | CHEBI:155860 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155864 | 2,4-dihydroxy-3-methyl-6-(2-oxoundecyl)benzaldehyde | CHEBI:155864 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146173 | 2,4-dihydroxy-5,6-dimethylbenzaldehyde | CHEBI:146173 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155862 | 2,4-dihydroxy-6-[(3E,5E,7E)-2-oxonona-3,5,7-trienyl]benzaldehyde(1-) | CHEBI:155862 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155863 | 2,4-dihydroxy-6-methylbenzaldehyde | CHEBI:155863 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35164 | 2,4'-dihydroxyacetophenone | CHEBI:35164 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231556 | 2,4-dihydroxybenzoate | CHEBI:231556 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231337 | 2',4'-dihydroxychalcone | CHEBI:231337 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19357 | 2,4-dihydroxylamino-6-nitrotoluene | CHEBI:19357 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231516 | 2,4-dimethylbenzyl alcohol | CHEBI:231516 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84559 | 2,4-dinitroanisole | CHEBI:84559 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84561 | 2,4-dinitrophenol(1-) | CHEBI:84561 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:920 | 2,4-dinitrotoluene | CHEBI:920 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27722 | 24-epi-brassinolide | CHEBI:27722 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233658 | 24-epi-castasterone | CHEBI:233658 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62459 | 24-hydroxy-beta-amyrin | CHEBI:62459 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142917 | 24-methylene-9beta-9,19-cyclolanostane-3beta,28-diol | CHEBI:142917 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19812 | 24-methylenecholesterol | CHEBI:19812 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145114 | 24-methylenecholesteryl beta-D-glucoside | CHEBI:145114 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1307 | 24-methylenecycloartanol | CHEBI:1307 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29107 | 24-methylidenelophenol | CHEBI:29107 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84917 | 24-methylpentacosan-1-ol | CHEBI:84917 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28113 | 24,25-dihydrolanosterol | CHEBI:28113 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15413 | 2',4,4',6'-tetrahydroxychalcone | CHEBI:15413 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66906 | 2',4,4',6'-tetrahydroxychalcone 4'-O-beta-D-glucoside | CHEBI:66906 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138056 | 2,4,5-trihydroxyphenylacetate | CHEBI:138056 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19333 | 2,4,6-trichloroanisole | CHEBI:19333 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140426 | 2,4,6-trichlorophenolate | CHEBI:140426 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64344 | 2',4',6'-trihydroxyacetophenone | CHEBI:64344 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77765 | 2,4,6-trihydroxybenzophenone(1-) | CHEBI:77765 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:150865 | 2,4,6-trihydroxyphenylhexan-1-one | CHEBI:150865 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145870 | 2,4,7,9-tetrahydroxy-6-methyl-8-(2-methylbut-3-en-2-yl)-1-oxo-1H-phenalen-3-olate | CHEBI:145870 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50516 | (24R)-24-hydroxycholesterol | CHEBI:50516 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229950 | (24R)-24,25-dihydroxycucurbitadienol | CHEBI:229950 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50518 | (24R)-7alpha,24-dihydroxycholesterol | CHEBI:50518 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34310 | (24S)-24-hydroxycholesterol | CHEBI:34310 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229949 | (24S)-24,25-epoxycucurbitadienol | CHEBI:229949 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63838 | (24S)-7alpha,24-dihydroxycholest-4-en-3-one | CHEBI:63838 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37640 | (24S)-7alpha,24-dihydroxycholesterol | CHEBI:37640 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137687 | (24S)-hydroxycholestanol | CHEBI:137687 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136566 | (24S)-hydroxycholesterol 24-sulfate(1-) | CHEBI:136566 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136567 | (24S)-hydroxycholesterol 3-sulfate(1-) | CHEBI:136567 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136568 | (24S)-hydroxycholesterol 3,24-disulfate(2-) | CHEBI:136568 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86074 | (24S,25)-dihydroxycholesterol | CHEBI:86074 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86146 | (24S,25)-epoxy-7alpha-hydroxycholesterol | CHEBI:86146 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86165 | (24S,25S)-cholest-5-en-3beta,24,26-triol | CHEBI:86165 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142929 | (24Z)-4alpha-formyl-stigmasta-7,24(24(1))-dien-3beta-ol | CHEBI:142929 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137053 | (24Z),26-hydroxydesmosterol | CHEBI:137053 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:41633 | 24(S),25-epoxycholesterol | CHEBI:41633 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27545 | 2,5-dichlorohydroquinone | CHEBI:27545 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83385 | 2,5-diformylfuran | CHEBI:83385 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85014 | 2,5-hexanedione | CHEBI:85014 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157655 | 25-hydroxycholest-1,4-dien-3-one | CHEBI:157655 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155845 | 25-hydroxycholest-4-en-3-one | CHEBI:155845 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157664 | 25-hydroxycholest-4,6-dien-3-one | CHEBI:157664 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:42977 | 25-hydroxycholesterol | CHEBI:42977 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137796 | 2,5,6-triamino-4-hydroxypyrimidine | CHEBI:137796 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83861 | (25R)-26-hydroxycholest-4-en-3-one | CHEBI:83861 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137688 | (25R)-26-hydroxycholestanol | CHEBI:137688 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83862 | (25R)-3-ketocholest-4-en-26-al | CHEBI:83862 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58750 | (25R)-3alpha,7alpha-dihydroxy-5beta-cholestan-26-oate | CHEBI:58750 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48940 | (25R)-3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-al | CHEBI:48940 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58734 | (25R)-3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-oate | CHEBI:58734 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86096 | (25R)-3beta-hydroxycholest-5-en-26-al | CHEBI:86096 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86098 | (25R)-3beta-hydroxycholest-5-en-26-oate | CHEBI:86098 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87677 | (25R)-3beta-hydroxycholest-5-en-7-one-26-al | CHEBI:87677 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87678 | (25R)-3beta-hydroxycholest-5-en-7-one-26-oate | CHEBI:87678 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87653 | (25R)-3beta,26-dihydroxycholest-5-en-7-one | CHEBI:87653 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86115 | (25R)-3beta,4beta-dihydroxycholest-5-en-26-al | CHEBI:86115 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86116 | (25R)-3beta,4beta-dihydroxycholest-5-en-26-oate(1-) | CHEBI:86116 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86113 | (25R)-4beta,26-dihydroxycholesterol | CHEBI:86113 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48939 | (25R)-5beta-cholestane-3alpha,7alpha,12alpha,26-tetrol | CHEBI:48939 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87476 | (25R)-7alpha,26-dihydroxycholest-4-en-3-one | CHEBI:87476 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76592 | (25R)-7alpha,26-dihydroxycholesterol | CHEBI:76592 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71570 | (25R)-Delta(4)-dafachronate | CHEBI:71570 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76591 | (25R)-cholest-5-ene-3beta,26-diol | CHEBI:76591 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83860 | (25S)-26-hydroxycholest-4-en-3-one | CHEBI:83860 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83863 | (25S)-3-ketocholest-4-en-26-al | CHEBI:83863 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:746936 | (25S)-3alpha,7alpha-dihydroxy-5beta-cholestan-26-oate | CHEBI:746936 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:746937 | (25S)-3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-oate | CHEBI:746937 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15578 | (25S)-5beta-spirostan-3beta-ol | CHEBI:15578 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15579 | (25S)-5beta-spirostan-3beta-yl beta-D-glucoside | CHEBI:15579 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71541 | (25S)-Delta(4)-dafachronate | CHEBI:71541 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71542 | (25S)-Delta(7)-dafachronate | CHEBI:71542 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71567 | (25S)-cholestenoate | CHEBI:71567 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75932 | 26-desglucoavenacoside A | CHEBI:75932 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75931 | 26-desglucoavenacoside B | CHEBI:75931 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74026 | 26-desglucoprotodioscin | CHEBI:74026 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141024 | 2,6-dichloro-4-hydroxyphenolate | CHEBI:141024 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147298 | 2,6-dichlorobenzoquinone | CHEBI:147298 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131450 | 2,6-dihydroxybenzoate | CHEBI:131450 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58780 | 2,6-dihydroxynicotinate | CHEBI:58780 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66944 | 2,6-dihydroxypseudooxynicotinium(1+) | CHEBI:66944 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:957 | 2,6-dinitrotoluene | CHEBI:957 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76305 | 26-hydroxyhexacosanoate | CHEBI:76305 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76311 | 26-oxohexacosanoate | CHEBI:76311 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:178024 | 26-oxolanosterol | CHEBI:178024 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84572 | 27-O-demethylrifamycin SV(1-) | CHEBI:84572 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78281 | 2,7-dihydroxy-5-methyl-1-naphthoate | CHEBI:78281 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193033 | 27-hydroxywithanone | CHEBI:193033 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188997 | 28-norcastasterone | CHEBI:188997 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188988 | 28-norteasterone | CHEBI:188988 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188994 | 28-nortyphasterol | CHEBI:188994 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50920 | 2D-2,3,5/4,6-pentahydroxycyclohexanone | CHEBI:50920 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16058 | 2D-5-O-methyl-2,3,5/4,6-pentahydroxycyclohexanone | CHEBI:16058 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137994 | (2E)-2-ethylidene-4-hydroxy-5-methyl-3(2H)-furanone | CHEBI:137994 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140648 | (2E)-3-(4-hydroxyphenyl)-2-isocyanoprop-2-enoate | CHEBI:140648 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57470 | (2E)-3-(methoxycarbonyl)pent-2-enedioate(2-) | CHEBI:57470 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143558 | (2E)-3-methylhex-2-enoate | CHEBI:143558 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747709 | (2E)-N-(decanoyl)-2-dehydrotyrosine(1-) | CHEBI:747709 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747711 | (2E)-N-(dodecanoyl)-2-dehydrotyrosine(1-) | CHEBI:747711 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747715 | (2E)-N-(heptanoyl)-2-dehydrophenylalanine(1-) | CHEBI:747715 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747705 | (2E)-N-(heptanoyl)-2-dehydrotyrosine(1-) | CHEBI:747705 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747718 | (2E)-N-(nonanoyl)-2-dehydrophenylalanine(1-) | CHEBI:747718 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747708 | (2E)-N-(nonanoyl)-2-dehydrotyrosine(1-) | CHEBI:747708 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747717 | (2E)-N-(octanoyl)-2-dehydrophenylalanine(1-) | CHEBI:747717 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747706 | (2E)-N-(octanoyl)-2-dehydrotyrosine(1-) | CHEBI:747706 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747713 | (2E)-N-(tetradecanoyl)-2-dehydrotyrosine(1-) | CHEBI:747713 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747712 | (2E)-N-(tridecanoyl)-2-dehydrotyrosine(1-) | CHEBI:747712 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747710 | (2E)-N-(undecanoyl)-2-dehydrotyrosine(1-) | CHEBI:747710 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58915 | (2E)-but-2-ene-1,2,3-tricarboxylate | CHEBI:58915 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133455 | (2E)-dec-2-enal | CHEBI:133455 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143529 | (2E)-decenoate | CHEBI:143529 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28913 | (2E)-hexenal | CHEBI:28913 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87722 | (2E)-hexenoate | CHEBI:87722 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143526 | (2E)-oct-2-enoate | CHEBI:143526 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142625 | (2E,4E)-2,4-hexadien-1-ol | CHEBI:142625 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60885 | (2E,4E)-6-(2-aminophenyl)-2-hydroxy-6-oxohexa-2,4-dienoate | CHEBI:60885 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195195 | (2E,4S)-4-hydroxypenten-2-al-5-phosphate(2-) | CHEBI:195195 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157706 | (2E,4S)-4,5-dihydroxypent-2-enal | CHEBI:157706 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66947 | (2E,4Z)-4-hydroxy-6-oxohexa-2,4-dienoate | CHEBI:66947 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142545 | (2E,5S,6E,8E,10E)-1-ammoniododeca-2,6,8,10-tetraen-5-ol | CHEBI:142545 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141054 | (2E,5S,6E,8E,10E)-5-hydroxydodeca-2,6,8,10-tetraenal | CHEBI:141054 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83276 | (2E,6E)-farnesoate | CHEBI:83276 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88226 | (2E,6E)-farnesyl monophosphate(2-) | CHEBI:88226 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83952 | (2E,6E,10E)-geranylgeranate | CHEBI:83952 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189549 | (2E,6E,10E)-geranylgeranial | CHEBI:189549 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144936 | (2E,6E,10E)-geranylgeranyl phosphate(2-) | CHEBI:144936 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167138 | (2E,6E,10E,14E)-geranylfarnesol | CHEBI:167138 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57421 | (2E,6E,10R,11S)-10,11-epoxy-3,7,11-trimethyltrideca-2,6-dienoate | CHEBI:57421 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15597 | (2R)-2-O-phosphonato-3-sulfonatolactate(4-) | CHEBI:15597 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197329 | (2R)-2-(furan-2-yl)-2-hydroxyacetonitrile | CHEBI:197329 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144484 | (2R)-2-ammonio-2-carboxylatoethyl-disulfanyl-oxopropanoate | CHEBI:144484 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149611 | (2R)-2-hydroperoxydodecanoate | CHEBI:149611 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149616 | (2R)-2-hydroperoxyhexadecanoate | CHEBI:149616 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149622 | (2R)-2-hydroperoxyoctadecanoate | CHEBI:149622 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149617 | (2R)-2-hydroperoxytetradecanoate | CHEBI:149617 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197332 | (2R)-2-hydroxy-2-(thiophen-2-yl)acetonitrile | CHEBI:197332 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60908 | (2R)-2-hydroxy-2-methylbutanenitrile | CHEBI:60908 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155852 | (2R)-2-hydroxy-4-(methylsulfanyl)butanoate | CHEBI:155852 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:42677 | (2R)-2-hydroxypropylammonium | CHEBI:42677 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180910 | (2R)-2-hydroxypyrrolidine-1-carboximidamide(1+) | CHEBI:180910 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85636 | (2R)-2-hydroxytetradecanoate | CHEBI:85636 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71492 | (2R)-3-(3,4-dihydroxyphenyl)lactate | CHEBI:71492 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747904 | (2R)-3-methylbutan-2-ol | CHEBI:747904 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60997 | (2R)-3-sulfopropanediol(1-) | CHEBI:60997 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141486 | (2R)-4-(2-ammonio-1-hydroxyethyl)phenol | CHEBI:141486 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155853 | (2R)-4-(dimethylsulfaniumyl)-2-hydroxybutanoate | CHEBI:155853 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37573 | (2R)-DIMBOA glucoside | CHEBI:37573 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195226 | (2R)-annullatin F | CHEBI:195226 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145872 | (2'R)-atrovenetin(1-) | CHEBI:145872 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195455 | (2R)-butan-2-aminium | CHEBI:195455 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35686 | (2R)-butan-2-ol | CHEBI:35686 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72697 | (2R)-dihomocitrate(3-) | CHEBI:72697 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195503 | (2R)-heptan-2-aminium | CHEBI:195503 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58884 | (2R)-homocitrate(3-) | CHEBI:58884 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232386 | (2R)-hydroxyhexanoate | CHEBI:232386 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232387 | (2R)-hydroxyoctanoate | CHEBI:232387 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232385 | (2R)-hydroxypentanoate | CHEBI:232385 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37871 | (2R)-octan-2-ol | CHEBI:37871 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72699 | (2R)-trihomocitrate(3-) | CHEBI:72699 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87491 | (2R,3E)-5-oxopent-3-ene-1,2,5-tricarboxylate | CHEBI:87491 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:746941 | (2R,3R)-1,4-bisphosphoerythronate(4-) | CHEBI:746941 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49258 | (2R,3R)-2,3-dihydroxy-3-methylpentanoate | CHEBI:49258 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:230520 | (2R,3R,5R)-2-(S-pantetheinyl)-carbapenam-3-carboxylate | CHEBI:230520 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:230522 | (2R,3R,5S,6R)-6-(ethyl)-2-(S-pantetheinyl)-carbapenam-3-carboxylate | CHEBI:230522 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:230521 | (2R,3R,5S,6R)-6-(methyl)-2-(S-pantetheinyl)-carbapenam-3-carboxylate | CHEBI:230521 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57422 | (2R,3S)-2,3-dimethylmalate(2-) | CHEBI:57422 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63325 | (2R,3S)-2,4',7-trihydroxyisoflavanone | CHEBI:63325 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85906 | (2R,3S)-2,7-dihydroxy-4'-methoxyisoflavanone | CHEBI:85906 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35121 | (2R,3S)-3-isopropylmalate(2-) | CHEBI:35121 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143258 | (2R,3S)-dihydrodehydrodiconiferyl alcohol | CHEBI:143258 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192789 | (2R,3S)-piscidate | CHEBI:192789 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192681 | (2R,3S,11R)-aszonalenin zwitterion | CHEBI:192681 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192692 | (2R,3S,11S)-aszonalenin zwitterion | CHEBI:192692 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11412 | (2R,3S,4S)-leucocyanidin | CHEBI:11412 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71316 | (2R,4S)-2-methyl-2,4-dihydroxydihydrofuran-3-one | CHEBI:71316 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:44800 | (2R,4S)-2-methyltetrahydrofuran-2,3,3,4-tetrol | CHEBI:44800 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58697 | (2R,4S)-2,4-diazaniumylpentanoate | CHEBI:58697 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48336 | (2R,4S)-ketoconazole | CHEBI:48336 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169928 | (2R,4S,6E,8E,10E)-1-(4-methoxy-5-methylidene-2-oxo-2,5-dihydrofuran-3-yl)-2,4-dimethyldodeca-6,8,10-triene-1,5-dione | CHEBI:169928 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177024 | (2R,5R)-hexanediol | CHEBI:177024 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137487 | (2R,5S)-2,5-diammoniohexanoate | CHEBI:137487 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195225 | (2R,9S)-annullatin H | CHEBI:195225 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197361 | (2S)-2-(2H-1,3-benzodioxol-5-yl)-2-hydroxyacetonitrile | CHEBI:197361 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149630 | (2S)-2-(4-hydoxybenzyl)-3-(4-hydroxyphenyl)-2-furonol carboxylate | CHEBI:149630 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228150 | (2S)-2-[(E)-{[(2R,3S,4R,5R)-2,3,4,5-tetrahydroxyoxan-2-yl]methylidene}amino]pentanedioate | CHEBI:228150 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228148 | (2S)-2-[(E)-{[(2R,3S,4R,5R)-2,3,4,5-tetrahydroxyoxan-2-yl]methylidene}amino]propanoate | CHEBI:228148 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197362 | (2S)-2-(furan-3-yl)-2-hydroxyacetonitrile | CHEBI:197362 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:172924 | (2S)-2-amino-2'-deoxyadenylo-succinate(4-) | CHEBI:172924 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195496 | (2S)-2-amino-3-methylbutan-1-ol(1+) | CHEBI:195496 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:746929 | (2S)-2-amino-4-{2-amino-9-[(3S)-3-amino-3-carboxypropanoyl]-3-oxo-3H-phenoxazin-1-yl}-4-oxobutanoic acid dizwitterion | CHEBI:746929 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195442 | (2S)-2-aminobutan-1-ol(1+) | CHEBI:195442 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156138 | (2S)-2-ammonio-3-(2-acetamidoethoxy)propanoate | CHEBI:156138 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156137 | (2S)-2-ammonio-3-(2-ammonioethoxy)propanoate | CHEBI:156137 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:114953 | (2S)-2-ammonio-5-{[iminio(methylamino)methyl]amino}pentanoate | CHEBI:114953 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195217 | (2S)-2-ammonio-6-[(2S)-2-ammonio-4-carboxylato-N-hydroxybutanamido]hexanoate | CHEBI:195217 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58495 | (2S)-2-carbamoylpyrrolidin-1-ium | CHEBI:58495 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197360 | (2S)-2-cyclohexyl-2-hydroxyacetonitrile | CHEBI:197360 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197326 | (2S)-2-hydroxy-2-(2-methoxyphenyl)acetonitrile | CHEBI:197326 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197327 | (2S)-2-hydroxy-2-(3-methoxyphenyl)acetonitrile | CHEBI:197327 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197328 | (2S)-2-hydroxy-2-(4-methoxyphenyl)acetonitrile | CHEBI:197328 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197333 | (2S)-2-hydroxy-2-(thiophen-3-yl)acetonitrile | CHEBI:197333 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58476 | (2S)-2-hydroxy-2-methyl-3-oxobutanoate | CHEBI:58476 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197350 | (2S)-2-hydroxy-2-methyl-3,3-dimethylbutanenitrile | CHEBI:197350 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197346 | (2S)-2-hydroxy-2-methylheptanenitrile | CHEBI:197346 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197345 | (2S)-2-hydroxy-2-methylhexanenitrile | CHEBI:197345 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197344 | (2S)-2-hydroxy-2-methylpentanenitrile | CHEBI:197344 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197351 | (2S)-2-hydroxy-2-phenylpropanenitrile | CHEBI:197351 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197348 | (2S)-2-hydroxy-2,4-dimethylpentanenitrile | CHEBI:197348 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197354 | (2S)-2-hydroxy-3-methylbutanenitrile | CHEBI:197354 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58830 | (2S)-2-hydroxy-3-oxobutyl phosphate(2-) | CHEBI:58830 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197323 | (2S)-2-hydroxy-3-phenylpropanenitrile | CHEBI:197323 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197355 | (2S)-2-hydroxy-3,3-dimethylbutanenitrile | CHEBI:197355 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71677 | (2S)-2-hydroxy-3,4-diketopentyl phosphate(2-) | CHEBI:71677 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142706 | (2S)-2-hydroxy-4-oxobutane-1,2,4-tricarboxylate | CHEBI:142706 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197324 | (2S)-2-hydroxy-4-phenylbutanenitrile | CHEBI:197324 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197356 | (2S)-2-hydroxybut-3-enenitrile | CHEBI:197356 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197352 | (2S)-2-hydroxybutanenitrile | CHEBI:197352 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197365 | (2S)-2-hydroxydecanenitrile | CHEBI:197365 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141995 | (2S)-2-hydroxyeriodictyol | CHEBI:141995 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197364 | (2S)-2-hydroxyheptanenitrile | CHEBI:197364 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197353 | (2S)-2-hydroxyhexanenitrile | CHEBI:197353 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141994 | (2S)-2-hydroxynaringenin | CHEBI:141994 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197363 | (2S)-2-hydroxypentanenitrile | CHEBI:197363 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141996 | (2S)-2-hydroxypinocembrin | CHEBI:141996 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85637 | (2S)-2-hydroxytetradecanoate | CHEBI:85637 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17214 | (2S)-2-isopropyl-3-oxosuccinate(2-) | CHEBI:17214 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1178 | (2S)-2-isopropylmalate(2-) | CHEBI:1178 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134630 | (2S)-2-methylbutanenitrile | CHEBI:134630 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180681 | (2S)-2-nitrosobutanedioate | CHEBI:180681 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747462 | (2S)-2-phenylpropionate | CHEBI:747462 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228152 | (2S)-3-(4-hydroxyphenyl)-2-[(E)-{[(2R,3S,4R,5R)-2,3,4,5-tetrahydroxyoxan-2-yl]methylidene}amino]propanoate | CHEBI:228152 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140647 | (2S)-3-(4-hydroxyphenyl)-2-isocyanopropanoate | CHEBI:140647 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233179 | (2S)-3-(4-methoxyphenyl)-2-[(3S)-3-(methylamino)-8-oxo-1-azaspiro[4.5]decan-1-yl]propanal(1+) | CHEBI:233179 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231711 | (2S)-3-chloro-1,2-propanediol | CHEBI:231711 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228147 | (2S)-3-methyl-2-[(E)-{[(2R,3S,4R,5R)-2,3,4,5-tetrahydroxyoxan-2-yl]methylidene}amino]butanoate | CHEBI:228147 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747905 | (2S)-3-methylbutan-2-ol | CHEBI:747905 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228154 | (2S)-3-phenyl-2-[(E)-{[(2R,3S,4R,5R)-2,3,4,5-tetrahydroxyoxan-2-yl]methylidene}amino]propanoate | CHEBI:228154 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176527 | (2S)-3-sulfopropanediol(1-) | CHEBI:176527 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77950 | (2S-3S)-versiconal hemiacetal(1-) | CHEBI:77950 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228156 | (2S)-4-methyl-2-[(E)-{[(2R,3S,4R,5R)-2,3,4,5-tetrahydroxyoxan-2-yl]methylidene}amino]pentanoate | CHEBI:228156 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192816 | (2S)-5-hydroxy-4',7-dimethoxyflavanone | CHEBI:192816 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194026 | (2S)-5,5-dimethylpiperidinium-2-carboxylate | CHEBI:194026 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:41888 | (2S)-7-hydroxyflavanone | CHEBI:41888 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231539 | (2S)-N-acetylazetidine-2-carboxylate | CHEBI:231539 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195454 | (2S)-butan-2-aminium | CHEBI:195454 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192817 | (2S)-carthamidin-4',7-dimethyl ether | CHEBI:192817 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192815 | (2S)-carthamidin-7-methyl ether | CHEBI:192815 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48026 | (2S)-dihydrotricetin | CHEBI:48026 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15606 | (2S)-flavanone | CHEBI:15606 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195504 | (2S)-heptan-2-aminium | CHEBI:195504 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169950 | (2S)-naringenin 7-O-(6-O-malonyl-beta-D-glucoside)(1-) | CHEBI:169950 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73281 | (2S)-versicolorone(1-) | CHEBI:73281 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197325 | (2S,3E)-2-hydroxy-4-phenylbut-3-enenitrile | CHEBI:197325 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197358 | (2S,3E)-2-hydroxyhept-3-enenitrile | CHEBI:197358 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197357 | (2S,3E)-2-hydroxypent-3-enenitrile | CHEBI:197357 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232288 | (2S,3R)-beta-methylphenylalanine zwitterion | CHEBI:232288 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75665 | (2S,3R)-capreomycidine(1+) | CHEBI:75665 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229741 | (2S,3R)-diazaniumylbutanoate zwitterion | CHEBI:229741 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143257 | (2S,3R)-dihydrodehydrodiconiferyl alcohol | CHEBI:143257 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192690 | (2S,3R,11R)-aszonalenin zwitterion | CHEBI:192690 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192691 | (2S,3R,11S)-aszonalenin zwitterion | CHEBI:192691 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137530 | (2S,3R,6S,9S)-(-)-protoillud-7-ene | CHEBI:137530 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58853 | (2S,3S)-2-methylcitrate(3-) | CHEBI:58853 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58764 | (2S,3S)-2,3-dihydroxy-2,3-dihydrobenzoate | CHEBI:58764 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229742 | (2S,3S)-diazaniumylbutanoate zwitterion | CHEBI:229742 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77975 | (2S,3S)-versiconal hemiacetal acetate(1-) | CHEBI:77975 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62526 | (2S,3S,5R,10R,12S,14S,15R,16R)-2-amino-12,16-dimethylicosane-3,5,10,14,15-pentol(1+) | CHEBI:62526 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47518 | (2S,4R)-ketoconazole | CHEBI:47518 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67139 | (2S,4S)-4-hydroxy-2,3,4,5-tetrahydrodipicolinate(2-) | CHEBI:67139 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231969 | (2S,5S)-hexanediol | CHEBI:231969 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195224 | (2S,9S)-annullatin D | CHEBI:195224 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195223 | (2S,9S)-annullatin H | CHEBI:195223 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142690 | (2Z)-4-oxobut-2-ene-1,2,4-tricarboxylate | CHEBI:142690 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17546 | (2Z)-5-isopropyl-2-methylhexa-2,5-dienal | CHEBI:17546 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138044 | (2Z,6E)-hedycaryol | CHEBI:138044 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232473 | 2alpha-acetoxyisomotiol | CHEBI:232473 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140188 | 2alpha-hydroxy-ent-isokaurene | CHEBI:140188 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232483 | 2alpha-hydroxyismotiol-19-one | CHEBI:232483 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232472 | 2alpha-hydroxyisomotiol | CHEBI:232472 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231460 | 2alpha-hydroxyl, 4beta-carboxyl motiol | CHEBI:231460 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190505 | 2alpha-hydroxytaxusin | CHEBI:190505 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83025 | 2alpha-hydroxytestosterone | CHEBI:83025 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232482 | 2alpha,19beta-dihydroxyisomotiol | CHEBI:232482 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140275 | 2alpha,3alpha-dihydroxy-ent-isokaurene | CHEBI:140275 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67952 | 2alpha,3beta,23alpha-trihydroxyurs-12-en-28-oic acid 28-O-beta-D-glucopyranoside | CHEBI:67952 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234053 | 2alpha,3beta,6beta,23alpha-tetrahydroxyurs-12-en-28-oic acid 28-O-beta-D-glucoside | CHEBI:234053 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190506 | 2alpha,7beta-dihydroxytaxusin | CHEBI:190506 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142082 | 2beta-hydroxy-5-epi-aristolochene | CHEBI:142082 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137077 | 2beta-hydroxytestosterone | CHEBI:137077 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157704 | 3-[3-(trifluoromethyl)phenyl]-1-methylurea | CHEBI:157704 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60880 | 3'-AMP(2-) | CHEBI:60880 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60875 | 3'-CMP(2-) | CHEBI:60875 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140179 | 3'-L-prolyl-AMP(1-) | CHEBI:140179 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167432 | 3-Methoxy-5-methylphenol | CHEBI:167432 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:179699 | 3-Methylbutan-2-one | CHEBI:179699 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63863 | 3'-N-debenzoyltaxol(1+) | CHEBI:63863 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29613 | 3-O-(alpha-L-oleandrosyl)oleandolide | CHEBI:29613 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29614 | 3-O-(alpha-L-olivosyl)oleandolide | CHEBI:29614 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232477 | 3-O-(beta-D-glucopyranosyl)-2alpha-acetoxyisomotiol | CHEBI:232477 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232475 | 3-O-(beta-D-glucopyranosyl)-2alpha-hydroxyisomotiol | CHEBI:232475 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232474 | 3-O-(beta-D-glucopyranosyl)-isomotiol | CHEBI:232474 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234189 | 3-O-(beta-D-glucuronosyl)-medicagenate(3-) | CHEBI:234189 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234159 | 3-O-(beta-D-glucuronosyl)-quillate | CHEBI:234159 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141643 | 3-O-acetyl-4'-O-demethylpapaveroxine | CHEBI:141643 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141645 | 3-O-acetylpapaveroxine | CHEBI:141645 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28343 | 3-O-alpha-mycarosylerythronolide B | CHEBI:28343 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15754 | 3-O-beta-D-galactopyranosyl-sn-glycerol | CHEBI:15754 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194073 | 3-O-methylkaempferol 7-olate | CHEBI:194073 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194072 | 3-O-methylmyricetin 7-olate | CHEBI:194072 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60014 | 3'-O-methyltricetin(1-) | CHEBI:60014 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88817 | 3-Phenyl-1-propanol | CHEBI:88817 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58790 | 3-(1-carboxylatovinyloxy)anthranilate | CHEBI:58790 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76981 | 3-[(1-carboxylatovinyl)oxy]benzoate(2-) | CHEBI:76981 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84355 | 3-[(1E,4R)-4-hydroxycyclohex-2-en-1-ylidene]pyruvate | CHEBI:84355 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180899 | 3-(2-aminophenyl)-3-oxopropanal | CHEBI:180899 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:46957 | 3-(2-hydroxyphenyl)propanoate | CHEBI:46957 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:46951 | 3-(2,3-dihydroxyphenyl)propanoate | CHEBI:46951 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157702 | 3-(3-chloro-4-methoxylphenyl)-1-methylurea | CHEBI:157702 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157701 | 3-(3-chloro-4-methylphenyl)-1-methylurea | CHEBI:157701 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57277 | 3-(3-hydroxyphenyl)propanoate | CHEBI:57277 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58744 | 3-(3,4-dihydroxyphenyl)propanoate | CHEBI:58744 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83736 | 3-[(3aS,4S,5R,7aS)-5-hydroxy-7a-methyl-1,5-dioxo-octahydroinden-4-yl]propanoate | CHEBI:83736 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143071 | 3-(4-aminophenyl)pyruvate | CHEBI:143071 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157703 | 3-(4-chlorophenyl)-1-methylurea | CHEBI:157703 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36242 | 3-(4-hydroxyphenyl)pyruvate | CHEBI:36242 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84518 | 3-(all-trans-decaprenyl)benzene-1,2-diol | CHEBI:84518 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84516 | 3-(all-trans-heptaprenyl)benzene-1,2-diol | CHEBI:84516 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84517 | 3-(all-trans-nonaprenyl)benzene-1,2-diol | CHEBI:84517 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1233 | 3-(all-trans-octaprenyl)benzene-1,2-diol | CHEBI:1233 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190012 | 3-(alpha-D-6-sulfoquinovosyl)-sn-glycerol(1-) | CHEBI:190012 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234608 | 3-(beta-D-glucosyloxy)-4-hydroxybenzoate | CHEBI:234608 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50446 | 3-(hydroxyamino)phenol | CHEBI:50446 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49016 | 3-(methylthio)propionate | CHEBI:49016 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140533 | 3-acetamido-4-hydroxybenzoate | CHEBI:140533 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30322 | 3-acetamidopropanal | CHEBI:30322 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140534 | 3-acetylamino-4-hydroxybenzaldehyde(1-) | CHEBI:140534 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231893 | 3-amino-1,5-dihydropyridine-2,6-dione | CHEBI:231893 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180662 | 3-amino-2-hydroxy-4-methoxybenzoate | CHEBI:180662 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180657 | 3-amino-2,4-dihydroxybenzoate | CHEBI:180657 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78237 | 3-amino-4-hydroxybenzaldehyde | CHEBI:78237 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60005 | 3-amino-4-hydroxybenzoate | CHEBI:60005 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74156 | 3-amino-4,7-dihydroxycoumarin(1-) | CHEBI:74156 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71959 | 3-amino-5-hydroxybenzoate | CHEBI:71959 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229669 | 3-aminoavenalumate | CHEBI:229669 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57279 | 3-ammonio-2-oxopropyl phosphate(1-) | CHEBI:57279 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65002 | 3-ammonio-2,3-dideoxy-scyllo-inosose(1+) | CHEBI:65002 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157778 | 3-bromo-2-heptyl-1-hydroxy-4(1H)-quinolinone | CHEBI:157778 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157779 | 3-bromo-2-heptyl-1-methoxy-4(1H)-quinolinone | CHEBI:157779 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140203 | 3-bromo-4-hydroxybenzoate | CHEBI:140203 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140211 | 3-bromo-4,5-dihydroxybenzoate | CHEBI:140211 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62211 | 3-butynoate | CHEBI:62211 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194524 | 3-carboxy-4-methyl-5-propyl-2-furanpropionate(2-) | CHEBI:194524 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232113 | 3-chloro-1-phenyl-1-propanone | CHEBI:232113 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:152555 | (3-chloro-2,4,6-trihydroxyphenyl)hexan-1-one(1-) | CHEBI:152555 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747279 | (3-chloro-4-hydroxyphenyl)acetate | CHEBI:747279 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142284 | 3-chloro-4-methylcatechol | CHEBI:142284 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27715 | 3-chlorocatechol | CHEBI:27715 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38855 | 3-chlorophenol | CHEBI:38855 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47107 | 3-chloropropanol | CHEBI:47107 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231640 | 3-chlorosalicylate | CHEBI:231640 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86556 | 3-cyanopyridine | CHEBI:86556 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72944 | 3''-deamino-3''-hydroxykanamycin B(4+) | CHEBI:72944 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72945 | 3''-deamino-3''-hydroxykanamycin C(3+) | CHEBI:72945 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72946 | 3''-deamino-3''-hydroxykanamycin X(2+) | CHEBI:72946 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62793 | 3-decaprenyl-4,5-dihydroxybenzoate | CHEBI:62793 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70828 | 3-dehydro-15-methylhexadecasphinganine(1+) | CHEBI:70828 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57839 | 3-dehydro-2-deoxy-D-gluconate | CHEBI:57839 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80532 | 3-dehydro-2-deoxyecdysone | CHEBI:80532 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136486 | 3-dehydro-4alpha-methylzymosterol | CHEBI:136486 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188989 | 3-dehydro-6-deoxo-28-norteasterone | CHEBI:188989 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20710 | 3-dehydro-6-deoxoteasterone | CHEBI:20710 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188990 | 3-dehydro-6alpha-hydroxy-28-norteasterone | CHEBI:188990 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188496 | 3-dehydro-6alpha-hydroxyteasterone | CHEBI:188496 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57655 | 3-dehydro-L-gulonate | CHEBI:57655 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58774 | 3-dehydro-L-gulonate 6-phosphate | CHEBI:58774 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137015 | 3-dehydro-scyllo-inosose | CHEBI:137015 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192513 | 3'-dehydrocarminate(2-) | CHEBI:192513 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57885 | 3-dehydrocarnitine | CHEBI:57885 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17058 | 3-dehydroecdysone | CHEBI:17058 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71007 | 3-dehydrohexadecasphinganine(1+) | CHEBI:71007 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194218 | 3''-dehydroisoorientin(1-) | CHEBI:194218 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194219 | 3''-dehydroisovitexin(1-) | CHEBI:194219 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144894 | 3-dehydrolevoglucosan | CHEBI:144894 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194217 | 3'-dehydromangiferin(1-) | CHEBI:194217 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32364 | 3-dehydroquinate | CHEBI:32364 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16630 | 3-dehydroshikimate | CHEBI:16630 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58299 | 3-dehydrosphinganinium(1+) | CHEBI:58299 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20000 | 3-dehydroteasterone | CHEBI:20000 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71008 | 3-dehydrotetradecasphinganine(1+) | CHEBI:71008 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57473 | 3'-demethylstaurosporinium(1+) | CHEBI:57473 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90988 | 3-deoxy-D-glycero-beta-D-galacto-nonulosonate | CHEBI:90988 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90987 | 3-deoxy-D-glycero-beta-D-galacto-nonulosonate 9-phosphate(3-) | CHEBI:90987 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29071 | 3-deoxy-D-glycero-hexo-2,5-diulosonate | CHEBI:29071 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78267 | 3-deoxy-D-threo-hex-2-ulosarate(2-) | CHEBI:78267 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85985 | 3-deoxy-alpha-D-manno-2-octulosonate-8-phosphate(3-) | CHEBI:85985 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85986 | 3-deoxy-alpha-D-manno-oct-2-ulosonate | CHEBI:85986 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142685 | 3-deoxy-keto-D-fructose | CHEBI:142685 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60777 | 3-deoxyglucosone | CHEBI:60777 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74408 | 3-dimethylallyl-4-hydroxyphenylpyruvate(1-) | CHEBI:74408 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58684 | 3-epi-3-hydroxy-2'-deoxymugineate | CHEBI:58684 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58488 | 3-epi-3-hydroxymugineate(2-) | CHEBI:58488 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59410 | 3-epi-6-deoxocathasterone | CHEBI:59410 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16572 | 3-ethylcatechol | CHEBI:16572 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87611 | 3-formylthiophene | CHEBI:87611 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16854 | 3-fumarylpyruvate(2-) | CHEBI:16854 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87609 | 3-furaldehyde | CHEBI:87609 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60878 | 3-geranyl-4-hydroxybenzoate(1-) | CHEBI:60878 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64781 | 3-heptaprenyl-sn-glycero-1-phosphate(2-) | CHEBI:64781 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89891 | 3-hexanone | CHEBI:89891 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58373 | 3-hexaprenyl-4,5-dihydroxybenzoate | CHEBI:58373 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11812 | 3-hydroxy-3-methyl-2-oxobutanoate | CHEBI:11812 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132752 | 3-hydroxy-3-methylbut-1-ene | CHEBI:132752 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17325 | 3-hydroxy-3-methylglutarate(2-) | CHEBI:17325 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63797 | 3-hydroxy-4-methoxybenzoate | CHEBI:63797 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747791 | 3-hydroxy-4-methoxybenzyl alcohol | CHEBI:747791 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141611 | 3-hydroxy-4-methyl-D-kynurenine zwitterion | CHEBI:141611 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141609 | 3-hydroxy-4-methyl-L-kynurenine zwitterion | CHEBI:141609 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36558 | 3-hydroxy-4-methylanthranilate | CHEBI:36558 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231769 | 3-hydroxy-4,5-dimethoxyphenethylaminium | CHEBI:231769 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78252 | 3-hydroxy-5-methyl-1-naphthoate | CHEBI:78252 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83797 | 3-hydroxy-9-oxo-9,10-seco-23,24-bisnorchola-1,3,5(10)-trien-22-oate | CHEBI:83797 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141610 | 3-hydroxy-D-kynurenine zwitterion | CHEBI:141610 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61158 | 3''-hydroxy-geranylhydroquinone | CHEBI:61158 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36559 | 3-hydroxyanthranilate | CHEBI:36559 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16207 | 3-hydroxybenzaldehyde | CHEBI:16207 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156232 | 3-hydroxybenzyl acetate | CHEBI:156232 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17069 | 3-hydroxybenzyl alcohol | CHEBI:17069 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156231 | 3-hydroxybenzyl benzoate | CHEBI:156231 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191379 | 3-hydroxyglutarate(2-) | CHEBI:191379 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190289 | 3-hydroxyhispidin(1-) | CHEBI:190289 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67154 | (+)-3'-hydroxylarreatricin | CHEBI:67154 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183221 | 3-hydroxypent-4-ene nitrile | CHEBI:183221 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156411 | 3-hydroxypentacecilide A | CHEBI:156411 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58149 | 3-hydroxyphenylacetate | CHEBI:58149 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167869 | 3-hydroxyphenylpyruvate | CHEBI:167869 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234505 | 3-hydroxypropanamide | CHEBI:234505 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234504 | 3-hydroxypropanonitrile | CHEBI:234504 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17180 | 3-hydroxypyruvate | CHEBI:17180 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58234 | 3-hydroxyquininium | CHEBI:58234 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232627 | 3-iodo-L-thyronine zwitterion | CHEBI:232627 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232695 | 3'-iodo-L-thyronine zwitterion | CHEBI:232695 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231647 | 3-iodothyronamine(1+) | CHEBI:231647 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233339 | 3'-iodothyronamine(1+) | CHEBI:233339 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28708 | 3-isopropylcatechol | CHEBI:28708 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:55511 | 3-keto-alpha,alpha-trehalose | CHEBI:55511 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27453 | 3-keto-beta-D-galactose | CHEBI:27453 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27571 | 3'-ketolactose | CHEBI:27571 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17429 | 3-ketosucrose | CHEBI:17429 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58322 | 3-mercapto-2-mercaptomethylpropanoate(1-) | CHEBI:58322 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86386 | 3-mercaptopropionate | CHEBI:86386 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57678 | 3-mercaptopyruvate | CHEBI:57678 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63672 | 3-methoxy-4',5-dihydroxy-trans-stilbene | CHEBI:63672 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78620 | 3-methoxy-5-methyl-1-naphthoate | CHEBI:78620 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136805 | 3-methoxybenzaldehyde | CHEBI:136805 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180538 | 3-methoxybenzoate | CHEBI:180538 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141700 | 3-methoxycatechol | CHEBI:141700 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52678 | 3-methoxyphenol | CHEBI:52678 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192089 | 3-methoxytyraminium | CHEBI:192089 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15951 | 3-methyl-1-(2,4,6-trihydroxyphenyl)butan-1-one | CHEBI:15951 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11851 | 3-methyl-2-oxobutanoate | CHEBI:11851 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142280 | 3-methyl-4-nitrocatechol | CHEBI:142280 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:746875 | 3-methyl-dCMP(1-) | CHEBI:746875 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27995 | 3-methylbenzyl alcohol | CHEBI:27995 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15825 | 3-methylbut-2-enal | CHEBI:15825 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16638 | 3-methylbutanal | CHEBI:16638 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235326 | 3-methylbutyl hexadecanoate | CHEBI:235326 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:39992 | 3-methylcytosine | CHEBI:39992 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17920 | 3-methyleneoxindole | CHEBI:17920 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146372 | 3-methylorsellinate | CHEBI:146372 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20140 | 3-methylquinoline | CHEBI:20140 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231638 | 3-methylsalicylate | CHEBI:231638 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49017 | 3-methylthiopropanal | CHEBI:49017 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57866 | 3-methylthiopropylaminium | CHEBI:57866 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71332 | (3-nitro-4-oxidophenyl)acetate | CHEBI:71332 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58205 | 3-nitroacrylate | CHEBI:58205 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231487 | 3-nitrobenzaldehyde | CHEBI:231487 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231488 | 3-nitrobenzoate | CHEBI:231488 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191016 | 3-nitrobenzyl alcohol | CHEBI:191016 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34346 | 3-nitrophenol | CHEBI:34346 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:39931 | 3-nitrotoluene | CHEBI:39931 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62789 | 3-nonaprenyl-4,5-dihydroxybenzoate | CHEBI:62789 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83777 | 3-oxo-23,24-bisnorchol-4-en-22-oate | CHEBI:83777 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85551 | 3-oxo-23,24-bisnorchola-1,4-dien-22-oate(1-) | CHEBI:85551 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:22731 | 3-oxo-3-phenylpropionate | CHEBI:22731 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58775 | 3-oxo-3-ureidopropanoate | CHEBI:58775 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11867 | 3-oxo-5beta-cholanate | CHEBI:11867 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15775 | 3-oxoadipate(2-) | CHEBI:15775 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87748 | 3-oxochola-4,6-dien-24-oate | CHEBI:87748 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29743 | 3-oxododecanoate | CHEBI:29743 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234323 | 3-oxoglutarate(2-) | CHEBI:234323 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57760 | 3-oxoglycyrrhetinate | CHEBI:57760 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229564 | 3''-oxoorientin(1-) | CHEBI:229564 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20177 | 3-oxopentanoate | CHEBI:20177 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231804 | 3-oxopresphingofungin anion | CHEBI:231804 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176528 | 3-oxopropane-1-sulfonate | CHEBI:176528 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33190 | 3-oxopropanoate | CHEBI:33190 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229571 | 3''-oxopuerarin(1-) | CHEBI:229571 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64757 | 3-palmitoyl-sn-glycerol | CHEBI:64757 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62527 | (3-phenoxyphenyl)methanol | CHEBI:62527 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:39940 | 3-phenylpropanal | CHEBI:39940 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747461 | 3-phenylpropionamide | CHEBI:747461 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85426 | 3-phenylpropionitrile | CHEBI:85426 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:150861 | 3-phenylpropylaminium | CHEBI:150861 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58272 | 3-phosphonato-D-glycerate(3-) | CHEBI:58272 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57604 | 3-phosphonato-D-glyceroyl phosphate(4-) | CHEBI:57604 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18110 | 3-phosphonatooxypyruvate(3-) | CHEBI:18110 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145989 | 3-phosphonatoshikimate(3-) | CHEBI:145989 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147332 | 3-propylcatechol | CHEBI:147332 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:45213 | 3-pyridinemethanol | CHEBI:45213 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75553 | 3-stearoyl-sn-glycerol | CHEBI:75553 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57940 | 3-sulfonatopyruvate(2-) | CHEBI:57940 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71576 | 30-hydroxy-11-oxo-beta-amyrin | CHEBI:71576 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:799 | 3,17-dioxoandrost-4-en-19-al | CHEBI:799 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:166806 | 32-Hydroxylanosterol | CHEBI:166806 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194328 | 32-hydroxyeburicol | CHEBI:194328 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194329 | 32-ketoeburicol | CHEBI:194329 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194066 | 3,3'-O-dimethylmyricetin 7-olate | CHEBI:194066 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194063 | 3,3'-O-dimethylquercetin | CHEBI:194063 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77877 | 3,3'-biflaviolin(3-) | CHEBI:77877 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64999 | 3,3'-bipyridine-2,2',5,5',6,6'-hexol | CHEBI:64999 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176515 | 3,3'-diiodo-L-thyronine sulfate(1-) | CHEBI:176515 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233341 | 3,3'-diiodothyronamine(1+) | CHEBI:233341 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197349 | 3,3-dimethylbutan-2-one | CHEBI:197349 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747354 | 3,3'-dithiodipropanoate | CHEBI:747354 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58704 | 3,3,3-tetraminium(4+) | CHEBI:58704 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194076 | 3,3',4',5'-O-tetramethylmyricetin 7-olate | CHEBI:194076 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194075 | 3,3',5'-O-trimethylmyricetin 7-olate | CHEBI:194075 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176511 | 3,3',5-triiodo-L-thyronine sulfate(1-) | CHEBI:176511 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176513 | 3,3',5'-triiodo-L-thyronine sulfate(1-) | CHEBI:176513 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233343 | 3,3',5'-triiodothyronamine(1+) | CHEBI:233343 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233426 | 3,3',5-triiodothyronamine(1+) | CHEBI:233426 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233344 | 3,3',5,5'-tetraiodothyronamine(1+) | CHEBI:233344 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1390 | 3,4-Dihydroxystyrene | CHEBI:1390 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167406 | 3,4-Dimethylbenzaldehyde | CHEBI:167406 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194074 | 3,4'-O-dimethylkaempferol 7-olate | CHEBI:194074 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58517 | 3,4-dehydrothiomorpholine-3-carboxylate | CHEBI:58517 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16767 | 3,4-dichloroaniline | CHEBI:16767 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90882 | 3,4-dichlorocatechol | CHEBI:90882 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16151 | 3,4-dihydrocoumarin | CHEBI:16151 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84450 | 3,4-dihydroxy-5-all-trans-heptaprenylbenzoate | CHEBI:84450 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84452 | 3,4-dihydroxy-5-all-trans-octaprenylbenzoate | CHEBI:84452 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231763 | 3,4-dihydroxy-5-methoxyphenethylaminium | CHEBI:231763 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192826 | 3',4-dihydroxy-8-methoxyflavone-7-olate | CHEBI:192826 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15896 | 3,4-dihydroxy-9,10-secoandrosta-1,3,5(10)-triene-9,17-dione | CHEBI:15896 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144745 | 3',4'-dihydroxyaurone | CHEBI:144745 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28323 | 3,4-dihydroxycinnamaldehyde | CHEBI:28323 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192822 | 3',4'-dihydroxyflavone-7-olate | CHEBI:192822 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27978 | 3,4-dihydroxyphenylacetaldehyde | CHEBI:27978 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29055 | 3,4-dihydroxyphenylpyruvate | CHEBI:29055 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58137 | 3,4-dihydroxyphthalate(2-) | CHEBI:58137 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229728 | 3,4-dimethoxy-(E)-cinnamate | CHEBI:229728 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62150 | (3,4-dimethoxyphenyl)methanol | CHEBI:62150 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231517 | 3,4-dimethylbenzyl alcohol | CHEBI:231517 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142285 | 3,4-dinitrotoluene | CHEBI:142285 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194070 | 3',4',5'-O-trimethylmyricetin 3,7-diolate | CHEBI:194070 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60020 | 3',4',5'-O-trimethyltricetin(1-) | CHEBI:60020 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57928 | 3',4',5-trihydroxy-3-methoxyflavon-7-olate | CHEBI:57928 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18016 | 3',4',5-trihydroxy-3,6,7-trimethoxyflavone | CHEBI:18016 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77710 | 3',4',5-trihydroxy-3,7-dimethoxyflavone(1-) | CHEBI:77710 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77769 | 3',4',5,6-tetrahydroxy-3,7-dimethoxyflavone(1-) | CHEBI:77769 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58544 | 3',4',5,7-pentahydroxy-8-methoxyflavon-3-olate | CHEBI:58544 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134391 | 3,4,6-trichlorocatechol(1-) | CHEBI:134391 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232098 | 3',4',7-trihydroxyisoflavone-7-olate | CHEBI:232098 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192774 | 3',4',8-trihydroxyflavone-7-olate | CHEBI:192774 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88715 | 3,5-Dimethoxyphenol | CHEBI:88715 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231591 | 3,5-di-O-caffeoyl quinate | CHEBI:231591 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60016 | 3',5'-di-O-methyltricetin(1-) | CHEBI:60016 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57274 | 3,5-dibromo-4-oxidobenzoate(2-) | CHEBI:57274 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58046 | 3,5-dibromo-4-oxidobenzonitrile(1-) | CHEBI:58046 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140214 | 3,5-dibromocatechol | CHEBI:140214 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90398 | (3,5-dichloro-2,4,6-trihydroxyphenyl)hexan-1-one(1-) | CHEBI:90398 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15788 | 3,5-dichlorocatechol | CHEBI:15788 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77770 | 3',5-dihydroxy-3,4',7-trimethoxyflavone(1-) | CHEBI:77770 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747528 | 3,5-dihydroxy-trans-stilbene 4'-O-phosphate(2-) | CHEBI:747528 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50204 | 3,5-dihydroxybenzaldehyde | CHEBI:50204 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747897 | 3,5-dihydroxybenzoate | CHEBI:747897 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52069 | 3,5-dihydroxybiphenyl | CHEBI:52069 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189559 | (3,5-dihydroxyphenyl)acetate | CHEBI:189559 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75210 | 3,5-dihydroxyphenylglyoxylate | CHEBI:75210 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58023 | (3,5-diiodo-4-oxidophenyl)pyruvate(2-) | CHEBI:58023 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195762 | 3',5'-diiodo-L-thyronine | CHEBI:195762 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57506 | 3,5-diiodo-L-tyrosinate(1-) | CHEBI:57506 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233340 | 3,5-diiodothyronamine(1+) | CHEBI:233340 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233342 | 3',5'-diiodothyronamine(1+) | CHEBI:233342 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747529 | 3,5-dimethoxy-trans-stilbene 4'-O-phosphate(2-) | CHEBI:747529 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141217 | 3,5-dimethoxytoluene | CHEBI:141217 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:158993 | 3,5-dimethyl-1-oxo-2-[3-oxo-3-(pyrrolidin-1-yl)propyl]-1,5-dihydrobenzo[4,5]imidazo[1,2-a]pyridine-4-carbonitrile | CHEBI:158993 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231520 | 3,5-dimethylbenzaldehyde | CHEBI:231520 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231518 | 3,5-dimethylbenzyl alcohol | CHEBI:231518 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131856 | 3,5-dimethylorsellinate | CHEBI:131856 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58403 | 3,5,3'-triiodothyropyruvate | CHEBI:58403 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83435 | 3,6-anhydro-L-galactonate | CHEBI:83435 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83433 | 3,6-anhydro-alpha-L-galactopyranose | CHEBI:83433 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141349 | 3,6-dichloro-2-methoxybenzoate | CHEBI:141349 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77767 | 3,6-dichlorocatechol(1-) | CHEBI:77767 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147301 | 3,6-dichloropyridine-2,5-diol(1-) | CHEBI:147301 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144868 | 3,6-dichloropyridine-2,5-dione | CHEBI:144868 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141350 | 3,6-dichlorosalicylate | CHEBI:141350 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144866 | 3,6-dihydroxypyridine-2,5-dione(1-) | CHEBI:144866 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58474 | 3,6-dioxocyclohexa-1,4-dien-1-olate | CHEBI:58474 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15649 | 3,6,9-trihydroxypterocarpan | CHEBI:15649 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58868 | 3,7-dideoxy-D-threo-hepto-2,6-diuolosonate | CHEBI:58868 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137881 | 3,7,12-trioxo-5beta-cholan-24-oate | CHEBI:137881 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77840 | 3,8'-biflaviolin 2,7,2'-triolate | CHEBI:77840 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:150020 | 3,8,9,10-tetrahydroxy-6-methyl-1,4-dihydroanthracen-1-one | CHEBI:150020 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28446 | 3D-3,5/4-trihydroxycyclohexane-1,2-dione | CHEBI:28446 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64908 | (3E)-2-oxohex-3-enedioate | CHEBI:64908 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133457 | (3E)-3-nonen-2-one | CHEBI:133457 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62481 | (3E)-3,4-didehydrorhodopin | CHEBI:62481 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59353 | (3E)-4-(2-hydroxyphenyl)-2-oxobut-3-enoate | CHEBI:59353 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145276 | (3E)-pent-3-en-2-one | CHEBI:145276 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137565 | (3E,7E)-dolabella-3,7-dien-18-ol | CHEBI:137565 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140383 | (3R)-3-{[(3R)-3-{[(3R)-3-{[(3R)-3-{[(3R)-3-hydroxybutanoyl]oxy}butanoyl]oxy}butanoyl]oxy}butanoyl]oxy}butanoate | CHEBI:140383 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140384 | (3R)-3-{[(3R)-3-{[(3R)-3-{[(3R)-3-hydroxybutanoyl]oxy}butanoyl]oxy}butanoyl]oxy}butanoate | CHEBI:140384 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140385 | (3R)-3-{[(3R)-3-{[(3R)-3-hydroxybutanoyl]oxy}butanoyl]oxy}butanoate | CHEBI:140385 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193081 | (3R)-3-[(carboxylmethyl)amino]butanoic acid zwitterion(1-) | CHEBI:193081 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194341 | (3R)-3-[(carboxylmethyl)amino]decanoate(1-) | CHEBI:194341 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60254 | (3R)-3-(tert-butylcarbamoyl)piperazin-1-ium | CHEBI:60254 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177902 | (3R)-3-hydroxy-10'-apo-beta-carotenal | CHEBI:177902 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138809 | (3R)-3-hydroxy-4-oxobutanoate | CHEBI:138809 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:53159 | (3R)-3-hydroxy-8'-apo-beta-carotenal | CHEBI:53159 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193085 | (3R)-3-isocyanylbutanoate | CHEBI:193085 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29001 | (3R)-3-isopropenyl-6-oxoheptanoate | CHEBI:29001 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64642 | (3R)-3-methyl-D-ornithine(1+) | CHEBI:64642 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229593 | (3R)-3-methyl-L-arginine zwitterion | CHEBI:229593 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231720 | (3R)-3,4-dimethyl-2-oxopentanoate | CHEBI:231720 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131720 | (3R)-3,4-epoxy-3-methylbut-1-ene | CHEBI:131720 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84138 | (3R)-3,6-diammoniohexanoate(1+) | CHEBI:84138 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:150021 | (3R)-3,8,9,10-tetrahydroxy-6-methyl-1,2,3,4-tetrahydroanthracen-1-one | CHEBI:150021 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183234 | (3R)-4-(dimethylammonio)-3-hydroxybutanoate | CHEBI:183234 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229580 | (3R)-5-guanidino-3-methyl-2-oxopentanoic acid zwitterion | CHEBI:229580 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167493 | (3R)-7,8-dihydroxy-1,2,3,4-tetrahydroisoquinoline-3-carboxylate | CHEBI:167493 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52228 | (3R)-all-trans-3-hydroxyretinal | CHEBI:52228 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234106 | (3R)-atrochrysone | CHEBI:234106 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131857 | (3R)-farnesyl-2,3,5-trimethyl-6-oxido-4-oxocyclohexa-1,5-diene-1-carboxylate | CHEBI:131857 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:53173 | (3R)-hydroxy-beta-ionone | CHEBI:53173 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142868 | (3R,4R)-2'-hydroxy-4',5'-methylenedioxyisoflavan-4,7-diol | CHEBI:142868 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75717 | (3R,4R)-3,4-dihydroxycyclohexa-1,5-diene-1-carboxylate | CHEBI:75717 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72646 | (3R,4R)-7,2'-dihydroxy-4'-methoxyisoflavanol | CHEBI:72646 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142869 | (3R,4R)-7,2',4'-trihydroxyisoflavanol | CHEBI:142869 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231434 | (3R,4S,5R)-3,4,5,6-tetrahydroxy-2-oxohexanoate | CHEBI:231434 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10576 | (3R,4S,5S,6R)-1,3,4,5,6-pentachlorocyclohexene | CHEBI:10576 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176892 | (3R,5R)-1,4-thiomorpholine-3,5-dicarboxylate(1-) | CHEBI:176892 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62612 | (3R,5S)-1-pyrroline-3-hydroxy-5-carboxylate | CHEBI:62612 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176810 | (3R,5S)-2,3,5,6,7-pentahydro-1,4-thiazepine-3,5-dicarboxylate(1-) | CHEBI:176810 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18904 | (3R,6R)-1,3,4,6-tetrachlorocyclohexa-1,4-diene | CHEBI:18904 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177903 | (3R,6R)-3-hydroxy-10'-apo-alpha-carotenal | CHEBI:177903 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64225 | (3R,6R)-6-hydroxy-3-isopropenylheptanoate | CHEBI:64225 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177904 | (3R,6R)-hydroxy-alpha-ionone | CHEBI:177904 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64221 | (3R,6S)-6-hydroxy-3,7-dimethyloctanoate | CHEBI:64221 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64230 | (3R,6S)-6-isopropenyl-3-methyloxepan-2-one | CHEBI:64230 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195449 | (3S)-1-hydroxy-3-methylpentan-2-one | CHEBI:195449 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180656 | (3S)-1,2-diazinane-3-carboxylate | CHEBI:180656 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73938 | (3S)-3-hydroxy-L-arginine(1+) | CHEBI:73938 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73937 | (3S)-3-hydroxy-L-enduracididine(1+) | CHEBI:73937 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77409 | (3S)-3-hydroxy-L-lysine(1+) | CHEBI:77409 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77411 | (3S)-3-hydroxy-L-ornithine(1+) | CHEBI:77411 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141499 | (3S)-3-hydroxy-N(6),N(6),N(6)-trimethyl-L-lysine(1+) | CHEBI:141499 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:211 | (3S)-3-isopropenyl-6-oxoheptanoate | CHEBI:211 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74119 | (3S)-3-methyl-2-oxo-3-phenylpropanoate | CHEBI:74119 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57434 | (3S)-3,6-diammoniohexanoate | CHEBI:57434 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167492 | (3S)-7,8-dihydroxy-1,2,3,4-tetrahydroisoquinoline-3-carboxylate | CHEBI:167492 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146011 | (3S)-9,10-dihydroxy-7-methoxy-3-(2-oxopropyl)-1H,3H,4H-naphtho[2,3-c]pyran-1-one | CHEBI:146011 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137531 | (3S)-(+)-asterisca-2(9),6-diene | CHEBI:137531 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72673 | (3S)-versiconol acetate(1-) | CHEBI:72673 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15386 | (3S,4R)-3,4-dihydrophenanthrene-3,4-diol | CHEBI:15386 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138605 | [(3S,4R)-4-(6-methylheptanoyl)-5-oxooxolan-3-yl]methyl phosphate(2-) | CHEBI:138605 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142866 | (3S,4R)-7,2'-dihydroxy-4'-methoxyisoflavanol | CHEBI:142866 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231437 | (3S,4R,5R)-3,4,5-trihydroxy-2-oxohexanoate | CHEBI:231437 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231436 | (3S,4S,5R)-3,4,5-trihydroxy-2-oxohexanoate | CHEBI:231436 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231439 | (3S,4S,5R,6R)-3,4,5,6,7-pentahydroxy-2-oxoheptanoate | CHEBI:231439 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231438 | (3S,4S,5S)-3,4,5-trihydroxy-2-oxohexanoate | CHEBI:231438 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231435 | (3S,4S,5S)-3,4,5,6-tetrahydroxy-2-oxohexanoate | CHEBI:231435 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133941 | (3S,5R,10R,12S,14S,15R,16R)-3,5,10,14,15-pentahydroxy-12,16-dimethylicosan-2-one | CHEBI:133941 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:91143 | (3S,5R,6S)-beta-cryptoxanthin 5,6-epoxide | CHEBI:91143 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57436 | (3S,5S)-3,5-diammoniohexanoate | CHEBI:57436 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73939 | (3S,5S)-carbapenam-3-carboxylate | CHEBI:73939 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64226 | (3S,6R)-6-hydroxy-3-isopropenylheptanoate | CHEBI:64226 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64232 | (3S,6R)-6-isopropenyl-3-methyloxepan-2-one | CHEBI:64232 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149627 | 3(1)-hydroxy-L-isoleucine zwitterion | CHEBI:149627 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79036 | 3alpha-hydroxy-3,5-dihydromonacolin L carboxylate | CHEBI:79036 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28195 | 3alpha-hydroxy-5beta-androstan-17-one | CHEBI:28195 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78255 | 3alpha-hydroxy-ent-sandaracopimaradiene | CHEBI:78255 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57729 | 3alpha-hydroxyglycyrrhetinate | CHEBI:57729 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11893 | 3alpha,12alpha-dihydroxy-7-oxo-5beta-cholanate | CHEBI:11893 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233651 | 3alpha,17alpha-dihydroxy-5alpha-pregnan-11,20-dione | CHEBI:233651 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194477 | 3alpha,17alpha-dihydroxy-5alpha-pregnan-20-one | CHEBI:194477 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133105 | (3alpha,5alpha,17beta)-3-hydroxyandrostan-17-yl sulfate(1-) | CHEBI:133105 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11901 | 3alpha,7alpha-dihydroxy-12-oxo-5beta-cholanate | CHEBI:11901 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58809 | 3alpha,7alpha,12alpha-trihydroxy-5alpha-cholan-24-yl sulfate(1-) | CHEBI:58809 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15755 | 3alpha,7alpha,12beta-trihydroxy-5beta-cholanate | CHEBI:15755 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145045 | 3beta-hydroxy-16alpha,17alpha-epoxypregnenolone | CHEBI:145045 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145046 | 3beta-hydroxy-16alpha,17alpha-epoxypregnenolone 3-beta-D-glucoside | CHEBI:145046 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142918 | 3beta-hydroxy-24-methylene-9beta-9,19-cyclolanostan-28-al | CHEBI:142918 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143574 | 3beta-hydroxy-4alpha-methyl-5alpha-cholesta-8,24-diene-4beta-carboxylate | CHEBI:143574 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16286 | 3beta-hydroxy-4beta-methyl-5alpha-cholest-7-ene-4alpha-carbaldehyde | CHEBI:16286 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87047 | 3beta-hydroxy-4beta-methyl-5alpha-cholest-8-ene-4alpha-carboxylate | CHEBI:87047 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195610 | 3beta-hydroxy-5-cholenoate(1-) | CHEBI:195610 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79834 | 3beta-hydroxy-5alpha-androstane-7,17-dione | CHEBI:79834 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87055 | 3beta-hydroxy-5alpha-cholest-8-ene-4alpha-carboxylate | CHEBI:87055 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142850 | 3beta-hydroxy-5alpha-ergosta-7,24(28)-diene-4alpha-carboxylate | CHEBI:142850 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16229 | 3beta-hydroxy-5beta-pregnan-20-one | CHEBI:16229 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78603 | 3beta-hydroxy-7-oxo-5beta-cholan-24-oate | CHEBI:78603 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49195 | 3beta-hydroxy-9beta-pimara-7,15-dien-19,6beta-olide | CHEBI:49195 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87060 | 3beta-hydroxylanost-8-en-32-al | CHEBI:87060 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195614 | 3beta-sulfo-5-cholenoate(2-) | CHEBI:195614 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15577 | (3beta,24R,24'R)-fucosterol epoxide | CHEBI:15577 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136983 | (3beta,5alpha,17beta)-3-hydroxyandrostan-17-yl sulfate(1-) | CHEBI:136983 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85816 | (3beta,5alpha,7alpha)-3,7-dihydroxyandrostan-17-one | CHEBI:85816 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87735 | 3beta,7alpha,12alpha-trihydroxy-5beta-cholan-24-oate | CHEBI:87735 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88055 | (4-{4-[2-(gamma-L-glutamylamino)ethyl]phenoxymethyl}furan-2-yl)methanamine(1+) | CHEBI:88055 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:179260 | 4-Ethyl-1,2-benzenediol | CHEBI:179260 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:179252 | 4-Ethyl-2-methoxyphenol | CHEBI:179252 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167400 | 4-Ethylbenzaldehyde | CHEBI:167400 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79066 | 4-O-beta-D-glucosyl-trans-4-coumarate | CHEBI:79066 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141767 | 4-O-beta-D-glucosyl-trans-ferulate | CHEBI:141767 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141763 | 4-O-beta-D-glucosyl-trans-sinapate | CHEBI:141763 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192547 | 4-O-demethylbarbatate | CHEBI:192547 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140233 | 4'-O-demethylsordarin(1-) | CHEBI:140233 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60078 | 4-O-feruloyl-D-quinate | CHEBI:60078 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232084 | 4'-O-methyl-trans-resveratrol | CHEBI:232084 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232111 | 4'-O-methylisorhapontigenin | CHEBI:232111 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133993 | 4'-O-methylnorbelladine(1+) | CHEBI:133993 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77074 | 4-O-methylrhodomycin D(1+) | CHEBI:77074 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139593 | 4-O-methylxanthohumol | CHEBI:139593 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134309 | 4'-O-methylxanthohumol(1-) | CHEBI:134309 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58766 | 4-O-phosphonato-D-erythronate(3-) | CHEBI:58766 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136590 | 4-O-phosphonato-D-threonate(3-) | CHEBI:136590 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155855 | 4-[(1R,2R,4aS,5S,8aR)-2-[(2R,3R,5E,7E)-3-ethyl-2-hydroxy-5,7-dimethylnona-5,7-dien-1-yl]-5-hydroxy-1-methyl-1,2,4a,5,6,7,8,8a-octahydronaphthalene-1-carbonyl]-2-methylidene-5-oxo-2,5-dihydro-1H-pyrrol-3-olate | CHEBI:155855 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141003 | 4-[(1S,3aR,4S,6aR)-4-(1,3-benzodioxol-5-yl)tetrahydrofuro[3,4-c]furan-1-yl]-2-methoxyphenol | CHEBI:141003 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157756 | 4-(2-amino-3-hydroxyphenyl)-2,4-dioxobutanoate | CHEBI:157756 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143277 | 4-(2,4-dichlorophenoxy)butanoate | CHEBI:143277 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232028 | 4-(2,4-dihydroxy-6-nonylbenzoyloxy)-2-hydroxy-6-nonylbenzoate | CHEBI:232028 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155854 | 4-[(2E,7S,8E,10E,13R,14R,16E,18E)-14-ethyl-7,13-dihydroxy-2,16,18-trimethylicosa-2,8,10,16,18-pentaenoyl]-2-methylidene-5-oxo-2,5-dihydro-1H-pyrrol-3-olate | CHEBI:155854 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169929 | 4-[(2R,4S,6E,8E,10E)-2,4-dimethyl-5-oxododeca-6,8,10-trienoyl]-2-methylidene-5-oxo-2,5-dihydrofuran-3-olate | CHEBI:169929 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145881 | 4-{[(2S,5S)-5-[(4-hydroxyphenyl)methyl]-2,5-dihydropyrazin-2-yl]methyl}phenol(1+) | CHEBI:145881 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82767 | 4-(5-O-phosphonato-beta-D-ribofuranosyl)phenol(2-) | CHEBI:82767 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66893 | 4-(6-hydroxypyridin-3-yl)-4-oxobutyrate | CHEBI:66893 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138604 | [4-(6-methylheptanoyl)-5-oxo-2,5-dihydrofuran-3-yl]methyl phosphate(2-) | CHEBI:138604 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140650 | 4-[(E)-2-isocyanoethenyl]phenol | CHEBI:140650 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57639 | 4-(L-alanin-3-yl)-2-hydroxy-cis,cis-muconate 6-semialdehyde(1-) | CHEBI:57639 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58800 | 4-(L-gamma-glutamylamino)butanoate | CHEBI:58800 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234607 | 4-(beta-D-glucosyloxy)-3-hydroxybenzoate | CHEBI:234607 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11935 | 4-(beta-D-glucosyloxy)benzoate | CHEBI:11935 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72778 | 4-(beta-D-ribofuranosyl)aminobenzene 5'-phosphate(2-) | CHEBI:72778 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197420 | [4-(deca-1,8-diyl)-2,5-dioxo-2,5-dihydro-3-furanyl]acetate | CHEBI:197420 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231457 | 4-(hydroxyamino)benzoate | CHEBI:231457 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28469 | 4-(hydroxyamino)quinoline N-oxide | CHEBI:28469 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59991 | 4-(hydroxylamino)-N,N-dimethylaniline | CHEBI:59991 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58452 | 4-(phosphonatooxy)-L-threonine(2-) | CHEBI:58452 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83407 | 4-(phosphooxymethyl)-2-furancarboxaldehyde(2-) | CHEBI:83407 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156309 | 4-(trifluoromethyl)benzaldehyde | CHEBI:156309 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156310 | 4-(trifluoromethyl)benzyl alcohol | CHEBI:156310 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16244 | 4-(trimethylammonio)butanoate | CHEBI:16244 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:7386 | 4-acetamidobutanal | CHEBI:7386 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11951 | 4-acetamidobutanoate | CHEBI:11951 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86559 | 4-acetoxy benzaldehyde | CHEBI:86559 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156306 | 4-acetoxybenzyl alcohol | CHEBI:156306 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20307 | 4-amino-2-hydroxylamino-6-nitrotoluene | CHEBI:20307 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58354 | 4-amino-2-methyl-5-phosphonatooxymethylpyrimidine(2-) | CHEBI:58354 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77424 | 4-amino-2,6-dinitrotoluene | CHEBI:77424 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231524 | 4-amino-2,6-dinitrotoluene beta-D-glucoside | CHEBI:231524 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142618 | 4-amino-3-all-trans-hexaprenylbenzoate | CHEBI:142618 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58406 | 4-amino-4-deoxychorismate(1-) | CHEBI:58406 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143070 | 4-amino-4-deoxyprephenate | CHEBI:143070 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63416 | 4-amino-5-ammoniomethyl-2-methylpyrimidine | CHEBI:63416 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85895 | 4-amino-5-formamidomethyl-2-methylpyrimidine | CHEBI:85895 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142619 | 4-amino-5-hydroxy-3-all-trans-hexaprenylbenzoate | CHEBI:142619 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17602 | 4-aminophenol | CHEBI:17602 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137598 | 4-aminosalicylate(1-) | CHEBI:137598 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58264 | 4-ammoniobutanal | CHEBI:58264 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747468 | 4-ammoniobutanamide | CHEBI:747468 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183796 | (4-ammoniobutyl)(3-oxopropyl)azanium | CHEBI:183796 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232331 | 4-ammoniocyclohexa-2,5-dien-1-one | CHEBI:232331 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:53157 | 4'-apo-beta-carotenal | CHEBI:53157 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188472 | 4-bromobenzoate | CHEBI:188472 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17468 | (4-bromophenylsulfanyl)pyruvate | CHEBI:17468 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1800 | 4-chloro-2-methylphenol | CHEBI:1800 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231609 | (4-chloro-2-methylphenoxy)acetate | CHEBI:231609 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142282 | 4-chloro-3-methylcatechol | CHEBI:142282 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17861 | 4-chlorobenzoate | CHEBI:17861 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27772 | 4-chlorocatechol | CHEBI:27772 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28078 | 4-chlorophenol | CHEBI:28078 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16237 | 4-chlorophenylacetate | CHEBI:16237 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17346 | 4-chlorophenylacetonitrile | CHEBI:17346 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231639 | 4-chlorosalicylate | CHEBI:231639 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57768 | 4-coumaroylshikimate | CHEBI:57768 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156308 | 4-cyanobenzaldehyde | CHEBI:156308 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156307 | 4-cyanobenzyl alcohol | CHEBI:156307 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28020 | 4-cyanopyridine | CHEBI:28020 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132737 | 4-de(dimethylamino)-4-oxoanhydrotetracycline(1-) | CHEBI:132737 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58638 | 4'''-demalonylsalvianin(1-) | CHEBI:58638 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1729 | 4'-demethyldeoxypodophyllotoxin | CHEBI:1729 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74422 | 4'-demethylepipodophyllotoxin | CHEBI:74422 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189857 | 4-deoxy-4-sulfo-D-erythrose(1-) | CHEBI:189857 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190015 | 4-deoxy-4-sulfo-D-erythrulose(1-) | CHEBI:190015 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138041 | (+)-4-epi-cubebol | CHEBI:138041 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142084 | 4-epi-eremophilene-2beta-ol | CHEBI:142084 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142083 | (-)-4-epi-eremophilene | CHEBI:142083 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18316 | 4-ethylamino-6-isopropylamino-1,3,5-triazin-2-ol | CHEBI:18316 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231519 | 4-ethylbenzyl alcohol | CHEBI:231519 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49584 | 4-ethylphenol | CHEBI:49584 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133681 | 4-ethylphenyl sulfate(1-) | CHEBI:133681 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167386 | 4-farnesyl-3,5-dihydroxy-6-methylphthalide | CHEBI:167386 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27893 | 4-fluorobenzoate | CHEBI:27893 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18034 | 4-fumarylacetoacetate(2-) | CHEBI:18034 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57854 | 4-guanidiniumylbutanal | CHEBI:57854 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58365 | 4-guanidiniumylbutanamide(1+) | CHEBI:58365 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89484 | 4-heptanone | CHEBI:89484 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62845 | 4-hydroxy-17beta-estradiol | CHEBI:62845 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144586 | 4-hydroxy-2-oxobutanal | CHEBI:144586 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84503 | 4-hydroxy-3-all-trans-decaprenylbenzoate | CHEBI:84503 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84496 | 4-hydroxy-3-all-trans-heptaprenylbenzoate | CHEBI:84496 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84492 | 4-hydroxy-3-all-trans-hexaprenylbenzoate | CHEBI:84492 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84502 | 4-hydroxy-3-all-trans-nonaprenylbenzoate | CHEBI:84502 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192825 | 4'-hydroxy-3'-methoxyflavone-7-olate | CHEBI:192825 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71287 | 4-hydroxy-3-nitrophenylacetaldehyde(1-) | CHEBI:71287 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1617 | 4-hydroxy-3-octaprenylbenzoate | CHEBI:1617 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231768 | 4-hydroxy-3,5-dimethoxyphenethylaminium | CHEBI:231768 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76245 | 4-hydroxy-5-methyl-2-methylenefuran-3-one | CHEBI:76245 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84255 | 4-hydroxy-5-methyl-6-heptadecylpyran-2-one | CHEBI:84255 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84253 | 4-hydroxy-5-methyl-6-pentadecylpyran-2-one | CHEBI:84253 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85485 | 4-hydroxy-6-(11-methyldodecyl)-pyran-2-one | CHEBI:85485 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85499 | 4-hydroxy-6-(13-methyl-2-oxotetradecyl)pyran-2-one | CHEBI:85499 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85481 | 4-hydroxy-6-(14-hydroxytetradecyl)-pyran-2-one | CHEBI:85481 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85477 | 4-hydroxy-6-(15-hydroxypentadecyl)-pyran-2-one | CHEBI:85477 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85495 | 4-hydroxy-6-(16-hydroxy-2-oxohexadecyl)pyran-2-one | CHEBI:85495 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85492 | 4-hydroxy-6-(17-hydroxy-2-oxoheptadecyl)pyran-2-one | CHEBI:85492 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84173 | 4-hydroxy-6-(2-oxohenicosyl)pyran-2-one | CHEBI:84173 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84171 | 4-hydroxy-6-(2-oxoheptadecyl)pyran-2-one | CHEBI:84171 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84172 | 4-hydroxy-6-(2-oxononadecyl)pyran-2-one | CHEBI:84172 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84150 | 4-hydroxy-6-(2-oxotridecyl)pyran-2-one | CHEBI:84150 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85494 | 4-hydroxy-6-(2-oxoundec-10-en-1-yl)pyran-2-one | CHEBI:85494 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85479 | 4-hydroxy-6-(non-8-en-1-yl)-pyran-2-one | CHEBI:85479 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84169 | 4-hydroxy-6-heptadecylpyran-2-one | CHEBI:84169 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84246 | 4-hydroxy-6-heptylpyran-2-one | CHEBI:84246 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28464 | 4-hydroxy-6-methylpretetramide | CHEBI:28464 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84170 | 4-hydroxy-6-nonadecylpyran-2-one | CHEBI:84170 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84168 | 4-hydroxy-6-pentadecylpyran-2-one | CHEBI:84168 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66958 | 4-hydroxy-6-pentylpyran-2-one | CHEBI:66958 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84149 | 4-hydroxy-6-undecylpyran-2-one | CHEBI:84149 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192765 | 4'-hydroxy-8-methoxyflavone-7-olate | CHEBI:192765 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16711 | 4-hydroxybut-2-ynal | CHEBI:16711 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:41268 | 4-hydroxybutan-2-one | CHEBI:41268 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183092 | 4-hydroxybutylnitrile | CHEBI:183092 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156267 | 4-hydroxychlorothalonil(1-) | CHEBI:156267 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28353 | 4-hydroxycinnamaldehyde | CHEBI:28353 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77858 | 4-hydroxycoumarin(1-) | CHEBI:77858 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87602 | 4-hydroxyestrone | CHEBI:87602 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231447 | 4-hydroxylamino-2-nitrotoluene | CHEBI:231447 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231526 | 4-hydroxylamino-2,6-dinitrotoluene-3C-beta-D-glucoside | CHEBI:231526 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231522 | 4-hydroxylamino-2,6-dinitrotoluene-O-beta-D-glucoside | CHEBI:231522 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20408 | 4-hydroxylamino-2,6-dinitrotoluene | CHEBI:20408 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15621 | (4-hydroxyphenyl)acetaldehyde | CHEBI:15621 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16667 | (4-hydroxyphenyl)acetonitrile | CHEBI:16667 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58586 | 4-hydroxyphenylglyoxylate | CHEBI:58586 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90902 | 4-hydroxyprotoasukamycin | CHEBI:90902 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83175 | 4-hydroxysphing-8-enine(1+) | CHEBI:83175 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188473 | 4-iodobenzoate | CHEBI:188473 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27628 | 4-isopropylbenzyl alcohol | CHEBI:27628 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167172 | 4-isopropylphenol | CHEBI:167172 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167173 | 4-isopropylphenyl sulfate(1-) | CHEBI:167173 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58238 | 4-methoxy-1-methyl-2-oxo-1,2-dihydropyridine-3-carboxylate | CHEBI:58238 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136975 | 4-methoxy-17beta-estradiol | CHEBI:136975 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27552 | 4'-methoxy-5,7-dihydroxyflavanone | CHEBI:27552 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16639 | 4-methoxybenzoate | CHEBI:16639 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193535 | (-)-4'-methoxycyclopenine | CHEBI:193535 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136972 | 4-methoxyestrone | CHEBI:136972 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192993 | 4-methoxytyraminium | CHEBI:192993 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231448 | 4-methyl-1,3,5-trinitrocyclohexa-2,4-dien-1-ide | CHEBI:231448 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142288 | 4-methyl-3-nitrocatechol(1-) | CHEBI:142288 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62222 | 4-methyl-3-oxopentanoate | CHEBI:62222 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58296 | 4-methyl-5-(2-phosphonatooxyethyl)thiazole(2-) | CHEBI:58296 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81666 | 4-methyl-5-nitrocatechol | CHEBI:81666 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176804 | 4-methylamino-L-phenylalanine zwitterion | CHEBI:176804 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190141 | 4-methylammoniobutanal | CHEBI:190141 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1895 | 4-methylbenzyl alcohol | CHEBI:1895 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17254 | 4-methylcatechol | CHEBI:17254 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195392 | 4-methylcyclohexanone | CHEBI:195392 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:53176 | 4-methylocta-2,4,6-trienedial | CHEBI:53176 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138373 | 4-methylpent-3-en-1-yl acetate | CHEBI:138373 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17998 | 4-methylpentanal | CHEBI:17998 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235327 | 4-methylpentyl hexadecanoate | CHEBI:235327 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48983 | 4-methylquinoline | CHEBI:48983 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231636 | 4-methylsalicylate | CHEBI:231636 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17224 | 4-methylumbelliferone | CHEBI:17224 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144581 | 4-methylumbelliferone sulfate(1-) | CHEBI:144581 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17763 | 4-methylumbelliferyl acetate | CHEBI:17763 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17064 | 4-nitroaniline | CHEBI:17064 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66926 | 4-nitrobenzaldehyde | CHEBI:66926 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142863 | 4-nitrobenzoate | CHEBI:142863 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:41214 | 4-nitrobenzyl alcohol | CHEBI:41214 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232330 | 4-nitrocyclohexa-2,5-dien-1-one | CHEBI:232330 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57917 | 4-nitrophenolate | CHEBI:57917 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140994 | 4-nitrophenyl sulfate | CHEBI:140994 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16907 | 4-nitroquinoline N-oxide | CHEBI:16907 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35227 | 4-nitrotoluene | CHEBI:35227 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197421 | (4-octa-1-enyl-2,5-dioxo-2,5-dihydro-3-furanyl)acetate | CHEBI:197421 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66879 | 4-oxo-4-(pyridin-3-yl)butanal | CHEBI:66879 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66942 | 4-oxo-4-(pyridin-3-yl)butanoate | CHEBI:66942 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234488 | 4-oxoafricanol | CHEBI:234488 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57706 | 4-oxobutanoate | CHEBI:57706 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229703 | 4-oxocyclohexa-2,5-diene-1-carboxylate | CHEBI:229703 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15777 | 4-oxocyclohexanecarboxylate | CHEBI:15777 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195507 | 4-phenylbutan-2-one | CHEBI:195507 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61589 | 4-phospho-(KDO)-lipid IVA(7-) | CHEBI:61589 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231877 | 4'-phospho-dehydrooxetanocin(2-) | CHEBI:231877 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85899 | 4-pregnen-3beta-ol-20-one | CHEBI:85899 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30959 | 4-pyridoxate | CHEBI:30959 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16871 | 4-pyridoxolactone | CHEBI:16871 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138358 | 4-sulfanylbutanoate | CHEBI:138358 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20476 | 4-sulfonatobenzoate(2-) | CHEBI:20476 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18020 | 4-trimethylammoniobutanal | CHEBI:18020 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235375 | 4-vinylanisole | CHEBI:235375 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234556 | 4,16-didehydroxyvinigrol | CHEBI:234556 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:166681 | 4,4-Dimethyl-14a-formyl-5alpha-cholesta-8,24-dien-3beta-ol | CHEBI:166681 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62449 | 4,4'-diapolycopene | CHEBI:62449 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140678 | 4,4-dihydroxy-all-trans-beta-carotene | CHEBI:140678 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140676 | 4',4'-dihydroxyechinenone | CHEBI:140676 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16455 | 4,4-dimethyl-5alpha-cholest-7-en-3beta-ol | CHEBI:16455 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87044 | 4,4-dimethyl-5alpha-cholest-8-en-3beta-ol | CHEBI:87044 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17813 | 4,4-dimethyl-5alpha-cholesta-8,14,24-trien-3beta-ol | CHEBI:17813 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78904 | 4,4-dimethyl-8,14-cholestadien-3beta-ol | CHEBI:78904 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138359 | 4,4'-disulfanyldibutanoate | CHEBI:138359 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194330 | 4,4,24-trimethyl-5alpha-cholesta-8,14,24(28)-triene-3beta-ol | CHEBI:194330 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234445 | 4,4',5,5',6,6'-hexahydroxydiphenate | CHEBI:234445 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57799 | 4',5-dihydroxy-3'-methoxyflavon-7-olate(1-) | CHEBI:57799 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58051 | 4,5-dihydroxyphthalate(2-) | CHEBI:58051 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167385 | 4,6-dihydroxy-2-(hydroxymethyl)-3-methylbenzoate | CHEBI:167385 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232429 | 4,6-dihydroxy-2-(hydroxymethyl)-3,5-dimethylbenzoate(1-) | CHEBI:232429 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192775 | 4',8-dihydroxy-3'-methoxyflavone-7-olate | CHEBI:192775 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192764 | 4',8-dihydroxy-7-methoxyflavone | CHEBI:192764 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192709 | 4',8-dihydroxyflavone-7-olate | CHEBI:192709 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:53171 | 4,9-dimethyldodeca-2,4,6,8,10-pentaenedial | CHEBI:53171 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157623 | (4E,8E)-N-hexadecanoylsphinga-4,8-dienine | CHEBI:157623 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157628 | (4E,8E)-N-tetracosanoylsphinga-4,8-dienine | CHEBI:157628 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58781 | (4R)-2-acetyl-4-(3-acetyl-2,4,6-trihydroxy-5-methylphenyl)-4-methyl-3-oxocyclohexa-1,5-dien-1-olate | CHEBI:58781 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84354 | (4R)-3,4-dihydro-4-hydroxyphenylpyruvate | CHEBI:84354 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77410 | (4R)-4-hydroxy-L-lysine(1+) | CHEBI:77410 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60256 | (4R)-N-(2,3-dihydroxytetracosanoyl)-4-hydroxysphinganine | CHEBI:60256 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84970 | (4R)-ipsdienol | CHEBI:84970 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149473 | (4R,5S)-dethiobiotin(1-) | CHEBI:149473 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145931 | (4R,6R)-6-{2-[(1S,2S,6S,8S,8aR)-6,8-dihydroxy-2-methyl-1,2,6,7,8,8a-hexahydronaphthalen-1-yl]ethyl}-4-hydroxyoxan-2-one | CHEBI:145931 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86399 | (4R,6R)-hydroxy-2,2,6-trimethylcyclohexanone | CHEBI:86399 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228 | (4R,7R)-4-isopropenyl-7-methyloxepan-2-one | CHEBI:228 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138597 | (4R,7R)-7-hydroxy-4-isopropenyl-7-methyloxepan-2-one | CHEBI:138597 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50250 | (4R,7S)-7-isopropyl-4-methyloxepan-2-one | CHEBI:50250 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157620 | (4R,8E)-N-tetracosanoyl-4-hydroxysphing-8-enine | CHEBI:157620 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138948 | (4S)-2,3-dehydroleucocyanidin(1-) | CHEBI:138948 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138950 | (4S)-2,3-dehydroleucopelargonidin(1-) | CHEBI:138950 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149628 | (4S)-3(1),4-dihydroxy-L-isoleucine zwitterion | CHEBI:149628 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141851 | (4S)-4-(5,5-dimethylcyclohex-1-en-1-yl)cyclohex-1-ene-1-carbaldehyde | CHEBI:141851 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195526 | (4S)-4-hydroxy-L-argininium | CHEBI:195526 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134233 | (4S)-4,16-dihydroxyretinoate | CHEBI:134233 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156133 | (4S)-5,6-dihydro-4H-1,3-thiazine-4-carboxylate | CHEBI:156133 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15383 | (4S)-limonene | CHEBI:15383 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:41837 | (4S,5S)-1,2-dithiane-4,5-diol | CHEBI:41837 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233 | (4S,7R)-4-isopropenyl-7-methyloxepan-2-one | CHEBI:233 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138383 | (4S,7R)-7-isopropyl-4-methyloxepan-2-one | CHEBI:138383 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138596 | (4S,7S)-7-hydroxy-4-isopropenyl-7-methyloxepan-2-one | CHEBI:138596 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:150859 | (4S,8R)-2,13,16,20-tetrahydroxy-7,9-dioxapentacyclo[10.8.0.0(3,10).0(4,8).0(14,19)]icosa-1(12),2,5,10,13,16,19-heptaen-18-one | CHEBI:150859 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:150860 | (4S,8R,16R)-2,13,16,20-tetrahydroxy-7,9-dioxapentacyclo[10.8.0.0(3,10).0(4,8).0(14,19)]icosa-1(12),2,5,10,13,19-hexaen-18-one | CHEBI:150860 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15642 | 4a-hydroxy-L-erythro-5,6,7,8-tetrahydrobiopterin | CHEBI:15642 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142916 | 4alpha-carboxy-4beta,14alpha-dimethyl-9beta,19-cyclo-5alpha-ergost-24(24(1))-en-3beta-ol(1-) | CHEBI:142916 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142919 | 4alpha-carboxy-stigmasta-7,24(24(1))-dien-3beta-ol(1-) | CHEBI:142919 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143575 | 4alpha-carboxyzymosterol(1-) | CHEBI:143575 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87046 | 4alpha-formyl-4beta-methyl-5alpha-8-cholesten-3beta-ol | CHEBI:87046 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87054 | 4alpha-formyl-5alpha-cholest-8-en-3beta-ol | CHEBI:87054 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142849 | 4alpha-formyl-ergosta-7,24(28)-dien-3beta-ol | CHEBI:142849 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146131 | 4alpha-formylzymosterol | CHEBI:146131 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232081 | 4alpha-hydroxy-5beta-5,20-epoxytax-11-en-9-one | CHEBI:232081 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87045 | 4alpha-hydroxymethyl-4beta-methyl-5alpha-8-cholesten-3beta-ol | CHEBI:87045 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146140 | 4alpha-hydroxymethyl-4beta-methyl-5alpha-cholest-7-en-3beta-ol | CHEBI:146140 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87289 | 4alpha-hydroxymethyl-4beta-methylzymosterol | CHEBI:87289 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145941 | 4alpha-hydroxymethyl-5alpha-cholest-7-en-3beta-ol | CHEBI:145941 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87053 | 4alpha-hydroxymethyl-5alpha-cholest-8-en-3beta-ol | CHEBI:87053 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142848 | 4alpha-hydroxymethyl-5alpha-ergosta-7,24(28)-dien-3beta-ol | CHEBI:142848 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142928 | 4alpha-hydroxymethyl-stigmasta-7,24(24(1))-dien-3beta-ol | CHEBI:142928 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146130 | 4alpha-hydroxymethylzymosterol | CHEBI:146130 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18378 | 4alpha-methyl-5alpha-cholest-7-en-3beta-ol | CHEBI:18378 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87050 | 4alpha-methyl-5alpha-cholest-8-en-3-one | CHEBI:87050 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87051 | 4alpha-methyl-5alpha-cholest-8-en-3beta-ol | CHEBI:87051 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30109 | 4alpha-methyl-5alpha-ergosta-8,14,24(28)-trien-3beta-ol | CHEBI:30109 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16495 | 4alpha-methyllathosterone | CHEBI:16495 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1949 | 4alpha-methylzymosterol | CHEBI:1949 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229707 | 4alpha,5beta-5,20-epoxytax-11-ene-4-ol | CHEBI:229707 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229708 | 4alpha,5beta,9alpha-5,20-epoxytax-11-ene-4,9-diol | CHEBI:229708 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231459 | 4beta-carboxyl motiol | CHEBI:231459 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143573 | 4beta-formyl-4alpha-methyl-5alpha-cholesta-8,24-dien-3beta-ol | CHEBI:143573 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85778 | 4beta-hydroxycholesterol | CHEBI:85778 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143572 | 4beta-hydroxymethyl-4alpha-methyl-5alpha-cholesta-8,24-dien-3beta-ol | CHEBI:143572 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87287 | 4beta-methylzymosterol-4-carbaldehyde | CHEBI:87287 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64925 | 4beta-methylzymosterol-4alpha-carboxylate | CHEBI:64925 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86087 | 4beta,24S-dihydroxycholesterol | CHEBI:86087 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85779 | 4beta,7alpha-dihydroxycholesterol | CHEBI:85779 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57701 | 5-O-(1-carboxylatovinyl)-3-phosphonatoshikimate | CHEBI:57701 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17382 | 5'-O-beta-D-glucosylpyridoxine | CHEBI:17382 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76803 | 5-O-beta-D-mycaminosyl-20-oxotylonolide(1+) | CHEBI:76803 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76802 | 5-O-beta-D-mycaminosyltylactone(1+) | CHEBI:76802 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76804 | 5-O-mycaminosyltylonolide(1+) | CHEBI:76804 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195518 | 5-S-cysteinyldopaquinone zwitterion | CHEBI:195518 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48595 | 5'-S-methyl-5'-thioinosine | CHEBI:48595 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17957 | 5-(2-hydroxyethyl)-4-methylthiazole | CHEBI:17957 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197314 | 5-(3-methylguanidino)-2-oxopentanoate | CHEBI:197314 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197310 | 5-(3,3'-dimethylguanidino)-2-oxopentanoate | CHEBI:197310 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17181 | 5-(4-acetoxybut-1-ynyl)-2,2'-bithiophene | CHEBI:17181 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16887 | 5-(4-hydroxybut-1-ynyl)-2,2'-bithiophene | CHEBI:16887 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:91005 | 5-[(E)-caffeoyl]shikimate | CHEBI:91005 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58227 | 5-(L-alanin-3-yl)-2-hydroxy-cis,cis-muconate 6-semialdehyde(1-) | CHEBI:58227 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83431 | [5-(ammoniomethyl)-3-furyl]methyl phosphate(1-) | CHEBI:83431 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83388 | 5-(dihydroxymethyl)-2-furoate | CHEBI:83388 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58828 | 5-(methylsulfanyl)-2,3-dioxopentyl phosphate(2-) | CHEBI:58828 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183223 | 5-(methylsulfanyl)pentanenitrile | CHEBI:183223 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79193 | 5-acetamidopentanoate | CHEBI:79193 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58475 | 5-amino-1-(5-phospho-D-ribosyl)imidazole-4-carboxamide(2-) | CHEBI:58475 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145873 | 5-amino-1-(5-phospho-D-ribosyl)imidazole-4-thiocarboxamide(2-) | CHEBI:145873 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77657 | 5-amino-1-(5-phosphonato-D-ribosyl)imidazolium-4-carboxylate(2-) | CHEBI:77657 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137981 | 5-amino-1-(5-phosphonato-beta-D-ribosyl)imidazol-3-ium | CHEBI:137981 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58308 | 5-amino-4-chloro-2-(2-oxidomuconoyl)pyridazin-3(2H)-one(2-) | CHEBI:58308 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17147 | 5-amino-4-chloro-2-(2,3-dihydroxyphenyl)pyridazin-3(2H)-one | CHEBI:17147 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142407 | 5-aminoimidazol-3-ium ribonucleoside | CHEBI:142407 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144896 | 5-ammoniopentanal | CHEBI:144896 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58382 | 5-ammoniopentanamide | CHEBI:58382 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58730 | 5-carboxylatoamino-1-(5-O-phosphonato-D-ribosyl)imidazole(3-) | CHEBI:58730 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28288 | 5-chloro-3-methylcatechol | CHEBI:28288 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47133 | 5'-chloro-5'-deoxyadenosine | CHEBI:47133 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59131 | 5-chlorosalicylate | CHEBI:59131 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177906 | 5-cis-10'-apo-lycopenal | CHEBI:177906 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16669 | 5-dehydro-2-deoxy-D-gluconate | CHEBI:16669 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:42819 | 5-dehydro-4-deoxy-D-glucarate(2-) | CHEBI:42819 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193518 | 5-dehydro-6-demethoxy-6-hydroxyfumagillol | CHEBI:193518 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193517 | 5-dehydro-6-demethoxyfumagillol | CHEBI:193517 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17011 | 5-dehydro-D-fructose | CHEBI:17011 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137108 | 5-dehydro-L-gluconate | CHEBI:137108 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1958 | 5'-dehydroadenosine | CHEBI:1958 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193165 | 5-dehydrofumagillol | CHEBI:193165 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27427 | 5'-dehydroinosine | CHEBI:27427 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:12060 | 5'-deoxy-5'-fluoroadenosine | CHEBI:12060 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144504 | 5-deoxy-D-ribulose 1-phosphate(2-) | CHEBI:144504 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58749 | 5-deoxy-alpha-D-ribose 1-phosphate(2-) | CHEBI:58749 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17319 | 5'-deoxyadenosine | CHEBI:17319 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82775 | 5'-deoxyinosine | CHEBI:82775 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81466 | 5-deoxystrigol | CHEBI:81466 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81465 | 5-deoxystrigol ABC-rings | CHEBI:81465 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90894 | (-)-5'-desmethylyatein | CHEBI:90894 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63445 | 5-epi-alpha-selinene | CHEBI:63445 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:23925 | (+)-5-epi-aristolochene | CHEBI:23925 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142537 | (-)-5-epi-eremophilene | CHEBI:142537 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84361 | 5-epi-valiolone | CHEBI:84361 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87125 | 5-epi-valiolone 7-phosphate(2-) | CHEBI:87125 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38190 | 5-fluorocytidine | CHEBI:38190 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149648 | 5-fluorocytidine 5'-monophosphate(2-) | CHEBI:149648 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58467 | 5-formamido-1-(5-phospho-D-ribosyl)imidazole-4-carboxamide(2-) | CHEBI:58467 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83387 | 5-formyl-2-furoate | CHEBI:83387 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140633 | 5-formyl-3-hydroxy-2-methylpyridine-4-carboxylate | CHEBI:140633 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57284 | 5-hydroxy-2-(4-methoxyphenyl)-4-oxo-4H-chromen-7-olate | CHEBI:57284 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86001 | 5-hydroxy-2,4-dioxopentanoate | CHEBI:86001 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144096 | 5-hydroxy-3,3',4',7-tetramethoxyflavone(1-) | CHEBI:144096 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232448 | 5-hydroxy-4-(hydroxymethyl)-7-methoxy-6-methylphthalide | CHEBI:232448 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57528 | 5-hydroxy-6-methylpyridine-3-carboxylate | CHEBI:57528 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167463 | 5-hydroxyanthranilate | CHEBI:167463 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:746864 | 5-hydroxybenzimidazole ribotide | CHEBI:746864 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:746863 | 5-hydroxybenzimidazole ribotide phosphate(2-) | CHEBI:746863 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62214 | 5-hydroxykynurenaminium(1+) | CHEBI:62214 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57962 | 5-hydroxymethyldeoxycytidylate(2-) | CHEBI:57962 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235306 | 5-hydroxynicotinate(1-) | CHEBI:235306 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195472 | 5-hydroxypentan-2-one | CHEBI:195472 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16230 | 5-hydroxypentanoate | CHEBI:16230 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61339 | 5-hydroxypseudobaptigenin(1-) | CHEBI:61339 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78326 | 5-hydroxyxanthotoxin(1-) | CHEBI:78326 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:746865 | 5-methoxybenzimidazole ribotide | CHEBI:746865 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78251 | 5-methyl-1-naphthoate | CHEBI:78251 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142286 | 5-methyl-3-nitrocatechol | CHEBI:142286 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142796 | 5-methyl-CMP(2-) | CHEBI:142796 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146172 | 5-methylorsellinate | CHEBI:146172 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62221 | 5-methylphenazine-1-carboxylate | CHEBI:62221 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231635 | 5-methylsalicylate | CHEBI:231635 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58815 | 5-methylthio-2-oxopentanoate | CHEBI:58815 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61267 | 5-nitroanthranilate | CHEBI:61267 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61268 | 5-nitrosalicylate | CHEBI:61268 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18130 | (-)-5-oxo-1,2-campholide | CHEBI:18130 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66896 | (+)-5-oxo-1,2-campholide | CHEBI:66896 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58425 | 5-oxo-4,5-dihydro-2-furylacetate | CHEBI:58425 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57948 | 5-oxo-D-prolinate | CHEBI:57948 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58402 | 5-oxo-L-prolinate | CHEBI:58402 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:12154 | 5-oxohexanoate | CHEBI:12154 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136749 | 5-phospho-D-xylonate (3-) | CHEBI:136749 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136756 | 5-phospho-L-arabinonate(3-) | CHEBI:136756 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58681 | 5-phospho-beta-D-ribosylaminium(1-) | CHEBI:58681 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65082 | 5''-phosphoribostamycin(2+) | CHEBI:65082 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30960 | 5-pyridoxate | CHEBI:30960 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2124 | 5-pyridoxolactone | CHEBI:2124 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78313 | 5,10-dihydro-9-dimethylallylphenazine 1-carboxylate | CHEBI:78313 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78312 | 5,10-dihydrophenazine-1-carboxylate | CHEBI:78312 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131979 | 5,10-dihydrophenazine-1,6-dicarboxylate | CHEBI:131979 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132008 | 5,10-dihydrophenazine | CHEBI:132008 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233991 | 5,20-epoxytaxa-11-en-4alpha-yl acetate | CHEBI:233991 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747527 | 5,4'-dihydroxy-trans-stilbene 3-O-phosphate(2-) | CHEBI:747527 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141401 | 5,5'-dehydrodivanillate(2-) | CHEBI:141401 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15901 | 5,6-dihydrouracil | CHEBI:15901 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142106 | 5,6-dihydrouridine 5'-monophosphate(2-) | CHEBI:142106 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141402 | 5,6,6'-trihydroxy-5'-methoxy[biphenyl]-3,3'-dicarboxylate | CHEBI:141402 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28889 | 5,6,7,8-tetrahydropteridine | CHEBI:28889 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49305 | 5,6alpha-epoxy-5alpha-cholestan-3beta-ol | CHEBI:49305 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232447 | 5,7-dihydroxy-4-(hydroxymethyl)-6-methylphthalide | CHEBI:232447 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68194 | 5,7-dihydroxy-4-methylphthalide | CHEBI:68194 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232027 | 5,7-dihydroxy-4,6-dimethylphthalide | CHEBI:232027 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144583 | 5,7-dimethyl-2-methylamino-4-(3-pyridylmethyl)-1,3-benzothiazol-6-yl sulfate(1-) | CHEBI:144583 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16694 | 5D-(5/6)-2,6-dihydroxy-5-(hydroxymethyl)cyclohex-2-en-1-one | CHEBI:16694 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131957 | (5E)-tetradecenoyl-L-carnitine | CHEBI:131957 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51479 | (5R)-albaflavenol | CHEBI:51479 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73943 | (5R)-carbapenem-3-carboxylate | CHEBI:73943 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193167 | (5R)-hydroxy-beta-trans-bergamotene | CHEBI:193167 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192990 | (5R,12R,14S)-dolasta-1(15),8-diene | CHEBI:192990 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169934 | (5S)-3-[(1S,2R,4aR,6R,8aS)-2-(but-2-en-2-yl)-3,4a,6-trimethyl-1,2,4a,5,6,7,8,8a-octahydronaphthalene-1-carbonyl]-5-(2-methylpropyl)-2,5-dihydro-1H-pyrrol-2-one | CHEBI:169934 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167912 | (5S)-5-[(2R)-2-carboxylato-2-hydroxy-2-methylethyl]-2,4-dioxo-3-[(2E,4R,6R,8E,10E,12E)-4,6,12-trimethyltetradeca-2,8,10,12-tetraenoyl]pyrrolidin-3-ide | CHEBI:167912 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167907 | (5S)-5-[(2S)-2-carboxylato-2-hydroxy-2-methylethyl]-2,4-dioxo-3-[(2E,4R,6R,8E,10E,12E)-4,6,12-trimethyltetradeca-2,8,10,12-tetraenoyl]pyrrolidin-3-ide | CHEBI:167907 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73962 | (5S)-5-(carboxymethyl)-L-proline(1-) | CHEBI:73962 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51480 | (5S)-albaflavenol | CHEBI:51480 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131978 | (5aS)-5,5a-dihydrophenazine-1,6-dicarboxylate | CHEBI:131978 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34463 | 5alpha-Androstane-3,11,17-trione | CHEBI:34463 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81469 | 5alpha-Pregnan-20alpha-ol-3-one | CHEBI:81469 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81470 | 5alpha-Pregnane-3alpha,20alpha-diol | CHEBI:81470 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133930 | 5alpha-androst-1-ene-3,17-dione | CHEBI:133930 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157755 | 5alpha-androstan-1,3,17-trione | CHEBI:157755 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15994 | 5alpha-androstane-3,17-dione | CHEBI:15994 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36713 | 5alpha-androstane-3alpha,17beta-diol | CHEBI:36713 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18329 | 5alpha-androstane-3beta,17beta-diol | CHEBI:18329 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85809 | 5alpha-androstane-3beta,6alpha,17beta-triol | CHEBI:85809 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18533 | 5alpha-campestan-3-one | CHEBI:18533 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50108 | 5alpha-cholane-3alpha,7alpha,12alpha,24-tetrol | CHEBI:50108 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17168 | 5alpha-cholest-7-en-3beta-ol | CHEBI:17168 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87056 | 5alpha-cholest-8-en-3-one | CHEBI:87056 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16608 | 5alpha-cholest-8-en-3beta-ol | CHEBI:16608 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16290 | 5alpha-cholesta-7,24-dien-3beta-ol | CHEBI:16290 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86131 | 5alpha-cholesta-8,14-dien-3beta-ol | CHEBI:86131 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17762 | 5alpha-cholestan-3-one | CHEBI:17762 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86570 | (5alpha)-cholestan-3beta-ol | CHEBI:86570 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28082 | 5alpha-cholestane-3beta,5,6beta-triol | CHEBI:28082 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81468 | 5alpha-dihydrodeoxycorticosterone | CHEBI:81468 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136982 | 5alpha-dihydrotestosterone sulfate(1-) | CHEBI:136982 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17938 | 5alpha-ergosta-7,22-diene-3beta,5-diol | CHEBI:17938 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78594 | 5alpha-pregan-20beta-ol-3-one | CHEBI:78594 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233590 | 5alpha-pregnan-11beta-ol-3,20-dione | CHEBI:233590 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233589 | 5alpha-pregnan-3,11,20-trione | CHEBI:233589 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233592 | 5alpha-pregnan-3alpha,11beta-diol-20-one | CHEBI:233592 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28952 | 5alpha-pregnane-3,20-dione | CHEBI:28952 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188465 | (5alpha,22S)-22-hydroxycholestan-3beta-ol | CHEBI:188465 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59411 | (5alpha,22S,24R)-22-hydroxyergostan-3-one | CHEBI:59411 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193036 | 5alpha,6beta,17alpha-trihydroxywithanolide 27-O-beta-D-glucoside | CHEBI:193036 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193035 | 5alpha,6beta,17alpha,27-tetrahydroxywithanolide | CHEBI:193035 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16985 | 5beta-androstane-3,17-dione | CHEBI:16985 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36714 | 5beta-androstane-3alpha,17beta-diol | CHEBI:36714 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36715 | 5beta-androstane-3beta,17beta-diol | CHEBI:36715 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16074 | 5beta-cholestan-3-one | CHEBI:16074 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28047 | 5beta-cholestane-3alpha,7alpha-diol | CHEBI:28047 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16496 | 5beta-cholestane-3alpha,7alpha,12alpha-triol | CHEBI:16496 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169973 | 5beta-cholestane-3alpha,7alpha,12alpha,25-tetrol | CHEBI:169973 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169972 | 5beta-cholestane-3alpha,7alpha,25-triol | CHEBI:169972 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86389 | 5beta-dihydroaldosterone | CHEBI:86389 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86381 | 5beta-dihydrocorticosterone | CHEBI:86381 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:732 | 5beta-dihydrocortisol | CHEBI:732 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86384 | 5beta-dihydrodeoxycorticosterone | CHEBI:86384 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86377 | 5beta-dihydroepitestosterone | CHEBI:86377 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2150 | 5beta-dihydrotestosterone | CHEBI:2150 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78666 | 5beta-pregnan-20alpha-ol-3-one | CHEBI:78666 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30154 | 5beta-pregnane-3,20-dione | CHEBI:30154 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156526 | 5beta-pregnane-3beta,20alpha-diol | CHEBI:156526 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50106 | 5beta-scymnol | CHEBI:50106 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62111 | 6-O-acetyl-beta-D-glucose | CHEBI:62111 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73675 | 6''-O-carbamoylkanamycin A(4+) | CHEBI:73675 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169946 | 6-O-malonyl-trans-rhaponticin(1-) | CHEBI:169946 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229558 | 6-O-methyl-N-deacetylipecoside(1+) | CHEBI:229558 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229559 | 6-O-methyl-N-deacetylipecoside aglycone(1+) | CHEBI:229559 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229555 | 6-O-methyldeacetylisoipecoside(1+) | CHEBI:229555 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229556 | 6-O-methyldeacetylisoipecoside aglycone(1+) | CHEBI:229556 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145419 | 6-O-phosphonato-D-galactono-1,5-lactone(2-) | CHEBI:145419 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57955 | 6-O-phosphonato-D-glucono-1,5-lactone(2-) | CHEBI:57955 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60076 | 6-O-sinapoyl-D-glucono-1,5-lactone | CHEBI:60076 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145424 | 6-O-sulfonato-D-glucono-1,5-lactone(1-) | CHEBI:145424 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155861 | 6-[(3E,5E,7S)-5,7-dimethyl-2-oxonona-3,5-dienyl]-2,4-dihydroxy-3-methylbenzaldehyde | CHEBI:155861 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747622 | 6-(L-cystein-S-yl)-6-deoxy-5'-guanylate(2-) | CHEBI:747622 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58700 | 6-(alpha-D-glucosazaniumyl)-1D-myo-inositol | CHEBI:58700 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79192 | 6-acetamido-2-oxohexanoate | CHEBI:79192 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17982 | 6-acetamido-3-oxohexanoate | CHEBI:17982 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167714 | 6'-bromomelleolide F | CHEBI:167714 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234381 | 6-carboxymethyl-3,5-dimethyl-4-hydroxypyridin-2-ol(2-) | CHEBI:234381 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234380 | 6-carboxymethyl-5-methyl-4-hydroxypyridin-2-ol(2-) | CHEBI:234380 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144867 | 6-chloro-2,5-dioxo-2,5-dihydropyridin-3-olate | CHEBI:144867 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167713 | 6'-chloromelleolide F(1-) | CHEBI:167713 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144865 | 6-chloropyridine-2,3,5-triol | CHEBI:144865 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52021 | 6-decylubiquinol | CHEBI:52021 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52020 | 6-decylubiquinone | CHEBI:52020 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188991 | 6-dehydro-28-norteasterone | CHEBI:188991 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18236 | 6-demethylsterigmatocystin | CHEBI:18236 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188995 | 6-deoxo-28-norcastasterone | CHEBI:188995 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188985 | 6-deoxo-28-norteasterone | CHEBI:188985 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188992 | 6-deoxo-28-nortyphasterol | CHEBI:188992 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20712 | 6-deoxocastasterone | CHEBI:20712 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20716 | 6-deoxoteasterone | CHEBI:20716 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20717 | 6-deoxotyphasterol | CHEBI:20717 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235534 | 6-deoxy-6-sulfo-D-galactonate(2-) | CHEBI:235534 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235530 | 6-deoxy-6-sulfo-D-galactono-1,5-lactone(1-) | CHEBI:235530 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88093 | 6-deoxy-6-sulfo-D-gluconate(2-) | CHEBI:88093 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88091 | 6-deoxy-6-sulfoglucono-1,5-lactone(1-) | CHEBI:88091 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20714 | 6-deoxycathasterone | CHEBI:20714 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16089 | 6-deoxyerythronolide B | CHEBI:16089 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64787 | (+)-6-endo-hydroxycamphor | CHEBI:64787 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133958 | 6-ethyl-2,4-dihydroxy-3,5-dimethylbenzaldehyde | CHEBI:133958 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64786 | (+)-6-exo-hydroxycamphor | CHEBI:64786 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189663 | 6-hydroxy-pseudooxy-nornicotinium | CHEBI:189663 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16368 | 6-hydroxymellein | CHEBI:16368 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189660 | 6-hydroxymyosmine | CHEBI:189660 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57664 | 6-hydroxynicotinate(1-) | CHEBI:57664 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192496 | 6-hydroxyphenazine-1-carboxylate | CHEBI:192496 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155844 | (+)-6-hydroxypinoresinol | CHEBI:155844 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58682 | 6-hydroxypseudooxynicotinium(1+) | CHEBI:58682 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64833 | 6-kestotriose | CHEBI:64833 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:178005 | 6-methoxycoumarin | CHEBI:178005 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132734 | 6-methylpretetramide(1-) | CHEBI:132734 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36658 | 6-methylsalicylate | CHEBI:36658 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20747 | 6-oxocampestanol | CHEBI:20747 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16123 | 6-oxocineole | CHEBI:16123 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18322 | 6-oxohexanoate | CHEBI:18322 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65016 | 6'-oxoparomamine(3+) | CHEBI:65016 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20750 | 6-phospho-2-dehydro-D-gluconate(3-) | CHEBI:20750 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58298 | 6-phosphonato-2-dehydro-3-deoxy-D-galactate(3-) | CHEBI:58298 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57949 | 6-phosphonato-5-dehydro-2-deoxy-D-gluconate(3-) | CHEBI:57949 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58759 | 6-phosphonatooxy-D-gluconate | CHEBI:58759 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142956 | 6-sulfo-alpha-D-quinovose(1-) | CHEBI:142956 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142957 | 6-sulfo-beta-D-quinovose(1-) | CHEBI:142957 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235374 | 6',6''-diacetyl-beta-sophorose | CHEBI:235374 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64836 | 6,6-kestotetraose | CHEBI:64836 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231627 | 6,7-O,O-dimethyldeacetylisoipecoside(1+) | CHEBI:231627 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30156 | 6,7-dihydropteridine | CHEBI:30156 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58201 | 6,7-dimethyl-8-(1-D-ribityl)lumazine(1-) | CHEBI:58201 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155858 | 6,8-dihydroxy-3-(2-oxopropyl)-isocoumarin | CHEBI:155858 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180494 | (6R,7S)-2,2,6-trimethyl-10-methylenebicyclo[5.4.0]undec-1(11)-ene | CHEBI:180494 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:173120 | (6R,7S)-himachala-9,11-diene | CHEBI:173120 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194020 | (6S)-3,3-dimethyl-5,6-dihydro-4H-pyridine-2,6-dicarboxylate | CHEBI:194020 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193109 | (6S)-6-ammonio-3,3-dimethyl-2-oxoheptanedioate | CHEBI:193109 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:4372 | (6S)-dehydrovomifoliol | CHEBI:4372 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747048 | (6'S,10'S)-7',8′-dehydrozearalenol | CHEBI:747048 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49164 | (6S,9R)-vomifoliol | CHEBI:49164 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:43129 | (+)-6a-hydroxymaackiain | CHEBI:43129 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15648 | (6aR,11aR)-3,9-dihydroxypterocarpan | CHEBI:15648 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50118 | (6aS,11aS)-2-dimethylallyl-3,6a,9-trihydroxypterocarpan | CHEBI:50118 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50036 | (6aS,11aS)-4-dimethylallyl-3,6a,9-trihydroxypterocarpan | CHEBI:50036 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62847 | 6alpha-hydroxy-17beta-estradiol | CHEBI:62847 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188996 | 6alpha-hydroxy-28-norcastasterone | CHEBI:188996 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188987 | 6alpha-hydroxy-28-norteasterone | CHEBI:188987 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188993 | 6alpha-hydroxy-28-nortyphasterol | CHEBI:188993 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20760 | 6alpha-hydroxycastasterone | CHEBI:20760 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87605 | 6alpha-hydroxyestrone | CHEBI:87605 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141318 | 6alpha-hydroxygermacra-1(10),4,11(13)-trien-12-oate | CHEBI:141318 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188499 | 6alpha-hydroxyteasterone | CHEBI:188499 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188495 | 6alpha-hydroxytyphasterol | CHEBI:188495 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235403 | 6beta-hydroxy-11-deoxycorticosterone | CHEBI:235403 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16784 | 6beta-hydroxy-17beta-estradiol | CHEBI:16784 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87571 | 6beta-hydroxyandrost-4-ene-3,17-dione | CHEBI:87571 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139271 | 6beta-hydroxycortisol | CHEBI:139271 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139269 | 6beta-hydroxycortisone | CHEBI:139269 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87626 | 6beta-hydroxyestrone | CHEBI:87626 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62117 | 6beta-hydroxyprogesterone | CHEBI:62117 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34477 | 6beta-hydroxytestosterone | CHEBI:34477 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137046 | 6beta,16alpha,17alpha-trihydroxyprogesterone | CHEBI:137046 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231626 | 7-O-methyldeacetylisoipecoside(1+) | CHEBI:231626 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194065 | 7-O-methylmyricetin 5-olate | CHEBI:194065 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78640 | 7-O-methylvitexin 2''-O-beta-L-rhamnoside(1-) | CHEBI:78640 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231469 | 7-acetyl-epi-neemfruitin B | CHEBI:231469 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27910 | 7-dehydrodesmosterol | CHEBI:27910 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84955 | 7-demethylmitomycin A(2-) | CHEBI:84955 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145991 | 7-demethylsiderin | CHEBI:145991 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:69042 | 7-demethylsuberosin | CHEBI:69042 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76844 | 7-deoxyloganate | CHEBI:76844 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76846 | 7-deoxyloganetate | CHEBI:76846 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141988 | 7-deoxyloganetic alcohol | CHEBI:141988 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141989 | 7-deoxyloganetic aldehyde | CHEBI:141989 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76849 | 7-deoxyloganetin | CHEBI:76849 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18370 | 7-deoxyloganin | CHEBI:18370 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138040 | 7-epi-alpha-eudesmol | CHEBI:138040 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62224 | (-)-7-epi-alpha-selinene | CHEBI:62224 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142536 | 7-epi-ent-eudesmane-5,11-diol | CHEBI:142536 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63710 | 7-epi-sesquithujene | CHEBI:63710 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71688 | 7-epi-zingiberene | CHEBI:71688 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28184 | 7-ethoxycoumarin | CHEBI:28184 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194522 | 7-hydroxy-8-methoxy-11-methyl-17,19-dioxa-11-azatetracyclo[12.7.0.0(4,9).0(16,20)]henicosa-1(21),4(9),5,7,14,16(20)-hexaen-2-one | CHEBI:194522 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180544 | 7-hydroxy-8-methoxycoumarin | CHEBI:180544 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180497 | 7-keto-25-hydroxycholesterol | CHEBI:180497 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64294 | 7-ketocholesterol | CHEBI:64294 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183808 | 7-ketodehydroepiandrosterone | CHEBI:183808 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183807 | 7-ketopregnenolone | CHEBI:183807 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:185407 | 7-oxatyphasterol | CHEBI:185407 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137062 | 7-oxo-5alpha-cholestan-3beta-ol | CHEBI:137062 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137818 | 7-oxoglycolithocholate | CHEBI:137818 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78605 | 7-oxolithocholate | CHEBI:78605 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137724 | 7-oxotaurolithocholate | CHEBI:137724 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188918 | 7-oxoteasterone | CHEBI:188918 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58394 | 7-phospho-2-dehydro-3-deoxy-D-arabino-heptonate | CHEBI:58394 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137789 | 7,12-dioxolithocholate | CHEBI:137789 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194071 | 7,3',4',5'-O-tetramethylmyricetin 3-olate | CHEBI:194071 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194069 | 7,3',5'-O-trimethylmyricetin 3-olate | CHEBI:194069 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194067 | 7,4'-O-dimethylkaempferol 3-olate | CHEBI:194067 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194068 | 7,4'-O-dimethylquercetin 3-olate | CHEBI:194068 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232099 | 7,4'-dihydroxy-3'-methoxyisoflavone-7-olate | CHEBI:232099 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59904 | 7,8-didemethyl-8-hydroxy-5-deazariboflavin(1-) | CHEBI:59904 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17313 | 7,8-dihydroxycoumarin | CHEBI:17313 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58171 | 7,8-dihydroxykynurenate | CHEBI:58171 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192767 | 7,8-dimethoxyflavone | CHEBI:192767 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146009 | 7,9,10-trihydroxy-3-(2-oxopropyl)-1H-benzo[g]isochromen-1-one | CHEBI:146009 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87090 | (7R)-6-deoxy-D-manno-oct-7-ulosuronate | CHEBI:87090 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58693 | (7R)-7-(4-carboxylatobutanamido)cephalosporanate | CHEBI:58693 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57536 | (7R)-7-(5-carboxy-5-oxopentanamido)cephalosporanate(2-) | CHEBI:57536 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149469 | (7R,8S)-7,8-diammoniononanoate | CHEBI:149469 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149470 | (7R,8S)-8-ammonio-7-(carboxylatoamino)nonanoate | CHEBI:149470 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87747 | 7alpha-hydroxy-3-oxochol-4-en-24-oate | CHEBI:87747 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156270 | 7alpha-hydroxy-3,12-dioxo-5beta-cholanate | CHEBI:156270 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2290 | 7alpha-hydroxy-5beta-cholestan-3-one | CHEBI:2290 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17899 | 7alpha-hydroxycholest-4-en-3-one | CHEBI:17899 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17500 | 7alpha-hydroxycholesterol | CHEBI:17500 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81471 | 7alpha-hydroxydehydroepiandrosterone | CHEBI:81471 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87598 | 7alpha-hydroxyestradiol | CHEBI:87598 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81467 | 7alpha-hydroxypregnenolone | CHEBI:81467 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87736 | 7alpha,12alpha-dihydroxy-3-oxo-5beta-cholan-24-oate | CHEBI:87736 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58803 | 7alpha,12alpha-dihydroxy-3-oxochol-4-en-24-oate | CHEBI:58803 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2288 | 7alpha,12alpha-dihydroxy-5beta-cholestan-3-one | CHEBI:2288 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28477 | 7alpha,12alpha-dihydroxycholest-4-en-3-one | CHEBI:28477 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86145 | (7alpha,22R)-dihydroxycholesterol | CHEBI:86145 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81013 | 7alpha,25-dihydroxy-4-cholesten-3-one | CHEBI:81013 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37623 | 7alpha,25-dihydroxycholesterol | CHEBI:37623 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137882 | 7beta-hydroxy-3,12-dioxo-5beta-cholanate | CHEBI:137882 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:42989 | 7beta-hydroxycholesterol | CHEBI:42989 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183368 | 7beta-hydroxydehydroepiandrosterone | CHEBI:183368 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183809 | 7beta-hydroxyepiandrosterone | CHEBI:183809 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183806 | 7beta-hydroxypregnenolone | CHEBI:183806 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63665 | 7beta-hydroxytaxusin | CHEBI:63665 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231784 | 7beta,14,16-trihydroxyconfertifolin | CHEBI:231784 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180498 | 7beta,25-dihydroxycholesterol | CHEBI:180498 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72678 | 8-O-methyldihydrosterigmatocystin | CHEBI:72678 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18171 | 8-O-methylsterigmatocystin | CHEBI:18171 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136518 | 8-amino-8-demethylriboflavin(1-) | CHEBI:136518 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139569 | 8-amino-8-demethylriboflavin 5'-phosphate(3-) | CHEBI:139569 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:53154 | 8'-apo-beta,psi-caroten-8'-al | CHEBI:53154 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48985 | 8-chloroquinoline | CHEBI:48985 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78285 | 8-demethyl-8-(2-O-methyl-alpha-L-rhamnosyl)tetracenomycin C | CHEBI:78285 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78286 | 8-demethyl-8-(2,3-O-dimethyl-alpha-L-rhamnosyl)tetracenomycin C | CHEBI:78286 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78287 | 8-demethyl-8-(2,3,4-O-trimethyl-alpha-L-rhamnosyl)tetracenomycin C | CHEBI:78287 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78283 | 8-demethyl-8-(alpha-L-rhamnosyl)tetracenomycin C | CHEBI:78283 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136520 | 8-demethyl-8-(methylamino)riboflavin(1-) | CHEBI:136520 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73954 | 8-desmethylnovobiocic acid(1-) | CHEBI:73954 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142470 | 8-epi-inunolide | CHEBI:142470 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134359 | 8-geranylesculetin | CHEBI:134359 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134358 | 8-geranylumbelliferone | CHEBI:134358 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58026 | 8-hydroxy-1,4-dioxo-1,4-dihydronaphthalen-2-olate | CHEBI:58026 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192777 | 8-hydroxy-4'-methoxyflavone-7-olate | CHEBI:192777 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192766 | 8-hydroxy-7-methoxyflavone | CHEBI:192766 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192827 | 8-hydroxyflavone-7-olate | CHEBI:192827 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232097 | 8-hydroxyperamine(1+) | CHEBI:232097 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192492 | 8-hydroxyquinoline N-oxide(1-) | CHEBI:192492 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192704 | 8-hydroxysalvigenin | CHEBI:192704 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192828 | 8-methoxyflavone-7-olate | CHEBI:192828 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134357 | 8-methylmenaquinol-6 | CHEBI:134357 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134356 | 8-methylmenaquinone-6 | CHEBI:134356 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48984 | 8-methylquinoline | CHEBI:48984 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75341 | (8E,10S)-10-hydroperoxy-8-octadecenoate | CHEBI:75341 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234541 | (8R)-2,4-dihydroxy-8-methyl isoindolinone | CHEBI:234541 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234542 | (8R)-6-chloro-2,4-dihydroxy-8-methyl isoindolinone(1-) | CHEBI:234542 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234454 | (8R,9S)-8,9-epoxydauca-4(11)ene-8-oate | CHEBI:234454 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149468 | (8S)-8-amino-7-oxononanoic acid zwitterion | CHEBI:149468 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195221 | (8S)-annullatin E | CHEBI:195221 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195222 | (8S)-annullatin J | CHEBI:195222 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79665 | 9-Fluoro-11beta-hydroxy-16alpha-methylandrosta-1,4-diene-3,17-dione | CHEBI:79665 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35305 | 9-cis-violaxanthin | CHEBI:35305 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77812 | 9-oxononanoate | CHEBI:77812 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146010 | 9,10-dihydroxy-7-methoxy-3-(2-oxopropyl)-1H-benzo[g]isochromen-1-one | CHEBI:146010 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37454 | 9,10-phenanthroquinone | CHEBI:37454 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17206 | 9,11alpha-epoxypregn-4-ene-3,20-dione | CHEBI:17206 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138233 | 9,13(R)-epoxylabd-14-ene | CHEBI:138233 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63692 | 9,17-dioxo-1,2,3,4,10,19-hexanorandrostan-5-oate | CHEBI:63692 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194440 | (9E,11E)-octadecadienoate | CHEBI:194440 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142837 | (9R,10R)-dihydroxyoctadecanoate | CHEBI:142837 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137459 | (9R,10S)-9,10-epoxy-18-hydroxyoctadecanoate | CHEBI:137459 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137460 | (9R,10S)-9,10-epoxyoctadecanoate | CHEBI:137460 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137458 | (9S,10R)-9,10-epoxy-18-hydroxyoctadecanoate | CHEBI:137458 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137461 | (9S,10R)-epoxyoctadecanoate | CHEBI:137461 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58796 | (9S,10S)-10-hydroxy-9-(phosphonatooxy)octadecanoate | CHEBI:58796 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85550 | 9alpha-hydroxy-3-oxo-23,24-bisnorchol-4-en-22-oate | CHEBI:85550 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85553 | 9alpha-hydroxy-3-oxo-23,24-bisnorchola-1,4-dien-22-oate(1-) | CHEBI:85553 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85549 | 9alpha-hydroxyandrost-4-en-3,17-dione | CHEBI:85549 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63641 | 9alpha-hydroxyandrosta-1,4-diene-3,17-dione | CHEBI:63641 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63658 | 9beta-pimara-7,15-dien-19-al | CHEBI:63658 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63659 | 9beta-pimara-7,15-dien-19-oate | CHEBI:63659 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63656 | 9beta-pimara-7,15-dien-19-ol | CHEBI:63656 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138966 | 9beta-pimara-7,15-diene-3beta-ol | CHEBI:138966 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50067 | 9beta-pimara-7,15-diene | CHEBI:50067 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76894 | A41030A(1-) | CHEBI:76894 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76892 | A47934(2-) | CHEBI:76892 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138980 | AZD1979(1+) | CHEBI:138980 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139019 | AZD1979 oxetane hydrolysis product | CHEBI:139019 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63668 | abieta-7,13-dien-18,18-diol | CHEBI:63668 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30232 | abieta-7,13-diene | CHEBI:30232 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29616 | abieta-8(14),12-diene | CHEBI:29616 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29509 | abietal | CHEBI:29509 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86062 | abietatriene | CHEBI:86062 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29510 | abietol | CHEBI:29510 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15342 | acenaphthoquinone | CHEBI:15342 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:173083 | aceneuramate | CHEBI:173083 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2394 | acetochlor | CHEBI:2394 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15349 | acetone oxime | CHEBI:15349 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38472 | acetonitrile | CHEBI:38472 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27632 | acetophenone | CHEBI:27632 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:22191 | acetyl phosphate(2-) | CHEBI:22191 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:14750 | acetylacetone | CHEBI:14750 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15357 | acetylenedicarboxylate(2-) | CHEBI:15357 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:13719 | acetylsalicylate | CHEBI:13719 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133737 | acetyltaurine(1-) | CHEBI:133737 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15368 | acrolein | CHEBI:15368 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28619 | acrylamide | CHEBI:28619 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28217 | acrylonitrile | CHEBI:28217 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155914 | aculene A(1+) | CHEBI:155914 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155913 | aculene B(1+) | CHEBI:155913 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155912 | aculene C | CHEBI:155912 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155910 | aculene D | CHEBI:155910 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57605 | adenin-9-yl riburonosate(1-) | CHEBI:57605 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77740 | adenosine 2'-phosphate(2-) | CHEBI:77740 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194156 | adenosine 2',5'-bisphosphate(4-) | CHEBI:194156 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58343 | adenosine 3',5'-bismonophosphate(4-) | CHEBI:58343 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:456215 | adenosine 5'-monophosphate(2-) | CHEBI:456215 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80217 | adonixanthin | CHEBI:80217 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2495 | adrenosterone | CHEBI:2495 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58396 | aerobactinate(3-) | CHEBI:58396 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2504 | aflatoxin B1 | CHEBI:2504 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48209 | aflatoxin B2 | CHEBI:48209 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167381 | african-1-ene | CHEBI:167381 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167380 | african-3-ene | CHEBI:167380 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234485 | africanol | CHEBI:234485 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144433 | afzelin(1-) | CHEBI:144433 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58145 | agmatinium(2+) | CHEBI:58145 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77987 | aklanonate(2-) | CHEBI:77987 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77994 | aklaviketone(1-) | CHEBI:77994 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31181 | aklavinone | CHEBI:31181 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192470 | Ala-Lys(1+) | CHEBI:192470 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2533 | alachlor | CHEBI:2533 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51460 | albaflavenone | CHEBI:51460 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57693 | aldehydo-D-arabinose 5-phosphate(2-) | CHEBI:57693 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58255 | aldehydo-D-galactose 6-phosphate(2-) | CHEBI:58255 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57584 | aldehydo-D-glucose 6-phosphate(2-) | CHEBI:57584 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231735 | aldehydo-D-mannose 6-phosphate(2-) | CHEBI:231735 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58273 | aldehydo-D-ribose 5-phosphate(2-) | CHEBI:58273 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27584 | aldosterone | CHEBI:27584 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:763 | algestone | CHEBI:763 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16866 | alizarin | CHEBI:16866 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132246 | all-trans-3,4-didehydroretinol | CHEBI:132246 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139347 | all-trans-4-oxoretinal | CHEBI:139347 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134186 | all-trans-4-oxoretinoate | CHEBI:134186 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:44597 | all-trans-4-oxoretinol | CHEBI:44597 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132173 | all-trans-7,8-dihydroretinol | CHEBI:132173 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28537 | all-trans-dehydroretinal | CHEBI:28537 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147321 | all-trans-hexaprenol | CHEBI:147321 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147323 | all-trans-hexaprenyl phosphate(2-) | CHEBI:147323 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147320 | all-trans-octaprenol | CHEBI:147320 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147322 | all-trans-octaprenyl phosphate(2-) | CHEBI:147322 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17898 | all-trans-retinal | CHEBI:17898 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35291 | all-trans-retinoate | CHEBI:35291 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140089 | all-trans-retinyl dodecanoate | CHEBI:140089 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138724 | all-trans-retinyl heptanoate | CHEBI:138724 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140084 | all-trans-retinyl octanoate | CHEBI:140084 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17616 | all-trans-retinyl palmitate | CHEBI:17616 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138718 | all-trans-retinyl tetradecanoate | CHEBI:138718 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16591 | all-trans-undecaprenol | CHEBI:16591 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17536 | allantoate | CHEBI:17536 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137661 | allocholate | CHEBI:137661 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:219780 | allokutznerene | CHEBI:219780 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16605 | allyl alcohol | CHEBI:16605 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82379 | Allyl chloride | CHEBI:82379 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183063 | allyl cyanide | CHEBI:183063 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183082 | allyl thiocyanate | CHEBI:183082 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192285 | alpha-D-fructofuranose-beta-D-fructofuranose 2',1:2,3'-dianhydride | CHEBI:192285 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37720 | alpha-D-fructofuranose | CHEBI:37720 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234464 | alpha-D-fructofuranose 6-phosphate(2-) | CHEBI:234464 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142399 | alpha-D-galactosamine 1-phosphate(1-) | CHEBI:142399 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234470 | alpha-D-galactose 6-phosphate(2-) | CHEBI:234470 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228802 | alpha-D-galactosyl-D-galactosyl-D-glucosylsphingosine | CHEBI:228802 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58516 | alpha-D-glucosamine 1-phosphate(1-) | CHEBI:58516 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75989 | alpha-D-glucosamine 6-phosphate(1-) | CHEBI:75989 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58601 | alpha-D-glucose 1-phosphate(2-) | CHEBI:58601 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58392 | alpha-D-glucose 1,6-bisphosphate(4-) | CHEBI:58392 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58409 | alpha-D-mannose 1-phosphate(2-) | CHEBI:58409 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190127 | alpha-D-mannose 1,6-bisphosphate(4-) | CHEBI:190127 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60332 | alpha-D-mannose 6-phosphate(2-) | CHEBI:60332 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57720 | alpha-D-ribose 1-phosphate(2-) | CHEBI:57720 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68688 | alpha-D-ribose 1,5-bisphosphate(4-) | CHEBI:68688 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:184379 | alpha-D-tagatopyranose 1-phosphate(2-) | CHEBI:184379 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57559 | alpha-D-xylose 1-phosphate(2-) | CHEBI:57559 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188998 | alpha-D-xylulofuranose | CHEBI:188998 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47325 | alpha-N-dichloroacetyl-p-aminophenylserinol | CHEBI:47325 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:172926 | alpha-acoradiene | CHEBI:172926 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167324 | (-)-alpha-acorenol | CHEBI:167324 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137533 | (-)-alpha-amorphene | CHEBI:137533 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10213 | alpha-amyrin | CHEBI:10213 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61690 | (+)-alpha-barbatene | CHEBI:61690 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63701 | (-)-alpha-cuprenene | CHEBI:63701 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10278 | alpha-eudesmol | CHEBI:10278 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63443 | alpha-guaiene | CHEBI:63443 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61699 | (-)-alpha-gurjunene | CHEBI:61699 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68666 | (-)-alpha-isocomene | CHEBI:68666 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61954 | alpha-maltoheptaose | CHEBI:61954 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61953 | alpha-maltohexaose | CHEBI:61953 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61952 | alpha-maltopentaose | CHEBI:61952 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61988 | alpha-maltotetraose | CHEBI:61988 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:104120 | alpha-methylene gamma-butyrolactone | CHEBI:104120 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134116 | alpha-muricholate | CHEBI:134116 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:172398 | alpha-muricholate 7-sulfate(2-) | CHEBI:172398 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64797 | alpha-muurolene | CHEBI:64797 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142043 | alpha-nootkatol | CHEBI:142043 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138303 | alpha-onocerin | CHEBI:138303 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28261 | (+)-alpha-pinene | CHEBI:28261 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28660 | (-)-alpha-pinene | CHEBI:28660 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10329 | alpha-ribazole | CHEBI:10329 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57918 | alpha-ribazole 5'-phosphate(2-) | CHEBI:57918 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61677 | (+)-alpha-santalene | CHEBI:61677 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16363 | alpha-santonin | CHEBI:16363 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63464 | alpha-seco-amyrin | CHEBI:63464 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59961 | alpha-selinene | CHEBI:59961 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50043 | (+)-alpha-thujone | CHEBI:50043 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33270 | alpha-tocotrienol | CHEBI:33270 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60091 | alpha,alpha-trehalose-2-sulfate(1-) | CHEBI:60091 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58429 | alpha,alpha-trehalose 6-phosphate(2-) | CHEBI:58429 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34531 | Alphaxolone | CHEBI:34531 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232089 | altemicidin(1-) | CHEBI:232089 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144858 | amicoumacin A(1+) | CHEBI:144858 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144859 | amicoumacin A 2-phosphate(1-) | CHEBI:144859 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84739 | amikacin(4+) | CHEBI:84739 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64286 | aminodeoxyfutalosinate | CHEBI:64286 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:13769 | aminohydroquinone | CHEBI:13769 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58158 | aminomalonate(1-) | CHEBI:58158 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133674 | (aminomethyl)phosphonate(1-) | CHEBI:133674 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64858 | aminopropylcadaverine(3+) | CHEBI:64858 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28134 | ammelide | CHEBI:28134 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28646 | ammeline | CHEBI:28646 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58213 | ammonioacetaldehyde | CHEBI:58213 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58320 | ammonioacetone | CHEBI:58320 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62745 | ammoniodiacetate | CHEBI:62745 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52026 | amorpha-4,11-diene | CHEBI:52026 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177859 | andilesin A | CHEBI:177859 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:223328 | andilesin B | CHEBI:223328 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:223334 | andilesin C | CHEBI:223334 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232444 | andilesin D | CHEBI:232444 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16422 | androst-4-ene-3,17-dione | CHEBI:16422 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83865 | androst-5-ene-3,17-dione | CHEBI:83865 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2710 | androst-5-ene-3beta,17beta-diol | CHEBI:2710 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85810 | androst-5-ene-3beta,7alpha,17beta-triol | CHEBI:85810 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:40799 | androsta-1,4-diene-3,17-dione | CHEBI:40799 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190287 | androstenediol 3-sulfate(1-) | CHEBI:190287 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16032 | androsterone | CHEBI:16032 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133003 | androsterone sulfate(1-) | CHEBI:133003 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28928 | angelicin | CHEBI:28928 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147375 | angiotensin-(1-5) dizwitterion | CHEBI:147375 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17296 | aniline | CHEBI:17296 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16579 | anisole | CHEBI:16579 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27867 | antheraxanthin | CHEBI:27867 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29519 | aphidicolan-16beta-ol | CHEBI:29519 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58470 | apigenin-7-olate | CHEBI:58470 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747505 | apigenin 4'-O-phosphate(4-) | CHEBI:747505 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169949 | apigenin 7-O-(6-O-malonyl-beta-D-glucoside)(2-) | CHEBI:169949 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77722 | apigenin 7-O-beta-D-glucoside(1-) | CHEBI:77722 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747504 | apigenin 7-O-phosphate(3-) | CHEBI:747504 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77640 | apiin(1-) | CHEBI:77640 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141348 | apulose | CHEBI:141348 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84065 | arachidyl palmitate | CHEBI:84065 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60929 | arbutin 6-phosphate(2-) | CHEBI:60929 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229955 | Arg-Gly(1+) | CHEBI:229955 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189870 | Arg-Phe(1+) | CHEBI:189870 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194507 | argipressin(2+) | CHEBI:194507 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:43445 | (+)-aristolochene | CHEBI:43445 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232560 | arnebinol A | CHEBI:232560 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183640 | arsenic triglutathione(3-) | CHEBI:183640 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59655 | arseno-mycothiol(2-) | CHEBI:59655 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64782 | (+)-artemisinate | CHEBI:64782 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64783 | (+)-artemisinic alcohol | CHEBI:64783 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64688 | artemisinic aldehyde | CHEBI:64688 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146157 | ascochlorin(1-) | CHEBI:146157 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192517 | ascocorynin anion(1-) | CHEBI:192517 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146159 | ascofuranol(1-) | CHEBI:146159 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50070 | ascopyrone M | CHEBI:50070 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50071 | ascopyrone P | CHEBI:50071 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234025 | asiatate | CHEBI:234025 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:187486 | Asiaticoside B | CHEBI:187486 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156459 | asnovolin A | CHEBI:156459 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156465 | asnovolin H(1-) | CHEBI:156465 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167684 | asnovolin I(1-) | CHEBI:167684 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167683 | asnovolin J | CHEBI:167683 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167685 | asnovolin K | CHEBI:167685 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191203 | Asp-Gly(1-) | CHEBI:191203 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195235 | Asp-Met(1-) | CHEBI:195235 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:13862 | asparagusate | CHEBI:13862 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155907 | asperaculane D(1-) | CHEBI:155907 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155909 | asperaculane E(1-) | CHEBI:155909 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155911 | asperaculane G(1-) | CHEBI:155911 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90903 | asperlicin E | CHEBI:90903 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145105 | asperphenamate | CHEBI:145105 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167512 | asperterpenoid A(1-) | CHEBI:167512 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167513 | asperterpenoid B(2-) | CHEBI:167513 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167514 | asperterpenoid C(1-) | CHEBI:167514 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235348 | aspkyncin | CHEBI:235348 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177743 | aspoquinolone A | CHEBI:177743 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193562 | aspoquinolone B | CHEBI:193562 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234452 | aspterrate | CHEBI:234452 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191388 | (-)-astellatene | CHEBI:191388 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73481 | asukamycin | CHEBI:73481 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144119 | Atranorin | CHEBI:144119 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149642 | atromentin(1-) | CHEBI:149642 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234187 | augustate | CHEBI:234187 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90784 | aurachin B(1-) | CHEBI:90784 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90888 | aurachin C | CHEBI:90888 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747452 | (-)-auranthine | CHEBI:747452 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146001 | aurasperone A(2-) | CHEBI:146001 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80024 | aureothin | CHEBI:80024 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66905 | aureusidin 6-O-beta-glucoside | CHEBI:66905 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2937 | avenacoside A | CHEBI:2937 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2938 | avenacoside B | CHEBI:2938 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231422 | avenalumate | CHEBI:231422 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167464 | avenanthramide A(1-) | CHEBI:167464 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167465 | avenanthramide B(1-) | CHEBI:167465 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167577 | avenanthramide C(1-) | CHEBI:167577 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63702 | avermitilol | CHEBI:63702 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76293 | azadirone | CHEBI:76293 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32898 | baccatin III | CHEBI:32898 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63463 | baccharis oxide | CHEBI:63463 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64876 | bacillithiol(1-) | CHEBI:64876 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78324 | baicalein(1-) | CHEBI:78324 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63712 | baruol | CHEBI:63712 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145108 | bassianolide | CHEBI:145108 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:3000 | beauvericin | CHEBI:3000 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:23858 | behenate | CHEBI:23858 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:187892 | benzamidine(1+) | CHEBI:187892 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51507 | benzil | CHEBI:51507 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27991 | benzonitrile | CHEBI:27991 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:41308 | benzophenone | CHEBI:41308 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51853 | benzoyl cyanide | CHEBI:51853 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747571 | benzoyl phosphate(2-) | CHEBI:747571 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57708 | benzoylagmatinium | CHEBI:57708 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16239 | benzyl (2R,3S)-3-hydroxy-2-methylbutanoate | CHEBI:16239 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:41237 | benzyl benzoate | CHEBI:41237 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57790 | benzyl cetraxate(1+) | CHEBI:57790 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16017 | benzyl thiocyanate | CHEBI:16017 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137674 | benzyl thiol | CHEBI:137674 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:225238 | benzylaminium | CHEBI:225238 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51354 | benzylpenicillin(1-) | CHEBI:51354 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77728 | bergaptol(1-) | CHEBI:77728 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:69021 | berkeleydione | CHEBI:69021 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:69024 | berkeleyone A | CHEBI:69024 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:69025 | berkeleyone B | CHEBI:69025 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:69022 | berkeleytrione | CHEBI:69022 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89257 | Beta-Cortol | CHEBI:89257 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50256 | beta-D-allofuranose | CHEBI:50256 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138881 | beta-D-fructofuranose 1-phosphate(2-) | CHEBI:138881 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32966 | beta-D-fructofuranose 1,6-bisphosphate(4-) | CHEBI:32966 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57267 | beta-D-fructofuranose 2-phosphate(2-) | CHEBI:57267 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58579 | beta-D-fructofuranose 2,6-bisphosphate(4-) | CHEBI:58579 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57634 | beta-D-fructofuranose 6-phosphate(2-) | CHEBI:57634 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51833 | beta-D-fructofuranosyl alpha-D-mannopyranoside | CHEBI:51833 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58870 | beta-D-fructofuranosyl alpha-D-mannopyranoside 6(F)-phosphate(2-) | CHEBI:58870 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27667 | beta-D-galactose | CHEBI:27667 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234471 | beta-D-galactose 6-phosphate(2-) | CHEBI:234471 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73432 | beta-D-galactosyl-N-(dodecanoyl)sphingosine | CHEBI:73432 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84720 | beta-D-galactosyl-N-octadecanoylsphingosine | CHEBI:84720 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85312 | beta-D-galacturonate | CHEBI:85312 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57684 | beta-D-glucose 1-phosphate(2-) | CHEBI:57684 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58247 | beta-D-glucose 6-phosphate(2-) | CHEBI:58247 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76297 | beta-D-glucosyl-N-(dodecanoyl)sphingosine | CHEBI:76297 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84716 | beta-D-glucosyl-N-hexadecanoylsphingosine | CHEBI:84716 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84719 | beta-D-glucosyl-N-octadecanoylsphingosine | CHEBI:84719 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145681 | beta-D-glucosyl salicylate | CHEBI:145681 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83992 | beta-D-glucosylsphingosine(1+) | CHEBI:83992 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234465 | beta-D-mannopyranose 6-phosphate(2-) | CHEBI:234465 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47002 | beta-D-ribose | CHEBI:47002 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28272 | beta-L-arabinofuranose | CHEBI:28272 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57521 | beta-L-arabinose 1-phosphate(2-) | CHEBI:57521 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:42589 | beta-L-fucose | CHEBI:42589 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57268 | beta-L-fucose 1-phosphate(2-) | CHEBI:57268 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27586 | beta-L-rhamnopyranose | CHEBI:27586 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:172925 | beta-acoradiene | CHEBI:172925 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58918 | beta-alaninium amide | CHEBI:58918 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143157 | beta-alanyl-L-argininium | CHEBI:143157 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143161 | beta-alanyl-L-lysinium | CHEBI:143161 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143162 | beta-alanyl-L-ornithine(1+) | CHEBI:143162 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193074 | beta-araneosene | CHEBI:193074 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193072 | (-)-beta-barbatene | CHEBI:193072 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193086 | (+)-beta-barbatene | CHEBI:193086 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27723 | beta-cadinene | CHEBI:27723 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17579 | beta-carotene | CHEBI:17579 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63190 | (+)-beta-caryophyllene | CHEBI:63190 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147418 | beta-casochemotide-1(1-) | CHEBI:147418 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147391 | beta-casomorphin-6 (human)(1-) | CHEBI:147391 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147390 | beta-casomorphin-7 (human)(1-) | CHEBI:147390 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61746 | (+)-beta-chamigrene | CHEBI:61746 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10362 | beta-cryptoxanthin | CHEBI:10362 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10363 | beta-cubebene | CHEBI:10363 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62760 | (-)-beta-curcumene | CHEBI:62760 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10417 | beta-eudesmol | CHEBI:10417 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80940 | beta-gurjunene | CHEBI:80940 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32325 | beta-ionone | CHEBI:32325 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132831 | beta-maaliene | CHEBI:132831 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134119 | beta-muricholate | CHEBI:134119 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17221 | beta-myrcene | CHEBI:17221 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:129 | (-)-beta-phellandrene | CHEBI:129 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139494 | beta-pinacene | CHEBI:139494 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28359 | (-)-beta-pinene | CHEBI:28359 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50026 | (+)-beta-pinene | CHEBI:50026 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10440 | (-)-beta-santalene | CHEBI:10440 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63466 | beta-seco-amyrin | CHEBI:63466 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10443 | (+)-beta-selinene | CHEBI:10443 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64361 | beta-sesquiphellandrene | CHEBI:64361 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167474 | beta-sophorose | CHEBI:167474 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33275 | beta-tocotrienol | CHEBI:33275 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27533 | beta-zeacarotene | CHEBI:27533 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145054 | betaenone B | CHEBI:145054 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15710 | betaine aldehyde | CHEBI:15710 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15870 | betaine aldehyde hydrate | CHEBI:15870 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58194 | biochanin A(1-) | CHEBI:58194 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77804 | biochanin A 7-O-beta-D-glucoside(1-) | CHEBI:77804 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77876 | biochanin A 7-O-beta-D-glucoside 6''-O-malonate(2-) | CHEBI:77876 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16615 | biotin amide | CHEBI:16615 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28970 | biphenyl-2,2'-diol | CHEBI:28970 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28517 | biphenyl-2,2',3-triol | CHEBI:28517 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147330 | biphenyl-2,2',3,3'-tetraol | CHEBI:147330 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16205 | biphenyl-2,3-diol | CHEBI:16205 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17618 | bis-D-fructose 2',1:2,1'-dianhydride | CHEBI:17618 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231672 | bis(2-hydroxyethyl) terephthalate | CHEBI:231672 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57920 | bis(3-azaniumylpropyl)azanium | CHEBI:57920 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87121 | bisanhydrobacterioruberin | CHEBI:87121 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15390 | (+)-bisdechlorogeodin | CHEBI:15390 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15391 | (-)-bisdechlorogeodin | CHEBI:15391 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33216 | bisphenol A | CHEBI:33216 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167171 | bisphenol A sulfate(1-) | CHEBI:167171 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18138 | biuret | CHEBI:18138 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57289 | blasticidin S(1+) | CHEBI:57289 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34584 | boldenone | CHEBI:34584 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:219774 | bonnadiene | CHEBI:219774 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15394 | (-)-borneol | CHEBI:15394 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132988 | bradykinin(2+) | CHEBI:132988 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:3168 | brassicasterol | CHEBI:3168 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145041 | brassicasterol 3-beta-D-glucoside | CHEBI:145041 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28277 | brassinolide | CHEBI:28277 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50169 | brexanolone | CHEBI:50169 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15858 | bromide | CHEBI:15858 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192408 | bromoacetate | CHEBI:192408 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17194 | bromochloromethane | CHEBI:17194 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47232 | bromoethane | CHEBI:47232 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:39275 | bromomethane | CHEBI:39275 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90893 | (-)-bursehernin | CHEBI:90893 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58174 | but-1-ene-1,2,4-tricarboxylate | CHEBI:58174 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16413 | but-2-yne-1,4-diol | CHEBI:16413 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27444 | but-3-yn-1-ol | CHEBI:27444 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28180 | but-3-ynal | CHEBI:28180 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:3230 | butachlor | CHEBI:3230 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28398 | butan-2-one | CHEBI:28398 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15743 | butanal | CHEBI:15743 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61911 | butane-1-sulfonate | CHEBI:61911 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37808 | butane | CHEBI:37808 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58079 | butanoyl phosphate(2-) | CHEBI:58079 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48058 | buten-2-one | CHEBI:48058 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65085 | butirosin B(4+) | CHEBI:65085 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156077 | butyl 2-(methylsulfanyl)acetate | CHEBI:156077 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156073 | butyl 3-(methylsulfanyl)propanoate | CHEBI:156073 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31328 | butyl acetate | CHEBI:31328 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156070 | butyl benzoate | CHEBI:156070 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87429 | butyl butanoate | CHEBI:87429 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88514 | butyl formate | CHEBI:88514 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89561 | butyl hexanoate | CHEBI:89561 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89831 | butyl propionate | CHEBI:89831 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157686 | butyl sulfate(1-) | CHEBI:157686 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191397 | butyrolactone I | CHEBI:191397 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191395 | butyrolactone II | CHEBI:191395 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51937 | butyronitrile | CHEBI:51937 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132937 | butyrylglycinate | CHEBI:132937 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74166 | C17 sphingosine(1+) | CHEBI:74166 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65073 | C20 3-dehydrosphinganine(1+) | CHEBI:65073 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64884 | C20 phytosphingosine 1-phosphate(1-) | CHEBI:64884 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64885 | C20 phytosphingosine(1+) | CHEBI:64885 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64886 | C20 sphinganine 1-phosphate(1-) | CHEBI:64886 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64887 | C20 sphinganine(1+) | CHEBI:64887 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65222 | C8 beta-D-glucosyl N-acylsphingosine | CHEBI:65222 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58384 | cadaverine(2+) | CHEBI:58384 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48775 | cadmium(2+) | CHEBI:48775 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49547 | caesium(1+) | CHEBI:49547 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82769 | caldopentamine(4+) | CHEBI:82769 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77992 | calycosin(1-) | CHEBI:77992 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18534 | campest-4-en-3-one | CHEBI:18534 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36799 | campestanol | CHEBI:36799 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28623 | campesterol | CHEBI:28623 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145072 | campesterol 3-beta-D-glucoside | CHEBI:145072 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89 | (-)-camphene | CHEBI:89 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149523 | candesartan-2-N-beta-D-glucuronide(2-) | CHEBI:149523 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67136 | cannabidiolate | CHEBI:67136 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66961 | cannabinerolate | CHEBI:66961 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:3362 | canthaxanthin | CHEBI:3362 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:3375 | capsanthin | CHEBI:3375 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134190 | capsiate | CHEBI:134190 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28283 | capsidiol | CHEBI:28283 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:3381 | (-)-car-3-ene | CHEBI:3381 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58228 | carbamoyl phosphate(2-) | CHEBI:58228 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:3390 | carbaryl | CHEBI:3390 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34611 | carbofuran | CHEBI:34611 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16573 | carbonyl sulfide | CHEBI:16573 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747605 | carboxyguanidine zwitterion | CHEBI:747605 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65070 | carboxynorspermidine(2+) | CHEBI:65070 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65072 | carboxyspermidine(2+) | CHEBI:65072 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75730 | carminomycin(1+) | CHEBI:75730 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138943 | carnosate | CHEBI:138943 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:3440 | carvacrol | CHEBI:3440 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15400 | (-)-carvone | CHEBI:15400 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63196 | (+)-caryolan-1-ol | CHEBI:63196 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:23051 | castasterone | CHEBI:23051 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15600 | (+)-catechin | CHEBI:15600 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:23057 | cathasterone | CHEBI:23057 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:226390 | Cattleyene | CHEBI:226390 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10216 | cedr-8-ene | CHEBI:10216 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76825 | cellobionate | CHEBI:76825 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57511 | cephalosporin C(1-) | CHEBI:57511 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31013 | cerotate | CHEBI:31013 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50158 | chavicol | CHEBI:50158 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17031 | chelirubine | CHEBI:17031 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156464 | chermesin D(1-) | CHEBI:156464 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167691 | chermesin D methyl ester | CHEBI:167691 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16730 | chloramphenicol 3-acetate | CHEBI:16730 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27871 | chloroacetaldehyde | CHEBI:27871 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:23123 | chloroacetate | CHEBI:23123 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82416 | Chloroacetonitrile | CHEBI:82416 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28097 | chlorobenzene | CHEBI:28097 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85488 | chloroeremomycin(2+) | CHEBI:85488 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47554 | chloroethane | CHEBI:47554 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28509 | chloroethene | CHEBI:28509 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57644 | chlorogenate | CHEBI:57644 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27675 | chlorohydroquinone | CHEBI:27675 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36014 | chloromethane | CHEBI:36014 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75963 | chloroorienticin B(1+) | CHEBI:75963 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:3639 | chlorothalonil | CHEBI:3639 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81981 | chlorotoluron | CHEBI:81981 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133598 | chlortetracycline(1-) | CHEBI:133598 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29747 | cholate | CHEBI:29747 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:172392 | cholate 7-sulfate(2-) | CHEBI:172392 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157654 | cholest-1,4-dien-3-one | CHEBI:157654 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16175 | cholest-4-en-3-one | CHEBI:16175 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157665 | cholest-4,6-dien-3-one | CHEBI:157665 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63906 | cholest-5-en-3-one | CHEBI:63906 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17759 | cholesta-5,7-dien-3beta-ol | CHEBI:17759 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137061 | cholesta-5,7-dien-3beta,24S-diol | CHEBI:137061 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137057 | cholesta-5,7-dien-3beta,25-diol | CHEBI:137057 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137063 | cholestanol 7alpha,8alpha-epoxide | CHEBI:137063 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28164 | cholesterol beta-epoxide | CHEBI:28164 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136579 | cholesterol sulfate(1-) | CHEBI:136579 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189066 | cholesteryl beta-D-galactoside | CHEBI:189066 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17495 | cholesteryl beta-D-glucoside | CHEBI:17495 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189067 | cholesteryl beta-D-xyloside | CHEBI:189067 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:3663 | cholesteryl palmitate | CHEBI:3663 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82750 | cholesteryl stearate | CHEBI:82750 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:295975 | choline phosphate(1-) | CHEBI:295975 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29748 | chorismate(2-) | CHEBI:29748 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156418 | chrodrimanin A | CHEBI:156418 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156420 | chrodrimanin B | CHEBI:156420 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156412 | chrodrimanin C | CHEBI:156412 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156417 | chrodrimanin E | CHEBI:156417 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156415 | chrodrimanin F | CHEBI:156415 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156416 | chrodrimanin H | CHEBI:156416 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156414 | chrodrimanin T | CHEBI:156414 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33007 | chromium(6+) | CHEBI:33007 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192791 | cimicifugate D | CHEBI:192791 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192793 | cimicifugate E | CHEBI:192793 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192792 | cimicifugate J | CHEBI:192792 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192790 | cimicifugate K | CHEBI:192790 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140728 | Cinnavalininate(2-) | CHEBI:140728 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:3719 | cirsiliol | CHEBI:3719 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81337 | cirsimaritin | CHEBI:81337 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16843 | cis-1,2-dihydro-3-ethylcatechol | CHEBI:16843 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16941 | cis-1,2-dihydroxy-1,2-dihydrodibenzothiophene | CHEBI:16941 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28059 | cis-1,2-dithiane-4,5-diol | CHEBI:28059 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17343 | cis-3,4-leucopelargonidin | CHEBI:17343 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85534 | cis-4-hydroxy-D-proline betaine | CHEBI:85534 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229701 | cis-4-hydroxycyclohexane-1-carboxylate | CHEBI:229701 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58237 | cis-4,5-dihydroxycyclohexa-2,6-diene-1,2-dicarboxylate(2-) | CHEBI:58237 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58420 | cis-5,6-dihydroxy-4-isopropylcyclohexa-1,3-dienecarboxylate | CHEBI:58420 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68624 | cis-abienol | CHEBI:68624 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:39242 | cis-beta-farnesene | CHEBI:39242 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232 | (+)-cis-carveol | CHEBI:232 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144482 | cis-cis-nepetalactone | CHEBI:144482 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16190 | cis-cyclohexa-3,5-diene-1,2-diol | CHEBI:16190 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72710 | cis-dihomoaconitate(3-) | CHEBI:72710 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37047 | (+)-cis-isopulegone | CHEBI:37047 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61687 | cis-muurola-3,5-diene | CHEBI:61687 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61688 | cis-muurola-4(14),5-diene | CHEBI:61688 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15387 | (+)-cis-sabinol | CHEBI:15387 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50004 | cis-stilbene oxide | CHEBI:50004 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:7518 | cis-trans-nepetalactone | CHEBI:7518 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72712 | cis-trihomoaconitate(3-) | CHEBI:72712 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81348 | Citreorosein | CHEBI:81348 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:152057 | cladofulvin(2-) | CHEBI:152057 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747766 | clarithromycin(1+) | CHEBI:747766 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747767 | clarithromycin 2'-O-phosphate(1-) | CHEBI:747767 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188925 | clavatol | CHEBI:188925 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232538 | clavilactone A | CHEBI:232538 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:487869 | clavulanate | CHEBI:487869 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58411 | CoM-S-S-CoB(4-) | CHEBI:58411 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138946 | cochalate | CHEBI:138946 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58596 | coenzyme B(3-) | CHEBI:58596 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57682 | coformycin(1+) | CHEBI:57682 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15920 | columbamine | CHEBI:15920 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134349 | colupulone(1-) | CHEBI:134349 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34652 | compactin diol lactone | CHEBI:34652 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136949 | coniferaldehyde beta-D-glucoside | CHEBI:136949 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16220 | coniferin | CHEBI:16220 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47905 | coniferyl acetate | CHEBI:47905 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76943 | (+)-copalol | CHEBI:76943 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49552 | copper(1+) | CHEBI:49552 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29014 | cordycepin | CHEBI:29014 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190187 | cordypyrone A | CHEBI:190187 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190188 | cordypyrone B | CHEBI:190188 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:69426 | cordysinin B | CHEBI:69426 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145907 | cornusiin E(4-) | CHEBI:145907 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16827 | corticosterone | CHEBI:16827 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17650 | cortisol | CHEBI:17650 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17609 | cortisol 21-acetate | CHEBI:17609 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57782 | cortisol 21-sulfate(1-) | CHEBI:57782 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16962 | cortisone | CHEBI:16962 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137535 | (+)-corvol ether A | CHEBI:137535 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137536 | (+)-corvol ether B | CHEBI:137536 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:14027 | corydaline | CHEBI:14027 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31432 | corynebactin | CHEBI:31432 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747558 | coumarin 4-O-phosphate(2-) | CHEBI:747558 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747550 | coumestrol(1-) | CHEBI:747550 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747549 | coumestrol 4'-O-phosphate(3-) | CHEBI:747549 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234498 | crotonoamide | CHEBI:234498 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191223 | crotononitrile | CHEBI:191223 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63446 | (-)-cubebol | CHEBI:63446 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61685 | (+)-cubenene | CHEBI:61685 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:3941 | cucurbitacin B | CHEBI:3941 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62456 | cucurbitadienol | CHEBI:62456 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143197 | culmorin | CHEBI:143197 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747539 | curcumin 8-O-phosphate(2-) | CHEBI:747539 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16698 | cyanamide | CHEBI:16698 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71682 | cyanidin(1-) | CHEBI:71682 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77931 | cyanidin 3-O-{6-O-[6-O-(4-coumaroyl)-beta-D-glucosyl]-2-O-beta-D-xylosyl-beta-D-galactoside}(1-) | CHEBI:77931 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72649 | cyanidin 3-O-[6-O-(4-O-beta-D-glucosyl-p-coumaroyl)-2-O-(2-O-sinapoyl-beta-D-xylosyl)-beta-D-glucosyl]-5-O-(6-O-malonyl-beta-D-glucoside)(1-) | CHEBI:72649 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192529 | cyanidin 3-O-[6-O-(4-O-beta-D-glucosyl-p-coumaroyl)-2-O-(2-O-sinapoyl-beta-D-xylosyl)-beta-D-glucosyl]-5-O-beta-D-glucoside | CHEBI:192529 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72650 | cyanidin 3-O-[6-O-(4-O-beta-D-glucosyl-p-coumaroyl)-2-O-(beta-D-xylosyl)-beta-D-glucosyl]-5-O-(6-O-malonyl-beta-D-glucoside)(1-) | CHEBI:72650 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192528 | cyanidin 3-O-[6-O-(4-O-beta-D-glucosyl-p-coumaroyl)-2-O-(beta-D-xylosyl)-beta-D-glucosyl]-5-O-beta-D-glucoside | CHEBI:192528 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192543 | cyanidin 3-O-[6-O-(p-coumaroyl)-2-O-(2-O-sinapoyl-beta-D-xylosyl)-beta-D-glucosyl]-5-O-(6-O-malonyl-beta-D-glucoside)(1-) | CHEBI:192543 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192542 | cyanidin 3-O-[6-O-(p-coumaroyl)-2-O-(2-O-sinapoyl-beta-D-xylosyl)-beta-D-glucosyl]-5-O-beta-D-glucoside | CHEBI:192542 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192537 | cyanidin 3-O-[6-O-(p-coumaroyl)-2-O-(beta-D-xylosyl)-beta-D-glucosyl]-5-O-(6-O-malonyl-beta-D-glucoside)(1-) | CHEBI:192537 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192536 | cyanidin 3-O-[6-O-(p-coumaroyl)-2-O-(beta-D-xylosyl)-beta-D-glucosyl]-5-O-beta-D-glucoside | CHEBI:192536 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77824 | cyanidin 3-O-(2-O-beta-D-glucuronosyl)-beta-D-glucoside(2-) | CHEBI:77824 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77771 | cyanidin 3-O-(6-O-glucosyl-2-O-xylosylgalactoside) betaine | CHEBI:77771 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77935 | cyanidin 3-O-beta-D-galactoside(1-) | CHEBI:77935 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77857 | cyanidin 3-O-beta-D-glucoside(1-) | CHEBI:77857 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57830 | cyanidin 3-O-rutinoside 5-O-beta-D-glucoside betaine | CHEBI:57830 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58546 | cyanidin 3-O-rutinoside betaine | CHEBI:58546 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71513 | cyanidin 3,7-di-O-beta-D-glucoside betaine | CHEBI:71513 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71511 | cyanin betaine | CHEBI:71511 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193155 | (-)-cyatha-3,12-diene | CHEBI:193155 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194346 | cyathadiol | CHEBI:194346 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194349 | cyathatriol | CHEBI:194349 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:3985 | cyathin A3 | CHEBI:3985 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76923 | cyclanoline | CHEBI:76923 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231489 | cyclo(L-arginyl-L-aspartyl) zwitterion | CHEBI:231489 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:230544 | cyclo(L-arginyl-L-dehydrotyrosyl)(+1) | CHEBI:230544 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231490 | cyclo(L-arginyl-L-glutamyl) zwitterion | CHEBI:231490 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231492 | cyclo(L-arginyl-L-leucyl)(+1) | CHEBI:231492 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231491 | cyclo(L-arginyl-L-prolyl)(+1) | CHEBI:231491 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:230543 | cyclo(L-arginyl-L-tyrosyl)(+1) | CHEBI:230543 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231272 | cyclo(L-arginyl-(Z)-dehydro-3,4-dihydroxytyrosyl) | CHEBI:231272 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231316 | cyclo(L-arginyl-(Z)-dehydro-4-O-homoseryl-tyrosyl) | CHEBI:231316 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67269 | cyclo(L-leucyl-L-leucyl) | CHEBI:67269 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71608 | cyclo(L-phenylalanyl-L-leucyl) | CHEBI:71608 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65063 | cyclo(L-tyrosyl-L-tyrosyl) | CHEBI:65063 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71618 | cyclo(dehydrophenylalanyl-L-leucyl) | CHEBI:71618 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138247 | cycloaraneosene | CHEBI:138247 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747906 | cycloartanol | CHEBI:747906 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17030 | cycloartenol | CHEBI:17030 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16653 | cycloeucalenol | CHEBI:16653 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142915 | cycloeucalenone | CHEBI:142915 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15977 | cyclohex-2-enone | CHEBI:15977 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:41674 | cyclohexane-1,2-dione | CHEBI:41674 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17766 | cyclohexane-1,3-dione | CHEBI:17766 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197359 | cyclohexanecarbaldehyde | CHEBI:197359 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231034 | Cyclohexanecarboxamide | CHEBI:231034 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27804 | cyclohexanecarboxylate | CHEBI:27804 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18099 | cyclohexanol | CHEBI:18099 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17854 | cyclohexanone | CHEBI:17854 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17966 | cyclohexyl isocyanide | CHEBI:17966 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:42939 | cyclohexylammonium | CHEBI:42939 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142990 | cyclolaudenol | CHEBI:142990 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141020 | cyclooctat-9-en-5,7-diol | CHEBI:141020 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78352 | cyclooctat-9-en-7-ol | CHEBI:78352 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78370 | cyclooctatin | CHEBI:78370 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193522 | (-)-cyclopenine | CHEBI:193522 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16486 | cyclopentanone | CHEBI:16486 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195511 | cyclopentylammonium | CHEBI:195511 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51457 | cyclopropanecarboxamide | CHEBI:51457 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234499 | cyclopropyl cyanide | CHEBI:234499 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74631 | cysteamine S-phosphate(1-) | CHEBI:74631 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58029 | cysteaminium | CHEBI:58029 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77766 | cytidine 2'-phosphate(2-) | CHEBI:77766 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60377 | cytidine 5'-monophosphate(2-) | CHEBI:60377 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87839 | cytochalasin Z16 | CHEBI:87839 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58609 | D-2-ammoniohexano-6-lactam | CHEBI:58609 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62213 | D-4-hydroxy-2-oxoglutarate(2-) | CHEBI:62213 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233540 | D-5-benzylhydantoin | CHEBI:233540 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233609 | D-5-isobutylhydantoin | CHEBI:233609 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233607 | D-5-isopropylhydantoin | CHEBI:233607 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140750 | D-5-phenylhydantoin | CHEBI:140750 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58328 | D-allose 6-phosphate(2-) | CHEBI:58328 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134311 | D-altritol | CHEBI:134311 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17360 | D-altronate | CHEBI:17360 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17702 | D-apiitol | CHEBI:17702 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141352 | D-apionate | CHEBI:141352 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141216 | D-apionolactone | CHEBI:141216 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58566 | D-arabinitol 1-phosphate(2-) | CHEBI:58566 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58542 | D-arabino-hex-3-ulose 6-phosphate(2-) | CHEBI:58542 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16292 | D-arabinono-1,4-lactone | CHEBI:16292 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194242 | D-arabinono-1,5-lactone | CHEBI:194242 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32689 | D-argininium(1+) | CHEBI:32689 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143178 | D-cellohexaonate | CHEBI:143178 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143174 | D-cellohexaono-1,5-lactone | CHEBI:143174 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143177 | D-cellopentaonate | CHEBI:143177 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143173 | D-cellopentaono-1,5-lactone | CHEBI:143173 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143176 | D-cellotetraonate | CHEBI:143176 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143172 | D-cellotetraono-1,5-lactone | CHEBI:143172 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143175 | D-cellotrionate | CHEBI:143175 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143171 | D-cellotriono-1,5-lactone | CHEBI:143171 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75929 | D-cycloserine(1+) | CHEBI:75929 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747270 | D-cysteate(1-) | CHEBI:747270 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58782 | D-dopachrome(1-) | CHEBI:58782 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131849 | D-erythritol 1-phosphate(2-) | CHEBI:131849 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57508 | D-erythritol 4-phosphate(2-) | CHEBI:57508 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58511 | D-erythro-3-methylmalate(2-) | CHEBI:58511 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15563 | D-erythro-isocitrate(3-) | CHEBI:15563 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136591 | D-erythronate | CHEBI:136591 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16897 | D-erythrose 4-phosphate(2-) | CHEBI:16897 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131767 | D-erythrulose 1-phosphate(2-) | CHEBI:131767 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90796 | D-erythrulose 4-phosphate(2-) | CHEBI:90796 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35372 | D-fuconate | CHEBI:35372 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85317 | D-galactaro-1,4-lactone(1-) | CHEBI:85317 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83383 | D-galactaro-1,5-lactone(1-) | CHEBI:83383 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16222 | D-galacto-hexodialdose | CHEBI:16222 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85336 | D-glucaro-1,4-lactone(1-) | CHEBI:85336 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83384 | D-glucaro-1,5-lactone(1-) | CHEBI:83384 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60084 | D-glucitol 6-phosphate(2-) | CHEBI:60084 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75705 | D-glucosaminic acid 6-phosphate(2-) | CHEBI:75705 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58232 | D-glucose 1,6-bisphosphate(4-) | CHEBI:58232 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17039 | D-glucurono-6,2-lactone | CHEBI:17039 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59776 | D-glyceraldehyde 3-phosphate(2-) | CHEBI:59776 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61574 | D-glycero-alpha-D-manno-heptose 1-phosphate(2-) | CHEBI:61574 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60207 | D-glycero-alpha-D-manno-heptose 1,7-bisphosphate(4-) | CHEBI:60207 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60203 | D-glycero-alpha-D-manno-heptose 7-phosphate(2-) | CHEBI:60203 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61593 | D-glycero-beta-D-manno-heptose 1-phosphate(2-) | CHEBI:61593 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60208 | D-glycero-beta-D-manno-heptose 1,7-bisphosphate(4-) | CHEBI:60208 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60204 | D-glycero-beta-D-manno-heptose 7-phosphate(2-) | CHEBI:60204 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57828 | D-hamamelose 2(1)-phosphate(2-) | CHEBI:57828 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17459 | D-iditol | CHEBI:17459 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32557 | D-lysinium(1+) | CHEBI:32557 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143067 | D-maltobionate | CHEBI:143067 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143029 | D-maltobiono-1,5-lactone | CHEBI:143029 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143193 | D-maltoheptaonate | CHEBI:143193 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143188 | D-maltoheptaono-1,5-lactone | CHEBI:143188 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143192 | D-maltohexaonate | CHEBI:143192 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143187 | D-maltohexaono-1,5-lactone | CHEBI:143187 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143191 | D-maltopentaonate | CHEBI:143191 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143186 | D-maltopentaono-1,5-lactone | CHEBI:143186 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143190 | D-maltotetraonate | CHEBI:143190 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143185 | D-maltotetraono-1,5-lactone | CHEBI:143185 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143189 | D-maltotrionate | CHEBI:143189 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143184 | D-maltotriono-1,5-lactone | CHEBI:143184 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61381 | D-mannitol 1-phosphate(2-) | CHEBI:61381 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58074 | D-nopalinate(1-) | CHEBI:58074 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57668 | D-ornithinium(1+) | CHEBI:57668 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61723 | D-pantetheine 4'-phosphate(2-) | CHEBI:61723 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28548 | D-pinitol | CHEBI:28548 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134398 | D-proline betaine | CHEBI:134398 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61519 | D-psicose 6-phosphate(2-) | CHEBI:61519 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87817 | D-ribitol 1-phosphate(2-) | CHEBI:87817 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57695 | D-ribitol 5-phosphate(2-) | CHEBI:57695 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17773 | D-ribonate | CHEBI:17773 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58527 | D-ribosylnicotinate | CHEBI:58527 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71680 | D-ribulose 1-phosphate(2-) | CHEBI:71680 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57870 | D-ribulose 1,5-bisphosphate(4-) | CHEBI:57870 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58121 | D-ribulose 5-phosphate(2-) | CHEBI:58121 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63694 | D-synephrine(1+) | CHEBI:63694 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17886 | D-tagaturonate | CHEBI:17886 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30927 | D-tartrate(2-) | CHEBI:30927 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15562 | D-threo-isocitrate(3-) | CHEBI:15562 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:45912 | D-threonate | CHEBI:45912 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28587 | D-threose | CHEBI:28587 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143166 | D-xylobionate | CHEBI:143166 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143156 | D-xylobiono-1,5-lactone | CHEBI:143156 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136751 | D-xylono-1,4-lactone-5-phosphate(2-) | CHEBI:136751 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16392 | D-xylono-1,4-lactone | CHEBI:16392 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15867 | D-xylono-1,5-lactone | CHEBI:15867 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143168 | D-xylotetraonate | CHEBI:143168 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143165 | D-xylotetraono-1,5-lactone | CHEBI:143165 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143167 | D-xylotrionate | CHEBI:143167 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143164 | D-xylotriono-1,5-lactone | CHEBI:143164 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138268 | D-xylulose 1,5-bisphosphate(4-) | CHEBI:138268 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57737 | D-xylulose 5-phosphate(2-) | CHEBI:57737 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131934 | (-)-DCA-CC(2-) | CHEBI:131934 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131935 | (+)-DCA-CC(2-) | CHEBI:131935 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131933 | (-)-DCA-CL(1-) | CHEBI:131933 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131936 | (+)-DCA-CL(1-) | CHEBI:131936 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16598 | DDE | CHEBI:16598 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16130 | DDT | CHEBI:16130 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63670 | DIBOA beta-D-glucoside | CHEBI:63670 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77764 | daidzein(1-) | CHEBI:77764 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747502 | daidzein 4'-O-phosphate(3-) | CHEBI:747502 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:42202 | daidzein 7-O-beta-D-glucoside | CHEBI:42202 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747503 | daidzein 7-O-phosphate(2-) | CHEBI:747503 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176974 | dainate A(1-) | CHEBI:176974 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747523 | dalbergiodin 2'-O-phosphate(4-) | CHEBI:747523 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747520 | dalbergiodin(2-) | CHEBI:747520 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747522 | dalbergiodin 4'-O-phosphate(4-) | CHEBI:747522 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747521 | dalbergiodin 7-O-phosphate(3-) | CHEBI:747521 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83859 | dalnigrein(1-) | CHEBI:83859 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83856 | dalpatein(1-) | CHEBI:83856 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62447 | dammara-20,24-diene | CHEBI:62447 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62416 | dammarenediol-II | CHEBI:62416 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17989 | daphnin | CHEBI:17989 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138955 | daturadiol | CHEBI:138955 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155906 | dauca-4,7-diene | CHEBI:155906 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234437 | (-)-dauca-4(11),8-diene | CHEBI:234437 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67554 | daucosterol | CHEBI:67554 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64677 | daunorubicin(1+) | CHEBI:64677 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58415 | deacetoxycephalosporin C(1-) | CHEBI:58415 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58366 | deacetylcephalosporin C(1-) | CHEBI:58366 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58379 | deacetylipecoside(1+) | CHEBI:58379 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229554 | deacetylipecoside aglycone(1+) | CHEBI:229554 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58091 | deacetylisoipecoside(1+) | CHEBI:58091 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149710 | deacetylpyripyropene E | CHEBI:149710 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33163 | dec-9-enoate | CHEBI:33163 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31457 | decanal | CHEBI:31457 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38833 | decanamide | CHEBI:38833 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231809 | decarboxy 3-dehydropresphingofungin zwitterion | CHEBI:231809 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84063 | decyl palmitate | CHEBI:84063 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83020 | decyl sulfate | CHEBI:83020 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58277 | dehydro-D-arabinono-1,4-lactone(1-) | CHEBI:58277 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177361 | dehydro-L-arabinono-1,4-lactone(1-) | CHEBI:177361 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52487 | dehydroabietadienal | CHEBI:52487 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52486 | dehydroabietadienol | CHEBI:52486 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58621 | dehydroabietate | CHEBI:58621 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155857 | dehydrocitreoisocoumarin | CHEBI:155857 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76278 | dehydrocoformycin(1+) | CHEBI:76278 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70467 | (-)-dehydrodiconiferyl alcohol | CHEBI:70467 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143256 | (+)-dehydrodiconiferyl alcohol | CHEBI:143256 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28689 | dehydroepiandrosterone | CHEBI:28689 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145051 | dehydroepiandrosterone 3-beta-D-glucoside | CHEBI:145051 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57905 | dehydroepiandrosterone sulfate(1-) | CHEBI:57905 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81999 | Dehydrogriseofulvin | CHEBI:81999 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58913 | delphinidin-5-olate 3-O-(6''-O-carboxylatoacetyl)-beta-D-glucoside-3'-O-beta-D-glucoside(1-) | CHEBI:58913 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144775 | delphinidin(1-) | CHEBI:144775 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77887 | delphinidin 3-O-(6''-O-malonyl)-beta-D-glucoside(2-) | CHEBI:77887 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193097 | delphinidin 3-O-beta-D-galactoside(1-) | CHEBI:193097 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77838 | delphinidin 3-O-beta-D-glucoside-5-O-beta-D-glucoside betaine | CHEBI:77838 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144776 | delphinidin 3-O-beta-D-glucoside betaine | CHEBI:144776 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77844 | delphinidin 3,3',5-tri-O-beta-D-glucoside betaine | CHEBI:77844 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63467 | delta-amyrin | CHEBI:63467 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15385 | (+)-delta-cadinene | CHEBI:15385 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63703 | (-)-delta-cadinene | CHEBI:63703 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156223 | (-)-delta-cadinol | CHEBI:156223 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:184119 | (+)-delta-cadinol | CHEBI:184119 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63447 | delta-guaiene | CHEBI:63447 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49279 | (+)-delta-selinene | CHEBI:49279 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47772 | delta-tocopherol | CHEBI:47772 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33276 | delta-tocotrienol | CHEBI:33276 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59714 | Delta(1)-dihydrotestosterone | CHEBI:59714 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176895 | Delta(2)-thiazoline-2-carboxylate(1-) | CHEBI:176895 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68655 | Delta(6)-protoilludene | CHEBI:68655 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66964 | Delta(9)-tetrahydrocannabinol | CHEBI:66964 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66963 | Delta(9)-tetrahydrocannabinolate | CHEBI:66963 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232322 | demethylaltemicidin | CHEBI:232322 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228249 | demethylgadusol(1-) | CHEBI:228249 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76810 | demethyllactenocin(1+) | CHEBI:76810 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76819 | demethylmacrocin(1+) | CHEBI:76819 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62505 | demethylspheroidene | CHEBI:62505 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77886 | demethylsulochrin(2-) | CHEBI:77886 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747552 | demethylwedelolactone(1-) | CHEBI:747552 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747556 | demethylwedelolactone 3'-O-phosphate(3-) | CHEBI:747556 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747554 | demethylwedelolactone 4'-O-phosphate(3-) | CHEBI:747554 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142840 | deoxyaureothin | CHEBI:142840 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134353 | deoxycohumulone | CHEBI:134353 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194115 | deoxyerythrostominone | CHEBI:194115 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145874 | deoxyherqueinone(1-) | CHEBI:145874 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134345 | deoxyhumulone | CHEBI:134345 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58024 | deoxylimonoate | CHEBI:58024 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57516 | deoxylimononate D-ring-lactone(2-) | CHEBI:57516 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:4429 | deoxypodophyllotoxin | CHEBI:4429 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142843 | deoxyspectinabilin | CHEBI:142843 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133069 | [des-Arg(9)]-bradykinin(1+) | CHEBI:133069 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147352 | [des-Phe(8), des-Arg(9)]-bradykinin(1+) | CHEBI:147352 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73955 | descarbamoylnovobiocin(1-) | CHEBI:73955 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145993 | desertorin A(1-) | CHEBI:145993 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193067 | desmethyl-dehydrogriseofulvin | CHEBI:193067 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73957 | desmethyldescarbamoylnovobiocin(1-) | CHEBI:73957 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80489 | desmethylxanthohumol | CHEBI:80489 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17737 | desmosterol | CHEBI:17737 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:41879 | dexamethasone | CHEBI:41879 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17036 | dibenzo[1,4]dioxine-2,3-dione | CHEBI:17036 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:23683 | dibenzothiophene 5-oxide | CHEBI:23683 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90356 | dibenzothiophene sulfone | CHEBI:90356 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47077 | dibromomethane | CHEBI:47077 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231786 | dideacetyl astellolide A | CHEBI:231786 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231785 | dideacetyl astellolide B | CHEBI:231785 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232321 | didehydrodemethylaltemicidin | CHEBI:232321 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17132 | diethyl (2R,3R)-2-hydroxy-3-methylsuccinate | CHEBI:17132 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140537 | diethylphosphate(1-) | CHEBI:140537 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17866 | digallate | CHEBI:17866 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142959 | diglucosyl-enterobactin | CHEBI:142959 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:4553 | dihydroanhydropodorhizol | CHEBI:4553 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143905 | dihydroartemisinate | CHEBI:143905 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87161 | dihydrobisanhydrobacterioruberin | CHEBI:87161 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149 | (-)-dihydrocarveol | CHEBI:149 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50235 | (+)-dihydrocarveol | CHEBI:50235 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:154 | (+)-dihydrocarvone | CHEBI:154 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:168 | (-)-dihydrocarvone | CHEBI:168 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17789 | dihydrochelirubine | CHEBI:17789 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67262 | dihydrocurcumin | CHEBI:67262 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190744 | dihydrodemethylsterigmatocystin | CHEBI:190744 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:282234 | dihydrodigitoxin | CHEBI:282234 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133751 | dihydroferulate | CHEBI:133751 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:150012 | dihydrogeodin(2-) | CHEBI:150012 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15401 | (+)-dihydrokaempferol | CHEBI:15401 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18029 | dihydromacarpine | CHEBI:18029 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79031 | dihydromonacolin L carboxylate | CHEBI:79031 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28429 | (+)-dihydromyricetin | CHEBI:28429 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231450 | dihydroniloticin | CHEBI:231450 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:4579 | dihydropinosylvin | CHEBI:4579 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142637 | dihydropyriculariol | CHEBI:142637 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142635 | dihydropyriculol | CHEBI:142635 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17209 | dihydrosanguinarine | CHEBI:17209 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747476 | dihydrosinapate | CHEBI:747476 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72677 | dihydrosterigmatocystin | CHEBI:72677 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58259 | dihydrostreptomycin 3'alpha,6-bisphosphate(1-) | CHEBI:58259 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57797 | dihydrostreptomycin 6-phosphate(1+) | CHEBI:57797 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17606 | diiodine | CHEBI:17606 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17941 | diisopropyl fluorophosphate | CHEBI:17941 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57896 | diisopropyl phosphate(1-) | CHEBI:57896 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235458 | dimethylallylammonium | CHEBI:235458 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58040 | dimethylaminium | CHEBI:58040 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16223 | dimethylarsinate | CHEBI:16223 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:23808 | dimethylarsinous acid | CHEBI:23808 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16471 | (dimethylsulfonio)acetate | CHEBI:16471 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145923 | dinapinone A | CHEBI:145923 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146005 | dinapinone E | CHEBI:146005 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74023 | dioscin | CHEBI:74023 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74020 | diosgenin 3-O-beta-D-glucoside | CHEBI:74020 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192749 | diosmetin-7-olate | CHEBI:192749 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156087 | diphenylmethanol | CHEBI:156087 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36167 | dipicolinate(2-) | CHEBI:36167 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193096 | discodiene | CHEBI:193096 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747618 | disulfanidesulfonate | CHEBI:747618 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17456 | dithioerythritol | CHEBI:17456 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83466 | diuron-desmethyl | CHEBI:83466 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76299 | docosanedioate(2-) | CHEBI:76299 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27836 | dodecanal | CHEBI:27836 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34726 | dodecanamide | CHEBI:34726 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76273 | dodecanedioate(2-) | CHEBI:76273 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:23871 | dodecyl palmitate | CHEBI:23871 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141822 | dolabradiene | CHEBI:141822 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167470 | domoate(2-) | CHEBI:167470 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167191 | dopamine quinone(1+) | CHEBI:167191 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189002 | dopaminechrome (keto form) | CHEBI:189002 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59905 | dopaminium(1+) | CHEBI:59905 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64816 | doxorubicin(1+) | CHEBI:64816 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138971 | drimendiol | CHEBI:138971 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61148 | drimenol | CHEBI:61148 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147383 | dynorphin A-(1-12)(4+) | CHEBI:147383 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147381 | dynorphin A-(1-13)(5+) | CHEBI:147381 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74165 | (E)-1,3-pentadiene | CHEBI:74165 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15659 | (E)-2-(2-furyl)-3-(5-nitro-2-furyl)acrylamide | CHEBI:15659 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68667 | (E)-2-epi-beta-caryophyllene | CHEBI:68667 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89943 | (E)-2-penten-1-ol | CHEBI:89943 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156100 | (E)-2-pentenal | CHEBI:156100 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61451 | (E)-3-[(5S,6R)-5,6-dihydroxycyclohexa-1,3-dienyl]acrylate | CHEBI:61451 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229672 | (E)-3-aminocoumarate | CHEBI:229672 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231331 | (E)-4-O-(beta-D-glucuronosyl)-ferulate(2-) | CHEBI:231331 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17237 | (E)-4-(trimethylammonio)but-2-enoate | CHEBI:17237 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183229 | (E)-4-hexen-3-one | CHEBI:183229 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142624 | (E)-4-oxonon-2-en-1-ol | CHEBI:142624 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58972 | (E)-4-oxonon-2-enal | CHEBI:58972 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134682 | (E)-5-(methylsulfanyl)pentanal oxime | CHEBI:134682 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144381 | (E)-5-hydroxyferulate | CHEBI:144381 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134681 | (E)-6-(methylsulfanyl)hexanal oxime | CHEBI:134681 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134683 | (E)-7-(methylsulfanyl)heptanal oxime | CHEBI:134683 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134684 | (E)-8-(methylsulfanyl)octanal oxime | CHEBI:134684 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134685 | (E)-9-(methylsulfanyl)nonanal oxime | CHEBI:134685 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183058 | (E)-but-1-en-1-SO-peroxol | CHEBI:183058 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190290 | (E)-caffeoylpyruvate | CHEBI:190290 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31334 | (E)-caffeyl alcohol | CHEBI:31334 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16731 | (E)-cinnamaldehyde | CHEBI:16731 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747668 | (E)-decyltyrazolone | CHEBI:747668 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133741 | (E)-dodec-2-enal | CHEBI:133741 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84274 | (E)-dodec-2-enoate | CHEBI:84274 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747672 | (E)-dodecyltyrazolone | CHEBI:747672 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49239 | (E)-gamma-bisabolene | CHEBI:49239 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36460 | (E)-glutaconate(2-) | CHEBI:36460 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143912 | (E)-hept-2-enal | CHEBI:143912 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143913 | (E)-hept-2-enoate | CHEBI:143913 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747680 | (E)-heptylphenazolone | CHEBI:747680 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747660 | (E)-heptyltyrazolone | CHEBI:747660 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141205 | (E)-hex-2-en-1-ol | CHEBI:141205 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72745 | (E)-hexadec-2-enoate | CHEBI:72745 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747678 | (E)-hexylphenazolone | CHEBI:747678 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747666 | (E)-hexyltyrazolone | CHEBI:747666 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142604 | (E)-non-2-en-1-ol | CHEBI:142604 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142592 | (E)-non-2-enal | CHEBI:142592 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143908 | (E)-non-2-enoate | CHEBI:143908 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747664 | (E)-nonyltyrazolone | CHEBI:747664 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61748 | (E)-oct-2-enal | CHEBI:61748 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747681 | (E)-octylphenazolone | CHEBI:747681 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747662 | (E)-octyltyrazolone | CHEBI:747662 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47793 | (E)-phenylacetaldehyde oxime | CHEBI:47793 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183057 | (E)-prop-1-en-1-SO-peroxol | CHEBI:183057 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142126 | (E)-sinapaldehyde 4-O-beta-D-glucopyranoside | CHEBI:142126 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747674 | (E)-tridecyltyrazolone | CHEBI:747674 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747670 | (E)-undecyltyrazolone | CHEBI:747670 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82334 | (E,E)-2,4-hexadienal | CHEBI:82334 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:173942 | (E,E)-Piperlonguminine | CHEBI:173942 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232430 | (E,E)-farnesyl-5,7-dihydroxy-4,6-dimethylphthalide(1-) | CHEBI:232430 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192832 | (E,E)-feruperate | CHEBI:192832 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192831 | (E,E)-piperate | CHEBI:192831 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77869 | (E,E)-sorbate | CHEBI:77869 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49243 | (E,R)-alpha-bisabolene | CHEBI:49243 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70315 | eburicol | CHEBI:70315 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16688 | ecdysone | CHEBI:16688 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147380 | ecdysone 22-phosphate(2-) | CHEBI:147380 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:4746 | echinenone | CHEBI:4746 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234158 | echinocystate | CHEBI:234158 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30825 | elaidate | CHEBI:30825 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52461 | elisabethatriene | CHEBI:52461 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235343 | ellagic acid(2-) | CHEBI:235343 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77659 | emodin(1-) | CHEBI:77659 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747547 | emodin 3-O-phosphate(2-) | CHEBI:747547 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:150013 | emodin anthrone | CHEBI:150013 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61679 | (-)-endo-alpha-bergamotene | CHEBI:61679 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61678 | (+)-endo-beta-bergamotene | CHEBI:61678 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138970 | ent-3beta-hydroxycassa-12,15-dien-2-one | CHEBI:138970 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57298 | ent-7alpha-hydroxykaur-16-en-19-oate | CHEBI:57298 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138329 | ent-Photinus luciferin(1-) | CHEBI:138329 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138219 | ent-atiserene | CHEBI:138219 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229601 | ent-beyerene | CHEBI:229601 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138969 | ent-cassa-12,15-dien-2-one | CHEBI:138969 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138967 | ent-cassa-12,15-dien-2beta-ol | CHEBI:138967 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138968 | ent-cassa-12,15-dien-2beta,3beta-diol | CHEBI:138968 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50060 | ent-cassa-12,15-diene | CHEBI:50060 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76950 | (-)-ent-copalol | CHEBI:76950 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131937 | ent-glycosmisate | CHEBI:131937 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50783 | ent-isokaurene | CHEBI:50783 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57297 | ent-kaur-16-en-19-oate | CHEBI:57297 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15415 | ent-kaurene | CHEBI:15415 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76948 | ent-manool | CHEBI:76948 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50063 | ent-pimara-8(14),15-diene | CHEBI:50063 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50064 | ent-pimara-9(11),15-diene | CHEBI:50064 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50061 | ent-sandaracopimara-8(14),15-diene | CHEBI:50061 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77805 | enterobactin(1-) | CHEBI:77805 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57295 | (-)-ephedrinium | CHEBI:57295 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68658 | (+)-epi-alpha-bisabolol | CHEBI:68658 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52226 | epi-cedrol | CHEBI:52226 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51458 | (+)-epi-isozizaene | CHEBI:51458 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231467 | epi-neemfruitin B | CHEBI:231467 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145048 | epiandrosterone 3-beta-D-glucoside | CHEBI:145048 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133729 | epiandrosterone sulfate(1-) | CHEBI:133729 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61686 | (+)-epicubenol | CHEBI:61686 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89524 | epietiocholanolone | CHEBI:89524 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231771 | epinine cation | CHEBI:231771 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:42534 | epitestosterone | CHEBI:42534 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190485 | epitestosterone sulfate(1-) | CHEBI:190485 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31549 | epothilone A | CHEBI:31549 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29579 | epothilone D | CHEBI:29579 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75291 | epsilon-rhodomycinone | CHEBI:75291 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137562 | (+)-eremophilene | CHEBI:137562 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66918 | ergosta-5,7-dien-3beta-ol | CHEBI:66918 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18249 | ergosta-5,7,22,24(28)-tetraen-3beta-ol | CHEBI:18249 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64971 | ergosta-5,7,22,24(28)-tetraen-3beta-yl acetate | CHEBI:64971 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52972 | ergosta-5,7,24(28)-trien-3beta-ol | CHEBI:52972 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16933 | ergosterol | CHEBI:16933 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52973 | ergosteryl 3-beta-D-glucoside | CHEBI:52973 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64976 | ergosteryl palmitate | CHEBI:64976 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194357 | erinacine Q | CHEBI:194357 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194356 | erinacine Q2 | CHEBI:194356 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194345 | erinacol | CHEBI:194345 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28412 | eriodictyol | CHEBI:28412 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139458 | eriodictyol 7-O-beta-D-glucopyranoside | CHEBI:139458 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194555 | ervincine | CHEBI:194555 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58357 | erythro-5-hydroxy-L-lysinium(1+) | CHEBI:58357 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57882 | erythro-5-phosphonatoooxy-L-lysinium(1-) | CHEBI:57882 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67939 | erythrodiol | CHEBI:67939 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64268 | erythromycin A(1+) | CHEBI:64268 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747764 | erythromycin A 2'-O-phosphate(1-) | CHEBI:747764 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64279 | erythromycin B(1+) | CHEBI:64279 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64258 | erythromycin C(1+) | CHEBI:64258 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63677 | erythromycin D(1+) | CHEBI:63677 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27977 | erythronolide B | CHEBI:27977 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194114 | erythrostominone | CHEBI:194114 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27974 | estriol | CHEBI:27974 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17263 | estrone | CHEBI:17263 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60050 | estrone 3-sulfate(1-) | CHEBI:60050 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61909 | ethanesulfonate | CHEBI:61909 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:46511 | ethanethiol | CHEBI:46511 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57603 | ethanolaminium(1+) | CHEBI:57603 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18153 | ethene | CHEBI:18153 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18119 | ethyl 3-oxohexanoate | CHEBI:18119 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28707 | ethyl (R)-3-hydroxybutanoate | CHEBI:28707 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16641 | ethyl (R)-3-hydroxyhexanoate | CHEBI:16641 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16036 | ethyl (S)-3-hydroxyhexanoate | CHEBI:16036 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:4893 | ethyl acetoacetate | CHEBI:4893 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88764 | ethyl butyrate | CHEBI:88764 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52342 | ethyl formate | CHEBI:52342 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84932 | ethyl hexadecanoate | CHEBI:84932 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86055 | ethyl hexanoate | CHEBI:86055 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84936 | ethyl octadecanoate | CHEBI:84936 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:566789 | ethylaminium | CHEBI:566789 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131922 | ethylenediaminediacetate(1-) | CHEBI:131922 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131921 | ethylenediaminetriacetate(2-) | CHEBI:131921 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747358 | etiocholanolone 3alpha-sulfate(1-) | CHEBI:747358 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136666 | eupatorin | CHEBI:136666 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15398 | (+)-exo-5-hydroxycamphor | CHEBI:15398 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62756 | (-)-exo-alpha-bergamotene | CHEBI:62756 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193166 | (+)-exo-beta-bergamotene | CHEBI:193166 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232029 | exophillate | CHEBI:232029 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233173 | (-)-FR901483(2-) | CHEBI:233173 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17038 | fecosterol | CHEBI:17038 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:5013 | fenuron | CHEBI:5013 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78274 | ferruginol | CHEBI:78274 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143025 | firefly D-sulfoluciferin(2-) | CHEBI:143025 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143028 | firefly L-sulfoluciferin(2-) | CHEBI:143028 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136806 | flamenol | CHEBI:136806 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58696 | flaviolin-2-olate | CHEBI:58696 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149533 | flavokermesate 7-C-beta-D-glucoside(2-) | CHEBI:149533 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747506 | flavone 6-O-phosphate(2-) | CHEBI:747506 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:46081 | fluconazole | CHEBI:46081 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82012 | fluometuron | CHEBI:82012 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231919 | fluopsin | CHEBI:231919 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16904 | fluoren-9-ol | CHEBI:16904 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17922 | fluoren-9-one | CHEBI:17922 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17051 | fluoride | CHEBI:17051 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:14272 | fluoroacetaldehyde | CHEBI:14272 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18172 | fluoroacetate | CHEBI:18172 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77688 | formononetin(1-) | CHEBI:77688 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:24090 | formyl phosphate(2-) | CHEBI:24090 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87301 | formylthiophene | CHEBI:87301 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:5171 | friedelin | CHEBI:5171 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61392 | fructoselysine 6-phosphate(1-) | CHEBI:61392 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61393 | fructosyllysine(1+) | CHEBI:61393 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194019 | fumagillin(1-) | CHEBI:194019 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:324935 | fumagillol | CHEBI:324935 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167687 | fumigatonoid A | CHEBI:167687 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167688 | fumigatonoid B | CHEBI:167688 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167689 | fumigatonoid C | CHEBI:167689 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72766 | fumitremorgin A | CHEBI:72766 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64531 | fumitremorgin B | CHEBI:64531 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62554 | fumonisin B1(3-) | CHEBI:62554 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83389 | furan-2,5-dicarboxylate | CHEBI:83389 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191392 | fusahexin | CHEBI:191392 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232308 | fusarinine zwitterion | CHEBI:232308 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232480 | fuscoatroside | CHEBI:232480 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52463 | fusicocca-2,10(14)-diene | CHEBI:52463 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191385 | fusoxypene A | CHEBI:191385 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191386 | fusoxypene B | CHEBI:191386 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191387 | fusoxypene C | CHEBI:191387 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228248 | gadusol(1-) | CHEBI:228248 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60083 | galactitol 1-phosphate(2-) | CHEBI:60083 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62002 | galactosyl-(glucosyl)2-(heptosyl)3-(KDO)2-lipid A-bisphosphate(10-) | CHEBI:62002 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62001 | galactosyl-glucosyl-heptosyl-(phosphonatoheptosyl)2-(KDO)2-lipid A(10-) | CHEBI:62001 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189406 | gamma-L-glutamyl-(2S)-2-aminobutanoate | CHEBI:189406 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65086 | gamma-L-glutamylbutirosin B(3+) | CHEBI:65086 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193053 | gamma-L-glutamylcadaverine(1+) | CHEBI:193053 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193054 | gamma-L-glutamylethanolamide zwitterion | CHEBI:193054 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58731 | gamma-L-glutamylputrescinium(1+) | CHEBI:58731 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193051 | gamma-L-glutamylspermidine(2+) | CHEBI:193051 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193052 | gamma-L-glutamylspermine(3+) | CHEBI:193052 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63203 | (-)-gamma-cadinene | CHEBI:63203 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63205 | (+)-gamma-cadinene | CHEBI:63205 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27740 | gamma-carotene | CHEBI:27740 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63696 | gamma-curcumene | CHEBI:63696 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62513 | gamma-eudesmol | CHEBI:62513 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64798 | gamma-muurolene | CHEBI:64798 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18185 | gamma-tocopherol | CHEBI:18185 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33277 | gamma-tocotrienol | CHEBI:33277 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73110 | ganglioside GM1(1-) | CHEBI:73110 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78485 | ganglioside GM2 (18:0) (1-) | CHEBI:78485 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79628 | gardenin B | CHEBI:79628 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74224 | genistein(1-) | CHEBI:74224 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747501 | genistein 4'-O-phosphate(4-) | CHEBI:747501 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140305 | genistein 7-O-beta-D-glucoside(1-) | CHEBI:140305 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747500 | genistein 7-O-phosphate(3-) | CHEBI:747500 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192700 | genkwanin(1-) | CHEBI:192700 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195255 | gentamicin X2 cation (4+) | CHEBI:195255 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58530 | gentamycin C1a(5+) | CHEBI:58530 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231949 | gentamycin C2(+5) | CHEBI:231949 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231950 | gentamycin C2a | CHEBI:231950 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:5325 | gentisyl alcohol | CHEBI:5325 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:150868 | (+)-geodin(1-) | CHEBI:150868 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:46702 | (-)-geosmin | CHEBI:46702 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67260 | geranate | CHEBI:67260 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156234 | geranyl benzoate | CHEBI:156234 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88107 | geranyl phosphate(2-) | CHEBI:88107 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:24233 | geranylhydroquinone | CHEBI:24233 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49044 | (-)-germacrene D | CHEBI:49044 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49046 | (+)-germacrene D | CHEBI:49046 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62455 | germanicol | CHEBI:62455 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58627 | gibberellin A12(2-) | CHEBI:58627 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57432 | gibberellin A12 aldehyde(1-) | CHEBI:57432 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143961 | gibberellin A14(2-) | CHEBI:143961 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143960 | gibberellin A14 aldehyde(1-) | CHEBI:143960 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143956 | gibberellin A15(2-) (diacid form) | CHEBI:143956 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143958 | gibberellin A17(3-) | CHEBI:143958 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58587 | gibberellin A19(2-) | CHEBI:58587 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58524 | gibberellin A1(1-) | CHEBI:58524 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73250 | gibberellin A1 methyl ester | CHEBI:73250 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58526 | gibberellin A20(1-) | CHEBI:58526 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73257 | gibberellin A20 methyl ester | CHEBI:73257 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143957 | gibberellin A24(2-) | CHEBI:143957 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143959 | gibberellin A25(3-) | CHEBI:143959 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73258 | gibberellin A34(1-) | CHEBI:73258 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73260 | gibberellin A34 methyl ester | CHEBI:73260 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58590 | gibberellin A3(1-) | CHEBI:58590 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59791 | gibberellin A3 O-beta-D-glucoside(1-) | CHEBI:59791 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73253 | gibberellin A3 methyl ester | CHEBI:73253 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143955 | gibberellin A44 (2-) (diacid form) | CHEBI:143955 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73251 | gibberellin A4(1-) | CHEBI:73251 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73252 | gibberellin A4 methyl ester | CHEBI:73252 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143954 | gibberellin A53(2-) | CHEBI:143954 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58594 | gibberellin A8(1-) | CHEBI:58594 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73255 | gibberellin A9(1-) | CHEBI:73255 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73256 | gibberellin A9 methyl ester | CHEBI:73256 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77146 | ginsenoside C-K | CHEBI:77146 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77157 | ginsenoside C-Y | CHEBI:77157 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77150 | ginsenoside F1 | CHEBI:77150 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77145 | ginsenoside F2 | CHEBI:77145 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67989 | ginsenoside Rb1 | CHEBI:67989 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77152 | ginsenoside Rb2 | CHEBI:77152 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77154 | ginsenoside Rc | CHEBI:77154 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67988 | ginsenoside Rd | CHEBI:67988 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77148 | ginsenoside Re | CHEBI:77148 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67987 | ginsenoside Rg1 | CHEBI:67987 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195211 | GlcNAc-1,6-anhMurNAc-pentapeptide(2-) | CHEBI:195211 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195210 | GlcNAc-1,6-anhMurNAc-tripeptide(2-) | CHEBI:195210 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195209 | GlcNAc-1,6-anhMurNAc(1-) | CHEBI:195209 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61999 | glucosyl-(heptosyl)2-4-phosphonatoheptosyl-(KDO)2-lipid A(8-) | CHEBI:61999 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61997 | glucosyl-(heptosyl)2-(KDO)2-lipid A(6-) | CHEBI:61997 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61998 | glucosyl-heptosyl-4-phosphonatoheptosyl-(KDO)2-lipid A(8-) | CHEBI:61998 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62000 | glucosyl-heptosyl-(phosphonatoheptosyl)2-(KDO)2-lipid A(10-) | CHEBI:62000 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58021 | glucotropeolin(1-) | CHEBI:58021 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:179508 | Glucovanillin | CHEBI:179508 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58297 | glutathione disulfide(2-) | CHEBI:58297 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57835 | glutathionylspermidinium(2+) | CHEBI:57835 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71265 | glutathioselenol(1-) | CHEBI:71265 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63462 | glutinol | CHEBI:63462 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190699 | Gly-L-Leu-L-Met-NH2(1+) | CHEBI:190699 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194323 | Gly-Lys(1+) | CHEBI:194323 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52127 | (-)-glyceollin II | CHEBI:52127 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52086 | glyceollin III | CHEBI:52086 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58083 | glycerol 2-phosphate(2-) | CHEBI:58083 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57642 | glycerone phosphate(2-) | CHEBI:57642 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29746 | glycocholate | CHEBI:29746 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:172393 | glycocholate 7-sulfate(2-) | CHEBI:172393 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133927 | glycolaldehyde phosphate(2-) | CHEBI:133927 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60008 | glycolithocholate | CHEBI:60008 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137685 | glycolonitrile | CHEBI:137685 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131932 | glycosmisate | CHEBI:131932 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71577 | glycyrrhetaldehyde | CHEBI:71577 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29807 | glycyrrhizinate(3-) | CHEBI:29807 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34779 | glyoxal | CHEBI:34779 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190701 | goralatide(1-) | CHEBI:190701 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27779 | griseofulvin | CHEBI:27779 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193066 | griseophenone B(2-) | CHEBI:193066 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193065 | griseophenone C(1-) | CHEBI:193065 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193064 | griseophenone D(2-) | CHEBI:193064 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73482 | grixazone A(1-) | CHEBI:73482 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73483 | grixazone B(2-) | CHEBI:73483 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49204 | (+)-guaia-6,9-diene | CHEBI:49204 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30087 | guanidinium | CHEBI:30087 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180964 | Guanylurea | CHEBI:180964 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77156 | gypenoside LXXV | CHEBI:77156 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140468 | gypsogenate(2-) | CHEBI:140468 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167132 | gypsogenate 28-beta-D-glucoside(1-) | CHEBI:167132 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140467 | gypsogenin(1-) | CHEBI:140467 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167133 | gypsogenin 28-beta-D-glucoside | CHEBI:167133 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231788 | hancockiamide A (1+) | CHEBI:231788 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:221688 | Hancockiamide B | CHEBI:221688 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:221693 | Hancockiamide C | CHEBI:221693 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231787 | hancockiamide D (1+) | CHEBI:231787 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231789 | hancockiamide G (1+) | CHEBI:231789 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231794 | hancockiamide H (1+) | CHEBI:231794 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140466 | hederagenin(1-) | CHEBI:140466 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194515 | heliamine(1+) | CHEBI:194515 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77470 | heptadecan-1-ol | CHEBI:77470 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138631 | heptadecanal | CHEBI:138631 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:5672 | heptan-2-one | CHEBI:5672 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34787 | heptanal | CHEBI:34787 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61502 | heptosyl-(KDO)2-lipid A(6-) | CHEBI:61502 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61507 | (heptosyl)2-(KDO)2-lipid A(6-) | CHEBI:61507 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157689 | heptyl sulfate(1-) | CHEBI:157689 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145876 | herqueinone(1-) | CHEBI:145876 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229730 | herquline C(1+) | CHEBI:229730 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28230 | hesperetin | CHEBI:28230 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747517 | hesperetin 3'-O-phosphate(2-) | CHEBI:747517 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59015 | hesperetin 7-O-beta-D-glucoside | CHEBI:59015 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747516 | hesperetin 7-O-phosphate(2-) | CHEBI:747516 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28415 | hexacosan-1-ol | CHEBI:28415 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76312 | hexacosanedioate(2-) | CHEBI:76312 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16125 | hexadecan-1-ol | CHEBI:16125 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17600 | hexadecanal | CHEBI:17600 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74475 | hexadecanamide | CHEBI:74475 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76276 | hexadecanedioate(2-) | CHEBI:76276 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138436 | hexadecanoyl phosphate(2-) | CHEBI:138436 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71009 | hexadecasphinganine(1+) | CHEBI:71009 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84072 | hexadecyl elaidate | CHEBI:84072 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195452 | hexan-1-aminium | CHEBI:195452 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88528 | hexanal | CHEBI:88528 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142683 | hexanamide | CHEBI:142683 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17915 | hexano-6-lactone | CHEBI:17915 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87510 | hexyl acetate | CHEBI:87510 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87559 | hexyl butyrate | CHEBI:87559 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156492 | hexyl hexanoate | CHEBI:156492 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87490 | hexyl octanoate | CHEBI:87490 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157688 | hexyl sulfate(1-) | CHEBI:157688 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190288 | hispidin(1-) | CHEBI:190288 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74960 | homoeriodictyol | CHEBI:74960 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16169 | homogentisate | CHEBI:16169 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15404 | (-)-homoisocitrate(3-) | CHEBI:15404 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:4648 | hop-22(29)-ene | CHEBI:4648 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36484 | hopan-22-ol | CHEBI:36484 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15571 | hydrazine | CHEBI:15571 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18407 | hydrogen cyanide | CHEBI:18407 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15378 | hydron | CHEBI:15378 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142541 | hydropyrene | CHEBI:142541 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142542 | hydropyrenol | CHEBI:142542 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29919 | hydrosulfide | CHEBI:29919 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:53167 | hydroxy-beta-cyclocitral | CHEBI:53167 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27957 | hydroxyacetone | CHEBI:27957 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57290 | hydroxyacetone phosphate(2-) | CHEBI:57290 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188926 | hydroxyclavatol | CHEBI:188926 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188929 | hydroxyclavatol ethyl ether | CHEBI:188929 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188928 | hydroxyclavatol methyl ether | CHEBI:188928 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195245 | hydroxyhexadecanal | CHEBI:195245 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15429 | hydroxylamine | CHEBI:15429 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17649 | hydroxymalonate(2-) | CHEBI:17649 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58860 | hydroxypyruvaldehyde phosphate(2-) | CHEBI:58860 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77907 | hydroxyversicolorone(1-) | CHEBI:77907 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133661 | hyocholate | CHEBI:133661 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29250 | hypobromite | CHEBI:29250 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:24757 | hypochlorous acid | CHEBI:24757 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29232 | hypoiodite | CHEBI:29232 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133907 | hypothiocyanous acid | CHEBI:133907 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:182721 | Icariside D2 | CHEBI:182721 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75627 | icosan-1-ol | CHEBI:75627 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32360 | icosanoate | CHEBI:32360 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146154 | ilicicolin A(1-) | CHEBI:146154 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146153 | ilicicolin B | CHEBI:146153 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146152 | ilicicolinate B | CHEBI:146152 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83439 | iminoarginine(1+) | CHEBI:83439 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71189 | iminodiacetonitrile | CHEBI:71189 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17404 | indan-1-one | CHEBI:17404 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79296 | indigoidine | CHEBI:79296 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31697 | indolin-2-one | CHEBI:31697 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747879 | iodoacetacte | CHEBI:747879 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:39282 | iodomethane | CHEBI:39282 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:5952 | ipecoside | CHEBI:5952 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195262 | ipecoside aglycone | CHEBI:195262 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84966 | ipsdienone | CHEBI:84966 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27539 | isatin | CHEBI:27539 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61904 | isethionate | CHEBI:61904 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234324 | iso-mithramycin | CHEBI:234324 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137522 | (+)-isoafricanol | CHEBI:137522 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149620 | isoaspulvinone E(1-) | CHEBI:149620 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191949 | (+)-isoborneol | CHEBI:191949 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48943 | isobutyraldehyde | CHEBI:48943 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28638 | isobutyronitrile | CHEBI:28638 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29780 | isochorismate(2-) | CHEBI:29780 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:150 | (-)-isodihydrocarveol | CHEBI:150 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50233 | (+)-isodihydrocarveol | CHEBI:50233 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155 | (-)-isodihydrocarvone | CHEBI:155 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:166 | (+)-isodihydrocarvone | CHEBI:166 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142543 | isoelisabethatriene | CHEBI:142543 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145109 | (+)-isoepoxydon | CHEBI:145109 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70838 | isoheptadecanoate | CHEBI:70838 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234546 | isoindolamide A zwitterion | CHEBI:234546 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234549 | isoindolamide B zwitterion | CHEBI:234549 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747546 | isoliquiritigenin 4-O-phosphate(2-) | CHEBI:747546 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87728 | isolithocholate | CHEBI:87728 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36492 | (+)-isomenthone | CHEBI:36492 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:230512 | isomogroside IV | CHEBI:230512 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:230513 | isomogroside V | CHEBI:230513 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232471 | isomotiol | CHEBI:232471 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62262 | isomultiflorenol | CHEBI:62262 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84193 | isomyristate | CHEBI:84193 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:6031 | isonicotinamide | CHEBI:6031 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38186 | isonicotinate | CHEBI:38186 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77633 | isonocardicin A(2-) | CHEBI:77633 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58333 | isoorientin(1-) | CHEBI:58333 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58399 | isopenicillin N(1-) | CHEBI:58399 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65078 | isopentenyl phosphate(2-) | CHEBI:65078 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87162 | isopentenyldehydrorhodopin | CHEBI:87162 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52485 | isopimara-7,15-dienal | CHEBI:52485 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52280 | isopimara-7,15-diene | CHEBI:52280 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52484 | isopimara-7,15-dienol | CHEBI:52484 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63708 | isopimara-8(14),15-diene | CHEBI:63708 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58924 | isopimarate | CHEBI:58924 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28853 | isopimpinellin | CHEBI:28853 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15408 | (-)-isopiperitenone | CHEBI:15408 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35194 | isoprene | CHEBI:35194 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57492 | isopropylaminium | CHEBI:57492 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83468 | isoproturon-monodemethyl | CHEBI:83468 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:6049 | isoproturon | CHEBI:6049 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16092 | isoquinoline | CHEBI:16092 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144055 | isorhamnetin(1-) | CHEBI:144055 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167830 | isorhapontigenin | CHEBI:167830 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231814 | (-)-isosativene | CHEBI:231814 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58407 | isoscoparin-7-olate | CHEBI:58407 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81484 | isoscopoletin | CHEBI:81484 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70819 | isovaleryl-L-carnitine | CHEBI:70819 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58447 | isovitexin-7-olate | CHEBI:58447 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747782 | josamycin(1+) | CHEBI:747782 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747784 | josamycin 2'-O-phosphate(1-) | CHEBI:747784 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146003 | julichrome Q6-6(1-) | CHEBI:146003 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145986 | julichrome Q6 | CHEBI:145986 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15581 | juvenile hormone II | CHEBI:15581 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60364 | (KDO)-lipid IVA(5-) | CHEBI:60364 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61524 | (KDO)2-(lauroyl)-lipid IVA(6-) | CHEBI:61524 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60365 | (KDO)2-lipid IVA(6-) | CHEBI:60365 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60367 | (KDO)3-lipid IVA(7-) | CHEBI:60367 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58925 | kaempferide(1-) | CHEBI:58925 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192707 | kaempferol-3-olate 7-methyl ether | CHEBI:192707 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169943 | kaempferol 3-O-(6-O-malonyl-beta-D-glucoside)(2-) | CHEBI:169943 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76104 | kaempferol 3-O-beta-D-galactoside(1-) | CHEBI:76104 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169942 | kaempferol 3-O-beta-D-glucoside(1-) | CHEBI:169942 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76272 | kaempferol 3-O-beta-D-xyloside(1-) | CHEBI:76272 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747511 | kaempferol 4'-O-phosphate(4-) | CHEBI:747511 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169945 | kaempferol 7-O-(6-O-malonyl-beta-D-glucoside)(2-) | CHEBI:169945 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169944 | kaempferol 7-O-beta-D-glucoside(1-) | CHEBI:169944 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747512 | kaempferol 7-O-phosphate(3-) | CHEBI:747512 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58573 | kaempferol oxoanion | CHEBI:58573 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156548 | kainate(1-) | CHEBI:156548 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177124 | kainate lactone zwitterion | CHEBI:177124 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57909 | kanamycin A 3'-phosphate(2+) | CHEBI:57909 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58214 | kanamycin A(4+) | CHEBI:58214 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58549 | kanamycin B(5+) | CHEBI:58549 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72755 | kanamycin C(4+) | CHEBI:72755 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72947 | kanamycin D(3+) | CHEBI:72947 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72756 | kanamycin X(3+) | CHEBI:72756 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149530 | kermesate | CHEBI:149530 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59881 | keto-D-fructuronate | CHEBI:59881 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134283 | keto-D-tagatose 6-phosphate(2-) | CHEBI:134283 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:13172 | keto-L-sorbose | CHEBI:13172 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134275 | keto-L-tagatose | CHEBI:134275 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134284 | keto-L-tagatose 6-phosphate(2-) | CHEBI:134284 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18005 | keto-phenylpyruvate | CHEBI:18005 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87837 | ketocytochalasin | CHEBI:87837 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231482 | kihadalactone A | CHEBI:231482 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167323 | koraiol | CHEBI:167323 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180898 | kynuramine(1+) | CHEBI:180898 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58454 | kynurenate | CHEBI:58454 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58672 | L-2-aminoadipate(1-) | CHEBI:58672 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58113 | L-2-ammoniohexano-6-lactam | CHEBI:58113 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15685 | L-2-succinylamino-6-oxoheptanedioate(3-) | CHEBI:15685 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58761 | L-2,4-diazaniumylbutyrate | CHEBI:58761 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90109 | L-3-sulfolactaldehyde(1-) | CHEBI:90109 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71685 | L-4-hydroxy-2-oxoglutarate(2-) | CHEBI:71685 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176864 | L-5-benzylhydantoin | CHEBI:176864 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57740 | L-5-carboxylatomethylhydantoin(1-) | CHEBI:57740 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233610 | L-5-isobutylhydantoin | CHEBI:233610 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233608 | L-5-isopropylhydantoin | CHEBI:233608 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61983 | L-Ala-gamma-D-Glu-meso-Dap-D-Ala(1-) | CHEBI:61983 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143812 | L-Cys-Gly disulfide dizwitterion | CHEBI:143812 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:182410 | L-Galactono-1,5-lactone | CHEBI:182410 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234548 | L-Leu-D-Isd-L-Ala-L-Gln zwitterion | CHEBI:234548 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190700 | L-Leu-L-Met-NH2(1+) | CHEBI:190700 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190698 | L-Phe-Gly-L-Leu-L-Met-NH2(1+) | CHEBI:190698 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190697 | L-Phe-L-Phe-Gly-L-Leu-L-Met-NH2(1+) | CHEBI:190697 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74169 | L-alaninamide(1+) | CHEBI:74169 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229710 | L-alanocholate | CHEBI:229710 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61401 | L-alanyl-gamma-D-glutamyl-meso-diaminopimelate(1-) | CHEBI:61401 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37547 | L-altrarate(2-) | CHEBI:37547 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136753 | L-arabino-1,4-lactone-5-phosphate(2-) | CHEBI:136753 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17100 | L-arabinono-1,4-lactone | CHEBI:17100 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149672 | L-arabinuronate | CHEBI:149672 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229713 | L-arginocholate | CHEBI:229713 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61698 | L-ascorbate 6-phosphate(3-) | CHEBI:61698 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78902 | L-canavanine(1+) | CHEBI:78902 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58090 | L-cysteate(1-) | CHEBI:58090 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747590 | L-cysteinal zwitterion | CHEBI:747590 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747587 | L-cysteinolate zwitterion | CHEBI:747587 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58539 | L-dehydroascorbate | CHEBI:58539 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57509 | L-dopachromate | CHEBI:57509 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73936 | L-enduracididine(1+) | CHEBI:73936 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58002 | L-erythrulose 1-phosphate(2-) | CHEBI:58002 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:21291 | L-fuconate | CHEBI:21291 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189082 | L-fucono-1,4-lactone | CHEBI:189082 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81457 | L-fucono-1,5-lactone | CHEBI:81457 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17617 | L-fuculose | CHEBI:17617 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57846 | L-fuculose 1-phosphate(2-) | CHEBI:57846 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57915 | L-gamma-glutamyl-D-alaninate(1-) | CHEBI:57915 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58173 | L-gamma-glutamyl-L-cysteinate(1-) | CHEBI:58173 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58009 | L-gamma-glutamyl-L-cysteinyl-beta-alaninate(1-) | CHEBI:58009 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143286 | L-gamma-glutamyl-L-propargylglycine(1-) | CHEBI:143286 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143287 | L-gamma-glutamyl-(3R)-L-beta-ethynylserine(1-) | CHEBI:143287 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58274 | L-gamma-glutamyl phosphate(2-) | CHEBI:58274 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28789 | L-glucitol | CHEBI:28789 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27975 | L-glyceraldehyde | CHEBI:27975 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146211 | L-glycero-L-galacto-octuluronate-1-phosphate | CHEBI:146211 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146210 | L-glycero-L-galacto-octuluronate | CHEBI:146210 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:13115 | L-gulonate | CHEBI:13115 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17587 | L-gulono-1,4-lactone | CHEBI:17587 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143006 | L-homoarginine(1+) | CHEBI:143006 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233452 | L-homocysteine thiolactone(1+) | CHEBI:233452 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58633 | L-homoserine lactone(1+) | CHEBI:58633 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:21332 | L-idarate(2-) | CHEBI:21332 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18202 | L-iditol | CHEBI:18202 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234547 | L-leucyl-(O-isoindolinone)-D-homoserine zwitterion | CHEBI:234547 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234545 | L-leucyl-(O-isoindolinone)-L-homoserine zwitterion | CHEBI:234545 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32551 | L-lysinium(1+) | CHEBI:32551 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145753 | L-lyxonate | CHEBI:145753 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189646 | L-metanephrinium | CHEBI:189646 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747586 | L-methioninamide(1+) | CHEBI:747586 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189645 | L-normetanephrinium | CHEBI:189645 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:46911 | L-ornithinium(1+) | CHEBI:46911 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229714 | L-phenylalanocholate | CHEBI:229714 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145026 | L-psicose | CHEBI:145026 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58118 | L-rhamnonate | CHEBI:58118 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17937 | L-rhamnono-1,4-lactone | CHEBI:17937 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17897 | L-rhamnulose | CHEBI:17897 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58313 | L-rhamnulose 1-phosphate(2-) | CHEBI:58313 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16880 | L-ribulose | CHEBI:16880 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58226 | L-ribulose 5-phosphate(2-) | CHEBI:58226 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57951 | L-saccharopinate(1-) | CHEBI:57951 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57531 | L-serine O-sulfate(1-) | CHEBI:57531 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229711 | L-serocholate | CHEBI:229711 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137409 | L-sorbose 1-phosphate(2-) | CHEBI:137409 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156132 | L-thialysinium | CHEBI:156132 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176896 | L-thiazolidine-2-carboxylic acid zwitterion | CHEBI:176896 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:42090 | L-threitol | CHEBI:42090 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57561 | L-threonate | CHEBI:57561 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176512 | L-thyroxine sulfate(1-) | CHEBI:176512 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141668 | L-tyrosinal(1+) | CHEBI:141668 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58377 | L-tyrosine methyl ester 4-sulfate(1-) | CHEBI:58377 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58184 | L-tyrosiniumyl-L-arginine(1+) | CHEBI:58184 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134214 | L-xylo-3-hexulose | CHEBI:134214 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28745 | L-xylo-hex-3-ulonolactone | CHEBI:28745 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48657 | L-xylo-hexos-2-ulose | CHEBI:48657 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28146 | L-xylonate | CHEBI:28146 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18118 | L-xylono-1,4-lactone | CHEBI:18118 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17399 | L-xylulose | CHEBI:17399 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57829 | L-xylulose 5-phosphate(2-) | CHEBI:57829 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145552 | labd-13Z-ene-9,15,16-triol | CHEBI:145552 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145549 | labd-13(16),14-diene-9-ol | CHEBI:145549 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138301 | labda-7,13(16),14-triene | CHEBI:138301 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149532 | laccaic acid D(1-) | CHEBI:149532 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194319 | lactenocin(1+) | CHEBI:194319 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143069 | lactobionate | CHEBI:143069 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143068 | lactobiono-1,5-lactone | CHEBI:143068 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192702 | ladanein | CHEBI:192702 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87057 | lanost-8-ene-3beta,30-diol | CHEBI:87057 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16521 | lanosterol | CHEBI:16521 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64975 | lanosteryl palmitate | CHEBI:64975 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60006 | laricitrin(1-) | CHEBI:60006 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67153 | (+)-larreatricin | CHEBI:67153 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71550 | lathosterone | CHEBI:71550 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50208 | leachianone G | CHEBI:50208 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:760561 | leucomycin A5(1+) | CHEBI:760561 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:760562 | leucomycin A5 2'-O-phosphate(1-) | CHEBI:760562 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86400 | levodione | CHEBI:86400 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30997 | levoglucosan | CHEBI:30997 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52483 | levopimaradienal | CHEBI:52483 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52482 | levopimaradienol | CHEBI:52482 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77711 | licodione(1-) | CHEBI:77711 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57626 | limonin 17-beta-D-glucoside(1-) | CHEBI:57626 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57763 | limonoate(2-) | CHEBI:57763 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16441 | linamarin | CHEBI:16441 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62004 | lipid A-core(10-) | CHEBI:62004 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58603 | lipid IVA(4-) | CHEBI:58603 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87049 | lipid IVB(4-) | CHEBI:87049 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57957 | lipid X(2-) | CHEBI:57957 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28777 | liquiritigenin | CHEBI:28777 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49713 | lithium(1+) | CHEBI:49713 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142611 | lithocholate-3-O-beta-D-glucoside(1-) | CHEBI:142611 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29744 | lithocholate | CHEBI:29744 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133940 | lithocholate sulfate(2-) | CHEBI:133940 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18052 | loganate | CHEBI:18052 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15771 | loganin | CHEBI:15771 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50661 | loliose | CHEBI:50661 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233473 | (-)-longiborneol | CHEBI:233473 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149506 | losartan-1-N-beta-D-glucuronide(1-) | CHEBI:149506 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149507 | losartan-2-N-beta-D-glucuronide(1-) | CHEBI:149507 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149504 | losartan(1-) | CHEBI:149504 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:166836 | lumisterol 3 | CHEBI:166836 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62735 | lupan-3beta,20-diol | CHEBI:62735 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134343 | lupulone(1-) | CHEBI:134343 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28838 | lutein | CHEBI:28838 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192705 | luteolin-5-olate 7-methyl ether | CHEBI:192705 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57545 | luteolin-7-olate | CHEBI:57545 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747508 | luteolin 3'-O-phosphate(4-) | CHEBI:747508 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:187903 | luteolin 4'-O-beta-D-glucoside(1-) | CHEBI:187903 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747507 | luteolin 4'-O-phosphate(4-) | CHEBI:747507 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192751 | luteolin 4',7-dimethyl ether | CHEBI:192751 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77791 | luteolin 7-O-beta-D-glucoside(1-) | CHEBI:77791 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77671 | luteolin 7-O-beta-D-glucosiduronate(2-) | CHEBI:77671 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231475 | luvungin A | CHEBI:231475 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194193 | lydicene | CHEBI:194193 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229954 | Lys-Ala(1+) | CHEBI:229954 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191202 | Lys-Gly(1+) | CHEBI:191202 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229956 | Lys-Lys(2+) | CHEBI:229956 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190703 | Lys-Pro(1+) | CHEBI:190703 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17231 | m-cresol | CHEBI:17231 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28476 | m-tolualdehyde | CHEBI:28476 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28795 | m-toluate | CHEBI:28795 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144800 | m-tyraminium | CHEBI:144800 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17101 | macarpine | CHEBI:17101 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76820 | macrocin(1+) | CHEBI:76820 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234050 | madecassate | CHEBI:234050 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66651 | madecassoside | CHEBI:66651 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16072 | maleimide | CHEBI:16072 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:566274 | malonaldehyde | CHEBI:566274 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144781 | malvidin(1-) | CHEBI:144781 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193100 | malvidin 3-O-beta-D-galactoside betaine | CHEBI:193100 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144782 | malvidin 3-O-beta-D-glucoside betaine | CHEBI:144782 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29041 | manganese(3+) | CHEBI:29041 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194216 | mangiferin(1-) | CHEBI:194216 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138945 | maniladiol | CHEBI:138945 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76945 | manool | CHEBI:76945 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32366 | margarate | CHEBI:32366 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:6695 | (+)-marmesin | CHEBI:6695 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63465 | marneral | CHEBI:63465 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:6698 | (-)-matairesinol | CHEBI:6698 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234188 | medicagenate | CHEBI:234188 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:100 | (-)-medicarpin | CHEBI:100 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:6714 | (+)-medicarpin | CHEBI:6714 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77798 | melamine(1+) | CHEBI:77798 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167712 | melleolide F | CHEBI:167712 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:6746 | menadiol | CHEBI:6746 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84544 | menaquinol-10 | CHEBI:84544 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84547 | menaquinol-11 | CHEBI:84547 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84550 | menaquinol-12 | CHEBI:84550 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84552 | menaquinol-13 | CHEBI:84552 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193091 | menaquinol-4 | CHEBI:193091 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84536 | menaquinol-6 | CHEBI:84536 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64834 | menaquinol-7 | CHEBI:64834 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61684 | menaquinol-8 | CHEBI:61684 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84541 | menaquinol-9 | CHEBI:84541 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:44245 | menaquinone-7 | CHEBI:44245 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:44027 | menaquinone-8 | CHEBI:44027 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:44147 | menaquinone-9 | CHEBI:44147 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:6750 | (+)-menthofuran | CHEBI:6750 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31 | (+)-menthone | CHEBI:31 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15410 | (-)-menthone | CHEBI:15410 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15411 | (-)-menthyl beta-D-glucoside | CHEBI:15411 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16793 | mercury(2+) | CHEBI:16793 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20551 | mesalaminate(1-) | CHEBI:20551 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231762 | mescalinium | CHEBI:231762 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75460 | meso-butane-2,3-diol | CHEBI:75460 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30928 | meso-tartrate(2-) | CHEBI:30928 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138919 | meso-zeaxanthin | CHEBI:138919 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189869 | Met-enkephalin-Arg-Phe(1+) | CHEBI:189869 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51759 | methacrylamide | CHEBI:51759 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:25218 | methacrylate | CHEBI:25218 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:25224 | methanesulfonate | CHEBI:25224 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58151 | methanofuranate(4-) | CHEBI:58151 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50681 | methotrexate(2-) | CHEBI:50681 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18358 | methoxsalen | CHEBI:18358 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234493 | methoxyacetamide | CHEBI:234493 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234492 | methoxyacetonitrile | CHEBI:234492 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58286 | methyl-CoM(1-) | CHEBI:58286 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17512 | methyl 2-O-alpha-L-fucopyranosyl-beta-D-galactoside | CHEBI:17512 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146012 | methyl 2-[(3S)-9,10-dihydroxy-7-methoxy-1-oxo-1H,3H,4H-naphtho[2,3-c]pyran-3-yl]acetate | CHEBI:146012 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89875 | methyl 3-phenylpropanoate | CHEBI:89875 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17215 | methyl L-tyrosinate | CHEBI:17215 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77700 | methyl acetate | CHEBI:77700 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77988 | methyl aklanonate(1-) | CHEBI:77988 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73244 | methyl anthranilate | CHEBI:73244 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72775 | methyl benzoate | CHEBI:72775 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:6856 | methyl caffeate | CHEBI:6856 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77699 | methyl formate | CHEBI:77699 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82344 | Methyl isobutyl ketone | CHEBI:82344 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134761 | methyl nicotinate | CHEBI:134761 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84345 | methyl nogalonate(1-) | CHEBI:84345 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71579 | methyl red(1-) | CHEBI:71579 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31832 | methyl salicylate | CHEBI:31832 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58261 | methyl sulfate(1-) | CHEBI:58261 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61112 | methyl thiocyanate | CHEBI:61112 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194138 | methyl trans-cinnamate | CHEBI:194138 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229308 | Methylacrylonitrile | CHEBI:229308 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59338 | methylammonium | CHEBI:59338 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17826 | methylarsonous acid | CHEBI:17826 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29323 | methylazoxymethanol | CHEBI:29323 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10790 | methylenediurea | CHEBI:10790 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57840 | methylguanidinium | CHEBI:57840 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17453 | methylmalonate(2-) | CHEBI:17453 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141184 | (methylsulfanyl)acetaldehyde | CHEBI:141184 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18071 | (methylthio)acetate | CHEBI:18071 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77352 | methymycin(1+) | CHEBI:77352 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:6907 | metoxuron | CHEBI:6907 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34848 | mevastatin | CHEBI:34848 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142050 | mevinic acid anion | CHEBI:142050 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79038 | mevinolinate | CHEBI:79038 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:760558 | midecamycin(1+) | CHEBI:760558 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:760559 | midecamycin 2'-O-phosphate(1-) | CHEBI:760559 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167488 | miltiradien-20-al | CHEBI:167488 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65037 | miltiradiene | CHEBI:65037 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31856 | mithramycin | CHEBI:31856 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81906 | mithramycin DK | CHEBI:81906 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84589 | mitomycin A(1-) | CHEBI:84589 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138974 | mogrol | CHEBI:138974 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229951 | mogroside I-A1 | CHEBI:229951 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138975 | mogroside IE | CHEBI:138975 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145198 | Mogroside II-E | CHEBI:145198 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229960 | mogroside IIA | CHEBI:229960 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232043 | mogroside IIA1 | CHEBI:232043 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:230511 | mogroside III-A1 | CHEBI:230511 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229952 | mogroside IIIA | CHEBI:229952 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232044 | mogroside IIIE | CHEBI:232044 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:230514 | mogroside IV | CHEBI:230514 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229958 | mogroside IVA | CHEBI:229958 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232053 | mogroside IVX | CHEBI:232053 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229959 | mogroside V | CHEBI:229959 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232052 | mogroside VI | CHEBI:232052 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232054 | mogroside VX | CHEBI:232054 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49191 | momilactone A | CHEBI:49191 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79034 | monacolin J | CHEBI:79034 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79035 | monacolin J carboxylate | CHEBI:79035 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79044 | monacolin L carboxylate | CHEBI:79044 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145922 | monapinone A | CHEBI:145922 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146004 | monapinone E | CHEBI:146004 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87122 | monoanhydrobacterioruberin | CHEBI:87122 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142958 | monoglucosyl-enterobactin | CHEBI:142958 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38214 | monuron | CHEBI:38214 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231458 | motiol | CHEBI:231458 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194523 | muramine | CHEBI:194523 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167709 | myceliothermophin E | CHEBI:167709 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63308 | mycinamicin III(1+) | CHEBI:63308 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63310 | mycinamicin IV(1+) | CHEBI:63310 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63311 | mycinamicin VI(1+) | CHEBI:63311 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71596 | mycocyclosin | CHEBI:71596 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16768 | mycothiol | CHEBI:16768 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16086 | mycothione | CHEBI:16086 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17811 | myo-2-inosose | CHEBI:17811 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57733 | myo-inositol 1,3,4,5,6-pentakisphosphate(10-) | CHEBI:57733 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57660 | myo-inositol 1,3,4,6-tetrakisphosphate(8-) | CHEBI:57660 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58130 | myo-inositol hexakisphosphate(12-) | CHEBI:58130 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81197 | myo-inosose-5 | CHEBI:81197 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58395 | myricetin(1-) | CHEBI:58395 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144444 | myricetin 3-O-beta-D-glucopyranoside(1-) | CHEBI:144444 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144432 | myricitrin(1-) | CHEBI:144432 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137125 | myristamide | CHEBI:137125 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84064 | myristyl palmitate | CHEBI:84064 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228169 | N-(1-deoxy-beta-D-fructopyranos-1-yl)-L-6-aminohexanoate zwitterion | CHEBI:228169 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228141 | N-(1-deoxy-beta-D-fructopyranos-1-yl)-L-alanine betaine | CHEBI:228141 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228155 | N-(1-deoxy-beta-D-fructopyranos-1-yl)-L-leucine betaine | CHEBI:228155 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228153 | N-(1-deoxy-beta-D-fructopyranos-1-yl)-L-phenylalanine betaine | CHEBI:228153 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228151 | N-(1-deoxy-beta-D-fructopyranos-1-yl)-L-tyrosine betaine | CHEBI:228151 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228146 | N-(1-deoxy-beta-D-fructopyranos-1-yl)-L-valine betaine | CHEBI:228146 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228140 | N-(1-deoxy-beta-D-fructopyranos-1-yl)glycine betaine | CHEBI:228140 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232395 | N-(11-methyldodecanoyl)-L-phenylalanine(1-) | CHEBI:232395 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180913 | N-(2-carboxyethyl)spermidine(2+) | CHEBI:180913 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136494 | N-(2-ethyl-6-methylphenyl)-2-chloroacetamide | CHEBI:136494 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58154 | N-(2,3-dihydroxybenzoyl)-L-serinate | CHEBI:58154 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143020 | N-(2,3-dihydroxybenzoyl)-L-serine trimer | CHEBI:143020 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143022 | N-(2,3-dihydroxybenzoyl)-L-seryl-[N-(C-5-[deoxy-beta-D-glucosyl]-2,3-dihydroxybenzoyl)-L-serine]2 | CHEBI:143022 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143023 | [N-(2,3-dihydroxybenzoyl)-L-seryl]2-N-(C-5-[deoxy-beta-D-glucosyl]-2,3-dihydroxybenzoyl)-L-serine | CHEBI:143023 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60384 | N-(2,3-dihydroxyhexacosanoyl)-(4R)-hydroxysphinganine | CHEBI:60384 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136492 | N-(2,6-diethylphenyl)-2-chloroacetamide | CHEBI:136492 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146489 | N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-Acetamido-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3R,4R,5S,6R)-3-acetamido-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide | CHEBI:146489 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155615 | N-[(2S,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-Acetamido-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3R,4R,5S,6R)-3-acetamido-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide | CHEBI:155615 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144620 | N-(3-O-phospho-D-erythrulosyl)-cadaverine | CHEBI:144620 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144614 | N-(3-O-phospho-D-ribulosyl)-cadaverine | CHEBI:144614 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58858 | N-(3-acetamidopropyl)-4-ammoniobutanal | CHEBI:58858 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58869 | N-(3-ammoniopropyl)-4-ammoniobutanal | CHEBI:58869 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58087 | N-(3-carboxylatopropionyl)-LL-2,6-diaminopimelate(2-) | CHEBI:58087 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17318 | N-(3,4-dichlorophenyl)malonamate | CHEBI:17318 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228188 | N-(4-ammoniobutylpyrrolinium) ion(2+) | CHEBI:228188 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144697 | N-(4-carboxy-4-oxobutanoyl)-L-ethylglycylglycine(2-) | CHEBI:144697 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15984 | N-(4-nitrophenyl)-3-oxovalidamine | CHEBI:15984 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228189 | N-(4-oxobutylpyrrolinium) ion | CHEBI:228189 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138256 | N-(4-oxoglutaryl)-L-cysteinylglycine(2-) | CHEBI:138256 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18277 | N-(5-phosphonato-beta-D-ribosyl)anthranilate | CHEBI:18277 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58572 | N-[(5S)-5-ammonio-5-carboxylatopentanoyl]-L-cysteinyl-D-valinate | CHEBI:58572 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143778 | N-(C-5-[deoxy-beta-D-glucosyl]-2,3-dihydroxybenzoyl)-L-serinate | CHEBI:143778 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143021 | [N-(C-5-[deoxy-beta-D-glucosyl]-2,3-dihydroxybenzoyl)-L-serine]3 | CHEBI:143021 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144619 | N-(D-erythrulosyl)-cadaverine(2+) | CHEBI:144619 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144612 | N-(D-ribulosyl)-cadaverine(2+) | CHEBI:144612 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58732 | N-[(E)-4-ammoniobutylidene]propane-1,3-diaminium | CHEBI:58732 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59458 | N-[(R)-4-phosphonatopantothenoyl]-L-cysteinate(3-) | CHEBI:59458 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58480 | N-[(R)-pantothenoyl]-L-cysteinate | CHEBI:58480 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167456 | N-[(S)-lactoyl]-L-phenylalaninate | CHEBI:167456 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57431 | N-(ammoniomethyl)urea | CHEBI:57431 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49125 | N-(beta-D-glucosyl)nicotinate | CHEBI:49125 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85304 | N-(butanoyl)ethanolamine | CHEBI:85304 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57415 | N-(carboxylatoaminomethyl)urea | CHEBI:57415 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57773 | N-(carboxylatomethyl)-D-alanine | CHEBI:57773 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71192 | N-(cyanomethyl)glycinate | CHEBI:71192 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747638 | N-(decanoyl)-L-tyrosine(1-) | CHEBI:747638 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85301 | N-(decanoyl)ethanolamine | CHEBI:85301 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146186 | N-(docosanoyl)ethanolamine | CHEBI:146186 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747640 | N-(dodecanoyl)-L-tyrosine(1-) | CHEBI:747640 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85263 | N-(dodecanoyl)ethanolamine | CHEBI:85263 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747642 | N-(heptanoyl)-L-phenylalanine(1-) | CHEBI:747642 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747634 | N-(heptanoyl)-L-tyrosine(1-) | CHEBI:747634 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233618 | N-(hexacosanoyl)-fumonisin B1(4-) | CHEBI:233618 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83259 | N-(hexadecanoyl)-beta-D-galactosylsphingosine | CHEBI:83259 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85303 | N-(hexanoyl)ethanolamine | CHEBI:85303 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63867 | N-(hexanoyl)sphing-4-enine | CHEBI:63867 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16481 | N-(hydroxymethyl)urea | CHEBI:16481 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85253 | N-(icosanoyl)ethanolamine | CHEBI:85253 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747644 | N-(nonanoyl)-L-phenylalanine(1-) | CHEBI:747644 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747636 | N-(nonaoyl)-L-tyrosine(1-) | CHEBI:747636 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85299 | N-(octadecanoyl)ethanolamine | CHEBI:85299 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747643 | N-(octanoyl)-L-phenylalanine(1-) | CHEBI:747643 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747635 | N-(octanoyl)-L-tyrosine(1-) | CHEBI:747635 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85302 | N-(octanoyl)ethanolamine | CHEBI:85302 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157644 | N-(omega-hydroxydotriacontanoyl)sphingosine | CHEBI:157644 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157643 | N-(omega-hydroxyoctacosanoyl)sphingosine | CHEBI:157643 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138664 | N-(omega-hydroxytriacontanoyl)sphingosine | CHEBI:138664 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747646 | N-(tetradecanoyl)-L-tyrosine(1-) | CHEBI:747646 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85262 | N-(tetradecanoyl)ethanolamine | CHEBI:85262 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747645 | N-(tridecanoyl)-L-tyrosine(1-) | CHEBI:747645 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747639 | N-(undecanoyl)-L-tyrosine(1-) | CHEBI:747639 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16395 | N-acetoxy-1,1'-biphenyl-4-amine | CHEBI:16395 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232349 | N-acetyl-1-seleno-beta-D-galactosamine(1-) | CHEBI:232349 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195547 | N-acetyl-1-seleno-beta-D-glucosamine(1-) | CHEBI:195547 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229228 | N-acetyl-2,7-anhydro-alpha-neuraminate | CHEBI:229228 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28655 | N-acetyl-D-galactosaminate | CHEBI:28655 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:184299 | N-acetyl-D-galactosamino-1,5-lactone | CHEBI:184299 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38439 | N-acetyl-D-glucosaminate | CHEBI:38439 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:42870 | N-acetyl-D-glucosamino-1,5-lactone | CHEBI:42870 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143880 | N-acetyl-D-glutaminate | CHEBI:143880 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145946 | N-acetyl-D-leucinate | CHEBI:145946 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58557 | N-acetyl-D-mannosamine 6-phosphate(2-) | CHEBI:58557 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85220 | N-acetyl-D-methionine(1-) | CHEBI:85220 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143878 | N-acetyl-D-phenylalaninate | CHEBI:143878 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133520 | N-acetyl-L-alaninate | CHEBI:133520 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233105 | N-acetyl-L-alanyl-L-alaninate | CHEBI:233105 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233106 | N-acetyl-L-alanyl-L-alanyl-L-alaninate | CHEBI:233106 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136766 | N-acetyl-L-alpha-phenylglycinate | CHEBI:136766 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58765 | N-acetyl-L-citrullinate | CHEBI:58765 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78236 | N-acetyl-L-cysteinate | CHEBI:78236 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57936 | N-acetyl-L-gamma-glutamyl phosphate(3-) | CHEBI:57936 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143879 | N-acetyl-L-glutaminate | CHEBI:143879 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133735 | N-acetyl-L-isoleucinate | CHEBI:133735 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58270 | N-acetyl-L-leucinate | CHEBI:58270 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71670 | N-acetyl-L-methionine(1-) | CHEBI:71670 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87825 | N-acetyl-L-methionine sulfone(1-) | CHEBI:87825 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233104 | N-acetyl-L-methionyl-L-alanyl-L-serinate | CHEBI:233104 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57702 | N-acetyl-L-phenylalaninate | CHEBI:57702 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133591 | N-acetyl-L-tyrosinate | CHEBI:133591 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133716 | N-acetyl-L-valinate | CHEBI:133716 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58767 | N-acetyl-LL-2,6-diaminopimelate(1-) | CHEBI:58767 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194342 | N-acetyl-S-benzyl-L-cysteine(1-) | CHEBI:194342 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194344 | N-acetyl-S-hydroxy-L-cysteine(1-) | CHEBI:194344 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194347 | N-acetyl-S-methyl-L-cysteine(1-) | CHEBI:194347 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61970 | N-acetyl-alpha-D-galactosamine 1-phosphate(2-) | CHEBI:61970 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:44278 | N-acetyl-alpha-D-glucosamine | CHEBI:44278 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57776 | N-acetyl-alpha-D-glucosamine 1-phosphate(2-) | CHEBI:57776 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137594 | N-acetyl-alpha-D-muramate 1-phosphate(3-) | CHEBI:137594 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63270 | N-acetyl-beta-D-galactosamine 6-sulfate(1-) | CHEBI:63270 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58826 | N-acetyl-beta-D-glucosamine 6-phosphate(2-) | CHEBI:58826 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15947 | N-acetyl-beta-D-glucosaminylamine | CHEBI:15947 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57857 | N-acetyl-beta-alaninate | CHEBI:57857 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64848 | N-acetyl-beta-muramate(1-) | CHEBI:64848 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58721 | N-acetyl-beta-muramate 6-phosphate | CHEBI:58721 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58705 | N-acetyl-beta-neuraminate | CHEBI:58705 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:746943 | N-acetylagmatine(1+) | CHEBI:746943 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16803 | N-acetylanthranilate | CHEBI:16803 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134408 | N-acetylcadaverine(1+) | CHEBI:134408 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74410 | N-acetylcysteamine | CHEBI:74410 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:125678 | N-acetyldopamine | CHEBI:125678 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747719 | N-acetyldopamine quinone | CHEBI:747719 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232307 | N-acetylfusarinine(1-) | CHEBI:232307 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61887 | N-acetylglycinate | CHEBI:61887 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16984 | N-acetylimidazole | CHEBI:16984 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15363 | N-acetylindoxyl | CHEBI:15363 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16050 | N-acetylisatin | CHEBI:16050 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16153 | N-acetyllactosamine | CHEBI:16153 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18177 | N-acetylphenylethylamine | CHEBI:18177 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58263 | N-acetylputrescinium | CHEBI:58263 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:46979 | N-acetylsphingosine | CHEBI:46979 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85375 | N-acetylsphingosine 1-phosphate(2-) | CHEBI:85375 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232086 | N-amidino-L-arginine(1+) | CHEBI:232086 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232115 | N-amidino-L-cysteine(1-) | CHEBI:232115 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232116 | N-amidino-L-isoleucine(1-) | CHEBI:232116 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232120 | N-amidino-L-leucine(1-) | CHEBI:232120 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232121 | N-amidino-L-methionine(1-) | CHEBI:232121 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232124 | N-amidino-L-tyrosine(1-) | CHEBI:232124 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232085 | N-amidino-L-valine(1-) | CHEBI:232085 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57833 | N-benzoyl-4-hydroxyanthranilate | CHEBI:57833 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36564 | N-benzoyl-4-methoxyanthranilate | CHEBI:36564 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57505 | N-benzoyl-D-argininium-4-nitroanilide(1+) | CHEBI:57505 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145107 | N-benzoyl-L-phenylalaninol | CHEBI:145107 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:606565 | N-benzoylglycinate | CHEBI:606565 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:41117 | N-benzylformamide | CHEBI:41117 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58558 | N-benzyloxycarbonyl-L-leucinate | CHEBI:58558 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:368997 | N-benzyloxycarbonylglycinate | CHEBI:368997 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747716 | N-beta-alanyldopamine quinone(1+) | CHEBI:747716 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:166900 | N-butanoyltyramine | CHEBI:166900 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58138 | N-caffeoylputrescinium(1+) | CHEBI:58138 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137152 | N-carbamoyl-D-methioninate | CHEBI:137152 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140758 | N-carbamoyl-D-phenylglycine(1-) | CHEBI:140758 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192535 | N-carbamoyl-L-alaninate | CHEBI:192535 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64772 | N-carbamoyl-L-cysteinate(1-) | CHEBI:64772 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233553 | N-carbamoyl-L-leucinate | CHEBI:233553 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137116 | N-carbamoyl-L-methioninate | CHEBI:137116 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192544 | N-carbamoyl-L-phenylalaninate | CHEBI:192544 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233554 | N-carbamoyl-L-tyrosinate | CHEBI:233554 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233497 | N-carbamoyl-L-valinate | CHEBI:233497 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11892 | N-carbamoyl-beta-alaninate | CHEBI:11892 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233552 | N-carbamoylglycinate | CHEBI:233552 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58318 | N-carbamoylputrescinium(1+) | CHEBI:58318 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57490 | N-carbamoylsarcosinate | CHEBI:57490 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17945 | N-cyclohexylformamide | CHEBI:17945 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229557 | N-deacetylisoipecoside aglycone(1+) | CHEBI:229557 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189538 | N-decanoyl-3-ketodihydrosphingosine | CHEBI:189538 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142692 | N-decanoyl-(2S)-hydroxyglycinate | CHEBI:142692 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142680 | N-decanoylglycinate | CHEBI:142680 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189542 | N-docosanoyl-3-ketodihydrosphingosine | CHEBI:189542 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67024 | N-docosanoyl-4-hydroxysphinganine | CHEBI:67024 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87410 | N-docosanoylglycinate | CHEBI:87410 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67021 | N-docosanoylsphinganine | CHEBI:67021 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72966 | N-docosanoylsphingosine | CHEBI:72966 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146196 | N-docosanoyltaurine(1-) | CHEBI:146196 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142693 | N-dodecanoyl-(2S)-hydroxyglycinate | CHEBI:142693 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142678 | N-dodecanoylglycinate | CHEBI:142678 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78001 | N-dodecanoylphytosphingosine | CHEBI:78001 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85261 | N-dodecanoylsphinganine | CHEBI:85261 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72956 | N-dodecanoylsphingosine | CHEBI:72956 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72960 | N-dodecanoylsphingosine 1-phosphate(2-) | CHEBI:72960 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132042 | N-dodecanoyltaurine(1-) | CHEBI:132042 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67029 | N-eicosanoyl-4-hydroxysphinganine | CHEBI:67029 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67027 | N-eicosanoylsphinganine | CHEBI:67027 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:44485 | N-ethylmaleimide | CHEBI:44485 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:44348 | N-ethylsuccinimide | CHEBI:44348 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58236 | N-feruloylglycinate | CHEBI:58236 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57809 | N-formyl-L-methioninate | CHEBI:57809 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233100 | N-formyl-L-methionyl-L-alaninate | CHEBI:233100 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233102 | N-formyl-L-methionyl-L-alanyl-L-serinate | CHEBI:233102 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194314 | N-formyl-L-methionyl-L-leucyl-L-phenylalaninate | CHEBI:194314 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233099 | N-formyl-L-methionyl-L-phenylalaninate | CHEBI:233099 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233103 | N-formyl-L-methionyl-L-serinate | CHEBI:233103 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18410 | N-formylanthranilate | CHEBI:18410 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57727 | N-formylmethanofuran(5-) | CHEBI:57727 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65074 | N-hexacosanoyl-C20-4-hydroxysphinganine | CHEBI:65074 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87414 | N-hexacosanoylglycinate | CHEBI:87414 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52980 | N-hexacosanoylphytosphingosine | CHEBI:52980 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52962 | N-hexacosanoylsphinganine | CHEBI:52962 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142655 | N-hexadecanoylglycinate | CHEBI:142655 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65107 | N-hexadecanoylphytosphingosine | CHEBI:65107 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67042 | N-hexadecanoylsphinganine | CHEBI:67042 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72959 | N-hexadecanoylsphingosine | CHEBI:72959 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72963 | N-hexadecanoylsphingosine 1-phosphate(2-) | CHEBI:72963 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132045 | N-hexadecanoyltaurine(1-) | CHEBI:132045 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76226 | N-hexanoyldihydroceramide | CHEBI:76226 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133580 | N-hexanoylglycinate | CHEBI:133580 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88095 | N-hexanoylphytosphingosine | CHEBI:88095 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88096 | N-hexanoylphytosphingosine 1-phosphate(2-) | CHEBI:88096 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82959 | N-hexanoylsphingosine 1-phosphate(2-) | CHEBI:82959 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:166901 | N-hexanoyltyramine | CHEBI:166901 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17931 | N-hydroxy-2-acetamidofluorene | CHEBI:17931 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131928 | N-hydroxy-2-methylpropanamine | CHEBI:131928 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16434 | N-hydroxy-4-acetylaminobiphenyl | CHEBI:16434 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134664 | N-hydroxy-L-dihomomethioninate | CHEBI:134664 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134672 | N-hydroxy-L-hexahomomethioninate | CHEBI:134672 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61131 | N-hydroxy-L-isoleucinate | CHEBI:61131 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134670 | N-hydroxy-L-pentahomomethioninate | CHEBI:134670 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58726 | N-hydroxy-L-phenylalaninate | CHEBI:58726 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134668 | N-hydroxy-L-tetrahomomethioninate | CHEBI:134668 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134666 | N-hydroxy-L-trihomomethioninate | CHEBI:134666 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58547 | N-hydroxy-L-tyrosinate | CHEBI:58547 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61140 | N-hydroxy-L-valinate | CHEBI:61140 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194307 | N-hydroxyguanidinium | CHEBI:194307 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231920 | N-hydroxymethanethioamide | CHEBI:231920 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180909 | N-hydroxyputrescine(1+) | CHEBI:180909 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189541 | N-icosanoyl-3-ketodihydrosphingosine | CHEBI:189541 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87391 | N-icosanoylglycinate | CHEBI:87391 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72962 | N-icosanoylsphingosine | CHEBI:72962 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132048 | N-icosanoyltaurine(1-) | CHEBI:132048 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17247 | N-isopropylammelide | CHEBI:17247 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74958 | N-isovaleryl-L-homoserine lactone | CHEBI:74958 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133611 | N-isovalerylglycinate | CHEBI:133611 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189537 | N-lauroyl-3-ketodihydrosphingosine | CHEBI:189537 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16872 | N-malonylanthranilate | CHEBI:16872 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195481 | N-methyl-2-methylpropan-1-aminium | CHEBI:195481 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17738 | N-methyl-2-oxoglutaramate | CHEBI:17738 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231779 | N-methyl-3-hydroxy-4,5-dimethoxyphenethylaminium | CHEBI:231779 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231773 | N-methyl-3-methoxytyraminium | CHEBI:231773 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231775 | N-methyl-3,4-dihydroxy-5-methoxyphenethylaminium | CHEBI:231775 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231777 | N-methyl-4-hydroxy-3,5-dimethoxyphenethylaminium | CHEBI:231777 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189003 | N-methyl-5,6-dihydroxyindole | CHEBI:189003 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15733 | N-methylaniline | CHEBI:15733 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36557 | N-methylanthranilate | CHEBI:36557 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134217 | N-methylbulbocapnine(1+) | CHEBI:134217 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189001 | N-methyldopaminechrome | CHEBI:189001 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57781 | N-methylethanolaminium phosphate(1-) | CHEBI:57781 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:7438 | N-methylformamide | CHEBI:7438 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15860 | N-methylhexanamide | CHEBI:15860 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231781 | N-methylmescalinium | CHEBI:231781 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58039 | N-methylputrescinium(2+) | CHEBI:58039 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15761 | N-methylpyridinium | CHEBI:15761 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58155 | N-methyltyraminium | CHEBI:58155 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189536 | N-myristoyl-3-ketodihydrosphingosine | CHEBI:189536 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86500 | N-myristoylglycinate | CHEBI:86500 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72019 | N-octacosanoylsphinganine | CHEBI:72019 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67035 | N-octadecanoyl-4-hydroxysphinganine | CHEBI:67035 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:172405 | N-octadecanoyl-C17-sphingosine | CHEBI:172405 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134041 | N-octadecanoylglycinate | CHEBI:134041 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72961 | N-octadecanoylsphingosine | CHEBI:72961 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189539 | N-octanoyl-3-ketodihydrosphingosine | CHEBI:189539 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142691 | N-octanoyl-(2S)-hydroxyglycinate | CHEBI:142691 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143722 | N-octanoylanthranilate | CHEBI:143722 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82841 | N-octanoyldihydrosphingosine | CHEBI:82841 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142681 | N-octanoylglycinate | CHEBI:142681 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82842 | N-octanoylphytosphingosine | CHEBI:82842 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:45815 | N-octanoylsphingosine | CHEBI:45815 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85376 | N-octanoylsphingosine 1-phosphate(2-) | CHEBI:85376 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67033 | N-octodecanoylsphinganine | CHEBI:67033 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83021 | n-octyl sulfate | CHEBI:83021 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189534 | N-palmitoyl-3-ketodihydrosphingosine | CHEBI:189534 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149699 | N-palmitoyl-L-phenylalanine(1-) | CHEBI:149699 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134058 | N-palmitoyl dopamine | CHEBI:134058 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82810 | N-palmitoylhexadecasphinganine | CHEBI:82810 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28902 | N-phenylhydroxylamine | CHEBI:28902 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58092 | N-phosphocreatinate(2-) | CHEBI:58092 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57838 | N-phosphonatotaurocyamine(2-) | CHEBI:57838 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136704 | N-propanoyl-L-methioninate | CHEBI:136704 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231795 | N-propanoyltaurine(1-) | CHEBI:231795 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71980 | N-retinylidene-N-retinylethanolamine | CHEBI:71980 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15927 | N-ribosylnicotinamide | CHEBI:15927 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189540 | N-stearoyl-3-ketodihydrosphingosine | CHEBI:189540 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149700 | N-stearoyl-L-phenylalanine(1-) | CHEBI:149700 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82811 | N-stearoylhexadecasphinganine | CHEBI:82811 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132047 | N-stearoyltaurine(1-) | CHEBI:132047 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189543 | N-tetracosanoyl-3-ketodihydrosphingosine | CHEBI:189543 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74167 | N-tetracosanoyl-C17-sphingosine | CHEBI:74167 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52979 | N-tetracosanoylphytosphingosine | CHEBI:52979 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52961 | N-tetracosanoylsphinganine | CHEBI:52961 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72965 | N-tetracosanoylsphingosine | CHEBI:72965 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132049 | N-tetracosanoyltaurine(1-) | CHEBI:132049 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142694 | N-tetradecanoyl-(2S)-hydroxyglycinate | CHEBI:142694 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67045 | N-tetradecanoylsphinganine | CHEBI:67045 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132043 | N-tetradecanoyltaurine(1-) | CHEBI:132043 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177872 | N-trans-cinnamoyltyramine | CHEBI:177872 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70105 | N-trans-sinapoyltyramine | CHEBI:70105 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146197 | N-tricosanoyltaurine(1-) | CHEBI:146197 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:178090 | N4-methylcytidine | CHEBI:178090 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231320 | NK13650 A(3-) | CHEBI:231320 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231317 | NK13650 B(2-) | CHEBI:231317 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:14649 | NMN(-) | CHEBI:14649 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90832 | NMNH(2-) | CHEBI:90832 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143149 | N,N'-diacetylchitobionate | CHEBI:143149 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68669 | N,N-diacetyllegionaminate | CHEBI:68669 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134665 | N,N-dihydroxy-L-dihomomethioninate | CHEBI:134665 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134673 | N,N-dihydroxy-L-hexahomomethioninate | CHEBI:134673 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61133 | N,N-dihydroxy-L-isoleucinate | CHEBI:61133 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134671 | N,N-dihydroxy-L-pentahomomethioninate | CHEBI:134671 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58727 | N,N-dihydroxy-L-phenylalaninate | CHEBI:58727 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134669 | N,N-dihydroxy-L-tetrahomomethioninate | CHEBI:134669 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134667 | N,N-dihydroxy-L-trihomomethioninate | CHEBI:134667 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57270 | N,N-dihydroxy-L-tyrosinate | CHEBI:57270 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61142 | N,N-dihydroxy-L-valinate | CHEBI:61142 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15783 | N,N-dimethyl-1,4-phenylenediamine | CHEBI:15783 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231780 | N,N-dimethyl-3-hydroxy-4,5-dimethoxyphenethylaminium | CHEBI:231780 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231774 | N,N-dimethyl-3-methoxytyraminium | CHEBI:231774 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231776 | N,N-dimethyl-3,4-dihydroxy-5-methoxyphenethylamium | CHEBI:231776 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231778 | N,N-dimethyl-4-hydroxy-3,5-dimethoxyphenethylaminium | CHEBI:231778 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59990 | N,N-dimethyl-4-nitrosoaniline | CHEBI:59990 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193108 | N,N-dimethyl-cadaverine(+2) | CHEBI:193108 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16269 | N,N-dimethylaniline | CHEBI:16269 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17735 | N,N-dimethylaniline N-oxide | CHEBI:17735 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231772 | N,N-dimethyldopaminium | CHEBI:231772 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58641 | N,N-dimethylethanolamine phosphate(1-) | CHEBI:58641 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17741 | N,N-dimethylformamide | CHEBI:17741 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231782 | N,N-dimethylmescalinium | CHEBI:231782 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189587 | N,N-dimethylsphingosine(1+) | CHEBI:189587 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231770 | N,N-dimethyltyraminium | CHEBI:231770 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143150 | N,N',N''-triacetylchitotrionate | CHEBI:143150 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143144 | N,N',N''-triacetylchitotriono-1,5-lactone | CHEBI:143144 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143151 | N,N',N'',N'''-tetraacetylchitotetraonate | CHEBI:143151 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143143 | N,N',N'',N'''-tetraacetylchitotetraono-1,5-lactone | CHEBI:143143 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143788 | N(1)-(5-phospho-beta-D-ribosyl)glycinamide(1-) | CHEBI:143788 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229577 | N(1)-[(S)-3-amino-3-carboxypropyl]agmatine(2+) | CHEBI:229577 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229591 | N(1)-acetyl-N(1)-hydroxyputrescine(1+) | CHEBI:229591 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:230463 | N(1)-acetyl-sym-homospermidinium(2+) | CHEBI:230463 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58324 | N(1)-acetylspermidinium(2+) | CHEBI:58324 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58101 | N(1)-acetylsperminium(3+) | CHEBI:58101 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64335 | N(1)-aminopropylagmatine(3+) | CHEBI:64335 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58550 | N(1),N(12)-diacetylsperminium(2+) | CHEBI:58550 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232336 | N(1),N(5),N(10)-(E)-tri-p-coumaroylspermidine | CHEBI:232336 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232335 | N(1),N(5),N(10)-tri-((E)-5-hydroxyferuloyl)-spermidine | CHEBI:232335 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232324 | N(1),N(5),N(10)-tris-(E)-caffeoyl spermidine | CHEBI:232324 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232326 | N(1),N(5),N(10)-tris-(E)-feruloyl spermidine | CHEBI:232326 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85007 | N(1),N(8)-bis(coumaroyl)spermidine(1+) | CHEBI:85007 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85006 | N(1),N(8)-bis(sinapoyl)-spermidine(1+) | CHEBI:85006 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143278 | N(2)-[4-(2,4-dichlorophenoxy)butanoyl]-L-glutamine(1-) | CHEBI:143278 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228167 | N(2)-(1-deoxy-beta-D-fructopyranos-1-yl)-L-lysinium(1+) | CHEBI:228167 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143557 | N(2)-[(2E)-3-methylhex-2-enoyl]-L-glutaminate | CHEBI:143557 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58241 | N(2)-(3-carboxylatopropionyl)-L-arginine(1-) | CHEBI:58241 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58862 | N(2)-(3-carboxylatopropionyl)-L-citrullinate | CHEBI:58862 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231745 | N(2)-[(3R)-3-(hexadecanoyloxy)hexadecanoyl]-glycinate | CHEBI:231745 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231743 | N(2)-[(3R)-3-hydroxyhexadecanoyl]-glycinate | CHEBI:231743 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143158 | N(2)-(4-aminobutanoyl)-L-argininium | CHEBI:143158 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143159 | N(2)-(4-aminobutanoyl)-L-lysinium | CHEBI:143159 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143160 | N(2)-(4-aminobutanoyl)-L-ornithine(1+) | CHEBI:143160 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58552 | N(2')-acetylgentamycin C1a(4+) | CHEBI:58552 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147286 | N(2)-formyl-N(1)-(5-phospho-beta-D-ribosyl)glycinamide(2-) | CHEBI:147286 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58310 | N(2)-phenylacetyl-L-glutaminate | CHEBI:58310 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58514 | N(2)-succinyl-L-ornithinate(1-) | CHEBI:58514 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57722 | N(2),N(5)-dibenzoyl-L-ornithinate | CHEBI:57722 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57758 | N(3)-(carboxylatoformyl)-L-2,3-diaminopropionate(1-) | CHEBI:57758 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84330 | N(3)-fumaroyl-(S)-2,3-diaminopropanoate | CHEBI:84330 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146133 | N(4)-acetyl-2'-deoxycytidine | CHEBI:146133 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70989 | N(4)-acetylcytidine | CHEBI:70989 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149643 | N(4)-acetylcytidine 5'-monophosphate(2-) | CHEBI:149643 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82770 | N(4)-aminopropylspermidine(4+) | CHEBI:82770 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82772 | N(4)-aminopropylspermine(5+) | CHEBI:82772 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82771 | N(4)-bis(aminopropyl)spermidine(5+) | CHEBI:82771 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58119 | N(4)-phosphonatoagmatine(1-) | CHEBI:58119 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142972 | N(5)-[(S)-citryl]-D-ornithine(2-) | CHEBI:142972 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60107 | N(5)-[(hydroxyamino)(imino)methyl]-L-ornithinium(1+) | CHEBI:60107 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139073 | N(5)-phospho-L-glutamine(2-) | CHEBI:139073 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228168 | N(6)-(1-deoxy-beta-D-fructopyranos-1-yl)-L-lysinium(1+) | CHEBI:228168 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144618 | N(6)-(3-O-phospho-D-erythrulosyl)-L-lysinium zwitterion | CHEBI:144618 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144611 | N(6)-(3-O-phospho-D-ribulosyl)-L-lysinium zwitterion | CHEBI:144611 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64643 | N(6)-[(3R)-3-methyl-D-ornithyl]-L-lysine(2+) | CHEBI:64643 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144617 | N(6)-(D-erythrulosyl)-L-lysinium zwitterion | CHEBI:144617 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144590 | N(6)-(D-ribulosyl)-L-lysinium zwitterion | CHEBI:144590 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62881 | N(6)-(Delta(2)-isopentenyl)adenosine | CHEBI:62881 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57526 | N(6)-(dimethylallyl)adenosine 5'-phosphate(2-) | CHEBI:57526 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58390 | N(6')-acetylkanamycin B(4+) | CHEBI:58390 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233530 | N(6)-hydroxy-dAMP(2-) | CHEBI:233530 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144842 | N(6)-methyl-AMP(2-) | CHEBI:144842 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58202 | N(6)-methyl-L-lysinium(1+) | CHEBI:58202 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169976 | N(6)-methyl-dAMP(2-) | CHEBI:169976 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:21891 | N(6)-methyladenosine | CHEBI:21891 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229469 | N(6),2'-O-dimethyladenosine | CHEBI:229469 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235457 | N(6),N(6)-dimethyl-AMP(2-) | CHEBI:235457 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193107 | N(6),N(6)-dimethyl-L-lysinium | CHEBI:193107 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28284 | N(6),N(6)-dimethyladenosine | CHEBI:28284 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58535 | N(8)-acetylspermidinium(2+) | CHEBI:58535 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149592 | N(8),N'(8)-citryl-bis(spermidine) (+3) | CHEBI:149592 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64854 | N(alpha)-acetyl-L-lysine methyl ester(1+) | CHEBI:64854 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143207 | N(delta)-hydroxy-N(omega)-methyl-L-argininium | CHEBI:143207 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143210 | N(delta)-hydroxy-N(omega)-methyl-L-citrulline zwitterion | CHEBI:143210 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143209 | N(delta)-hydroxy-N(omega)-methyl-N(omega)-nitroso-L-citrulline zwitterion | CHEBI:143209 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144928 | N(delta)-methyl-L-argininium | CHEBI:144928 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144929 | N(omega)-hydroxy-N(delta)-methyl-L-argininium | CHEBI:144929 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58477 | N(omega)-phosphonato-L-arginine | CHEBI:58477 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58326 | N(omega),N(omega)-dimethyl-L-argininium(1+) | CHEBI:58326 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192561 | N(tele)-methyl-trans-urocanate | CHEBI:192561 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58600 | N(tele)-methylhistaminium | CHEBI:58600 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:7466 | nandrolone | CHEBI:7466 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17435 | naphthalene-1,2-diol | CHEBI:17435 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133723 | naphthalene-1,2,4,8-tetrol | CHEBI:133723 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18365 | naphthalene-1,3,6,8-tetrol | CHEBI:18365 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18393 | naphthalene-1,3,8-triol | CHEBI:18393 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76801 | narbomycin(1+) | CHEBI:76801 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29650 | narbonolide | CHEBI:29650 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747514 | naringenin 4'-O-phosphate(2-) | CHEBI:747514 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28327 | naringenin 7-O-beta-D-glucoside | CHEBI:28327 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747513 | naringenin 7-O-phosphate(2-) | CHEBI:747513 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:152055 | nataloe-emodin(1-) | CHEBI:152055 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192799 | N‐beta‐alanyldopamine(1+) | CHEBI:192799 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65076 | neamine(4+) | CHEBI:65076 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73679 | nebramycin 5'(5+) | CHEBI:73679 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29651 | neoabietadiene | CHEBI:29651 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147417 | neocasomorphin(1-) | CHEBI:147417 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:152 | (+)-neodihydrocarveol | CHEBI:152 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:158 | (-)-neodihydrocarveol | CHEBI:158 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:153 | (-)-neoisodihydrocarveol | CHEBI:153 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50232 | (+)-neoisodihydrocarveol | CHEBI:50232 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15402 | (+)-neomenthol | CHEBI:15402 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77353 | neomethymycin(1+) | CHEBI:77353 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70859 | neopentalenolactone D(1-) | CHEBI:70859 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77350 | neopikromycin(1+) | CHEBI:77350 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194191 | neoverrucosan-5beta-ol | CHEBI:194191 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190705 | neurotensin(1-10)(1+) | CHEBI:190705 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190704 | neurotensin(1-11)(1+) | CHEBI:190704 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147363 | neurotensin (1-12)(1+) | CHEBI:147363 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147394 | neurotensin (1-7)(1-) | CHEBI:147394 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147362 | neurotensin(1+) | CHEBI:147362 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192756 | nevadensin-7-olate | CHEBI:192756 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138166 | nezukol | CHEBI:138166 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49786 | nickel(2+) | CHEBI:49786 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57502 | nicotinate D-ribonucleotide(2-) | CHEBI:57502 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145950 | nigerone | CHEBI:145950 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232329 | nitarsone (III) | CHEBI:232329 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27798 | nitrobenzene | CHEBI:27798 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74164 | nitrocyclohexane | CHEBI:74164 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16268 | nitroethane | CHEBI:16268 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28787 | nitroglycerin | CHEBI:28787 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27986 | nitrosobenzene | CHEBI:27986 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84879 | nitroxyl | CHEBI:84879 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141048 | nocamycin E(2-) | CHEBI:141048 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141049 | nocamycin I(1-) | CHEBI:141049 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77658 | nocardicin A(2-) | CHEBI:77658 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84342 | nogalaviketone(1-) | CHEBI:84342 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84897 | nogalonate(2-) | CHEBI:84897 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78796 | nonadecanoate | CHEBI:78796 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35986 | nonan-1-ol | CHEBI:35986 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77927 | nonan-2-one | CHEBI:77927 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84268 | nonanal | CHEBI:84268 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16111 | nonane-4,6-dione | CHEBI:16111 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84062 | nonyl palmitate | CHEBI:84062 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157690 | nonyl sulfate(1-) | CHEBI:157690 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81377 | (+)-nootkatone | CHEBI:81377 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146018 | nor-toralactone | CHEBI:146018 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134001 | norbelladine(1+) | CHEBI:134001 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77977 | noreugenin(1-) | CHEBI:77977 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193063 | norlichexanthone(1-) | CHEBI:193063 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145839 | norrubrofusarin(1-) | CHEBI:145839 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194093 | norsalsolinol(1+) | CHEBI:194093 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71533 | norsolorinate(1-) | CHEBI:71533 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77904 | norsolorinic acid anthrone(1-) | CHEBI:77904 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73237 | (-)-noscapine | CHEBI:73237 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145685 | notoamide C | CHEBI:145685 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145686 | notoamide D | CHEBI:145686 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77149 | notoginsenoside R1 | CHEBI:77149 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77354 | novamethymycin(1+) | CHEBI:77354 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77351 | novapikromycin(1+) | CHEBI:77351 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73953 | novobiocic acid(1-) | CHEBI:73953 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71339 | novobiocin(1-) | CHEBI:71339 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156460 | novofumigatonin | CHEBI:156460 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15574 | nuatigenin | CHEBI:15574 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15575 | nuatigenin 3-beta-D-glucopyranoside | CHEBI:15575 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747584 | O-(ergostan-3beta-yl)-glycine(1+) | CHEBI:747584 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57589 | O-acetyl-L-carnitine | CHEBI:57589 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232445 | O-acetylandilesin A | CHEBI:232445 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:21949 | O-butanoyl-L-carnitine | CHEBI:21949 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234543 | O-chloroisoindolinone-L-homoserine zwitterion | CHEBI:234543 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28054 | o-cresol | CHEBI:28054 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28717 | O-decanoyl-L-carnitine | CHEBI:28717 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58037 | O-demethylpuromycin(1+) | CHEBI:58037 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195216 | O-glutamyl-N(6)-hydroxy-L-lysine zwitterion | CHEBI:195216 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77087 | O-hexadecanedioyl-L-carnitine(1-) | CHEBI:77087 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84834 | O-hexanoyl-L-carnitine | CHEBI:84834 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84838 | O-isobutyryl-L-carnitine | CHEBI:84838 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234574 | O-isoindolinone-D-homoserine zwitterion | CHEBI:234574 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234544 | O-isoindolinone-L-homoserine zwitterion | CHEBI:234544 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77086 | O-lauroyl-L-carnitine | CHEBI:77086 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:4918 | O-methyleugenol | CHEBI:4918 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59128 | O-methylsalicylate | CHEBI:59128 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84644 | O-octadecanoyl-L-carnitine | CHEBI:84644 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18102 | O-octanoyl-L-carnitine | CHEBI:18102 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16162 | o-orsellinate | CHEBI:16162 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57548 | o-orsellinate depsidate(1-) | CHEBI:57548 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17490 | O-palmitoyl-L-carnitine | CHEBI:17490 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57590 | O-phosphonato-L-homoserine(2-) | CHEBI:57590 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57524 | O-phosphonato-L-serine(2-) | CHEBI:57524 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58675 | O-phosphonato-L-threonine(2-) | CHEBI:58675 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58190 | O-phosphonatoethanaminium(1-) | CHEBI:58190 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58680 | O-phosphonatooxy-D-serine(2-) | CHEBI:58680 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60080 | O-phosphoviomycin(1+) | CHEBI:60080 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57661 | O-succinyl-L-homoserinate(1-) | CHEBI:57661 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136856 | O-succinyl-L-serinate(1-) | CHEBI:136856 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84634 | O-tetradecanoyl-L-carnitine | CHEBI:84634 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27434 | o-tolualdehyde | CHEBI:27434 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62338 | O(4)-phosphonato-L-tyrosine(2-) | CHEBI:62338 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169975 | O(6)-methyl-dGMP(2-) | CHEBI:169975 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80880 | Obtusifolin | CHEBI:80880 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747548 | obtusifolin 2-O-phosphate(2-) | CHEBI:747548 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17791 | obtusifoliol | CHEBI:17791 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:166829 | ochratoxin A(1-) | CHEBI:166829 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192526 | ochratoxin B(1-) | CHEBI:192526 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192527 | ochratoxin alpha(1-) | CHEBI:192527 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28243 | octacosan-1-ol | CHEBI:28243 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31002 | octacosanoate | CHEBI:31002 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32154 | octadecan-1-ol | CHEBI:32154 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17034 | octadecanal | CHEBI:17034 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:34900 | octadecanamide | CHEBI:34900 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195453 | octan-1-aminium | CHEBI:195453 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17935 | octanal | CHEBI:17935 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142682 | octanamide | CHEBI:142682 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87495 | octyl acetate | CHEBI:87495 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156236 | octyl benzoate | CHEBI:156236 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:41128 | octyl beta-D-glucopyranoside | CHEBI:41128 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747029 | octyl docosanoate | CHEBI:747029 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747030 | octyl icosanoate | CHEBI:747030 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747031 | octyl octadecanoate | CHEBI:747031 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84059 | octyl palmitate | CHEBI:84059 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747032 | octyl tetradecanoate | CHEBI:747032 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57933 | oleandomycin(1+) | CHEBI:57933 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57607 | oleandomycin 2'-O-phosphate(1-) | CHEBI:57607 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82828 | oleanolate | CHEBI:82828 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142488 | oleanolate 3-O-beta-D-glucoside | CHEBI:142488 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82827 | oleanolic aldehyde | CHEBI:82827 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:7747 | oleuropein | CHEBI:7747 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139162 | oleuropein aglycone | CHEBI:139162 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66960 | olivetol | CHEBI:66960 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66950 | olivetolate | CHEBI:66950 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76610 | omega-hydroxytetracosanoate | CHEBI:76610 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76044 | omega-hydroxytriacontanoate | CHEBI:76044 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:7775 | ononin | CHEBI:7775 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167548 | ophiobolin C | CHEBI:167548 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78293 | ophiobolin F | CHEBI:78293 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234490 | ophiocerate | CHEBI:234490 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189750 | Ophthalmate | CHEBI:189750 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16536 | orcinol | CHEBI:16536 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145992 | orlandin(1-) | CHEBI:145992 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195254 | orobanchol | CHEBI:195254 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195257 | orobanchol ABC-rings | CHEBI:195257 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747526 | orolyxin A 7-O-phosphate(2-) | CHEBI:747526 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188927 | ortho-quinone methide | CHEBI:188927 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78256 | oryzalexin D | CHEBI:78256 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78259 | oryzalexin E | CHEBI:78259 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81485 | osthenol | CHEBI:81485 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30623 | oxalate(2-) | CHEBI:30623 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57927 | oxaloacetate 4-methyl ester | CHEBI:57927 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57824 | oxalurate | CHEBI:57824 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28891 | oxanthrene | CHEBI:28891 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86012 | oxetanocin A | CHEBI:86012 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85720 | oxetanocin A 4-phosphate(2-) | CHEBI:85720 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18015 | oxidized Latia luciferin | CHEBI:18015 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:41487 | oxidized Oplophorus luciferin | CHEBI:41487 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16792 | oxidized Photinus luciferin | CHEBI:16792 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138275 | oxidized Renilla luciferin(1-) | CHEBI:138275 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57935 | oxidized Watasenia luciferin(2-) | CHEBI:57935 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17121 | oxomalonate(2-) | CHEBI:17121 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:7870 | Oxyresveratrol | CHEBI:7870 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747533 | oxyresveratrol 3-phosphate(2-) | CHEBI:747533 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747532 | oxyresveratrol 4'-phosphate(2-) | CHEBI:747532 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50022 | p-aminophenylarsonous acid | CHEBI:50022 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:25822 | p-cumate | CHEBI:25822 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28768 | p-cymene | CHEBI:28768 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:69441 | p-methoxyphenol | CHEBI:69441 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28617 | p-tolualdehyde | CHEBI:28617 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191154 | P-toluamide | CHEBI:191154 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28856 | p-toluate | CHEBI:28856 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180461 | PF1022A | CHEBI:180461 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180462 | PF1022B | CHEBI:180462 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180463 | PF1022C | CHEBI:180463 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180464 | PF1022D | CHEBI:180464 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180465 | PF1022F | CHEBI:180465 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71464 | palmitoyl ethanolamide | CHEBI:71464 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87048 | palmitoyllipid A(4-) | CHEBI:87048 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84080 | palmityl laurate | CHEBI:84080 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75584 | palmityl palmitate | CHEBI:75584 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75631 | palmityl stearate | CHEBI:75631 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231493 | palustrol | CHEBI:231493 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16753 | pantetheine | CHEBI:16753 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:46195 | paracetamol | CHEBI:46195 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27827 | paraoxon | CHEBI:27827 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63460 | parkeol | CHEBI:63460 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233202 | paromomycin(5+) | CHEBI:233202 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:7940 | patchouli alcohol | CHEBI:7940 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144777 | pelargonidin(1-) | CHEBI:144777 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58640 | pelargonidin 3-O-(6-O-caffeoyl-beta-D-glucoside) 5-O-beta-D-glucoside betaine | CHEBI:58640 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193099 | pelargonidin 3-O-beta-D-galactoside betaine | CHEBI:193099 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144778 | pelargonidin 3-O-beta-D-glucoside betaine | CHEBI:144778 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60001 | pelargonidin 3-O-rutinoside 5-O-beta-D-glucoside betaine | CHEBI:60001 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60048 | pelargonidin 3-O-rutinoside betaine | CHEBI:60048 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177897 | penichrysol | CHEBI:177897 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58408 | penicillin N(1-) | CHEBI:58408 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:209256 | Penifulvin A | CHEBI:209256 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193559 | penigequinolone A | CHEBI:193559 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193560 | penigequinolone B | CHEBI:193560 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188937 | penilactone A | CHEBI:188937 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188936 | penilactone B(1-) | CHEBI:188936 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188934 | penilactone D(2-) | CHEBI:188934 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188935 | peniphenone D(1-) | CHEBI:188935 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:181572 | Peniprequinolone | CHEBI:181572 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58217 | pentachlorophenolate | CHEBI:58217 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77468 | pentadecan-1-ol | CHEBI:77468 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17302 | pentadecanal | CHEBI:17302 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78795 | pentadecanoate | CHEBI:78795 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:25877 | pentaerythritol dinitrate | CHEBI:25877 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:25879 | pentaerythritol tetranitrate | CHEBI:25879 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63244 | pentalen-13-al | CHEBI:63244 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63243 | pentalen-13-ol | CHEBI:63243 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68649 | pentalenate | CHEBI:68649 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17251 | pentalenene | CHEBI:17251 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70790 | pentalenolactone(1-) | CHEBI:70790 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70787 | pentalenolactone D(1-) | CHEBI:70787 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70788 | pentalenolactone E(1-) | CHEBI:70788 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70789 | pentalenolactone F(1-) | CHEBI:70789 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195516 | pentan-1-aminium | CHEBI:195516 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16472 | pentan-2-one | CHEBI:16472 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195457 | pentan-3-aminium | CHEBI:195457 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77519 | pentan-3-ol | CHEBI:77519 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87755 | pentan-3-one | CHEBI:87755 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84069 | pentanal | CHEBI:84069 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16459 | pentanamide | CHEBI:16459 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:135114 | pentrinitrol | CHEBI:135114 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87362 | pentyl acetate | CHEBI:87362 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87373 | pentyl propanoate | CHEBI:87373 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157687 | pentyl sulfate(1-) | CHEBI:157687 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144779 | peonidin(1-) | CHEBI:144779 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193098 | peonidin 3-O-beta-D-galactoside betaine | CHEBI:193098 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144780 | peonidin 3-O-beta-D-glucoside betaine | CHEBI:144780 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:42530 | peracetic acid | CHEBI:42530 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232088 | peramine(1+) | CHEBI:232088 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145550 | peregrinol | CHEBI:145550 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156305 | pestalodiol | CHEBI:156305 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144436 | petiolaroside(1-) | CHEBI:144436 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142778 | petrobactin(1+) | CHEBI:142778 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193101 | petunidin(1-) | CHEBI:193101 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193102 | petunidin 3-O-beta-D-galactoside betaine | CHEBI:193102 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193103 | petunidin 3-O-beta-D-glucoside betaine | CHEBI:193103 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232032 | phaeomoniecin D(1-) | CHEBI:232032 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17465 | phaseollidin hydrate | CHEBI:17465 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133147 | Phe-Arg(1+) | CHEBI:133147 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:8050 | phenacetin | CHEBI:8050 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16760 | phenanthrene-3,4-diol | CHEBI:16760 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20814 | phenanthrene-9,10-diol | CHEBI:20814 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62248 | phenazine-1-carboxylate | CHEBI:62248 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131980 | phenazine-1,6-dicarboxylate | CHEBI:131980 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36674 | phenazine | CHEBI:36674 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31988 | phenethyl acetate | CHEBI:31988 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156233 | phenethyl benzoate | CHEBI:156233 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75992 | phenyl 5-phosphonato-alpha-D-ribofuranoside(2-) | CHEBI:75992 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193089 | phenyl phosphate(2-) | CHEBI:193089 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85289 | phenyl sulfate | CHEBI:85289 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16424 | phenylacetaldehyde | CHEBI:16424 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52052 | phenylacetone | CHEBI:52052 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60874 | phenylacetylglycine(1-) | CHEBI:60874 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36656 | phenylglyoxylate | CHEBI:36656 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233990 | phlegmacin(1-) | CHEBI:233990 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16331 | phloretate | CHEBI:16331 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747545 | phloretin 2'-O-phosphate(2-) | CHEBI:747545 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747543 | phloretin 4-O-phosphate(2-) | CHEBI:747543 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747544 | phloretin 4'-O-phosphate(2-) | CHEBI:747544 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16204 | phloroglucinol | CHEBI:16204 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156237 | phomopsene | CHEBI:156237 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17598 | phorbol 12,13-dibutanoate | CHEBI:17598 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17727 | phorbol 13-butanoate | CHEBI:17727 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16215 | phosphonate(2-) | CHEBI:16215 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58702 | phosphonatoenolpyruvate | CHEBI:58702 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57612 | phosphonatoguanidiniumylacetate(2-) | CHEBI:57612 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29920 | phosphoramidate | CHEBI:29920 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58038 | Photinus luciferin(1-) | CHEBI:58038 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17563 | phthalate(2-) | CHEBI:17563 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145110 | phyllostine | CHEBI:145110 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64795 | phytosphingosine 1-phosphate(1-) | CHEBI:64795 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64124 | phytosphingosine(1+) | CHEBI:64124 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28814 | piceatannol | CHEBI:28814 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747531 | piceatannol 3'-O-phosphate(2-) | CHEBI:747531 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747530 | piceatannol 4'-O-phosphate(2-) | CHEBI:747530 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232396 | piceatannolquinone | CHEBI:232396 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70505 | picrinine | CHEBI:70505 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:53168 | picrocrocin | CHEBI:53168 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76800 | pikromycin(1+) | CHEBI:76800 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:174456 | pilosin | CHEBI:174456 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36165 | pimelate(2-) | CHEBI:36165 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28157 | pinocembrin | CHEBI:28157 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:40 | (+)-pinoresinol | CHEBI:40 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67245 | (-)-pinoresinol | CHEBI:67245 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16535 | piperazine-2,5-dione | CHEBI:16535 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:589779 | piperidinium | CHEBI:589779 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17304 | piperitenone | CHEBI:17304 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:8240 | piperonal | CHEBI:8240 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180537 | piperonylate | CHEBI:180537 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:9691 | piperyline | CHEBI:9691 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67347 | (+)-pisatin | CHEBI:67347 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167487 | (+)-pisiferate | CHEBI:167487 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17332 | planteose | CHEBI:17332 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28026 | plastoquinol-9 | CHEBI:28026 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28377 | plastoquinone-9 | CHEBI:28377 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32023 | plaunotol | CHEBI:32023 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90896 | (-)-pluviatolide | CHEBI:90896 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138589 | pneumocysterol | CHEBI:138589 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192516 | polyporic acid anion(1-) | CHEBI:192516 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231461 | polytolypin(2-) | CHEBI:231461 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61323 | pratensein(1-) | CHEBI:61323 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63660 | pravastatin(1-) | CHEBI:63660 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232432 | preandiloid A | CHEBI:232432 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232433 | preandiloid B | CHEBI:232433 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232434 | preandiloid C | CHEBI:232434 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167511 | preasperterpenoid A | CHEBI:167511 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191389 | preaspterpenacid acid I | CHEBI:191389 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191390 | preaspterpenacid acid II | CHEBI:191390 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:69023 | preaustinoid A | CHEBI:69023 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:69026 | preaustinoid A1 | CHEBI:69026 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156343 | preaustinoid A2 | CHEBI:156343 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156346 | preaustinoid A3 | CHEBI:156346 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193520 | prefumagillin | CHEBI:193520 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63837 | pregn-5-ene-3,20-dione | CHEBI:63837 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16744 | pregna-4,9(11)-diene-3,20-dione | CHEBI:16744 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:8387 | Pregnanediol | CHEBI:8387 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16581 | pregnenolone | CHEBI:16581 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145044 | pregnenolone 3-beta-D-glucoside | CHEBI:145044 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133000 | pregnenolone sulfate(1-) | CHEBI:133000 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234383 | premithramycin B-lactone | CHEBI:234383 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234377 | premithramycin B(1-) | CHEBI:234377 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:46971 | premnaspirodiene | CHEBI:46971 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60968 | presilphiperfolan-8beta-ol | CHEBI:60968 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231805 | presphingofungin zwitterion | CHEBI:231805 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192548 | proatranorin I | CHEBI:192548 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192549 | proatranorin II | CHEBI:192549 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192550 | proatranorin III | CHEBI:192550 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192556 | proatranorin IV | CHEBI:192556 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145062 | probetaenone I | CHEBI:145062 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17026 | progesterone | CHEBI:17026 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28905 | prop-2-yn-1-ol | CHEBI:28905 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27976 | prop-2-ynal | CHEBI:27976 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:566825 | propan-1-aminium | CHEBI:566825 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17153 | propanal | CHEBI:17153 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32879 | propane | CHEBI:32879 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58933 | propanoyl phosphate(2-) | CHEBI:58933 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16052 | propene | CHEBI:16052 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:26307 | propionitrile | CHEBI:26307 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:425902 | propiophenone | CHEBI:425902 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:40116 | propyl acetate | CHEBI:40116 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89719 | propyl butyrate | CHEBI:89719 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89828 | propyl propionate | CHEBI:89828 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15364 | propynoate | CHEBI:15364 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38238 | prosolanapyrone II | CHEBI:38238 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63164 | prosolanapyrone III | CHEBI:63164 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57398 | prostaglandin A1(1-) | CHEBI:57398 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133393 | prostaglandin B1(1-) | CHEBI:133393 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57399 | prostaglandin C1(1-) | CHEBI:57399 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79010 | prostaglandin D1(1-) | CHEBI:79010 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57397 | prostaglandin E1(1-) | CHEBI:57397 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133084 | prostaglandin G1(1-) | CHEBI:133084 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90793 | prostaglandin H1(1-) | CHEBI:90793 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57403 | prostaglandin I2(1-) | CHEBI:57403 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77643 | protoaphin aglucone(1-) | CHEBI:77643 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90901 | protoasukamycin | CHEBI:90901 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156350 | protoaustinoid A | CHEBI:156350 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156380 | protoaustinoid B | CHEBI:156380 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:8588 | protodioscin | CHEBI:8588 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75951 | protopanaxatriol | CHEBI:75951 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16415 | protopine | CHEBI:16415 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147404 | prunetin-4'-O-beta-D-glucuronide(1-) | CHEBI:147404 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147405 | prunetin-5-O-beta-D-glucuronide(1-) | CHEBI:147405 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147403 | prunetin-5-olate | CHEBI:147403 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147407 | prunetin-C(8)-beta-D-glucuronide(2-) | CHEBI:147407 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63282 | pseudaminate | CHEBI:63282 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78327 | pseudobaptigenin(1-) | CHEBI:78327 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132296 | pseudoephedrine(1+) | CHEBI:132296 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66878 | pseudooxynicotinium(1+) | CHEBI:66878 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61403 | psicosyllysine(1+) | CHEBI:61403 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27616 | psoralen | CHEBI:27616 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57934 | psychosine(1+) | CHEBI:57934 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17410 | pteridine-2,4,6,7-tetrol | CHEBI:17410 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229573 | puerarin(1-) | CHEBI:229573 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77663 | pulcherriminate(2-) | CHEBI:77663 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35596 | (+)-pulegone | CHEBI:35596 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60255 | puromycin(1+) | CHEBI:60255 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50432 | putrebactin | CHEBI:50432 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71266 | pyrazine-2-carboxylate | CHEBI:71266 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142636 | pyriculariol | CHEBI:142636 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80728 | pyriculol | CHEBI:80728 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16364 | pyridine-2,5-diol | CHEBI:16364 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17681 | pyridine-2,6-diol | CHEBI:17681 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28345 | pyridine-3-carbaldehyde | CHEBI:28345 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29136 | pyridine N-oxide | CHEBI:29136 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137549 | pyridinestrone-3-carboxylate | CHEBI:137549 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138330 | pyridinium-3-carboxylate-5-thiocarboxylate mononucleotide(3-) | CHEBI:138330 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137353 | pyridinium-3,5-biscarboxylate mononucleotide(3-) | CHEBI:137353 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137372 | pyridinium-3,5-bisthiocarboxylate mononucleotide(3-) | CHEBI:137372 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:597326 | pyridoxal 5'-phosphate(2-) | CHEBI:597326 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58451 | pyridoxamine 5'-phosphate(1-) | CHEBI:58451 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57761 | pyridoxaminium(1+) | CHEBI:57761 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58589 | pyridoxine 5'-phosphate(2-) | CHEBI:58589 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72290 | pyrithiamine | CHEBI:72290 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52145 | pyrrolidinium ion | CHEBI:52145 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57694 | quercetin-7-olate | CHEBI:57694 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58353 | quercetin-7-olate 3,4'-bissulfate(3-) | CHEBI:58353 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169948 | quercetin 3-O-(6-O-malonyl-beta-D-glucoside)(2-) | CHEBI:169948 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144437 | quercetin 3-O-beta-D-glucopyranoside(1-) | CHEBI:144437 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747509 | quercetin 3'-O-phosphate(4-) | CHEBI:747509 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58254 | quercetin 3-sulfate(2-) | CHEBI:58254 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58305 | quercetin 3,3'-bissulfate(3-) | CHEBI:58305 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77984 | quercetin 3,3',7-trissulfate(4-) | CHEBI:77984 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194064 | quercetin 3',4'-dimethyl ether(2-) | CHEBI:194064 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144435 | quercetin 3,7-bis-O-alpha-L-rhamnoside(1-) | CHEBI:144435 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:187902 | quercetin 4'-O-beta-D-glucopyranoside(1-) | CHEBI:187902 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747510 | quercetin 4'-O-phosphate(4-) | CHEBI:747510 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58192 | quercitrin-7-olate | CHEBI:58192 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57676 | questin-2-olate | CHEBI:57676 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234006 | questinol(1-) | CHEBI:234006 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167519 | quiannulatate | CHEBI:167519 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167518 | quiannulatene | CHEBI:167518 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167137 | quillaic acid 28-beta-D-glucoside | CHEBI:167137 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167136 | quillate | CHEBI:167136 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19775 | quinaldate | CHEBI:19775 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29751 | (-)-quinate | CHEBI:29751 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137041 | quinine(1+) | CHEBI:137041 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48993 | quinolin-5-ol | CHEBI:48993 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48994 | quinolin-6-ol | CHEBI:48994 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48980 | quinolin-7-ol | CHEBI:48980 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48981 | quinolin-8-ol | CHEBI:48981 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29959 | quinolinate(2-) | CHEBI:29959 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:182576 | Quinolinone B | CHEBI:182576 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58563 | (R)-1-ammoniopropan-2-yl phosphate(1-) | CHEBI:58563 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:45616 | (R)-1-phenylethanol | CHEBI:45616 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15683 | (R)-10-hydroxyoctadecanoate | CHEBI:15683 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78423 | (R)-11-hydroxylaurate(1-) | CHEBI:78423 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49181 | (R)-1,2-didecanoylglycerol | CHEBI:49181 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28985 | (R)-1,2-epoxypropane | CHEBI:28985 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58737 | (R)-2-O-sulfonatolactate(2-) | CHEBI:58737 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75284 | (R)-2-(4-chloro-2-methylphenoxy)propanoate | CHEBI:75284 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58771 | (R)-2-(carboxylatomethyl)-5-oxo-2,5-dihydro-2-furoate | CHEBI:58771 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58692 | (R)-2-benzylsuccinate | CHEBI:58692 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57423 | (R)-2-ethylmalate(2-) | CHEBI:57423 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145660 | (R)-2-hydroxy-3-methylbutyrate | CHEBI:145660 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136593 | (R)-2-hydroxy-3-oxo-4-(phosphonatooxy)butanoate(3-) | CHEBI:136593 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:55535 | (R)-2-hydroxy-4-methylpentanoate | CHEBI:55535 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232384 | (R)-2-hydroxybutyrate | CHEBI:232384 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15801 | (R)-2-hydroxyglutarate(2-) | CHEBI:15801 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138635 | (R)-2-hydroxyhexadecanal | CHEBI:138635 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75927 | (R)-2-hydroxyhexadecanoate | CHEBI:75927 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75935 | (R)-2-hydroxylignocerate | CHEBI:75935 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57562 | (R)-2-hydroxyoctadecanoate | CHEBI:57562 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58458 | (R)-2-hydroxypropyl-CoM(1-) | CHEBI:58458 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50624 | (R)-2-methylbutan-1-ol | CHEBI:50624 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:760557 | (R)-2-methylbutanal | CHEBI:760557 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78222 | (R)-2-methylpyrrolidinium | CHEBI:78222 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64815 | [(R)-2,2,3-trimethyl-5-oxocyclopent-3-en-1-yl]acetate | CHEBI:64815 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49072 | (R)-2,3-dihydroxy-3-methylbutanoate | CHEBI:49072 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57958 | (R)-2,4-dihydroxy-3-oxobutanoate | CHEBI:57958 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10980 | (R)-3-(4-hydroxyphenyl)lactate | CHEBI:10980 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10979 | (R)-3-[(R)-3-hydroxybutanoyloxy]butanoate | CHEBI:10979 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18663 | (R)-3-chloro-1,2-propanediol | CHEBI:18663 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58538 | (R)-3-hydroxy-2-oxo-4-(phosphonatoooxy)butanoate | CHEBI:58538 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228257 | (R)-3-hydroxy-2-oxobutanoate | CHEBI:228257 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49257 | (R)-3-hydroxy-3-methyl-2-oxopentanoate | CHEBI:49257 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141211 | (R)-3-hydroxyisobutyrate | CHEBI:141211 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138588 | (R)-3-hydroxypentanoate | CHEBI:138588 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85635 | (R)-3-hydroxytetradecanoate | CHEBI:85635 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228255 | (R)-3-methyl-2-oxovalerate | CHEBI:228255 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11009 | (R)-3-phenyllactate | CHEBI:11009 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234340 | (R)-3-phenyllactyl-beta-D-glucose | CHEBI:234340 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82773 | (R)-3-phosphonatomevalonate(3-) | CHEBI:82773 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58738 | (R)-3-sulfolactate | CHEBI:58738 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57424 | (R)-3,3-dimethylmalate(2-) | CHEBI:57424 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136668 | (R)-3,4-dihydroxy-2-oxobutanoate | CHEBI:136668 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180943 | (R)-3,4-dihydroxymandelaldehyde | CHEBI:180943 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82774 | (R)-3,5-bisphosphonatomevalonate(5-) | CHEBI:82774 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57849 | (R)-4-dehydropantoate | CHEBI:57849 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16267 | (R)-4-hydroxymandelonitrile beta-D-glucoside | CHEBI:16267 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177302 | (R)-4'-phospho-S-sulfopantetheine(3-) | CHEBI:177302 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61294 | (R)-4-phosphonatopantoate(3-) | CHEBI:61294 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10986 | (R)-4'-phosphonatopantothenate(3-) | CHEBI:10986 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177300 | (R)-4'-phosphopantetheine sulfonate(3-) | CHEBI:177300 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137150 | (R)-5-[2-(methylthio)ethyl]hydantoin | CHEBI:137150 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188931 | (R)-5-methyl-tetronate | CHEBI:188931 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58146 | (R)-5-phosphonatomevalonate(3-) | CHEBI:58146 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231633 | (R)-6-O-methylnorprotosinomenium | CHEBI:231633 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141111 | (R)-N-acetyl-1-phenylethylamine | CHEBI:141111 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194343 | (R)-N-acetyl-S-benzyl-L-cysteine sulfoxide(1-) | CHEBI:194343 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194348 | (R)-N-acetyl-S-methyl-L-cysteine sulfoxide(1-) | CHEBI:194348 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57474 | (R)-S-lactoylglutathionate(1-) | CHEBI:57474 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177303 | (R)-S-sulfopantetheine(1-) | CHEBI:177303 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83096 | (R)-S(6)-acetyldihydrolipoamide | CHEBI:83096 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:212864 | (R)-Torosachrysone | CHEBI:212864 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15677 | (R)-(-)-allantoin | CHEBI:15677 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145806 | (R)-(+)-perillyl alcohol | CHEBI:145806 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85538 | (R)-(2-chloro-5-oxo-2,5-dihydro-2-furyl)acetate | CHEBI:85538 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84841 | (R)-acetoacetylcarnitine | CHEBI:84841 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71406 | (R)-adrenaline(1+) | CHEBI:71406 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51509 | (R)-benzoin | CHEBI:51509 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58825 | (R)-beta-alanopine(1-) | CHEBI:58825 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18146 | (R)-canadine | CHEBI:18146 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17159 | (R)-carnitinamide | CHEBI:17159 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84898 | (R)-crotonylcarnitine | CHEBI:84898 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132139 | (R)-demethyl-4-deoxygadusol(1-) | CHEBI:132139 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75288 | (R)-dichlorprop(1-) | CHEBI:75288 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79200 | (R)-dihydrocamalexate | CHEBI:79200 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:43711 | (R)-dihydrolipoamide | CHEBI:43711 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83093 | (R)-dihydrolipoate | CHEBI:83093 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18662 | (R)-epichlorohydrin | CHEBI:18662 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84645 | (R)-icosanoylcarnitine | CHEBI:84645 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143260 | (R)-isodihydrodehydrodiconiferyl alcohol | CHEBI:143260 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17167 | (R)-lactaldehyde | CHEBI:17167 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176891 | (R)-lanthionine ketimine(2-) | CHEBI:176891 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28 | (R)-linalool | CHEBI:28 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83094 | (R)-lipoamide | CHEBI:83094 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83088 | (R)-lipoate | CHEBI:83088 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17352 | (R)-mandelamide | CHEBI:17352 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18450 | (R)-mandelonitrile | CHEBI:18450 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149676 | (R)-methcathinone(1+) | CHEBI:149676 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141212 | (R)-methylmalonate semialdehyde | CHEBI:141212 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195523 | (R)-mevaldate | CHEBI:195523 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36464 | (R)-mevalonate | CHEBI:36464 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82894 | (R)-miconazole | CHEBI:82894 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60118 | (R)-nipecotamide(1+) | CHEBI:60118 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72587 | (R)-noradrenaline(1+) | CHEBI:72587 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231631 | (R)-norprotosinomenium | CHEBI:231631 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177301 | (R)-pantetheine sulfonate(1-) | CHEBI:177301 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15980 | (R)-pantoate | CHEBI:15980 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747902 | (R)-pentan-2-ol | CHEBI:747902 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149671 | (R)-phenylacetylcarbinol | CHEBI:149671 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58916 | (R)-piperazin-4-ium-2-carboxamide(1+) | CHEBI:58916 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28972 | (R)-propane-1,2-diol | CHEBI:28972 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71493 | (R)-rosmarinate | CHEBI:71493 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194092 | (R)-salsolinol-1-carboxylate zwitterion | CHEBI:194092 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194082 | (R)-salsolinol(1+) | CHEBI:194082 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231713 | (R)-styrene glycol | CHEBI:231713 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:45389 | (R)-styrene oxide | CHEBI:45389 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134198 | (R)-tembetarine | CHEBI:134198 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143263 | (R)-tetrahydrodehydrodiconiferyl alcohol | CHEBI:143263 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64801 | (R)-tetraprenyl-beta-curcumene | CHEBI:64801 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16358 | (R)-vicianin | CHEBI:16358 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139104 | (R,R)-3-(3-hydroxydecanoyloxy)decanoate | CHEBI:139104 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143899 | (R,R)-chrysanthemal | CHEBI:143899 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143900 | (R,R)-chrysanthemate | CHEBI:143900 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143898 | (R,R)-chrysanthemol | CHEBI:143898 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50014 | (R,R)-hydrobenzoin | CHEBI:50014 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145012 | rebaudioside A | CHEBI:145012 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145013 | rebaudioside B(1-) | CHEBI:145013 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145022 | rebaudioside D | CHEBI:145022 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145018 | rebaudioside E | CHEBI:145018 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145019 | rebaudioside M | CHEBI:145019 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18363 | reticulinylium | CHEBI:18363 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192768 | rhamnacene-3-olate | CHEBI:192768 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192706 | rhamnetin-3-olate | CHEBI:192706 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:174376 | rhapontigenin | CHEBI:174376 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138656 | rhizathalene A | CHEBI:138656 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65028 | ribostamycin(4+) | CHEBI:65028 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18043 | ricinine | CHEBI:18043 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142730 | rifampicin ortho-naphthoquinone carboxamide(2-) | CHEBI:142730 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142731 | rifampicin para-naphthoquinone carboxamide(2-) | CHEBI:142731 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142727 | rifamycin SV ortho-naphthoquinone carboxamide(2-) | CHEBI:142727 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142728 | rifamycin SV para-naphthoquinone carboxamide(2-) | CHEBI:142728 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:760563 | rokitamycin(1+) | CHEBI:760563 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:760564 | rokitamycin 2'-O-phosphate(1-) | CHEBI:760564 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136521 | roseoflavin(1-) | CHEBI:136521 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231974 | roxarsone (III) | CHEBI:231974 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49847 | rubidium(1+) | CHEBI:49847 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145894 | rubrofusarin(1-) | CHEBI:145894 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145920 | rubrofusarin B(1-) | CHEBI:145920 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145021 | rubusoside | CHEBI:145021 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27522 | rutinose | CHEBI:27522 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16346 | (S)-1-phenylethanol | CHEBI:16346 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58769 | (S)-1-piperideine-6-carboxylate | CHEBI:58769 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17388 | (S)-1-pyrroline-5-carboxylate | CHEBI:17388 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18155 | (S)-1,2-didecanoylglycerol | CHEBI:18155 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28982 | (S)-1,2-epoxypropane | CHEBI:28982 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134213 | (S)-1,2,9,10-tetramethoxy-6-methylaporphine(1+) | CHEBI:134213 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75285 | (S)-2-(4-chloro-2-methylphenoxy)propanoate | CHEBI:75285 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58117 | (S)-2-acetamido-6-oxopimelate(2-) | CHEBI:58117 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49256 | (S)-2-acetyl-2-hydroxybutanoate | CHEBI:49256 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58556 | (S)-2-amino-6-oxopimelate | CHEBI:58556 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85422 | (S)-2-aminopropan-1-ol(1+) | CHEBI:85422 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747451 | (S)-2-ammonio-4-cyanobutanoate | CHEBI:747451 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188358 | (S)-2-benzylsuccinate | CHEBI:188358 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73934 | (S)-2-chloropropanoate | CHEBI:73934 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136592 | (S)-2-hydroxy-3-oxo-4-(phosphonatooxy)butanoate(3-) | CHEBI:136592 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73709 | (S)-2-hydroxybutyrate | CHEBI:73709 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16782 | (S)-2-hydroxyglutarate(2-) | CHEBI:16782 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180543 | (S)-2-hydroxymethylglutarate | CHEBI:180543 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58386 | (S)-2-hydroxyoctadecanoate | CHEBI:58386 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58430 | (S)-2-hydroxypropyl-CoM(1-) | CHEBI:58430 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50625 | (S)-2-methylbutan-1-ol | CHEBI:50625 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88414 | (S)-2-methylbutanal | CHEBI:88414 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145932 | (S)-2-methylbutanoate | CHEBI:145932 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62421 | (S)-2-trans-abscisate | CHEBI:62421 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62437 | (S)-2-trans-abscisic acid beta-D-glucopyranosyl ester | CHEBI:62437 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30620 | (S)-2,3-dihydrodipicolinate(2-) | CHEBI:30620 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16845 | (S)-2,3,4,5-tetrahydrodipicolinate(2-) | CHEBI:16845 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136670 | (S)-2,4-dihydroxy-3-oxobutanoate | CHEBI:136670 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194500 | (S)-3-O-demethylscoulerine | CHEBI:194500 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82759 | (S)-3-acetyloctanal | CHEBI:82759 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232114 | (S)-3-chloro-1-phenyl-1-propanol | CHEBI:232114 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228256 | (S)-3-hydroxy-2-oxobutanoate | CHEBI:228256 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231733 | (S)-3-hydroxy-5-oxohexanoate | CHEBI:231733 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62638 | (S)-3-hydroxyisobutyrate | CHEBI:62638 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138608 | (S)-3-hydroxypentanoate | CHEBI:138608 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138437 | (S)-3-hydroxytetradecanoate | CHEBI:138437 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35146 | (S)-3-methyl-2-oxovalerate | CHEBI:35146 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61289 | (S)-3-sulfonatolactate(2-) | CHEBI:61289 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136669 | (S)-3,4-dihydroxy-2-oxobutanoate | CHEBI:136669 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87834 | (S)-4-hydroxy-1-pyrroline-2-carboxylate | CHEBI:87834 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87522 | (S)-4-hydroxy-2-oxoheptanedioate | CHEBI:87522 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73142 | (S)-4-hydroxy-2-oxohexanoate | CHEBI:73142 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73143 | (S)-4-hydroxy-2-oxopentanoate | CHEBI:73143 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17210 | (S)-4-hydroxymandelate | CHEBI:17210 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27826 | (S)-4-hydroxymandelonitrile beta-D-glucoside | CHEBI:27826 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193537 | (S)-4'-methoxycyclopeptine | CHEBI:193537 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144585 | (S)-4,5-dihydroxy-2-oxopentanal | CHEBI:144585 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29484 | (S)-4,5-dihydroxypentane-2,3-dione | CHEBI:29484 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137117 | (S)-5-[2-(methylthio)ethyl]hydantoin | CHEBI:137117 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:188932 | (S)-5-carboxymethyl-tetronate(1-) | CHEBI:188932 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58736 | (S)-5-oxo-2,5-dihydro-2-furylacetate | CHEBI:58736 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77933 | (S)-5'-oxoaverantin(1-) | CHEBI:77933 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231632 | (S)-6-O-methylnorprotosinomenium | CHEBI:231632 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141109 | (S)-N-acetyl-1-phenylethylamine | CHEBI:141109 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156384 | (S)-(+)-1-indanol | CHEBI:156384 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:368 | (S)-(-)-citronellal | CHEBI:368 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134098 | (S)-(1-aminoethyl)phosphonate | CHEBI:134098 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231533 | S-(2,4-dinitro-6-hydroxylaminotoluyl)glutathione (1-) | CHEBI:231533 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133977 | S-(2,4-dinitrophenyl)glutathione(1-) | CHEBI:133977 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231532 | S-(2,6-dinitro-4-hydroxylaminotoluyl)glutathione (1-) | CHEBI:231532 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156330 | S-[(2E,6E,10E)-geranylgeranyl]-L-cysteinylglycine zwitterion | CHEBI:156330 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156326 | S-[(2E,6E,10E)-geranylgeranyl]-L-glutathione(1-) | CHEBI:156326 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231917 | S-[(2R)-succino]-L-cysteine(2-) | CHEBI:231917 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57556 | S-(3-carboxylatopropanoyl)glutathionate(2-) | CHEBI:57556 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156378 | S-(acetaldehyde)-L-cysteine zwitterion | CHEBI:156378 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58758 | S-(hydroxymethyl)glutathione(1-) | CHEBI:58758 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61586 | S-(hydroxymethyl)mycothiol | CHEBI:61586 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229723 | S-(hydroxysulfenamide)glutathione(1-) | CHEBI:229723 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15687 | (S)-acetoin | CHEBI:15687 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156266 | S-acetyl-4'-phosphopantetheine(2-) | CHEBI:156266 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58295 | S-acetylcysteaminium | CHEBI:58295 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146184 | S-adenosylglutathione(1-) | CHEBI:146184 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134185 | (S)-all-trans-4-hydroxyretinoate | CHEBI:134185 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138314 | S-allylsulfenic acid | CHEBI:138314 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73673 | (S)-alpha-hydroxyglutarate-gamma-lactone | CHEBI:73673 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77899 | (S)-averantin(1-) | CHEBI:77899 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51510 | (S)-benzoin | CHEBI:51510 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145802 | S-benzyl-L-cysteinylglycine zwitterion | CHEBI:145802 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49263 | (S)-beta-bisabolene | CHEBI:49263 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141850 | (S)-beta-macrocarpen-15-ol | CHEBI:141850 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61344 | (S)-beta-macrocarpene | CHEBI:61344 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132011 | S-butyryl-4'-phosphopantetheine(2-) | CHEBI:132011 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16592 | (S)-canadine | CHEBI:16592 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57662 | S-carboxylatomethyl-L-cysteine(1-) | CHEBI:57662 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:11060 | (S)-carnitine | CHEBI:11060 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16233 | (S)-cheilanthifoline | CHEBI:16233 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132020 | S-choloyl-4'-phosphopantetheine(2-) | CHEBI:132020 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50540 | (S)-cis-N-methylcanadine | CHEBI:50540 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:444 | (S)-cis-N-methylstylopine | CHEBI:444 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194514 | (S)-cis-N-methyltetrahydropalmatine | CHEBI:194514 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194521 | (S)-cis-N-methyltetrahydrothalifendine | CHEBI:194521 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143914 | (S)-citronellate | CHEBI:143914 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57581 | (S)-coclaurinium | CHEBI:57581 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:437678 | (S)-columbianetin | CHEBI:437678 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:81200 | (S)-corytuberine | CHEBI:81200 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71333 | (S)-cyclopeptine | CHEBI:71333 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176808 | (S)-cystathionine ketimine(2-) | CHEBI:176808 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132014 | S-decanoyl-4'-phosphopantetheine(2-) | CHEBI:132014 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131711 | (S)-demethyl-4-deoxygadusol(1-) | CHEBI:131711 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75287 | (S)-dichlorprop(1-) | CHEBI:75287 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30864 | (S)-dihydroorotate | CHEBI:30864 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132015 | S-dodecanoyl-4'-phosphopantetheine(2-) | CHEBI:132015 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37145 | (S)-epichlorohydrin | CHEBI:37145 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57688 | S-formylglutathionate(1-) | CHEBI:57688 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15735 | S-formylmycothiol | CHEBI:15735 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80751 | (S)-goitrin | CHEBI:80751 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132018 | S-hexadecanoyl-4'-phosphopantetheine(2-) | CHEBI:132018 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132012 | S-hexanoyl-4'-phosphopantetheine(2-) | CHEBI:132012 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143259 | (S)-isodihydrodehydrodiconiferyl alcohol | CHEBI:143259 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195448 | (S)-isoleucinol(1+) | CHEBI:195448 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195498 | (S)-leucinol(1+) | CHEBI:195498 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:98 | (S)-linalool | CHEBI:98 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:6641 | (S)-magnoflorine | CHEBI:6641 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:172363 | S-malonyl-4'-phosphopantetheine(3-) | CHEBI:172363 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64870 | (S)-malyl N-acetyl-alpha-D-glucosaminide(2-) | CHEBI:64870 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64871 | (S)-malyl alpha-D-glucosaminide(1-) | CHEBI:64871 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36941 | (S)-mandelonitrile | CHEBI:36941 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145731 | (S)-methcathinone(1+) | CHEBI:145731 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195450 | (S)-methioninol(1+) | CHEBI:195450 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58548 | S-methyl-5-thio-D-ribulose 1-phosphate(2-) | CHEBI:58548 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58533 | S-methyl-5-thio-alpha-D-ribose 1-phosphate(2-) | CHEBI:58533 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57551 | S-methyl 3-O-phosphonato-1-thio-D-glycerate(2-) | CHEBI:57551 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17163 | S-methyl D-thioglycerate | CHEBI:17163 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141467 | S-methyl glutathione(1-) | CHEBI:141467 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62413 | (S)-methylmalonate semialdehyde | CHEBI:62413 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141468 | S-methylthio glutathione(1-) | CHEBI:141468 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82897 | (S)-miconazole | CHEBI:82897 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132749 | (S)-nandinine | CHEBI:132749 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145544 | S-nitrosoglutathione(1-) | CHEBI:145544 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58253 | (S)-norcoclaurinium(1+) | CHEBI:58253 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143271 | (S)-norcodamine(1+) | CHEBI:143271 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190184 | (S)-nornicotine(1+) | CHEBI:190184 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231630 | (S)-norprotosinomenium | CHEBI:231630 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143273 | (S)-norreticuline(1+) | CHEBI:143273 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132013 | S-octanoyl-4'-phosphopantetheine(2-) | CHEBI:132013 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:153066 | (S)-oxalatosuccinate(3-) | CHEBI:153066 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233601 | S-palmitoyl-N-acetylcysteamine | CHEBI:233601 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747903 | (S)-pentan-2-ol | CHEBI:747903 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149670 | (S)-phenylacetylcarbinol | CHEBI:149670 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58919 | (S)-piperazin-4-ium-2-carboxamide(1+) | CHEBI:58919 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747585 | (S)-piperidine-2-carboxamide(1+) | CHEBI:747585 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29002 | (S)-propane-1,2-diol | CHEBI:29002 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:172362 | S-propionyl-4'-phosphopantetheine(2-) | CHEBI:172362 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17129 | (S)-scoulerine | CHEBI:17129 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:184377 | (S)-serinol phosphate(1-) | CHEBI:184377 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18285 | (S)-stylopine | CHEBI:18285 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231714 | (S)-styrene glycol | CHEBI:231714 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51014 | (S)-styrene oxide | CHEBI:51014 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:172364 | S-succinyl-4'-phosphopantetheine(3-) | CHEBI:172364 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58905 | S-sulfanylglutathionate(1-) | CHEBI:58905 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62225 | S-sulfo-L-cysteinate(1-) | CHEBI:62225 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134199 | (S)-tembetarine | CHEBI:134199 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132017 | S-tetradecanoyl-4'-phosphopantetheine(2-) | CHEBI:132017 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17772 | (S)-tetrahydrocolumbamine | CHEBI:17772 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143262 | (S)-tetrahydrodehydrodiconiferyl alcohol | CHEBI:143262 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195219 | (S)-tetrahydropapaverine(1+) | CHEBI:195219 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77947 | (S)-versiconol(1-) | CHEBI:77947 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58443 | SAICAR(4-) | CHEBI:58443 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167466 | SAICAr(2-) | CHEBI:167466 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232091 | SB-203207(2-) | CHEBI:232091 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232092 | SB-203208(1-) | CHEBI:232092 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229752 | (S,E)-1-(3,5-dihydroxyphenyl)-10-hydroxyundec-1-en-6-one | CHEBI:229752 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229751 | (S,E)-2,4-dihydroxy-6-(10-hydroxy-6-oxoundec-1-en-1-yl)benzoate | CHEBI:229751 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60092 | SL659 | CHEBI:60092 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:8988 | SN-38 | CHEBI:8988 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149482 | SN-38 O-beta-D-glucuronoside(1-) | CHEBI:149482 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145882 | (S,S)-2,5-di-(p-hydroxybenzyl)piperazine(1+) | CHEBI:145882 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58797 | (S,S)-9,10-dihydroxyoctadecanoate | CHEBI:58797 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16812 | (S,S)-butane-2,3-diol | CHEBI:16812 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231797 | (S,S)-drim-8-en-11-ol | CHEBI:231797 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50028 | (-)-sabinene | CHEBI:50028 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50029 | (+)-sabinene | CHEBI:50029 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15403 | (+)-sabinone | CHEBI:15403 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28927 | sakuranetin | CHEBI:28927 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64794 | salicin-6-phosphate(2-) | CHEBI:64794 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16008 | salicylaldehyde | CHEBI:16008 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71606 | salvianin(2-) | CHEBI:71606 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192703 | salvigenin | CHEBI:192703 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138944 | salviol | CHEBI:138944 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17183 | sanguinarine | CHEBI:17183 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234162 | saponarioside B(1-) | CHEBI:234162 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:203993 | Sartorypyrone A | CHEBI:203993 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:201384 | sartorypyrone D | CHEBI:201384 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231739 | sartorypyrone F | CHEBI:231739 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231741 | sartorypyrone G | CHEBI:231741 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64800 | (-)-sativene | CHEBI:64800 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231783 | (+)-sativene | CHEBI:231783 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167911 | sch 210971(2-) | CHEBI:167911 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167897 | sch 210972(2-) | CHEBI:167897 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:9053 | sclareol | CHEBI:9053 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:9055 | scoparone | CHEBI:9055 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16794 | scopolamine | CHEBI:16794 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16065 | scopolin | CHEBI:16065 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192755 | scutellarein-7-olate 4'-methyl ether | CHEBI:192755 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78328 | scutellarein(1-) | CHEBI:78328 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192701 | scutellarein 7-methyl ether | CHEBI:192701 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232087 | scyllo-inositol 1-phosphate(2-) | CHEBI:232087 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76283 | sebacate(2-) | CHEBI:76283 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65004 | (-)-secoisolariciresinol | CHEBI:65004 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67247 | (+)-secoisolariciresinol | CHEBI:67247 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18002 | (-)-secologanin | CHEBI:18002 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192364 | secoxyloganin(1-) | CHEBI:192364 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58335 | sedoheptulose 1,7-bisphosphate(4-) | CHEBI:58335 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57483 | sedoheptulose 7-phosphate(2-) | CHEBI:57483 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29317 | selanide | CHEBI:29317 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29445 | selenocyanate | CHEBI:29445 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71259 | selenodiglutathione(2-) | CHEBI:71259 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16144 | selenophosphate | CHEBI:16144 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138051 | selina-4(15),7(11)-diene | CHEBI:138051 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231497 | selina-6-en-4-ol | CHEBI:231497 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146008 | semiviriditoxin | CHEBI:146008 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194490 | serinol(1+) | CHEBI:194490 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66470 | (+)-sesamin | CHEBI:66470 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136543 | (+)-sesamin dicatechol | CHEBI:136543 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136542 | (+)-sesamin monocatechol | CHEBI:136542 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143551 | sesquisabinene A | CHEBI:143551 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143550 | sesquisabinene B | CHEBI:143550 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63711 | sesquithujene | CHEBI:63711 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138046 | sesterfisherol | CHEBI:138046 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63459 | shionone | CHEBI:63459 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228908 | Siamenoside I | CHEBI:228908 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156304 | siccayne | CHEBI:156304 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142095 | sideretin (reduced form) | CHEBI:142095 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229528 | silphinene-15-oate | CHEBI:229528 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229523 | silphinene | CHEBI:229523 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49468 | silver(1+) | CHEBI:49468 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747518 | silybin A 7-O-phosphate(2-) | CHEBI:747518 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:207762 | Silybin B | CHEBI:207762 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747519 | silybin B 7-O-phosphate(2-) | CHEBI:747519 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16353 | sinapine | CHEBI:16353 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57426 | sinapoyl (S)-malate(2-) | CHEBI:57426 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57680 | sinapoyltartronate(2-) | CHEBI:57680 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27693 | sitosterol | CHEBI:27693 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57677 | sn-3-O-(geranylgeranyl)glycerol 1-phosphate(2-) | CHEBI:57677 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:152569 | sn-3-O-phytanylglycerol 1-phosphate(2-) | CHEBI:152569 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193087 | sn-3-(O-farnesylgeranyl)glycerol 1-phosphate(2-) | CHEBI:193087 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197411 | sn-glycero-1-phospho-(1'-sn-glycerol)(1-) | CHEBI:197411 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747851 | sn-glycero-3-phospho-(3'-sn-glycerol)(1-) | CHEBI:747851 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57685 | sn-glycerol 1-phosphate(2-) | CHEBI:57685 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57597 | sn-glycerol 3-phosphate(2-) | CHEBI:57597 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143611 | sodorifen | CHEBI:143611 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38229 | solanapyrone A | CHEBI:38229 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38240 | solanapyrone D | CHEBI:38240 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145043 | solasodine(1+) | CHEBI:145043 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145042 | solasodine 3-beta-D-glucoside(1+) | CHEBI:145042 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61307 | solavetivol | CHEBI:61307 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:9192 | solavetivone | CHEBI:9192 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:209271 | somaliensene A | CHEBI:209271 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62458 | sophoradiol | CHEBI:62458 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50207 | sophoraflavanone B | CHEBI:50207 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50209 | sophoraflavanone G | CHEBI:50209 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140232 | sordaricin(1-) | CHEBI:140232 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62440 | soyasapogenol A | CHEBI:62440 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:9209 | soyasapogenol B | CHEBI:9209 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62444 | soyasapogenol E | CHEBI:62444 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62911 | soyasaponin III(1-) | CHEBI:62911 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62916 | soyasaponin I(1-) | CHEBI:62916 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146260 | spectinomycin(1+) | CHEBI:146260 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:45725 | spermine(4+) | CHEBI:45725 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180902 | spermine dialdehyde(2+) | CHEBI:180902 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:180903 | spermine monoaldehyde(+3) | CHEBI:180903 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72758 | sphinga-4E,8E-dienine(1+) | CHEBI:72758 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57939 | sphinganine 1-phosphate(1-) | CHEBI:57939 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57817 | sphinganine(1+) | CHEBI:57817 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231806 | sphingofungin B1 zwitterion | CHEBI:231806 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231808 | sphingofungin C zwitterion | CHEBI:231808 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60119 | sphingosine 1-phosphate(1-) | CHEBI:60119 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57756 | sphingosine(1+) | CHEBI:57756 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747763 | spiramycin I 2'-O-phosphate dizwitterion | CHEBI:747763 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747762 | spiramycin I(2+) | CHEBI:747762 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35328 | spirilloxanthin | CHEBI:35328 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137523 | (-)-spiroviolene | CHEBI:137523 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67182 | sporulenol | CHEBI:67182 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:206556 | Sporulositol A | CHEBI:206556 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142973 | staphyloferrin A(5-) | CHEBI:142973 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136993 | staphyloferrin B(2-) | CHEBI:136993 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57491 | staurosporinium | CHEBI:57491 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84066 | stearyl palmitate | CHEBI:84066 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138048 | stellata-2,6,19-triene | CHEBI:138048 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167454 | stellatate | CHEBI:167454 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50069 | stemar-13-ene | CHEBI:50069 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50068 | stemod-13(17)-ene | CHEBI:50068 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18227 | sterigmatocystin | CHEBI:18227 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234481 | sterpurene | CHEBI:234481 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145011 | steviol(1-) | CHEBI:145011 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145009 | steviolbioside(1-) | CHEBI:145009 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145010 | steviolmonoside(1-) | CHEBI:145010 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:9271 | stevioside | CHEBI:9271 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28824 | stigmasterol | CHEBI:28824 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68383 | stigmasterol 3-O-beta-D-glucoside | CHEBI:68383 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77842 | stipitatate(1-) | CHEBI:77842 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57775 | stipitaton-4-olate | CHEBI:57775 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:184376 | streptidine(2+) | CHEBI:184376 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57482 | streptomycin 3''-phosphate(1+) | CHEBI:57482 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58007 | streptomycin(3+) | CHEBI:58007 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57787 | streptomycin 6-phosphate(1+) | CHEBI:57787 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60829 | streptothricin D(5+) | CHEBI:60829 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60839 | streptothricin D acid (pH 7.3) | CHEBI:60839 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60822 | streptothricin F(3+) | CHEBI:60822 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60838 | streptothricin F acid (pH 7.3) | CHEBI:60838 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231925 | stromemycin aglycone(1-) | CHEBI:231925 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35104 | strontium(2+) | CHEBI:35104 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27452 | styrene | CHEBI:27452 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76282 | suberate(2-) | CHEBI:76282 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190696 | substance P(1-6)(2+) | CHEBI:190696 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190695 | substance P(1-7)(2+) | CHEBI:190695 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190694 | substance P(1-8)(2+) | CHEBI:190694 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190693 | substance P(1-9)(2+) | CHEBI:190693 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190692 | substance P(3+) | CHEBI:190692 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747597 | succinyl phosphate(3-) | CHEBI:747597 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57723 | sucrose 6(F)-phosphate(2-) | CHEBI:57723 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:91002 | sucrose 6(G)-phosphate(2-) | CHEBI:91002 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138961 | sugiol | CHEBI:138961 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16310 | sulcatone | CHEBI:16310 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60007 | sulfoglycolithocholate(2-) | CHEBI:60007 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58246 | sulfonatoacetaldehyde | CHEBI:58246 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58824 | sulfonatoacetate | CHEBI:58824 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:230533 | sulfosungeidine E | CHEBI:230533 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:230528 | sulfosungeidine F | CHEBI:230528 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77639 | sulochrin(1-) | CHEBI:77639 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:220866 | Sungeidine A | CHEBI:220866 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:220871 | Sungeidine B | CHEBI:220871 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:220885 | Sungeidine E | CHEBI:220885 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:220887 | Sungeidine F | CHEBI:220887 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57811 | sym-homospermidinium(3+) | CHEBI:57811 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76952 | syn-copalol | CHEBI:76952 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145566 | syn-isopimara-7,15-diene | CHEBI:145566 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58412 | syringetin(1-) | CHEBI:58412 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63671 | TRIBOA beta-D-glucoside | CHEBI:63671 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:166835 | tachysterol 3 | CHEBI:166835 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:9402 | taraxerol | CHEBI:9402 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:195208 | tat-BP(2-) | CHEBI:195208 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138042 | tau-cadinol | CHEBI:138042 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63704 | (+)-Tau-muurolol | CHEBI:63704 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:172400 | tauro-alpha-muricholate(1-) | CHEBI:172400 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:172401 | tauro-alpha-muricholate 7-sulfate(2-) | CHEBI:172401 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133064 | tauro-beta-muricholate | CHEBI:133064 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191406 | tauroallocholate(1-) | CHEBI:191406 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:172394 | taurocholate 7-sulfate(2-) | CHEBI:172394 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58874 | taurohyocholate | CHEBI:58874 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17179 | taurolithocholate | CHEBI:17179 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58301 | taurolithocholic acid sulfate(2-) | CHEBI:58301 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191405 | tauronorcholate(1-) | CHEBI:191405 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57779 | tauropinate(1-) | CHEBI:57779 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30037 | taxa-4,11-diene | CHEBI:30037 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30038 | taxa-4(20),11-dien-5alpha-ol | CHEBI:30038 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30042 | taxa-4(20),11-dien-5alpha-yl acetate | CHEBI:30042 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30041 | taxa-4(20),11-dien-5alpha,13alpha-diol | CHEBI:30041 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234002 | taxa-4(20),11-diene-2alpha,5alpha,7beta,9alpha,10beta,13alpha-hexayl hexaacetate | CHEBI:234002 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17948 | (+)-taxifolin | CHEBI:17948 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63664 | taxusin | CHEBI:63664 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15208 | taxuyunnanin C | CHEBI:15208 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:26863 | teasterone | CHEBI:26863 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747778 | telithromycin(1+) | CHEBI:747778 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747779 | telithromycin 2'-O-phosphate(1-) | CHEBI:747779 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145905 | tellimagrandin II(2-) | CHEBI:145905 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136842 | tenuazonic acid(1-) | CHEBI:136842 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234051 | terminolate | CHEBI:234051 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234055 | terminolic acid 28-O-beta-D-glucoside | CHEBI:234055 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58912 | ternatin C5(2-) | CHEBI:58912 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50302 | terpentetriene | CHEBI:50302 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233617 | terreate | CHEBI:233617 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:45895 | tert-butanol | CHEBI:45895 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64090 | tert-butyl hydroperoxide | CHEBI:64090 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:224366 | tert-butylammonium | CHEBI:224366 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:235305 | tert-butylisonitrile | CHEBI:235305 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58177 | testolate | CHEBI:58177 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18084 | testololactone | CHEBI:18084 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16524 | testosterone acetate | CHEBI:16524 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:190489 | testosterone sulfate(1-) | CHEBI:190489 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133952 | tetraacetic acid lactone | CHEBI:133952 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32197 | tetracenomycin A2 | CHEBI:32197 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32199 | tetracenomycin B2 | CHEBI:32199 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77990 | tetracenomycin D3(2-) | CHEBI:77990 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74931 | tetracenomycin F1(1-) | CHEBI:74931 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77982 | tetracenomycin F2(2-) | CHEBI:77982 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36703 | tetrachloro-1,4-benzoquinone | CHEBI:36703 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77413 | tetracosan-1-ol | CHEBI:77413 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31014 | tetracosanoate | CHEBI:31014 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77417 | tetradecan-1-ol | CHEBI:77417 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84067 | tetradecanal | CHEBI:84067 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76281 | tetradecanedioate(2-) | CHEBI:76281 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30807 | tetradecanoate | CHEBI:30807 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71010 | tetradecasphinganine(1+) | CHEBI:71010 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138721 | tetradecyl tetradecanoate | CHEBI:138721 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28320 | tetrahydrocortisol | CHEBI:28320 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67263 | tetrahydrocurcumin | CHEBI:67263 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747540 | tetrahydrocurcumin 8-O-phosphate(2-) | CHEBI:747540 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16563 | tetrahydropalmatine | CHEBI:16563 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:41132 | tetrahydroxoborate(1-) | CHEBI:41132 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:9493 | tetrahymanol | CHEBI:9493 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59903 | thermosperminium(4+) | CHEBI:59903 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37575 | thiamine(1+) monophosphate(2-) | CHEBI:37575 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58438 | thiaminium carboxylate betaine | CHEBI:58438 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30320 | thioacetate | CHEBI:30320 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137675 | thiobenzaldehyde | CHEBI:137675 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143703 | thiogeraniol | CHEBI:143703 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71237 | thiophene-2-carboxylate | CHEBI:71237 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72722 | (-)-threo-isodihomocitrate(3-) | CHEBI:72722 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177881 | (-)-threo-isotrihomocitrate(3-) | CHEBI:177881 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63902 | (+)-thujan-3-ol | CHEBI:63902 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61737 | (+)-thujopsene | CHEBI:61737 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233334 | thyronamine(1+) | CHEBI:233334 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142708 | tigecycline(1+) | CHEBI:142708 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:9595 | tigogenin | CHEBI:9595 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:166995 | tigogenin 3-O-beta-D-glucopyranoside | CHEBI:166995 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63468 | tirucalla-7,24-dien-3beta-ol | CHEBI:63468 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73678 | tobramycin(5+) | CHEBI:73678 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27023 | toluene-4-sulfonate | CHEBI:27023 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:166999 | tomatidine(1+) | CHEBI:166999 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:166998 | tomatidine 3-O-beta-D-glucopyranoside(1+) | CHEBI:166998 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78029 | toralactone | CHEBI:78029 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:9638 | torulene | CHEBI:9638 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80729 | toxoflavin | CHEBI:80729 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70995 | trans-13-methyltetradec-2-enal | CHEBI:70995 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57891 | trans-2-chloro-4-carboxylatomethylenebut-2-en-1,4-olide(1-) | CHEBI:57891 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:12875 | trans-2-coumarate | CHEBI:12875 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231643 | trans-2-methyl-4-carboxylatomethylenebut-2-en-1,4-olide(1-) | CHEBI:231643 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57558 | trans-2,3-epoxysuccinate(2-) | CHEBI:57558 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47928 | trans-3-coumarate | CHEBI:47928 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:12876 | trans-4-coumarate | CHEBI:12876 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85533 | trans-4-hydroxy-L-proline betaine | CHEBI:85533 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57906 | trans-4-hydroxycyclohexanecarboxylate | CHEBI:57906 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57575 | trans-5-O-(4-coumaroyl)-D-quinate | CHEBI:57575 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57754 | trans-5-O-caffeoyl-D-quinate | CHEBI:57754 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65665 | trans-N-p-coumaroyl tyramine | CHEBI:65665 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142660 | trans-(S)-nicotine N(1')-oxide | CHEBI:142660 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28395 | (+-)-trans-acenaphthene-1,2-diol | CHEBI:28395 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73343 | trans-anol | CHEBI:73343 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58181 | trans-beta-D-glucosyl-2-hydroxycinnamate | CHEBI:58181 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57770 | trans-caffeate | CHEBI:57770 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15388 | (+)-trans-carveol | CHEBI:15388 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15389 | (-)-trans-carveol | CHEBI:15389 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15669 | trans-cinnamate | CHEBI:15669 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156069 | trans-cinnamyl acetate | CHEBI:156069 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73346 | trans-coumaryl acetate | CHEBI:73346 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16931 | trans-cyclohexane-1,2-diol | CHEBI:16931 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17585 | trans-hexadec-2-enal | CHEBI:17585 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:6877 | trans-isomethyleugenol | CHEBI:6877 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15406 | (-)-trans-isopiperitenol | CHEBI:15406 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:169979 | (+)-trans-isopiperitenol | CHEBI:169979 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62523 | (-)-trans-permethrin | CHEBI:62523 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:8824 | trans-rhaponticin | CHEBI:8824 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30023 | trans-sinapate | CHEBI:30023 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156067 | trans-sinapyl actetate | CHEBI:156067 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79284 | trehalulose | CHEBI:79284 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57814 | triacetate(1-) | CHEBI:57814 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16458 | triacetate lactone | CHEBI:16458 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:9661 | triacetin | CHEBI:9661 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28409 | triacontan-1-ol | CHEBI:28409 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31004 | triacontanoate | CHEBI:31004 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77388 | tricaprin | CHEBI:77388 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77386 | tricaproin | CHEBI:77386 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60045 | tricetin(1-) | CHEBI:60045 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167379 | trichobrasilenol | CHEBI:167379 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15861 | trichodiene | CHEBI:15861 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142061 | trichosetin(1-) | CHEBI:142061 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:79007 | tricosanoate | CHEBI:79007 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:89816 | tridecanal | CHEBI:89816 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:125832 | tridecanoate | CHEBI:125832 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142960 | triglucosyl-enterobactin | CHEBI:142960 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77389 | trilaurin | CHEBI:77389 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145829 | trilobatin | CHEBI:145829 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58389 | trimethylammonium | CHEBI:58389 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27130 | trimethylarsine | CHEBI:27130 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17434 | trimethylsulfonium | CHEBI:17434 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77391 | trimyristin | CHEBI:77391 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76978 | trioctanoin | CHEBI:76978 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18036 | triphosphate(5-) | CHEBI:18036 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88153 | tripropionin | CHEBI:88153 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:45956 | tristearoylglycerol | CHEBI:45956 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36955 | triuret | CHEBI:36955 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58290 | trypanothione(1+) | CHEBI:58290 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58661 | trypanothione disulfide(1+) | CHEBI:58661 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137528 | tsukubadiene | CHEBI:137528 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50387 | tuberculosinol | CHEBI:50387 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87123 | tulipalin B | CHEBI:87123 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29700 | tylactone | CHEBI:29700 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77047 | tylosin(1+) | CHEBI:77047 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747769 | tylosin 2'-O-phosphate(1-) | CHEBI:747769 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27173 | typhasterol | CHEBI:27173 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:327995 | tyraminium | CHEBI:327995 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60899 | ubiquinol-0 | CHEBI:60899 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27906 | ubiquinone-0 | CHEBI:27906 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27510 | umbelliferone | CHEBI:27510 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747557 | umbelliferone 7-O-phosphate(2-) | CHEBI:747557 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87499 | undecan-1-ol | CHEBI:87499 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17700 | undecan-2-one | CHEBI:17700 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:46202 | undecanal | CHEBI:46202 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32369 | undecanoate | CHEBI:32369 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57654 | undecaprenyl phosphate(2-) | CHEBI:57654 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15832 | urea-1-carboxylate | CHEBI:15832 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57296 | (-)-ureidoglycolate | CHEBI:57296 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17967 | urethane | CHEBI:17967 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137880 | ursocholate | CHEBI:137880 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57266 | (-)-usnic acid(2-) | CHEBI:57266 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145840 | ustilaginoidin A(2-) | CHEBI:145840 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61700 | (+)-valencene | CHEBI:61700 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68625 | valerena-4,7(11)-diene | CHEBI:68625 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143779 | valerianol | CHEBI:143779 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:111503 | validamine 7-phosphate(1-) | CHEBI:111503 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90869 | validamycin A(1+) | CHEBI:90869 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90868 | validamycin B | CHEBI:90868 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:111542 | validone | CHEBI:111542 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:111523 | validone 7-phosphate(2-) | CHEBI:111523 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:111505 | validoxylamine A(1+) | CHEBI:111505 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:111504 | validoxylamine A 7'-phosphate(1-) | CHEBI:111504 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141057 | validoxylamine B | CHEBI:141057 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:91252 | valienol 1-phosphate(2-) | CHEBI:91252 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:111521 | valienone | CHEBI:111521 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:111522 | valienone 7-phosphate(2-) | CHEBI:111522 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149596 | vanillylamine(1+) | CHEBI:149596 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:230481 | variecoladiene | CHEBI:230481 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66349 | variecolin | CHEBI:66349 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177047 | velutin | CHEBI:177047 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17098 | veratraldehyde | CHEBI:17098 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232416 | veratrate(1-) | CHEBI:232416 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59114 | veratrole | CHEBI:59114 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194192 | verrucosan-2beta-ol | CHEBI:194192 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156413 | verruculide A | CHEBI:156413 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156409 | verruculide C | CHEBI:156409 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72765 | verruculogen | CHEBI:72765 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:204745 | Versicolin | CHEBI:204745 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77976 | versicolorin A(1-) | CHEBI:77976 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77951 | versicolorin B(1-) | CHEBI:77951 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:222218 | vinigrol | CHEBI:222218 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60081 | viomycin(3+) | CHEBI:60081 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63444 | viridiflorene | CHEBI:63444 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57963 | vitexin-7-olate | CHEBI:57963 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57842 | vitexin 2''-O-beta-D-glucoside(1-) | CHEBI:57842 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78636 | vitexin 2''-O-beta-L-rhamnoside(1-) | CHEBI:78636 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10023 | voriconazole | CHEBI:10023 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747551 | wedelolactone(1-) | CHEBI:747551 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747555 | wedelolactone 3'-O-phosphate(3-) | CHEBI:747555 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747553 | wedelolactone 4'-O-phosphate(3-) | CHEBI:747553 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232537 | wigandol | CHEBI:232537 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193034 | withanone 27-O-beta-D-glucoside | CHEBI:193034 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78338 | wogonin(1-) | CHEBI:78338 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747524 | wogonin 7-O-phosphate(2-) | CHEBI:747524 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167452 | wortmanamide A(1-) | CHEBI:167452 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167453 | wortmanamide B(1-) | CHEBI:167453 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77712 | xanthoaphin(1-) | CHEBI:77712 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134308 | xanthogalenol(1-) | CHEBI:134308 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66331 | xanthohumol | CHEBI:66331 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15709 | xanthotoxol | CHEBI:15709 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71201 | xanthurenate | CHEBI:71201 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:370252 | xylitol 5-phosphate(2-) | CHEBI:370252 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193077 | yaequinolone E | CHEBI:193077 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141413 | (Z)-2-((N-methylformamido)methylene)-5-hydroxybutanolactone | CHEBI:141413 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61144 | (Z)-2-methylpropanal oxime | CHEBI:61144 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143783 | (Z)-2-methylureidoacrylate | CHEBI:143783 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145735 | (Z)-3-amino-2-methylacrylate | CHEBI:145735 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183090 | (Z)-3-hydroxypropyl glucosinolate(1-) | CHEBI:183090 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193538 | (Z)-4'-methoxydehydrocyclopeptine | CHEBI:193538 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183222 | (Z)-4-methylsulfanylbutyl-N-(sulfonatooxy)methanimidothioate | CHEBI:183222 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183062 | (Z)-N-(sulfonatooxy)prop-2-enimidothioate | CHEBI:183062 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183097 | (Z)-(2R)-2-hydroxy-3-butenyl-N-(sulfonatooxy)methanimidothioate | CHEBI:183097 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15667 | (Z)-(4-hydroxyphenyl)acetaldehyde oxime | CHEBI:15667 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64282 | (Z)-biformene | CHEBI:64282 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71330 | (Z)-dehydrocyclopeptine | CHEBI:71330 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183096 | (Z)-progoitrin(1-) | CHEBI:183096 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141852 | zealexin A1(1-) | CHEBI:141852 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10106 | zearalenone | CHEBI:10106 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27547 | zeaxanthin | CHEBI:27547 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63067 | zeaxanthin bis(beta-D-glucoside) | CHEBI:63067 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10115 | zingiberene | CHEBI:10115 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149527 | zolarsartan-1-N-beta-D-glucuronide(2-) | CHEBI:149527 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149528 | zolarsartan-2-N-beta-D-glucuronide(2-) | CHEBI:149528 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18252 | zymosterol | CHEBI:18252 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52386 | zymosterone | CHEBI:52386 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:4986 | fatty acid methyl ester | CHEBI:4986 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84483 | 1-O-acyl-N-acetylsphingosine | CHEBI:84483 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76222 | 1-O-acyl-N-acylsphingosine | CHEBI:76222 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58168 | 1-O-acyl-sn-glycero-3-phosphocholine | CHEBI:58168 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28894 | 1-O-alkyl-2-O-arachidonoyl-sn-glycero-3-phosphocholine | CHEBI:28894 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15850 | 1-O-alkyl-sn-glycerol | CHEBI:15850 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78355 | 1-(1Z-alkenyl)-2-acyl-sn-glycero-3-phospho-L-serine(1-) | CHEBI:78355 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82953 | 1-(3-O-sulfonato-beta-D-galactosyl)ceramide(1-) | CHEBI:82953 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60110 | 1-(3-sn-phosphatidyl)-sn-glycerol 3-phosphate(3-) | CHEBI:60110 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77284 | 1-(Z)-alk-1-enyl-2-acyl-sn-glycero-3-phosphate(2-) | CHEBI:77284 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77286 | 1-(Z)-alk-1-enyl-2-acyl-sn-glycero-3-phosphocholine | CHEBI:77286 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77290 | 1-(Z)-alk-1-enyl-2-acyl-sn-glycero-3-phosphoethanolamine zwitterion | CHEBI:77290 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77294 | 1-(Z)-alk-1-enyl-2-oleoyl-sn-glycero-3-phosphocholine | CHEBI:77294 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77291 | 1-(Z)-alk-1-enyl-2-oleoyl-sn-glycero-3-phosphoethanolamine zwitterion | CHEBI:77291 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77283 | 1-(Z)-alk-1-enyl-sn-glycero-3-phosphate(2-) | CHEBI:77283 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77287 | 1-(Z)-alk-1-enyl-sn-glycero-3-phosphocholine | CHEBI:77287 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77288 | 1-(Z)-alk-1-enyl-sn-glycero-3-phosphoethanolamine zwitterion | CHEBI:77288 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73325 | 1-(alk-1-enyl)-sn-glycero-3-phosphate(2-) | CHEBI:73325 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73322 | 1-(alk-1-enyl)-sn-glycerol | CHEBI:73322 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167146 | 1-acyl-2-alpha-linolenoyl-sn-glycero-3-phosphocholine | CHEBI:167146 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74922 | 1-acyl-2-arachidonoyl-sn-glycero-3-phosphate(2-) | CHEBI:74922 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75243 | 1-acyl-2-arachidonoyl-sn-glycero-3-phospho-1D-myo-inositol(1-) | CHEBI:75243 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75063 | 1-acyl-2-arachidonoyl-sn-glycero-3-phosphocholine | CHEBI:75063 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75067 | 1-acyl-2-arachidonoyl-sn-glycero-3-phosphoethanolamine zwitterion | CHEBI:75067 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75065 | 1-acyl-2-arachidonoyl-sn-glycero-3-phosphoserine(1-) | CHEBI:75065 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64865 | 1-acyl-2-dodecanoyl-sn-glycero-3-phosphate(2-) | CHEBI:64865 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64862 | 1-acyl-2-hexadecanoyl-sn-glycero-3-phosphate(2-) | CHEBI:64862 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75279 | 1-acyl-2-hexadecanoyl-sn-glycero-3-phosphocholine | CHEBI:75279 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157758 | 1-acyl-2-hydroxy-sn-glycero-3-phospho-(N-acyl)-serine(2-) | CHEBI:157758 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74920 | 1-acyl-2-linoleoyl-sn-glycero-3-phosphate(2-) | CHEBI:74920 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60000 | 1-acyl-2-linoleoyl-sn-glycero-3-phosphocholine betaine | CHEBI:60000 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75069 | 1-acyl-2-linoleoyl-sn-glycero-3-phosphoethanolamine zwitterion | CHEBI:75069 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75066 | 1-acyl-2-linoleoyl-sn-glycero-3-phosphoserine(1-) | CHEBI:75066 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64861 | 1-acyl-2-octadecanoyl-sn-glycero-3-phosphate(2-) | CHEBI:64861 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74917 | 1-acyl-2-oleoyl-sn-glycero-3-phosphate(2-) | CHEBI:74917 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75116 | 1-acyl-2-oleoyl-sn-glycero-3-phospho-1D-myo-inositol(1-) | CHEBI:75116 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58293 | 1-acyl-2-oleoyl-sn-glycero-3-phosphocholine betaine | CHEBI:58293 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75238 | 1-acyl-2-oleoyl-sn-glycero-3-phosphoethanolamine zwitterion | CHEBI:75238 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75240 | 1-acyl-2-palmitoleoyl-sn-glycero-3-phosphocholine | CHEBI:75240 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75280 | 1-acyl-2-palmitoyl-sn-glycero-3-phospho-(1'-sn-glycerol)(1-) | CHEBI:75280 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75265 | 1-acyl-2-palmitoyl-sn-glycero-3-phosphoethanolamine zwitterion | CHEBI:75265 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64863 | 1-acyl-2-tetradecanoyl-sn-glycero-3-phosphate(2-) | CHEBI:64863 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64771 | 1-acyl-sn-glycero-3-phospho-1D-myo-inositol(1-) | CHEBI:64771 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64840 | 1-acyl-sn-glycero-3-phospho-(1'-sn-glycerol)(1-) | CHEBI:64840 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64381 | 1-acyl-sn-glycero-3-phosphoethanolamine zwitterion | CHEBI:64381 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64379 | 1-acyl-sn-glycero-3-phosphoserine(1-) | CHEBI:64379 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64683 | 1-acyl-sn-glycerol | CHEBI:64683 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57970 | 1-acyl-sn-glycerol 3-phosphate(2-) | CHEBI:57970 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57534 | 1-acylglycerone 3-phosphate(2-) | CHEBI:57534 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17473 | 1-alkyl-2-acetyl-3-acyl-sn-glycerol | CHEBI:17473 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16291 | 1-alkyl-2-acetyl-sn-glycerol | CHEBI:16291 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75882 | 1-alkyl-2-acetylglycerol | CHEBI:75882 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73332 | 1-alkyl-2-acyl-sn-glycero-3-phosphate(2-) | CHEBI:73332 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65218 | 1-alkyl-2-acyl-sn-glycero-3-phospho-1D-myo-inositol(1-) | CHEBI:65218 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60520 | 1-alkyl-2-acyl-sn-glycero-3-phosphoethanolamine zwitterion | CHEBI:60520 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52595 | 1-alkyl-2-acyl-sn-glycerol | CHEBI:52595 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76585 | 1-alkyl-2,3-diacyl-sn-glycerol | CHEBI:76585 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36727 | 1-alkyl-2,3-diacylglycerol | CHEBI:36727 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77274 | 1-alkyl-3-acyl-sn-glycerol | CHEBI:77274 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76225 | 1-alkyl-3-acylglycerol | CHEBI:76225 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30909 | 1-alkyl-sn-glycero-3-phosphocholine | CHEBI:30909 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76168 | 1-alkyl-sn-glycero-3-phosphoethanolamine zwitterion | CHEBI:76168 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58014 | 1-alkyl-sn-glycerol 3-phosphate(2-) | CHEBI:58014 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73315 | 1-alkylglycerone 3-phosphate(2-) | CHEBI:73315 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167147 | 1-alpha-linolenoyl-2-acyl-sn-glycero-3-phosphocholine | CHEBI:167147 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18060 | 1-haloalkane | CHEBI:18060 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137403 | 1-hexanoyl-2-acyl-sn-glycero-3-phosphocholine | CHEBI:137403 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167148 | 1-linoleoyl-2-acyl-sn-glycero-3-phosphocholine | CHEBI:167148 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35759 | 1-monoglyceride | CHEBI:35759 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65092 | 1-monolysocardiolipin(2-) | CHEBI:65092 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78421 | 1-oleoyl-2-acyl-sn-glycero-3-phosphocholine | CHEBI:78421 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77369 | 1-palmitoyl-2-acyl-sn-glycero-3-phosphocholine | CHEBI:77369 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77370 | 1-palmitoyl-2-acyl-sn-glycero-3-phosphoethanolamine zwitterion | CHEBI:77370 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57880 | 1-phosphatidyl-1D-myo-inositol(1-) | CHEBI:57880 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58088 | 1-phosphatidyl-1D-myo-inositol 3-phosphate(3-) | CHEBI:58088 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57658 | 1-phosphatidyl-1D-myo-inositol 3,4-bisphosphate(5-) | CHEBI:57658 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57836 | 1-phosphatidyl-1D-myo-inositol 3,4,5-trisphosphate(7-) | CHEBI:57836 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57923 | 1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate(5-) | CHEBI:57923 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58178 | 1-phosphatidyl-1D-myo-inositol 4-phosphate(3-) | CHEBI:58178 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58456 | 1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate(5-) | CHEBI:58456 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57795 | 1-phosphatidyl-1D-myo-inositol 5-phosphate(3-) | CHEBI:57795 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144315 | 1-radyl-2-acyl-sn-glycerolipid | CHEBI:144315 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:189703 | 1-stearoyl-2-acyl-sn-glycero-3-phosphoethanolamine zwitterion | CHEBI:189703 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47787 | 11-oxo steroid | CHEBI:47787 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84948 | 11,12-saturated fatty acyl-CoA(4-) | CHEBI:84948 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84949 | (11E)-Delta(11)-fatty acyl-CoA(4-) | CHEBI:84949 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84947 | (11Z)-Delta(11)-fatty acyl-CoA(4-) | CHEBI:84947 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35346 | 11beta-hydroxy steroid | CHEBI:35346 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17615 | 1,2-diacyl-3-beta-D-galactosyl-sn-glycerol | CHEBI:17615 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228231 | 1,2-diacyl-3-linoleoylglycerol | CHEBI:228231 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75792 | 1,2-diacyl-sn-glycero-3-phospho-1'-(3'-O-L-lysyl)-sn-glycerol(1+) | CHEBI:75792 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64573 | 1,2-diacyl-sn-glycero-3-phospho-N-methylethanolamine zwitterion | CHEBI:64573 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64572 | 1,2-diacyl-sn-glycero-3-phospho-N,N-dimethylethanolamine zwitterion | CHEBI:64572 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64716 | 1,2-diacyl-sn-glycero-3-phospho-(1'-sn-glycerol)(1-) | CHEBI:64716 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157757 | 1,2-diacyl-sn-glycero-3-phospho-(N-acyl)-serine(2-) | CHEBI:157757 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64612 | 1,2-diacyl-sn-glycero-3-phosphoethanolamine zwitterion | CHEBI:64612 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136912 | 1,2-diacyl-sn-glycero-3-phospholipid | CHEBI:136912 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59996 | 1,2-diacyl-sn-glycerol 3-diphosphate(3-) | CHEBI:59996 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58608 | 1,2-diacyl-sn-glycerol 3-phosphate(2-) | CHEBI:58608 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144368 | 1,2-diacyl-sn-glycerolipid | CHEBI:144368 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228232 | 1,3-diacyl-2-linoleoylglycerol | CHEBI:228232 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77272 | 1,3-diacyl-sn-glycerol | CHEBI:77272 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132124 | 1,4-benzoquinones | CHEBI:132124 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134225 | 1,4-benzosemiquinones | CHEBI:134225 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176902 | 14alpha-formyl steroid | CHEBI:176902 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176901 | 14alpha-hydroxymethyl steroid | CHEBI:176901 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138029 | 14alpha-methyl steroid | CHEBI:138029 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62787 | 1,5-dihydroflavin | CHEBI:62787 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83147 | 15alpha-hydroxy steroid | CHEBI:83147 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47786 | 16-oxo steroid | CHEBI:47786 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16799 | 16alpha-hydroxy steroid | CHEBI:16799 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17354 | 16beta-hydroxy steroid | CHEBI:17354 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19168 | 17-oxo steroid | CHEBI:19168 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35343 | 17beta-hydroxy steroid | CHEBI:35343 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77997 | 1(3)-O-alkylglycerol | CHEBI:77997 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18063 | 2-O-acyl-3-O-beta-D-galactosyl-sn-glycerol | CHEBI:18063 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16456 | 2-(2-hydroxyacyl)sphingosine | CHEBI:16456 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36707 | 2-acetyl-1-alkyl-sn-glycero-3-phosphocholine | CHEBI:36707 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134371 | 2-acyl-4-prenylphloroglucinol(1-) | CHEBI:134371 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143817 | 2-acyl-6-alpha-D-glucosaminyl-1-(1-radyl,2-acyl-sn-glycero-3-phospho)-1D-myo-inositol zwitterion | CHEBI:143817 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64982 | 2-acyl-sn-glycero-3-phosphate(2-) | CHEBI:64982 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64872 | 2-acyl-sn-glycero-3-phospho-1D-myo-inositol(1-) | CHEBI:64872 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76528 | 2-acyl-sn-glycero-3-phospho-(1'-sn-glycerol)(1-) | CHEBI:76528 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57875 | 2-acyl-sn-glycero-3-phosphocholine | CHEBI:57875 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65213 | 2-acyl-sn-glycero-3-phosphoethanolamine zwitterion | CHEBI:65213 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145393 | 2-acyl-sn-glycero-3-phosphoglycerol(1-) | CHEBI:145393 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65214 | 2-acyl-sn-glycero-3-phosphoserine(1-) | CHEBI:65214 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73184 | 2-amino-4-hydroxypteridine | CHEBI:73184 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37449 | 2-deoxy-alpha-D-glucoside | CHEBI:37449 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131705 | 2'-deoxynucleoside 3'-monophosphate(2-) | CHEBI:131705 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65317 | 2'-deoxynucleoside 5'-monophosphate(2-) | CHEBI:65317 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73316 | 2'-deoxyribonucleoside 5'-diphosphate(3-) | CHEBI:73316 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61560 | 2'-deoxyribonucleoside 5'-triphosphate(4-) | CHEBI:61560 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77452 | 2-deoxystreptamine cation | CHEBI:77452 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70856 | 2-halobenzoate | CHEBI:70856 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58783 | 2-hydroxy-3-methylacyl-CoA(4-) | CHEBI:58783 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157766 | 2-hydroxy-fatty acyl-CoA(4-) | CHEBI:157766 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58896 | 2-hydroxy carboxylate | CHEBI:58896 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76176 | 2-hydroxy fatty acid anion | CHEBI:76176 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141992 | 2-hydroxyflavanones | CHEBI:141992 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28206 | 2'-hydroxyisoflavones | CHEBI:28206 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83976 | 2-methyl fatty acid anion | CHEBI:83976 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17389 | 2-monoglyceride | CHEBI:17389 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64743 | 2-monolysocardiolipin(2-) | CHEBI:64743 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27659 | 2-oxo aldehyde | CHEBI:27659 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83955 | 2-saturated fatty acid anion | CHEBI:83955 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57689 | 2,2-dialkylglycine zwitterion | CHEBI:57689 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75137 | 2,2'-dilysocardiolipin(2-) | CHEBI:75137 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77717 | 2,2'-lysobisphosphatidate | CHEBI:77717 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138140 | 2,3-bis-O-(geranylgeranyl)-sn-glycerol 1-phospholipid anion | CHEBI:138140 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138139 | 2,3-bis-O-phytanyl-sn-glycerol 1-phospholipid anion | CHEBI:138139 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66954 | 2',3'-cyclic nucleotide(1-) | CHEBI:66954 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60015 | 2,3-dehydroacyl-CoA(4-) | CHEBI:60015 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137180 | 2,3-diacyl-alpha-D-glucosaminyl 1-phosphate | CHEBI:137180 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75524 | 2,3-diacyl-sn-glycerol | CHEBI:75524 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76928 | 2,3-saturated fatty acid(1-) | CHEBI:76928 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84587 | 2,3-saturated fatty aldehyde | CHEBI:84587 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58856 | 2,3-trans-enoyl CoA(4-) | CHEBI:58856 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73186 | 2,4-dihydroxypteridine | CHEBI:73186 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82869 | (24S)-24-hydroxycholesterol ester | CHEBI:82869 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85099 | (2E,4Z)-dienoyl-CoA(4-) | CHEBI:85099 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147340 | (2R)-2-hydroperoxy fatty acid anion | CHEBI:147340 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76177 | (2R)-2-hydroxy fatty acid anion | CHEBI:76177 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58314 | (2R)-2-hydroxy monocarboxylic acid anion | CHEBI:58314 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57313 | (2R)-2-methylacyl-CoA(4-) | CHEBI:57313 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138176 | (2R,3S,4S)-leucoanthocyanidin | CHEBI:138176 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58123 | (2S)-2-hydroxy monocarboxylic acid anion | CHEBI:58123 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57314 | (2S)-2-methylacyl-CoA(4-) | CHEBI:57314 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140377 | (2S)-flavan-4-one | CHEBI:140377 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157693 | 3-(3,4-substituted-phenyl)-1,1-dimethylurea | CHEBI:157693 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90769 | 3-(beta-D-galactosyl)monooctanoyl-sn-glycerol | CHEBI:90769 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64760 | 3-acyl-sn-glycerol | CHEBI:64760 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84196 | 3-hydroxy fatty acid anion | CHEBI:84196 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65102 | 3-hydroxy fatty acyl-CoA(4-) | CHEBI:65102 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134087 | 3-hydroxyanthocyanidin betaine | CHEBI:134087 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27741 | 3'-hydroxyflavonoid | CHEBI:27741 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138730 | 3'-methoxyflavones | CHEBI:138730 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83972 | 3-methyl fatty acid anion | CHEBI:83972 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83968 | 3-methyl fatty acyl-CoA(4-) | CHEBI:83968 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:13601 | 3-oxo-5alpha-steroid | CHEBI:13601 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1624 | 3-oxo-5beta-steroid | CHEBI:1624 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77166 | 3-oxo-Delta(1),Delta(4)-steroid | CHEBI:77166 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20156 | 3-oxo-Delta(1) steroid | CHEBI:20156 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47909 | 3-oxo-Delta(4) steroid | CHEBI:47909 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47907 | 3-oxo-Delta(5)-steroid | CHEBI:47907 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57347 | 3-oxo-fatty acyl-CoA(4-) | CHEBI:57347 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138843 | 3-oxo bile acid CoA thioester(4-) | CHEBI:138843 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35973 | 3-oxo monocarboxylic acid anion | CHEBI:35973 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47788 | 3-oxo steroid | CHEBI:47788 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90726 | 3-oxoacyl-CoA(4-) | CHEBI:90726 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57262 | 3-sn-phosphatidyl-L-serine(1-) | CHEBI:57262 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65111 | 3-substituted propionyl-CoA(4-) | CHEBI:65111 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48025 | 3',5'-dihydroxyflavanone | CHEBI:48025 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138732 | 3',5'-dimethoxyflavone | CHEBI:138732 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85110 | (3E,5Z)-dienoyl-CoA(4-) | CHEBI:85110 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140183 | (3R)-2'-hydroxyisoflavanones | CHEBI:140183 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138441 | (3R,4R)-3-acyl-4-(hydroxymethyl)oxolan-2-one | CHEBI:138441 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140181 | (3R,4R)-4,2'-dihydroxyisoflavans | CHEBI:140181 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138621 | [(3S,4R)-4-alkanoyl-5-oxooxolan-3-yl]methyl phosphate(2-) | CHEBI:138621 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138842 | 3alpha-hydroxy bile acid CoA thioester(4-) | CHEBI:138842 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36835 | 3alpha-hydroxy steroid | CHEBI:36835 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143563 | 3beta-hydroxy-4,4-dimethylsteroid | CHEBI:143563 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143569 | 3beta-hydroxy-4alpha-methylsteroid-4beta-carboxylate | CHEBI:143569 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143568 | 3beta-hydroxy-4beta-formyl-4alpha-methylsteroid | CHEBI:143568 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143566 | 3beta-hydroxy-4beta-hydroxymethyl-4alpha-methylsteroid | CHEBI:143566 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:1722 | 3beta-hydroxy-Delta(5)-steroid | CHEBI:1722 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36836 | 3beta-hydroxy steroid | CHEBI:36836 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136966 | 3beta-hydroxysteroid-4alpha-carboxylate | CHEBI:136966 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138603 | (4-alkanoyl-5-oxo-2,5-dihydrofuran-3-yl)methyl phosphate(2-) | CHEBI:138603 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136596 | 4-hydroxy monocarboxylic acid anion | CHEBI:136596 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140331 | 4'-hydroxyflavanones | CHEBI:140331 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63328 | 4'-hydroxyisoflavones | CHEBI:63328 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142606 | 4-hydroxynonenol | CHEBI:142606 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140332 | 4'-methoxyflavanones | CHEBI:140332 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133959 | 4'-methoxyisoflavones | CHEBI:133959 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85493 | 4-saturated-trans-3-enoyl-CoA(4-) | CHEBI:85493 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85097 | 4-saturated trans-2-enoyl-CoA(4-) | CHEBI:85097 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138177 | 4-unsubstituted 3-hydroxyanthocyanidin betaine | CHEBI:138177 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85100 | 4,5-saturated-trans-2-enoyl-CoA(4-) | CHEBI:85100 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149502 | (4Z,7Z,10Z,13Z,16Z)-docosapentaenoyl derivative | CHEBI:149502 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149500 | (4Z,7Z,10Z,13Z,16Z,19Z)-docosahexaenoyl derivative | CHEBI:149500 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143570 | 4alpha-methyl-3-oxosteroid | CHEBI:143570 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138731 | 5'-hydroxy-3'-methoxyflavone | CHEBI:138731 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140277 | 5-hydroxyanthocyanidin | CHEBI:140277 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140278 | 5-hydroxyanthocyanin O-beta-D-glucoside | CHEBI:140278 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52058 | 5-hydroxyfurocoumarin | CHEBI:52058 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52061 | 5-methoxyfurocoumarin | CHEBI:52061 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2220 | 6-O-(beta-D-xylopyranosyl)-beta-D-glucopyranoside | CHEBI:2220 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57265 | 6-(N-acetyl-alpha-D-glucosaminyl)-1-phosphatidyl-1D-myo-inositol(1-) | CHEBI:57265 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57997 | 6-(alpha-D-glucosaminyl)-1-phosphatidyl-1D-myo-inositol zwitterion | CHEBI:57997 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15704 | 6-alkylamino-7-beta-D-glucosylpurine | CHEBI:15704 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17524 | 6-alkylaminopurine | CHEBI:17524 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85111 | 6-saturated-trans,trans-2,4-dienoyl-CoA(4-) | CHEBI:85111 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52267 | 7-hydroxyflavonol | CHEBI:52267 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:55465 | 7-hydroxyisoflavones | CHEBI:55465 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140301 | 7-hydroxyisoflavones 7-O-beta-D-glucoside | CHEBI:140301 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140356 | 7-methoxyisoflavones | CHEBI:140356 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47789 | 7-oxo steroid | CHEBI:47789 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149498 | (7Z,10Z,13Z,16Z)-docosatetraenoyl derivative | CHEBI:149498 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149499 | (7Z,10Z,13Z,16Z,19Z)-docosapentaenoyl derivative | CHEBI:149499 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36843 | 7alpha-hydroxy steroid | CHEBI:36843 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35349 | 7beta-hydroxy steroid | CHEBI:35349 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52025 | 8-hydroxyfurocoumarin | CHEBI:52025 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228230 | 9-(acyloxy)-stearate(1-) | CHEBI:228230 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140432 | [(9Z)-hexadecenoyl]-sn-glycero-3-phosphocholine | CHEBI:140432 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176428 | a Kdo-lipid IVA(5-) | CHEBI:176428 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176430 | a (Kdo)2-(acyl)-lipid IVA(6-) | CHEBI:176430 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176429 | a (Kdo)2-lipid IVA(6-) | CHEBI:176429 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176425 | a lipid IVA(4-) | CHEBI:176425 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62432 | abscisates | CHEBI:62432 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231692 | Ac-O-9-sialylglycoconjugate anion | CHEBI:231692 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141131 | acyl-AMP(1-) | CHEBI:141131 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58342 | acyl-CoA(4-) | CHEBI:58342 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84465 | acyl-sn-glycero-3-phosphocholine | CHEBI:84465 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59918 | acyl monophosphate(2-) | CHEBI:59918 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35287 | acylcholine | CHEBI:35287 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:30879 | alcohol | CHEBI:30879 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17478 | aldehyde | CHEBI:17478 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2571 | aliphatic alcohol | CHEBI:2571 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82744 | aliphatic aldoxime | CHEBI:82744 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80291 | aliphatic nitrile | CHEBI:80291 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18310 | alkane | CHEBI:18310 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134249 | alkanesulfonate oxoanion | CHEBI:134249 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:47908 | alkanethiol | CHEBI:47908 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17958 | alkyl cinnamate | CHEBI:17958 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17664 | alkylaminium | CHEBI:17664 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63410 | all-trans-retinyl ester | CHEBI:63410 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73359 | alpha-CH2-containing aldehyde | CHEBI:73359 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27535 | alpha-D-mannoside | CHEBI:27535 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78608 | alpha-amino-acid zwitterion | CHEBI:78608 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51848 | alpha-ketoester | CHEBI:51848 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90078 | alpha-linolenoyl-containing glycerolipid | CHEBI:90078 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140445 | alpha-linolenoyl-sn-glycero-3-phosphocholine | CHEBI:140445 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140380 | an aldono-1,5-lactone | CHEBI:140380 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140379 | an aldopyranose | CHEBI:140379 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:13248 | anilide | CHEBI:13248 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16307 | anthocyanidin 3-O-beta-D-glucoside | CHEBI:16307 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143576 | anthocyanidin betaine | CHEBI:143576 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88332 | aralkylammonium | CHEBI:88332 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33855 | arenecarbaldehyde | CHEBI:33855 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84824 | aromatic L-alpha-amino acid zwitterion | CHEBI:84824 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:91007 | aromatic carboxylate | CHEBI:91007 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33857 | aromatic primary alcohol | CHEBI:33857 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231865 | beta-D-galactofuranosides | CHEBI:231865 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75956 | beta-D-galactosylceramide sulfate(1-) | CHEBI:75956 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83411 | beta-D-glucosiduronate | CHEBI:83411 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:22801 | beta-D-glucosyl-N-acylsphingosine | CHEBI:22801 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83264 | beta-D-glucosylceramide | CHEBI:83264 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132367 | beta-D-glucuronoside(1-) | CHEBI:132367 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58714 | beta-L-Ara4N-lipid A(2-) | CHEBI:58714 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134348 | beta-bitter acid(1-) | CHEBI:134348 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35627 | beta-lactam | CHEBI:35627 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50477 | butyrate ester | CHEBI:50477 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71984 | C20 dihydroceramide | CHEBI:71984 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71985 | C20 phytoceramide | CHEBI:71985 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74146 | C24:1-CoA(4-) | CHEBI:74146 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74160 | C24:1-sphinganine | CHEBI:74160 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74161 | C26:1-CoA(4-) | CHEBI:74161 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74162 | C26:1-sphinganine | CHEBI:74162 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58332 | CDP-diacylglycerol(2-) | CHEBI:58332 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29067 | carboxylic acid anion | CHEBI:29067 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33308 | carboxylic ester | CHEBI:33308 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62237 | cardiolipin(2-) | CHEBI:62237 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:231790 | cardiolipin ketone(2-) | CHEBI:231790 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139120 | carotenoid beta-end derivative | CHEBI:139120 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139115 | carotenoid  epsilon-end derivative | CHEBI:139115 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33566 | catechols | CHEBI:33566 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17761 | ceramide | CHEBI:17761 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84404 | ceramide 1-phosphate(2-) | CHEBI:84404 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73202 | ceramide phosphoethanolamine zwitterion | CHEBI:73202 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139291 | chlorophyll(1-) | CHEBI:139291 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139292 | chlorophyllide(2-) | CHEBI:139292 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17002 | cholesteryl ester | CHEBI:17002 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85489 | cis-3-enoyl-CoA(4-) | CHEBI:85489 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64292 | coniferyl ester | CHEBI:64292 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86339 | D-5-monosubstituted hydantoin | CHEBI:86339 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59871 | D-alpha-amino acid zwitterion | CHEBI:59871 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35436 | D-glucoside | CHEBI:35436 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87658 | decanoate ester | CHEBI:87658 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138031 | Delta(14) steroid | CHEBI:138031 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138131 | Delta(5),Delta(7)-sterol | CHEBI:138131 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138130 | Delta(7)-sterol | CHEBI:138130 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76478 | dibutyrin | CHEBI:76478 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28965 | dicarboxylic acid dianion | CHEBI:28965 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77450 | dicarboxylic acid monoamide(1-) | CHEBI:77450 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18035 | diglyceride | CHEBI:18035 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142940 | dihexadecanoylglycerol | CHEBI:142940 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139048 | dihydroceramide | CHEBI:139048 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138658 | dilinoleoylglycerol | CHEBI:138658 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88066 | dioctanoylglycerol | CHEBI:88066 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75945 | dioleoylglycerol | CHEBI:75945 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90799 | dipeptide zwitterion | CHEBI:90799 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140624 | disialosyl Gb5(2-) | CHEBI:140624 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87659 | dodecanoate ester | CHEBI:87659 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32955 | epoxide | CHEBI:32955 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52320 | ergosteryl ester | CHEBI:52320 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140594 | ethanediol derivative | CHEBI:140594 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132040 | fatty acid-taurine conjugate(1-) | CHEBI:132040 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28868 | fatty acid anion | CHEBI:28868 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78206 | fatty acid ethyl ester | CHEBI:78206 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177021 | fatty acid phytyl ester | CHEBI:177021 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83622 | fatty acyl-AMP(1-) | CHEBI:83622 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77636 | fatty acyl-CoA(4-) | CHEBI:77636 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176910 | fatty acyl-L-carnitine | CHEBI:176910 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:24026 | fatty alcohol | CHEBI:24026 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35746 | fatty aldehyde | CHEBI:35746 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28863 | flavanones | CHEBI:28863 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60531 | flavin(1-) | CHEBI:60531 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:24043 | flavones | CHEBI:24043 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58034 | flavonol 3-O-(6-O-malonyl-beta-D-glucoside)(1-) | CHEBI:58034 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16816 | flavonol 3-O-beta-D-glucoside | CHEBI:16816 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28802 | flavonols | CHEBI:28802 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36498 | galactosylceramide | CHEBI:36498 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37581 | gamma-lactone | CHEBI:37581 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90081 | gamma-linolenoyl-containing glycerolipid | CHEBI:90081 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78436 | ganglioside GD3(2-) | CHEBI:78436 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75616 | gentamicin C(5+) | CHEBI:75616 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134251 | guaiacols | CHEBI:134251 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16042 | halide anion | CHEBI:16042 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85638 | haloacetate(1-) | CHEBI:85638 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:25835 | hexadecanoate ester | CHEBI:25835 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87656 | hexanoate ester | CHEBI:87656 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:13193 | hydrogen acceptor | CHEBI:13193 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17499 | hydrogen donor | CHEBI:17499 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134019 | hydroperoxy polyunsaturated fatty acid anion | CHEBI:134019 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:24646 | hydroquinones | CHEBI:24646 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131871 | hydroxy polyunsaturated fatty acid anion | CHEBI:131871 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144720 | inositol-1-phospho-N-(2-hydroxy-very-long-chain fatty acyl)-4R-hydroxysphingoid base(1-) | CHEBI:144720 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139052 | inositol-1-phosphodihydroceramide(1-) | CHEBI:139052 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139053 | inositol-1-phosphophytoceramide(1-) | CHEBI:139053 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64916 | inositol phosphoceramide(1-) | CHEBI:64916 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64941 | inositol phosphodihydroceramide(1-) | CHEBI:64941 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139090 | inositol phosphomannosylinositol-1-phospho-N-acylphytosphingosine(2-) | CHEBI:139090 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75023 | Ins-1-P-6-Man-1-6-Ins-1-P-Cer C(2-) | CHEBI:75023 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74596 | Ins-1-P-Cer-C(1-) | CHEBI:74596 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52221 | isothiocyanate | CHEBI:52221 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136184 | jasmonic acid anion | CHEBI:136184 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17087 | ketone | CHEBI:17087 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86340 | L-5-monosubstituted hydantoin | CHEBI:86340 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59869 | L-alpha-amino acid zwitterion | CHEBI:59869 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77460 | L-aminoacyl-L-amino acid zwitterion | CHEBI:77460 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84315 | L-arginyl-L-alpha-amino acid(1+) | CHEBI:84315 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52394 | lanosteryl ester | CHEBI:52394 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140444 | linoleoyl-sn-glycero-3-phosphocholine | CHEBI:140444 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144774 | linoleoyl containing 1,2,3-triacyl-sn-glycerol | CHEBI:144774 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134351 | lipid A 1-(2-aminoethyl diphosphate) oxoanion | CHEBI:134351 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134350 | lipid A 4'-(2-aminoethyl diphosphate) oxoanion | CHEBI:134350 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58712 | lipid A(4-) | CHEBI:58712 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83727 | long-chain 2,3-trans-enoyl CoA(4-) | CHEBI:83727 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136758 | long-chain 3-oxo-fatty acyl-CoA(4-) | CHEBI:136758 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83721 | long-chain 3-substituted propanoyl-CoA(4-) | CHEBI:83721 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136757 | long-chain (3S)-hydroxy fatty acyl-CoA(4-) | CHEBI:136757 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83563 | long-chain alkane | CHEBI:83563 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57560 | long-chain fatty acid anion | CHEBI:57560 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:13209 | long-chain fatty acid ethyl ester | CHEBI:13209 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136562 | long-chain fatty acyl-AMP(1-) | CHEBI:136562 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83139 | long-chain fatty acyl-CoA(4-) | CHEBI:83139 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17135 | long-chain fatty alcohol | CHEBI:17135 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17176 | long-chain fatty aldehyde | CHEBI:17176 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77396 | long-chain primary fatty alcohol | CHEBI:77396 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64563 | lysophosphatidylcholine 16:0 | CHEBI:64563 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67274 | lysophosphatidylethanolamine zwitterion | CHEBI:67274 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74463 | lysophosphatidylinositol 16:0(1-) | CHEBI:74463 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72582 | Man-1-6-Ins-1-P-Cer(t18:0)(1-) | CHEBI:72582 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74997 | mannosyl diphosphorylinositol ceramide(2-) | CHEBI:74997 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139065 | mannosylinositol-1-phosphodihydroceramide(1-) | CHEBI:139065 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139066 | mannosylinositol-1-phosphophytoceramide(1-) | CHEBI:139066 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86315 | methyl sulfide | CHEBI:86315 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131823 | methylated primary amine(1+) | CHEBI:131823 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137984 | methylated secondary ammonium ion | CHEBI:137984 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137983 | methylated tertiary amine | CHEBI:137983 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141434 | monoacyl-3-O-(beta-D-galactosyl)-sn-glycerol | CHEBI:141434 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136913 | monoacyl-sn-glycero-3-phospholipid | CHEBI:136913 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77589 | monoacyl-sn-glycerol 3-phosphate(2-) | CHEBI:77589 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17408 | monoacylglycerol | CHEBI:17408 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90605 | monodecanoylglycerol | CHEBI:90605 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140358 | monosaccharide 1-phosphate(2-) | CHEBI:140358 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59633 | mycothiol S-conjugate | CHEBI:59633 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86265 | N-(1,2-saturated acyl)sphinganine | CHEBI:86265 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192473 | N-(2-hydroxy-fatty acyl)-dihydroceramide | CHEBI:192473 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83249 | N-(2-hydroxyacyl)-beta-D-galactosylsphinganine | CHEBI:83249 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83245 | N-(2-hydroxyacyl)-beta-D-galactosylsphingosine | CHEBI:83245 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83247 | N-(2-hydroxyacyl)sphinganine | CHEBI:83247 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136716 | N-(fatty acyl)-L-alpha-amino acid anion | CHEBI:136716 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149735 | N-(fatty acyl)-L-asparagine(1-) | CHEBI:149735 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149743 | N-(fatty acyl)-L-glutamine(1-) | CHEBI:149743 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149741 | N-(fatty acyl)-L-isoleucine(1-) | CHEBI:149741 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149740 | N-(fatty acyl)-L-leucine(1-) | CHEBI:149740 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149736 | N-(fatty acyl)-L-lysine zwitterion | CHEBI:149736 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149737 | N-(fatty acyl)-L-methionine(1-) | CHEBI:149737 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149690 | N-(fatty acyl)-L-phenylalanine(1-) | CHEBI:149690 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149698 | N-(fatty acyl)-L-serine(1-) | CHEBI:149698 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149738 | N-(fatty acyl)-L-tryptophan(1-) | CHEBI:149738 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149739 | N-(fatty acyl)-L-tyrosine(1-) | CHEBI:149739 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157740 | N-(fatty acyl)-dopamine | CHEBI:157740 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149742 | N-(fatty acyl)-glycine(1-) | CHEBI:149742 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15897 | N-(long-chain-acyl)ethanolamine | CHEBI:15897 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157663 | N-(omega-hydroxy-ultra-long chain fatty acyl)sphingosine | CHEBI:157663 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:157662 | N-(omega-linoleoyloxy-ultra-long chain fatty acyl)sphingosine | CHEBI:157662 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144713 | N-(ultra-long-chain-acyl)-sphingoid base | CHEBI:144713 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144712 | N-(very-long-chain fatty acyl)-sphingoid base | CHEBI:144712 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:21494 | N-acetoxyarylamine | CHEBI:21494 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:55469 | N-acetyl-2-arylethylamine | CHEBI:55469 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58496 | N-acetyl-D-amino acid anion | CHEBI:58496 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27425 | N-acetyl-alpha-D-glucosaminide | CHEBI:27425 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61631 | N-acetyl-beta-D-glucosaminide | CHEBI:61631 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:13790 | N-acetylarylamine | CHEBI:13790 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70815 | N-acyl-1-O-beta-D-glucosyl-15-methylhexadecasphing-4-enine | CHEBI:70815 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140451 | N-acyl-1-[(1Z)-alkenyl]-2-acyl-sn-glycero-3-phosphoethanolamine(1-) | CHEBI:140451 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140403 | N-acyl-1-[(1Z)-alkenyl]-sn-glycero-3-phosphoethanolamine(1-) | CHEBI:140403 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71234 | N-acyl-15-methylhexadecaphytosphingosine | CHEBI:71234 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70775 | N-acyl-15-methylhexadecasphing-4-enine-1-phosphocholine | CHEBI:70775 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70846 | N-acyl-15-methylhexadecasphing-4-enine | CHEBI:70846 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70845 | N-acyl-15-methylhexadecasphinganine | CHEBI:70845 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70776 | N-acyl-4-hydroxy-15-methylhexadecasphinganine-1-phosphocholine | CHEBI:70776 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59876 | N-acyl-D-alpha-amino acid anion | CHEBI:59876 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83866 | N-acyl-D-galactosylsphingosine | CHEBI:83866 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57666 | N-acyl-D-mannosamine 6-phosphate(2-) | CHEBI:57666 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59874 | N-acyl-L-alpha-amino acid anion | CHEBI:59874 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:55474 | N-acyl-L-homoserine lactone | CHEBI:55474 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142687 | N-acyl-(2S)-hydroxyglycinate | CHEBI:142687 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139573 | N-acyl-(4E,14Z)-sphingadienine | CHEBI:139573 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18390 | N-acyl-beta-D-galactosylsphingosine | CHEBI:18390 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85225 | N-acyl-sn-glycero-3-phosphoethanolamine(1-) | CHEBI:85225 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83628 | N-acylammonia | CHEBI:83628 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52640 | N-acylethanolamine | CHEBI:52640 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145497 | N-acylethanolamine phosphate(2-) | CHEBI:145497 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57670 | N-acylglycinate | CHEBI:57670 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84445 | N-acylheptadecasphingosine | CHEBI:84445 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82881 | N-acylhexadecasphinganine | CHEBI:82881 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85216 | N-acyllysophosphatidylethanolamine(1-) | CHEBI:85216 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57537 | N-acylneuraminate 9-phosphate(3-) | CHEBI:57537 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62537 | N-acylphosphatidylethanolamine(1-) | CHEBI:62537 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78651 | N-acylphytosphingosine-1-phosphocholine | CHEBI:78651 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78657 | N-acylphytosphingosine-1-phosphoethanolamine zwitterion | CHEBI:78657 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31998 | N-acylphytosphingosine | CHEBI:31998 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133525 | N-acylphytosphingosine 1-phosphate(2-) | CHEBI:133525 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67090 | N-acylsphinganine-1-phosphocholine | CHEBI:67090 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78655 | N-acylsphinganine-1-phosphoethanolamine zwitterion | CHEBI:78655 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:31488 | N-acylsphinganine | CHEBI:31488 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83273 | N-acylsphingoid | CHEBI:83273 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52639 | N-acylsphingosine | CHEBI:52639 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57674 | N-acylsphingosine 1-phosphate(2-) | CHEBI:57674 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73203 | N-acylsphingosine 1-phosphoethanolamine zwitterion | CHEBI:73203 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:13757 | n-alk-2-enal | CHEBI:13757 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:12834 | n-alkanal | CHEBI:12834 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66884 | N-alkylglycine zwitterion | CHEBI:66884 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140532 | N-arachidonoyl-1,2-diacyl-sn-glycero-3-phosphoethanolamine(1-) | CHEBI:140532 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85602 | N-carbamoyl-D-alpha-amino acid anion | CHEBI:85602 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58865 | N-carbamoyl-L-alpha-amino acid anion | CHEBI:58865 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229709 | N-choloyl-L-alpha-amino acid anion | CHEBI:229709 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78085 | N-hexadecanoylphosphatidylethanolamine(1-) | CHEBI:78085 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136183 | N-jasmonyl-L-alpha-amino acid anion | CHEBI:136183 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86139 | N-methyl-L-alpha-amino acid zwitterion | CHEBI:86139 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77888 | N-[omega-(linoleoyloxy)]acylsphin-4-enine | CHEBI:77888 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144703 | N-palmitoyl-sphingoid base | CHEBI:144703 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74457 | N-tetracosenoylsphingosine | CHEBI:74457 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76533 | NDP-alpha-D-glucose(2-) | CHEBI:76533 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84481 | N,O-diacylethanolamine | CHEBI:84481 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140663 | N(2)-[(3R)-3-(acyloxy)acyl]-L-ornithine zwitterion | CHEBI:140663 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87584 | N(2)-acyl-L-glutaminate | CHEBI:87584 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57691 | N(6)-acyl-L-lysine zwitterion | CHEBI:57691 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18379 | nitrile | CHEBI:18379 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33838 | nucleoside | CHEBI:33838 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66949 | nucleoside 3'-phosphate(2-) | CHEBI:66949 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57930 | nucleoside 5'-diphosphate(3-) | CHEBI:57930 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58043 | nucleoside 5'-monophosphate(2-) | CHEBI:58043 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61557 | nucleoside 5'-triphoshate(4-) | CHEBI:61557 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138087 | O-acyl-ADP-D-ribose(2-) | CHEBI:138087 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75659 | O-acyl-L-carnitine | CHEBI:75659 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52656 | O-acyltropine | CHEBI:52656 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75925 | octadecanoate ester | CHEBI:75925 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87657 | octanoate ester | CHEBI:87657 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84973 | oleoyl-sn-glycero-3-phosphate(2-) | CHEBI:84973 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76083 | oleoyl-sn-glycero-3-phosphocholine | CHEBI:76083 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145434 | oleoyl-sn-glycero-3-phosphoethanolamine zwitterion | CHEBI:145434 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144045 | (omega-1)-hydroxy-long-chain fatty acid anion | CHEBI:144045 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84497 | (omega-1)-hydroxy fatty acid anion | CHEBI:84497 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183086 | (omega-1)-methyl-3-oxo-fatty acyl-CoA(4-) | CHEBI:183086 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133241 | omega-carboxyacyl-CoA(5-) | CHEBI:133241 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140992 | omega-hydroxy-long-chain fatty acid anion | CHEBI:140992 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147288 | omega-hydroxy-ultra-long-chain fatty acid anion | CHEBI:147288 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144784 | omega-hydroxy-ultra-long chain fatty acylceramide | CHEBI:144784 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:176542 | omega-hydroxy-very-long-chain fatty acid anion | CHEBI:176542 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76307 | omega-hydroxy fatty acid anion | CHEBI:76307 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144785 | omega-linoleoyloxy-O-ultra-long chain acylceramide | CHEBI:144785 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76619 | omega-methyl fatty acid anion | CHEBI:76619 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76309 | omega-oxo fatty acid anion | CHEBI:76309 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35489 | organic disulfide | CHEBI:35489 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17792 | organohalogen compound | CHEBI:17792 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131859 | oxo-ETE anion | CHEBI:131859 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51356 | penicillinate anion | CHEBI:51356 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35924 | peroxol | CHEBI:35924 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139520 | phenolic donor | CHEBI:139520 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:33853 | phenols | CHEBI:33853 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140310 | phenyl acetates | CHEBI:140310 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140317 | phenyl sulfate oxoanion | CHEBI:140317 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67140 | phosphate monoester dianion | CHEBI:67140 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64482 | phosphatidylcholine | CHEBI:64482 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84672 | phosphatidylethanol(1-) | CHEBI:84672 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60523 | phosphatidylglycerol(1-) | CHEBI:60523 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139051 | phytoceramide | CHEBI:139051 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62031 | polar amino acid zwitterion | CHEBI:62031 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15734 | primary alcohol | CHEBI:15734 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58001 | primary aliphatic ammonium ion | CHEBI:58001 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83725 | primary alkymercury(1+) | CHEBI:83725 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65296 | primary ammonium ion | CHEBI:65296 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50471 | primary arylamine | CHEBI:50471 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140324 | primary carboxamide | CHEBI:140324 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142622 | primary fatty alcohol | CHEBI:142622 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143129 | primary fatty amide | CHEBI:143129 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133972 | primary nitroalkane | CHEBI:133972 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:36243 | propanoate ester | CHEBI:36243 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142198 | purine 2'-deoxyribonucleoside 5'-phosphate(2-) | CHEBI:142198 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142361 | purines 2'-deoxy-D-ribonucleoside | CHEBI:142361 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142355 | purines D-ribonucleoside | CHEBI:142355 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142209 | pyrimidine 2'-deoxyribonucleoside 5'-phosphate(2-) | CHEBI:142209 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:26432 | pyrimidine nucleobase | CHEBI:26432 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138238 | pyrimidine ribonucleoside 5'-monophosphate(2-) | CHEBI:138238 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35267 | quaternary ammonium ion | CHEBI:35267 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57319 | (R)-3-hydroxyacyl-CoA(4-) | CHEBI:57319 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232393 | (R,S)-glycero-3-phospho-(3'-acyl-1'-glycerol)(1-) | CHEBI:232393 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18254 | ribonucleoside | CHEBI:18254 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78552 | ribonucleoside 2'-monophosphate(2-) | CHEBI:78552 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138068 | ribonucleoside 5'-diphosphate-alpha-D-glucose(2-) | CHEBI:138068 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140446 | ricinoleoyl-sn-glycero-3-phosphocholine | CHEBI:140446 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57318 | (S)-3-hydroxyacyl-CoA(4-) | CHEBI:57318 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132023 | S-acyl-4'-phosphopantetheine(2-) | CHEBI:132023 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60058 | S-acylglutathionate(1-) | CHEBI:60058 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82710 | S-alkyl-L-cysteine zwitterion | CHEBI:82710 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58619 | S-alkyl thiosulfate anion | CHEBI:58619 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:22326 | S-alkylsulfenic acid | CHEBI:22326 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58717 | S-substituted L-cysteine zwitterion | CHEBI:58717 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58718 | S-substituted N-acetyl-L-cysteinate | CHEBI:58718 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90779 | S-substituted glutathione(1-) | CHEBI:90779 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35681 | secondary alcohol | CHEBI:35681 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58855 | secondary aliphatic ammonium ion | CHEBI:58855 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137419 | secondary ammonium ion | CHEBI:137419 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139218 | secondary nitroalkane | CHEBI:139218 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136760 | short-chain (3S)-hydroxy fatty acyl-CoA(4-) | CHEBI:136760 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138609 | short-chain (R)-3-hydroxy fatty acyl-CoA(4-) | CHEBI:138609 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58951 | short-chain fatty acid anion | CHEBI:58951 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137040 | short chain fatty acyl-CoA(4-) | CHEBI:137040 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83408 | sn-glycerophosphodiester(1-) | CHEBI:83408 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85171 | sphingoid-1-phosphocholine(1+) | CHEBI:85171 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76941 | sphingoid 1-phosphate(1-) | CHEBI:76941 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84410 | sphingoid base(1+) | CHEBI:84410 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64583 | sphingomyelin | CHEBI:64583 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17636 | sphingomyelin d18:1 | CHEBI:17636 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35341 | steroid | CHEBI:35341 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37424 | sterol 3-beta-D-glucoside | CHEBI:37424 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35915 | sterol ester | CHEBI:35915 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137982 | tertiary ammonium ion | CHEBI:137982 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87691 | tetradecanoate ester | CHEBI:87691 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:51277 | thioester | CHEBI:51277 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84588 | trans-2,3-unsaturated fatty aldehyde | CHEBI:84588 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58521 | trans-3-enoyl-CoA(4-) | CHEBI:58521 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85101 | trans,trans-2,4-dienoyl-CoA(4-) | CHEBI:85101 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64615 | triacyl-sn-glycerol | CHEBI:64615 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17855 | triglyceride | CHEBI:17855 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:155837 | tripeptide zwitterion | CHEBI:155837 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193112 | two-alkyl ammonium ion | CHEBI:193112 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137179 | UDP-2,3-diacyl-alpha-D-glucosamine(2-) | CHEBI:137179 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140359 | UDP-monosaccharide(2-) | CHEBI:140359 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143018 | ultra-long-chain fatty acyl-CoA(4-) | CHEBI:143018 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143016 | ultra-long-chain primary fatty alcohol | CHEBI:143016 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50871 | valerate ester | CHEBI:50871 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83728 | very long-chain 2,3-trans-enoyl CoA(4-) | CHEBI:83728 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90725 | very long-chain 3-oxoacyl-CoA(4-) | CHEBI:90725 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85440 | very long-chain (R)-3-hydroxyacyl-CoA(4-) | CHEBI:85440 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90736 | very long-chain acyl-CoA(4-) | CHEBI:90736 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58950 | very long-chain fatty acid anion | CHEBI:58950 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138261 | very long-chain fatty acyl-CoA(4-) | CHEBI:138261 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:197504 | very long-chain fatty alcohol | CHEBI:197504 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138741 | very long-chain primary fatty alcohol | CHEBI:138741 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10036 | wax ester | CHEBI:10036 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183084 | (Z)-N-(sulfonatooxy)alkenimidothioate | CHEBI:183084 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:183059 | (Z)-alkanethial S-oxide | CHEBI:183059 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:10015 | vobasine | CHEBI:10015 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136445 | 1-aci-nitro-2-(1H-indol-3-yl)ethane | CHEBI:136445 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145675 | 1-hydroxy-3-{[2-(1,1-dimethylallyl)-indol-3-yl]methyl}-4H,6H,7H,8H-pyrrolo[1,2-a]pyrazin-2-ium | CHEBI:145675 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16060 | 10-deoxysarpagine | CHEBI:16060 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146238 | 10-hydroxycoronaridine(1+) | CHEBI:146238 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141002 | 12-epi-fischerindole G | CHEBI:141002 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140442 | 12-epi-fischerindole U | CHEBI:140442 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140441 | 12-epi-hapalindole U | CHEBI:140441 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72764 | 12,13-dihydroxyfumitremorgin C | CHEBI:72764 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:691622 | 1,3,7-trimethyluric acid | CHEBI:691622 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74362 | 15-oxo-beta-bilirubin(2-) | CHEBI:74362 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57899 | 15,16-dihydrobiliverdin(2-) | CHEBI:57899 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142674 | 15alpha-stemmadenine(1+) | CHEBI:142674 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141050 | 1,6-didemethyltoxoflavin | CHEBI:141050 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16425 | 16-epivellosimine | CHEBI:16425 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142670 | (16R)-deshydroxymethyl-stemmadenine(1+) | CHEBI:142670 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70508 | (16R,19E)-isositsirikine | CHEBI:70508 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142671 | (16S)-deshydroxymethyl-stemmadenine(1+) | CHEBI:142671 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:25858 | 1,7-dimethylxanthine | CHEBI:25858 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17037 | (19E)-geissoschizine | CHEBI:17037 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15711 | 1D-1-O-(indol-3-yl)acetyl-myo-inositol | CHEBI:15711 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19203 | 1H-pyrrole | CHEBI:19203 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233252 | 1H,3H,5H-pyrimido[1,2-alpha]purin-2,6,10-trione | CHEBI:233252 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58866 | (1S,2R)-1-C-(indol-3-yl)glycerol 3-phosphate(2-) | CHEBI:58866 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143093 | 2'-3'-cGAMP(2-) | CHEBI:143093 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19229 | 2'-O-methylguanosine | CHEBI:19229 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68467 | 2'-O-methylinosine | CHEBI:68467 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:19227 | 2'-O-methyluridine | CHEBI:19227 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232624 | 2-amino-4-oxo-6-pteridinecarboxylate(1-) | CHEBI:232624 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57258 | 2-amino-5-formylamino-6-(1-D-ribosylamino)pyrimidin-4(3H)-one 5'-phosphate(2-) | CHEBI:57258 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78685 | 2-amino-6-hydroxyaminopurine | CHEBI:78685 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27822 | 2-aminobenzimidazole | CHEBI:27822 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17172 | 2'-deoxyguanosine | CHEBI:17172 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57673 | 2'-deoxyguanosine 5'-monophosphate(2-) | CHEBI:57673 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62286 | 2'-deoxyinosine 5'-diphosphate(3-) | CHEBI:62286 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61194 | 2'-deoxyinosine 5'-phosphate(2-) | CHEBI:61194 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:29472 | 2-heptyl-3-hydroxy-4-quinolone | CHEBI:29472 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137600 | 2-hydroxy-7,8-dihydropteroate | CHEBI:137600 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136436 | 2-hydroxy-(indol-3-yl)acetate | CHEBI:136436 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63212 | 2-hydroxy-dAMP(2-) | CHEBI:63212 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77897 | 2-hydroxy-dATP(4-) | CHEBI:77897 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145792 | 2-hydroxymelatonin | CHEBI:145792 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59194 | 2-iminio-3-(7-chloroindol-3-yl)propionate | CHEBI:59194 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58878 | 2-oxo-1,2-dihydroquinoline-4-carboxylate | CHEBI:58878 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71363 | 2-oxo-dADP(3-) | CHEBI:71363 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233226 | 2-oxo-ethenoguanine | CHEBI:233226 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136834 | 2-sulfenohercynine | CHEBI:136834 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60837 | 2',3'-cyclic GMP(1-) | CHEBI:60837 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60873 | 2',3'-cyclic UMP(1-) | CHEBI:60873 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:228233 | 2'3'-cyclic di-UMP(2-) | CHEBI:228233 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58890 | 2,5-diamino-6-(1-D-ribitylamino)pyrimidin-4(3H)-one 5'-phosphate(2-) | CHEBI:58890 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57437 | (2R,3Z)-phycocyanobilin(2-) | CHEBI:57437 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60784 | 3'-UMP(2-) | CHEBI:60784 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82916 | 3-(1H-indol-3-yl)propanoate | CHEBI:82916 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77893 | 3-(4-oxo-4,5-dihydro-1H-imidazol-5-yl)propanoate(1-) | CHEBI:77893 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140654 | 3-[(E)-2-isocyanovinyl]indole | CHEBI:140654 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140434 | 3-[(Z)-2-isocyanovinyl]indole | CHEBI:140434 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57766 | 3-(imidazol-4-yl)-2-oxopropyl phosphate(2-) | CHEBI:57766 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58133 | 3-(imidazol-5-yl)pyruvate | CHEBI:58133 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17282 | 3-(indol-3-yl)lactate | CHEBI:17282 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17640 | 3-(indol-3-yl)pyruvate | CHEBI:17640 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136515 | 3-(methylaminomethyl)indole(1+) | CHEBI:136515 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191857 | 3'-deoxy-3',4'-didehydro-GTP(4-) | CHEBI:191857 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:191858 | 3'-deoxy-3',4'-didehydro-UTP(4-) | CHEBI:191858 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229694 | 3'-deoxyinosine | CHEBI:229694 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177334 | 3',2'-cGAMP(2-) | CHEBI:177334 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143809 | 3',3'-cUAMP(2-) | CHEBI:143809 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143811 | 3','3-cyclic CMP-UMP(2-) | CHEBI:143811 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57746 | 3',5'-cyclic GMP(1-) | CHEBI:57746 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134197 | 3',5'-cyclic IMP(1-) | CHEBI:134197 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68531 | 3,7-dimethyluric acid | CHEBI:68531 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85275 | (3E)-phycocyanobilin(2-) | CHEBI:85275 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85276 | (3E)-phycoerythrobilin(2-) | CHEBI:85276 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57438 | (3Z)-phycoerythrobilin(2-) | CHEBI:57438 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57439 | (3Z)-phytochromobilin(2-) | CHEBI:57439 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58067 | (3Z,5S)-3-(1-oxidoethylidene)-5-{[4-(3-methylbut-2-en-1-yl)-1H-indol-3-yl]methyl}pyrrolidine-2,4-dione(1-) | CHEBI:58067 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58193 | 3alpha(S)-strictosidinium(1+) | CHEBI:58193 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145927 | 4-(indol-3-yl)butanoyl-beta-D-glucose | CHEBI:145927 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16607 | 4-aminoimidazole | CHEBI:16607 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142138 | 4-hydroxy-indole-3-carbonyl nitrile | CHEBI:142138 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139069 | 4-hydroxytryptamine(1+) | CHEBI:139069 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48986 | 4-methylquinolin-2(1H)-one | CHEBI:48986 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20480 | 4-thiouridine | CHEBI:20480 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149644 | 4-thiouridine 5'-monophosphate(2-) | CHEBI:149644 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17294 | 4,21-dehydrogeissoschizine | CHEBI:17294 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142753 | 5'-ApG-3'(1-) | CHEBI:142753 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78397 | 5-(2-oxoethylideneamino)-6-D-ribitylaminouracil | CHEBI:78397 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78398 | 5-(2-oxopropylideneamino)-6-D-ribitylaminouracil | CHEBI:78398 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58453 | 5-amino-6-(5-phospho-D-ribosylamino)uracil(2-) | CHEBI:58453 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58421 | 5-amino-6-(5-phosphoribitylamino)uracil(2-) | CHEBI:58421 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15934 | 5-amino-6-(D-ribitylamino)uracil | CHEBI:15934 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2030 | 5-aminoimidazole-4-carboxamide | CHEBI:2030 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:40154 | 5-fluorouridine | CHEBI:40154 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147410 | 5-fluorouridine 5'-monophosphate(2-) | CHEBI:147410 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:80961 | 5-formyluracil | CHEBI:80961 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137404 | 5-hydroxybenzimidazole | CHEBI:137404 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58565 | 5-hydroxyimidazole-4-acetate | CHEBI:58565 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:50157 | (5-hydroxyindol-3-yl)acetaldehyde | CHEBI:50157 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62622 | (5-hydroxyindol-3-yl)acetate | CHEBI:62622 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16964 | 5-hydroxymethyluracil | CHEBI:16964 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90409 | 5-hydroxymethyluridine-2'-deoxy-5'-phosphate(2-) | CHEBI:90409 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62210 | 5-hydroxypyrrole-2-carboxylate | CHEBI:62210 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149645 | 5-hydroxyuridine | CHEBI:149645 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:149646 | 5-hydroxyuridine 5'-monophosphate(2-) | CHEBI:149646 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:166874 | 5-methoxytryptamine(1+) | CHEBI:166874 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58116 | 5-methyl-5,6,7,8-tetrahydromethanopterin(3-) | CHEBI:58116 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58571 | 5-methylbarbituride | CHEBI:58571 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27551 | 5-methylcytosine | CHEBI:27551 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64267 | 5-methyltetrahydrosarcinapterin(4-) | CHEBI:64267 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74361 | 5-oxo-delta-bilirubin(2-) | CHEBI:74361 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142752 | 5'-pApG-3'(3-) | CHEBI:142752 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57464 | 5'-xanthylate(2-) | CHEBI:57464 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58337 | 5,10-(methanylylidene)tetrahydromethanopterin(2-) | CHEBI:58337 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57818 | 5,10-methylenetetrahydromethanopterin(3-) | CHEBI:57818 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:46252 | 5,6-diaminouracil | CHEBI:46252 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:15890 | 5,6-dimethylbenzimidazole | CHEBI:15890 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58103 | 5,6,7,8-tetrahydromethanopterin(3-) | CHEBI:58103 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61032 | 5,6,7,8-tetrahydropterin-6-carboxylate | CHEBI:61032 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59924 | 5,6,7,8-tetrahydrosarcinapterin(4-) | CHEBI:59924 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192559 | 6-(3-dimethylallyl)harmol | CHEBI:192559 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27714 | 6-acetyl-2-amino-3,7,8,9-tetrahydropyrimido[4,5-b][1,4]diazepin-4-one | CHEBI:27714 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147401 | 6-azauridine 5'-monophosphate(2-) | CHEBI:147401 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70981 | 6-formylpterin | CHEBI:70981 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72762 | 6-hydroxytryprostatin B | CHEBI:72762 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140528 | 6-methylthioguanine | CHEBI:140528 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28279 | 6-methylthiopurine | CHEBI:28279 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65034 | 6,8-dimethyl-6,7-didehydroergolin-6-ium | CHEBI:65034 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136570 | (6R)-5,6,7,8-tetrahydrobiopterin | CHEBI:136570 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136565 | (6R)-6-lactoyl-5,6,7,8-tetrahydropterin | CHEBI:136565 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64241 | (6R)-L-threo-tetrahydrobiopterin | CHEBI:64241 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85414 | (6S)-5,6,7,8-tetrahydropteroate | CHEBI:85414 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:233228 | 7-(2'-oxo-heptyl)-2-oxo-ethenoguanine | CHEBI:233228 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:87133 | 7-methyl-GTP(3-) | CHEBI:87133 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:20794 | 7-methylguanosine | CHEBI:20794 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63714 | 7-methylguanosine 5'-diphosphate(2-) | CHEBI:63714 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58285 | 7-methylguanosine 5'-phosphate(1-) | CHEBI:58285 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:48991 | 7-methylxanthine | CHEBI:48991 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:52617 | 7,8-dihydro-8-oxoguanine | CHEBI:52617 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58854 | 7,8-dihydro-D-neopterin 2',3'-cyclic phosphate(1-) | CHEBI:58854 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72788 | 7,8-dihydromethanopterin(3-) | CHEBI:72788 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71175 | 7,8-dihydromonapterin | CHEBI:71175 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61186 | 7,8-dihydromonapterin 3-triphosphate(4-) | CHEBI:61186 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17001 | 7,8-dihydroneopterin | CHEBI:17001 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72777 | 7,8-dihydroneopterin 2'-phosphate(2-) | CHEBI:72777 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58762 | 7,8-dihydroneopterin 3'-phosphate(2-) | CHEBI:58762 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58462 | 7,8-dihydroneopterin 3'-triphosphate(4-) | CHEBI:58462 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17839 | 7,8-dihydropteroate | CHEBI:17839 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144462 | 8-nitroguanosine 3',5'-cyclic monophosphate(1-) | CHEBI:144462 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71362 | 8-oxo-dADP(3-) | CHEBI:71362 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71361 | 8-oxo-dAMP(2-) | CHEBI:71361 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131766 | (8S)-3',8-cyclo-7,8-dihydroguanosine 5'-triphosphate(4-) | CHEBI:131766 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58218 | 9-riburonosylhypoxanthine(1-) | CHEBI:58218 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:40235 | 9H-purine-2,6-diamine | CHEBI:40235 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2453 | acyclovir | CHEBI:2453 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60487 | adenosylcobinamide guanosyl diphosphate(1-) | CHEBI:60487 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193060 | aeruginascin(1-) | CHEBI:193060 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:167886 | aetokthonotoxin | CHEBI:167886 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65042 | agroclavine(1+) | CHEBI:65042 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142527 | ajmalicine(1+) | CHEBI:142527 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16664 | albendazole | CHEBI:16664 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71609 | albonoursin | CHEBI:71609 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58256 | alpha-cyclopiazonate | CHEBI:58256 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142530 | alstonine(1+) | CHEBI:142530 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:229756 | ambiguine H(1+) | CHEBI:229756 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85786 | aminopyrrolnitrin | CHEBI:85786 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147396 | apelin-12(3+) | CHEBI:147396 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147395 | apelin-13(3+) | CHEBI:147395 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90904 | asperlicin C | CHEBI:90904 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192557 | asterriquinone C1(1-) | CHEBI:192557 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139071 | baeocystin(1-) | CHEBI:139071 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77938 | barbiturate(1-) | CHEBI:77938 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192794 | beta-alanyl-tryptaminium | CHEBI:192794 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57977 | bilirubin(2-) | CHEBI:57977 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57991 | biliverdin(2-) | CHEBI:57991 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136509 | biliverdin beta(2-) | CHEBI:136509 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136510 | biliverdin delta(1-) | CHEBI:136510 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58471 | bis(beta-glucosyluronate)bilirubin | CHEBI:58471 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64530 | brevianamide F | CHEBI:64530 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71501 | c-GMP-AMP(2-) | CHEBI:71501 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58805 | c-di-GMP(2-) | CHEBI:58805 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:22990 | camalexin | CHEBI:22990 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:3392 | carbendazim | CHEBI:3392 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192797 | carcininium | CHEBI:192797 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142675 | catharanthine(1+) | CHEBI:142675 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:3472 | cathenamine | CHEBI:3472 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72949 | chanoclavine-I(1+) | CHEBI:72949 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71487 | chanoclavine-I aldehyde(1+) | CHEBI:71487 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:234456 | cholyl-L-tryptophan(1-) | CHEBI:234456 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:133898 | chromopyrrolate(2-) | CHEBI:133898 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57309 | coproporphyrinogen III(4-) | CHEBI:57309 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62631 | coproporphyrinogen I(4-) | CHEBI:62631 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146232 | (-)-coronaridine(1+) | CHEBI:146232 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143810 | cyclic AMP-AMP-GMP(3-) | CHEBI:143810 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143807 | cyclic di-UMP(2-) | CHEBI:143807 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90039 | cyclo(L-His-L-Pro) | CHEBI:90039 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193002 | cyclo(L-tryptophyl-L-alanyl) | CHEBI:193002 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58006 | Cypridina luciferin(1+) | CHEBI:58006 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58278 | D-erythro-1-(imidazol-4-yl)glycerol 3-phosphate(2-) | CHEBI:58278 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:49771 | D-erythro-neopterin | CHEBI:49771 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58595 | dGDP(3-) | CHEBI:58595 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61429 | dGTP(4-) | CHEBI:61429 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61382 | dITP(4-) | CHEBI:61382 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78302 | dTDP-2-deoxy-beta-L-fucose(2-) | CHEBI:78302 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88119 | dTDP-2,3-dehydro-2,6-dideoxy-4-keto-alpha-D-glucose(2-) | CHEBI:88119 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77142 | dTDP-2,3,6-trideoxy-3-C-methyl-4-O-methyl-3-nitroso-beta-L-arabino-hexopyranose(2-) | CHEBI:77142 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63676 | dTDP-3-acetamido-3,6-dideoxy-alpha-D-galactopyranose(2-) | CHEBI:63676 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63305 | dTDP-3-amino-3,6-dideoxy-alpha-D-galactopyranose(1-) | CHEBI:63305 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63262 | dTDP-3-azaniumyl-3,4,6-trideoxy-alpha-D-glucose(1-) | CHEBI:63262 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63265 | dTDP-3-azaniumyl-3,6-dideoxy-alpha-D-glucose(1-) | CHEBI:63265 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76280 | dTDP-3-dehydro-4,6-dideoxy-alpha-D-glucose(2-) | CHEBI:76280 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63303 | dTDP-3-dehydro-6-deoxy-alpha-D-galactose(2-) | CHEBI:63303 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63269 | dTDP-3-dehydro-6-deoxy-alpha-D-glucose(2-) | CHEBI:63269 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84540 | dTDP-3,4-didehydro-2,6-dideoxy-alpha-D-glucose(2-) | CHEBI:84540 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90946 | dTDP-4-(methylammonio)-2,3,4,6-tetradeoxy-alpha-D-glucose(1-) | CHEBI:90946 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68493 | dTDP-4-acetamido-4,6-dideoxy-alpha-D-galactose(2-) | CHEBI:68493 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68675 | dTDP-4-acetamido-4,6-dideoxy-alpha-D-glucose(2-) | CHEBI:68675 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57582 | dTDP-4-amino-4,6-dideoxy-D-glucose(1-) | CHEBI:57582 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68492 | dTDP-4-amino-4,6-dideoxy-alpha-D-galactose(1-) | CHEBI:68492 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68501 | dTDP-4-amino-4,6-dideoxy-alpha-D-glucose(1-) | CHEBI:68501 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90945 | dTDP-4-ammonio-2,3,4,6-tetradeoxy-alpha-D-glucose(1-) | CHEBI:90945 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90944 | dTDP-4-dehydro-2,3,6-trideoxy-alpha-D-glucose(2-) | CHEBI:90944 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84537 | dTDP-4-dehydro-2,6-dideoxy-alpha-D-glucose(2-) | CHEBI:84537 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57649 | dTDP-4-dehydro-6-deoxy-alpha-D-glucose(2-) | CHEBI:57649 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76253 | dTDP-4-dehydro-6-deoxy-alpha-D-gulose(2-) | CHEBI:76253 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62830 | dTDP-4-dehydro-beta-L-rhamnose(2-) | CHEBI:62830 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:138034 | dTDP-4-formamido-4,6-dideoxy-alpha-D-glucose(2-) | CHEBI:138034 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74153 | dTDP-5,5-di-C-methyl-beta-L-lyxose(2-) | CHEBI:74153 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74143 | dTDP-6-deoxy-alpha-D-allose(2-) | CHEBI:74143 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57510 | dTDP-6-deoxy-beta-L-mannose(2-) | CHEBI:57510 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68576 | dTDP-6-deoxy-beta-L-talose(2-) | CHEBI:68576 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57275 | dTDP-D-galactose(2-) | CHEBI:57275 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58081 | dTDP-D-galacturonate(3-) | CHEBI:58081 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63304 | dTDP-D-ravidosamine(1-) | CHEBI:63304 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57631 | dTDP-L-dihydrostreptose(2-) | CHEBI:57631 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77143 | dTDP-N-hydroxy-beta-L-evernosamine(2-) | CHEBI:77143 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63260 | dTDP-alpha-D-desosamine(1-) | CHEBI:63260 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90947 | dTDP-alpha-D-forosamine(1-) | CHEBI:90947 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76275 | dTDP-alpha-D-fucofuranose(2-) | CHEBI:76275 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73933 | dTDP-alpha-D-fucose(2-) | CHEBI:73933 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57477 | dTDP-alpha-D-glucose(2-) | CHEBI:57477 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63268 | dTDP-alpha-D-mycaminose(1-) | CHEBI:63268 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:75957 | dTDP-beta-L-4-epi-vancosamine(1-) | CHEBI:75957 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85417 | dTDP-beta-L-daunosamine(1-) | CHEBI:85417 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77141 | dTDP-beta-L-evernitrose(2-) | CHEBI:77141 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77144 | dTDP-beta-L-evernosamine(1-) | CHEBI:77144 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76814 | dTDP-beta-L-mycarose(2-) | CHEBI:76814 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78301 | dTDP-beta-L-rhodosamine(1-) | CHEBI:78301 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76839 | dTDP-beta-L-vancosamine(1-) | CHEBI:76839 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58369 | dTDP(3-) | CHEBI:58369 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37568 | dTTP(4-) | CHEBI:37568 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60471 | dUDP(3-) | CHEBI:60471 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:246422 | dUMP(2-) | CHEBI:246422 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61555 | dUTP(4-) | CHEBI:61555 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145467 | ddTDP(3-) | CHEBI:145467 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145468 | ddTMP(2-) | CHEBI:145468 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57697 | deaminohydroxyblasticidin S(1+) | CHEBI:57697 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146237 | dehydrosecodine(1+) | CHEBI:146237 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72767 | demethoxyfumitremorgin C | CHEBI:72767 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72948 | deoxybrevianamide E | CHEBI:72948 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131915 | deoxyviolacein | CHEBI:131915 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90910 | deoxyviolaceinate | CHEBI:90910 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140629 | dialurate | CHEBI:140629 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59198 | dichlorochromopyrrolate | CHEBI:59198 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65036 | didehydroagroclavine | CHEBI:65036 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192553 | didemethylasterriquinone D(1-) | CHEBI:192553 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145796 | digitoxin(1-) | CHEBI:145796 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145797 | digoxigenin(1-) | CHEBI:145797 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145795 | digoxin(1-) | CHEBI:145795 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65032 | dihydrochanoclavine-I aldehyde(1+) | CHEBI:65032 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72991 | dihydrourocanate | CHEBI:72991 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17874 | dihydrozeatin | CHEBI:17874 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61796 | dinoflagellate luciferin(1-) | CHEBI:61796 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136444 | (E)-1-(glutathion-S-yl)-2-(indol-3-yl)acetohydroximate(1-) | CHEBI:136444 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131929 | (E)-3-(indol-3-yl)acrylate(1-) | CHEBI:131929 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68193 | echinulin | CHEBI:68193 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:88233 | epoxypheophorbide a(1-) | CHEBI:88233 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134344 | ergothioneine(1+) | CHEBI:134344 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58307 | FADH2(2-) | CHEBI:58307 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57618 | FMNH2(2-) | CHEBI:57618 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77092 | fenbendazole | CHEBI:77092 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:65045 | festuclavine(1+) | CHEBI:65045 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67145 | fumigaclavine A(1+) | CHEBI:67145 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67146 | fumigaclavine B(1+) | CHEBI:67146 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67147 | fumigaclavine C(1+) | CHEBI:67147 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72763 | fumitremorgin C | CHEBI:72763 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58863 | futalosinate | CHEBI:58863 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131636 | GDP-4-amino-3,4,6-trideoxy-alpha-D-threo-hex-3-enopyranose(2-) | CHEBI:131636 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73996 | GDP-4-amino-4,6-dideoxy-alpha-D-mannose(1-) | CHEBI:73996 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73931 | GDP-4-dehydro-3,6-dideoxy-alpha-D-mannose(2-) | CHEBI:73931 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57964 | GDP-4-dehydro-6-deoxy-alpha-D-mannose(2-) | CHEBI:57964 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140433 | GDP-6-deoxy-alpha-D-altrose(2-) | CHEBI:140433 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58224 | GDP-6-deoxy-alpha-D-mannose(2-) | CHEBI:58224 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57638 | GDP-6-deoxy-alpha-D-talose(2-) | CHEBI:57638 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58127 | GDP-D-glucose(2-) | CHEBI:58127 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59971 | GDP-D-glycero-alpha-D-manno-heptose(2-) | CHEBI:59971 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73997 | GDP-N-acetyl-alpha-D-perosamine(2-) | CHEBI:73997 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86016 | GDP-N,N'-diacetylbacillosamine(2-) | CHEBI:86016 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131639 | GDP-(2S,3S,6R)-3-hydroxy-5-imino-6-methyloxane(1-) | CHEBI:131639 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62230 | GDP-alpha-D-glucose(2-) | CHEBI:62230 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57527 | GDP-alpha-D-mannose(2-) | CHEBI:57527 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:84886 | GDP-alpha-D-mannuronate | CHEBI:84886 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73932 | GDP-beta-L-colitose(2-) | CHEBI:73932 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57273 | GDP-beta-L-fucose(2-) | CHEBI:57273 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61454 | GDP-beta-L-galactose(2-) | CHEBI:61454 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:91253 | GDP-valienol(2-) | CHEBI:91253 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:37565 | GTP(4-) | CHEBI:37565 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64981 | gammaGluCys(IAN)Gly(1-) | CHEBI:64981 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134347 | glandicoline B | CHEBI:134347 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143098 | Gp[2'-5']Ap[3'](3-) | CHEBI:143098 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136516 | gramine(1+) | CHEBI:136516 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74604 | guanosine 2'-monophosphate(2-) | CHEBI:74604 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142410 | guanosine 3'-diphosphate 5'-triphosphate hexaanion | CHEBI:142410 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60732 | guanosine 3'-monophosphate(2-) | CHEBI:60732 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77828 | guanosine 3',5'-bis(diphosphate)(5-) | CHEBI:77828 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58115 | guanosine 5'-monophosphate(2-) | CHEBI:58115 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:747355 | guanosine 5'-tetraphosphate(5-) | CHEBI:747355 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141614 | hapalindole G | CHEBI:141614 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140440 | hapalindole H | CHEBI:140440 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:141613 | hapalindole U | CHEBI:141613 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58432 | histaminium | CHEBI:58432 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140182 | hydroxyalbendazole | CHEBI:140182 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140184 | hydroxyfenbendazole | CHEBI:140184 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:5832 | hypaphorine | CHEBI:5832 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58053 | IMP(2-) | CHEBI:58053 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61402 | ITP(4-) | CHEBI:61402 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146259 | ibogaine(1+) | CHEBI:146259 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146257 | ibogamine(1+) | CHEBI:146257 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140801 | icas#10(1-) | CHEBI:140801 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140800 | icas#1(1-) | CHEBI:140800 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77772 | ilicicolin H | CHEBI:77772 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57969 | imidazol-4-ylacetate | CHEBI:57969 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18086 | indol-3-ylacetaldehyde | CHEBI:18086 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57271 | indol-3-ylacetyl-CoA(4-) | CHEBI:57271 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136514 | indol-3-ylmethylamine(1+) | CHEBI:136514 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16031 | indole-3-acetamide | CHEBI:16031 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17566 | indole-3-acetonitrile | CHEBI:17566 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143274 | indole-3-butyrate | CHEBI:143274 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28238 | indole-3-carbaldehyde | CHEBI:28238 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142139 | indole-3-carbonyl nitrile | CHEBI:142139 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62448 | indole-3-carboxylate | CHEBI:62448 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:177869 | indole-5,6-quinone-2-carboxylate | CHEBI:177869 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131783 | indolmycenate | CHEBI:131783 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:91179 | indolmycin(1+) | CHEBI:91179 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17840 | indoxyl | CHEBI:17840 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144643 | indoxyl sulfate(1-) | CHEBI:144643 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142668 | intermediate I | CHEBI:142668 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:76851 | isoxazolin-5-one | CHEBI:76851 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147365 | kinetensin (1-8)(2+) | CHEBI:147365 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:147364 | kinetensin(2+) | CHEBI:147364 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:43029 | L-erythro-7,8-dihydrobiopterin | CHEBI:43029 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63931 | L-erythro-biopterin | CHEBI:63931 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64802 | L-histidinal(1+) | CHEBI:64802 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57699 | L-histidinol(1+) | CHEBI:57699 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57980 | L-histidinol phosphate(1-) | CHEBI:57980 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59435 | L-lactyl-2-diphospho-5'-guanosine(3-) | CHEBI:59435 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194527 | L-sepiapterin | CHEBI:194527 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64240 | L-threo-7,8-dihydrobiopterin | CHEBI:64240 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57803 | L-tryptophanamide(1+) | CHEBI:57803 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:16796 | melatonin | CHEBI:16796 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70399 | meleagrine | CHEBI:70399 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142667 | methyl (1S,2S,16E)-16-ethylidene-2-formyl-4,14-diazatetracyclo[12.2.2.0(3,11).0(5,10)]octadeca-3(11),5(10),6,8-tetraene-2-carboxylate | CHEBI:142667 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72782 | methyl (indol-3-yl)acetate | CHEBI:72782 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71308 | Mo(VI)-molybdopterin cytosine dinucleotide(4-) | CHEBI:71308 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71310 | Mo(VI)-molybdopterin guanine dinucleotide(4-) | CHEBI:71310 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71302 | Mo(VI)O2(OH)-molybdopterin cofactor(4-) | CHEBI:71302 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82685 | Mo(VI)(=O)(=S)(OH)-molybdopterin cofactor(4-) | CHEBI:82685 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58698 | molybdopterin(3-) | CHEBI:58698 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62727 | molybdopterin adenine dinucleotide(3-) | CHEBI:62727 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57767 | mono(glucosyluronic acid)bilirubin(2-) | CHEBI:57767 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85785 | monodechloroaminopyrrolnitrin | CHEBI:85785 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136507 | mycobilin a(2-) | CHEBI:136507 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136508 | mycobilin b(2-) | CHEBI:136508 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143280 | N-[4-(indol-3-yl)butanoyl]-L-cysteinate | CHEBI:143280 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72951 | N-[(7,8-dihydropterin-6-yl)methyl]-4-(beta-D-ribofuranosyl)aniline 5'-phosphate(2-) | CHEBI:72951 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57877 | N-acetyl-D-tryptophanate | CHEBI:57877 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57772 | N-acetyl-L-histidinate | CHEBI:57772 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143877 | N-acetyl-L-tryptophanate | CHEBI:143877 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:28483 | N-acetylhistamine | CHEBI:28483 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17697 | N-acetylserotonin | CHEBI:17697 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:55515 | N-acetyltryptamine | CHEBI:55515 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132255 | N-arachidonoylserotonin | CHEBI:132255 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134070 | N-butanoylserotonin | CHEBI:134070 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:192534 | N-carbamoyl-L-tryptophanate | CHEBI:192534 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:91178 | N-demethylindolmycin(1+) | CHEBI:91178 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58728 | N-hydroxy-L-tryptophanate | CHEBI:58728 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:196952 | N-hydroxyhistamine | CHEBI:196952 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134064 | N-oleoylserotonin | CHEBI:134064 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134059 | N-palmitoylserotonin | CHEBI:134059 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134065 | N-stearoylserotonin | CHEBI:134065 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144023 | (N(7)-methyl 5'-triphospho-guanosine)-adenosine(2-) | CHEBI:144023 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:144024 | (N(7)-methyl 5'-triphospho-guanosine)-guanosine(2-) | CHEBI:144024 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58729 | N,N-dihydroxy-L-tryptophanate | CHEBI:58729 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143275 | N(2)-[4-(indol-3-yl)butanoyl]-L-glutaminate | CHEBI:143275 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57549 | N(2)-(carboxylatoacetyl)-D-tryptophanate(2-) | CHEBI:57549 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:134095 | N(2),3-ethenoguanine | CHEBI:134095 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:74434 | N(2),N(2),N(7)-trimethylguanosine 5'-phosphate(1-) | CHEBI:74434 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:156463 | N(2),N(2),N(7)-trimethylguanosine diphosphate (2-) | CHEBI:156463 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146134 | N(4)-acetylcytosine | CHEBI:146134 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58018 | N(5)-formyl-5,6,7,8-tetrahydromethanopterin(3-) | CHEBI:58018 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83912 | N(6)-(UDP-N-acetyl-alpha-D-muramoyl-L-alanyl-D-gamma-glutamyl)-D-lysine(3-) | CHEBI:83912 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17660 | N(6)-dimethylallyladenine | CHEBI:17660 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78235 | N(6)-hydroxyadenine | CHEBI:78235 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:82703 | N(alpha)-(L-gamma-glutamyl)-hercynyl-L-cysteine sulfoxide(1-) | CHEBI:82703 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64853 | N(epsilon)-(5'-guanylyl)-N(alpha)-acetyl-L-lysine methyl ester(1-) | CHEBI:64853 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139070 | norbaeocystin(1-) | CHEBI:139070 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146258 | noribogaine(1+) | CHEBI:146258 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145684 | notoamide E | CHEBI:145684 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145683 | notoamide S | CHEBI:145683 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142673 | O-acetyl-15alpha-stemmadenine(1+) | CHEBI:142673 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:38266 | O-beta-D-glucosyl-trans-zeatin | CHEBI:38266 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193028 | okaramine C | CHEBI:193028 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:2311 | Oplophorus luciferin | CHEBI:2311 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57538 | orotidine 5'-phosphate(3-) | CHEBI:57538 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145799 | ouabagenin(1-) | CHEBI:145799 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145798 | ouabain(1-) | CHEBI:145798 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:35812 | oxfendazole | CHEBI:35812 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58059 | oxidized Cypridina luciferin(1+) | CHEBI:58059 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61708 | oxidized dinoflagellate luciferin(2-) | CHEBI:61708 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58754 | pGpG(3-) | CHEBI:58754 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:194556 | perivine(1+) | CHEBI:194556 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58126 | porphobilinogen(1-) | CHEBI:58126 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:196949 | pre-pseudomonine | CHEBI:196949 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58893 | precorrin-1(8-) | CHEBI:58893 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58827 | precorrin-2(7-) | CHEBI:58827 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58561 | precorrin-3A(7-) | CHEBI:58561 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77870 | precorrin-3B(6-) | CHEBI:77870 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57769 | precorrin-4(8-) | CHEBI:57769 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59648 | precursor Z(1-) | CHEBI:59648 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57845 | preuroporphyrinogen(8-) | CHEBI:57845 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77670 | primary fluorescent chlorophyll catabolite(1-) | CHEBI:77670 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90907 | protodeoxyviolaceinate | CHEBI:90907 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57307 | protoporphyrinogen(2-) | CHEBI:57307 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90898 | protoviolaceinate | CHEBI:90898 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131916 | proviolacein | CHEBI:131916 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:196587 | pseudomonine | CHEBI:196587 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17802 | pseudouridine | CHEBI:17802 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58380 | pseudouridine 5'-phosphate(2-) | CHEBI:58380 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193059 | psilocinium | CHEBI:193059 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:139072 | psilocybin(1-) | CHEBI:139072 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:32079 | pyrrolnitrin | CHEBI:32079 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77660 | pyrroloquinoline quinol(4-) | CHEBI:77660 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58442 | pyrroloquinoline quinone(3-) | CHEBI:58442 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60193 | queuosine | CHEBI:60193 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:91180 | (R)-3-(indol-3-yl)-2-oxobutyrate | CHEBI:91180 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136564 | (R)-dyspropterin | CHEBI:136564 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:55529 | (R)-indole-3-lactate | CHEBI:55529 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86460 | (R)-lipoyl-GMP(1-) | CHEBI:86460 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58716 | red chlorophyll catabolite(2-) | CHEBI:58716 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:121196 | reumycin | CHEBI:121196 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145655 | (S)-3-{[2-(1,1-dimethylallyl)-indol-3-yl]methyl}-6,7,8,8a-tetrahydropyrrolo[1,2-a]pyrazin-1-one | CHEBI:145655 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57752 | (S)-3-(imidazol-5-yl)lactate | CHEBI:57752 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:145652 | (S)-3-(indol-3-ylmethyl)-6,7,8,8a-tetrahydropyrrolo[1,2-a]pyrazin-1-one | CHEBI:145652 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:9036 | sarpagine | CHEBI:9036 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:350546 | serotonin(1+) | CHEBI:350546 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142531 | serpentine(1+) | CHEBI:142531 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:9171 | skatole | CHEBI:9171 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58012 | strictosidine aglycone(1+) | CHEBI:58012 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:137931 | TDP-alpha-D-glucose(2-) | CHEBI:137931 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61417 | TDP(3-) | CHEBI:61417 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142797 | TMP(2-) | CHEBI:142797 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63527 | TTP(4-) | CHEBI:63527 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:142526 | tetrahydroalstonine(1+) | CHEBI:142526 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71177 | tetrahydromonapterin | CHEBI:71177 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:140605 | tetrahydrosulfopterin | CHEBI:140605 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77843 | thymidine 3'-monophosphate(2-) | CHEBI:77843 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17771 | trans-urocanate | CHEBI:17771 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72761 | tryprostatin A | CHEBI:72761 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:72760 | tryprostatin B | CHEBI:72760 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57887 | tryptaminium | CHEBI:57887 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:17890 | tryptophol | CHEBI:17890 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78981 | UDP-2-acetamido-2-deoxy-3-dehydro-alpha-D-glucopyranose(2-) | CHEBI:78981 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62250 | UDP-2-acetamido-2-deoxy-alpha-D-ribo-hex-3-uluronate(3-) | CHEBI:62250 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62375 | UDP-2-acetamido-2,6-dideoxy-alpha-D-xylo-hex-4-ulose(2-) | CHEBI:62375 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60101 | UDP-2-acetamido-2,6-dideoxy-beta-L-arabino-hex-4-ulose(2-) | CHEBI:60101 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62377 | UDP-2-acetamido-2,6-dideoxy-beta-L-lyxo-hex-4-ulose(2-) | CHEBI:62377 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62372 | UDP-2-acetamido-2,6-dideoxy-beta-L-talose(2-) | CHEBI:62372 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63277 | UDP-2-acetamido-4-azaniumyl-2,4,6-trideoxy-alpha-D-glucose(1-) | CHEBI:63277 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78847 | UDP-2,3-bis[(3R)-3-hydroxytetradecanoyl]-alpha-D-glucosamine(2-) | CHEBI:78847 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58746 | UDP-2,3-diacetamido-2,3-dideoxy-alpha-D-mannuronate | CHEBI:58746 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63417 | UDP-2,4-diacetamido-2,4,6-trideoxy-beta-L-altrose(2-) | CHEBI:63417 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61494 | UDP-3-O-[(3R)-3-hydroxytetradecanoyl]-N-acetylglucosamine(2-) | CHEBI:61494 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71573 | UDP-3-O-[(3R)-3-hydroxytetradecanoyl]-alpha-D-glucosamine(1-) | CHEBI:71573 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71965 | UDP-3-keto-alpha-D-glucose(2-) | CHEBI:71965 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58708 | UDP-4-amino-4-deoxy-beta-L-arabinopyranose(1-) | CHEBI:58708 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:63389 | UDP-4-amino-4,6-dideoxy-L-N-acetyl-beta-L-altrosamine(1-) | CHEBI:63389 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:85329 | UDP-4-dehydro-6-deoxy-alpha-D-glucose(2-) | CHEBI:85329 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58709 | UDP-4-deoxy-4-formamido-beta-L-arabinopyranose(2-) | CHEBI:58709 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:60009 | UDP-6-sulfoquinovose(3-) | CHEBI:60009 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:232884 | UDP-D-glycero-beta-D-manno-heptose(2-) | CHEBI:232884 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68483 | UDP-N-acetyl-3-O-(1-carboxylatovinyl)-alpha-D-glucosamine(3-) | CHEBI:68483 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68560 | UDP-N-acetyl-6-(alpha-D-galactose-1-phosphonato)-alpha-D-glucosamine(3-) | CHEBI:68560 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67138 | UDP-N-acetyl-alpha-D-galactosamine(2-) | CHEBI:67138 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132114 | UDP-N-acetyl-alpha-D-galactosamine 4-sulfate(3-) | CHEBI:132114 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:132115 | UDP-N-acetyl-alpha-D-galactosamine 4,6-bissulfate(4-) | CHEBI:132115 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57705 | UDP-N-acetyl-alpha-D-glucosamine(2-) | CHEBI:57705 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:64353 | UDP-N-acetyl-alpha-D-glucosamine 3-phosphate(4-) | CHEBI:64353 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:68623 | UDP-N-acetyl-alpha-D-mannosamine(2-) | CHEBI:68623 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70731 | UDP-N-acetyl-alpha-D-mannosaminouronate(3-) | CHEBI:70731 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:70757 | UDP-N-acetyl-alpha-D-muramate(3-) | CHEBI:70757 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83898 | UDP-N-acetyl-alpha-D-muramoyl-L-alaninate(3-) | CHEBI:83898 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83903 | UDP-N-acetyl-alpha-D-muramoyl-L-alanyl-D-gamma-glutamyl-L-lysinate(3-) | CHEBI:83903 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83905 | UDP-N-acetyl-alpha-D-muramoyl-L-alanyl-D-gamma-glutamyl-meso-2,6-diaminoheptanedioate(4-) | CHEBI:83905 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62241 | UDP-N-acetyl-beta-L-fucosamine(2-) | CHEBI:62241 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71358 | UDP-N-acetylmuramoyl-L-alanyl-gamma-D-glutamyl-N(6)-(L-alanyl)-L-lysyl-D-alanyl-D-alaninate(3-) | CHEBI:71358 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61386 | UDP-N-acetylmuramoyl-L-alanyl-gamma-D-glutamyl-meso-2,6-diaminopimeloyl-D-alanyl-D-alaninate(4-) | CHEBI:61386 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:67134 | UDP-N,N'-diacetylbacillosamine(2-) | CHEBI:67134 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:73883 | UDP-alpha-D-apiose(2-) | CHEBI:73883 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66915 | UDP-alpha-D-galactofuranose(2-) | CHEBI:66915 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78717 | UDP-alpha-D-galactosamine(1-) | CHEBI:78717 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:66914 | UDP-alpha-D-galactose(2-) | CHEBI:66914 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57635 | UDP-alpha-D-galacturonate(3-) | CHEBI:57635 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:78718 | UDP-alpha-D-glucosamine(1-) | CHEBI:78718 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58885 | UDP-alpha-D-glucose(2-) | CHEBI:58885 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71964 | UDP-alpha-D-kanosamine(1-) | CHEBI:71964 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57632 | UDP-alpha-D-xylose(2-) | CHEBI:57632 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61463 | UDP-beta-L-arabinofuranose(2-) | CHEBI:61463 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61457 | UDP-beta-L-arabinopyranose(2-) | CHEBI:61457 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:83836 | UDP-beta-L-rhamnose(2-) | CHEBI:83836 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58710 | UDP-beta-L-threo-pentopyranos-4-ulose(2-) | CHEBI:58710 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58223 | UDP(3-) | CHEBI:58223 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:46398 | UTP(4-) | CHEBI:46398 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58159 | uracil-5-carboxylate | CHEBI:58159 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:86258 | uridine-5'-aldehyde | CHEBI:86258 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:77802 | uridine 2'-phosphate(2-) | CHEBI:77802 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57865 | uridine 5'-monophosphate(2-) | CHEBI:57865 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:27247 | urocanate | CHEBI:27247 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:57308 | uroporphyrinogen III(8-) | CHEBI:57308 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:62626 | uroporphyrinogen I(8-) | CHEBI:62626 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:18057 | vellosimine | CHEBI:18057 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:143658 | vincristine(2+) | CHEBI:143658 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:131914 | violacein | CHEBI:131914 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:90900 | violaceinate | CHEBI:90900 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:193553 | viridicatin(1-) | CHEBI:193553 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:146230 | (-)-voacangine(1+) | CHEBI:146230 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:71305 | W(VI)O2(OH)-molybdopterin cofactor(4-) | CHEBI:71305 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:58229 | Watasenia luciferin(2-) | CHEBI:58229 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:59884 | XDP(3-) | CHEBI:59884 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:61314 | XTP(4-) | CHEBI:61314 | CHEBI | EXACT_MATCH | Unknown |
+| CHEBI:136527 | (Z)-indolylmethyl desulfoglucosinolate | CHEBI:136527 | CHEBI | EXACT_MATCH | Unknown |
 
 ## Other Statuses
 
@@ -2632,7 +9712,7 @@
 | CHEBI:31206 | Ammonium chloride (nitrogen source) | REJECTED | CHEBI:31206 |  | 0 |
 | CHEBI:34535 | Ampicillin sodium salt | REJECTED | CHEBI:34535 |  | 0 |
 | CHEBI:15930 | Atrazin | REJECTED | CHEBI:15930 | CHEBI:15930 | 0 |
-| FOODON:03315720 | Bacto Soytone | REJECTED | FOODON:03315720 | FOODON:03315720 | 0 |
+| FOODON:03315720 | Bacto Soytone | REJECTED | FOODON:03315720 |  | 0 |
 | MICRO:0000114 | Bacto Tryptic Soy Agar (Difco) | REJECTED | MICRO:0000114 |  | 0 |
 | MICRO:0000113 | Bacto Tryptic Soy Broth (Difco) | REJECTED | MICRO:0000113 |  | 0 |
 | CHEBI:40957 | Bicine | REJECTED | CHEBI:40957 |  | 0 |

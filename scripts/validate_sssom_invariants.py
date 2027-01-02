@@ -104,7 +104,11 @@ Rules implemented (see ``MAPPING_SEMANTICS.md`` for the full contract):
   single warning to stderr and skips entirely; it does NOT contribute
   to exit-2 in that case. If the file is present and ``object_label``
   matches neither the canonical name (column 3) nor any pipe-delimited
-  exact-synonym (column 7), the row is rejected.
+  exact-synonym (column 7), the row is rejected. For a release, pass
+  ``--pinned-ontologies DIRECTORY SHA256SUMS``. Each applicable namespace
+  must have its selected KG-Microbe table and every applicable object
+  must have its canonical label in the verified bytes. The KGX synonym
+  column combines multiple scopes, so a synonym alone requires review.
 
 Rejected rows are written to ``mappings/needs_curator_review.tsv`` with
 the same column shape as the source SSSOM plus a trailing
@@ -122,8 +126,10 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import re
 import sys
+from tempfile import TemporaryDirectory
 from collections.abc import Iterable, Iterator
 from functools import cache, lru_cache
 from pathlib import Path
@@ -629,17 +635,35 @@ def evaluate_rule_b5(
 # ---------------------------------------------------------------------------
 # Rule B4 — canonical object_label drift
 # ---------------------------------------------------------------------------
-def _load_ontology_labels(prefix: str) -> dict[str, tuple[str, set[str]]] | None:
+def _checked_lines(lines: Iterable[str], path: Path, expected: str) -> Iterator[str]:
+    digest = hashlib.sha256()
+    for line in lines:
+        digest.update(line.encode("utf-8"))
+        yield line
+    if digest.hexdigest() != expected:
+        raise ValueError(f"SHA-256 mismatch for {path.name}: expected {expected}, got {digest.hexdigest()}")
+
+
+OntologyLabels = dict[str, tuple[str, set[str]]]
+
+
+def _load_ontology_labels(
+    prefix: str, directory: Path | None = None, expected_sha256: str | None = None,
+) -> OntologyLabels | None:
     """Load ``../kg-microbe/data/transformed/ontologies/<prefix_lc>_nodes.tsv``
     into a dict ``{id: (canonical_name, {synonyms})}``. Return None if
     the file is absent. Raises on a parse error (the file is expected
     to have a header row with ``id``, ``name``, ``synonym`` columns)."""
-    path = KGM_TRANSFORMS_DIR / f"{prefix.lower()}_nodes.tsv"
-    if not path.is_file():
+    path = (directory or KGM_TRANSFORMS_DIR) / f"{prefix.lower()}_nodes.tsv"
+    if expected_sha256 is None and not path.is_file():
         return None
     out: dict[str, tuple[str, set[str]]] = {}
     with path.open("r", encoding="utf-8", newline="") as f:
-        reader = csv.DictReader(f, delimiter="\t")
+        lines = f if expected_sha256 is None else _checked_lines(f, path, expected_sha256)
+        quoting = csv.QUOTE_MINIMAL if expected_sha256 is None else csv.QUOTE_NONE
+        reader = csv.DictReader(lines, delimiter="\t", quoting=quoting)
+        if expected_sha256 is not None and not {"id", "name", "synonym"} <= set(reader.fieldnames or ()):
+            raise ValueError(f"{path.name} needs id, name and synonym columns")
         if reader.fieldnames is None:
             return out
         for row in reader:
@@ -652,13 +676,41 @@ def _load_ontology_labels(prefix: str) -> dict[str, tuple[str, set[str]]] | None
                 s.strip() for s in syn_raw.split("|") if s.strip()
             } if syn_raw else set()
             out[term_id] = (name, synonyms)
+    if expected_sha256 is not None and not any(
+        term_id.startswith(f"{prefix}:") and (name or synonyms)
+        for term_id, (name, synonyms) in out.items()
+    ):
+        raise ValueError(f"{path.name} has no labeled {prefix} terms")
     return out
+
+
+def _pinned_ontology_labels(directory: Path, manifest: Path, prefixes: set[str]) -> dict[str, OntologyLabels]:
+    checksums = {}
+    for line in manifest.read_text(encoding="utf-8").splitlines():
+        match = re.fullmatch(r"([0-9a-f]{64})  ([a-z0-9]+_nodes\.tsv)", line)
+        if not match:
+            raise ValueError(f"invalid checksum entry in {manifest.name}: {line!r}")
+        digest, filename = match.groups()
+        if filename in checksums:
+            raise ValueError(f"duplicate checksum for {filename}")
+        checksums[filename] = digest
+    labels = {}
+    for prefix in sorted(prefixes):
+        filename = f"{prefix.lower()}_nodes.tsv"
+        if filename not in checksums:
+            raise ValueError(f"missing checksum for {filename}")
+        table = _load_ontology_labels(prefix, directory, checksums[filename])
+        if table is None:
+            raise ValueError(f"missing table for {filename}")
+        labels[prefix] = table
+    return labels
 
 
 def evaluate_rule_b4(
     rows: list[dict[str, str]],
     *,
     transforms_present: dict[str, bool] | None = None,
+    pinned_labels: dict[str, OntologyLabels] | None = None,
 ) -> Iterator[tuple[int, dict[str, str], str]]:
     """Yield rows whose ``object_label`` doesn't match the canonical
     name or any exact synonym in the local kg-microbe ontology
@@ -671,7 +723,7 @@ def evaluate_rule_b4(
     populated by load attempts so the caller can decide which prefixes
     to warn about. When None, this function loads transforms lazily
     and silently skips absent ones."""
-    cache: dict[str, dict[str, tuple[str, set[str]]] | None] = {}
+    cache: dict[str, OntologyLabels | None] = {}
     for idx, row in enumerate(rows, start=1):
         object_id = (row.get("object_id") or "").strip()
         if ":" not in object_id:
@@ -679,15 +731,22 @@ def evaluate_rule_b4(
         prefix = object_id.split(":", 1)[0]
         if prefix not in B4_PREFIXES:
             continue
-        if prefix not in cache:
-            cache[prefix] = _load_ontology_labels(prefix)
-        labels = cache[prefix]
+        if pinned_labels is None:
+            if prefix not in cache:
+                cache[prefix] = _load_ontology_labels(prefix)
+            labels = cache[prefix]
+        else:
+            labels = pinned_labels[prefix]
         if labels is None:
             continue  # warn-and-skip handled by caller
         if object_id not in labels:
+            if pinned_labels is not None:
+                yield idx, row, f"Rule B4: {object_id} is absent from the pinned {prefix} node table."
             continue  # term not in transform — out of B4 scope
         canonical_name, synonyms = labels[object_id]
         if not canonical_name and not synonyms:
+            if pinned_labels is not None:
+                yield idx, row, f"Rule B4: {object_id} has no name or synonym in the pinned {prefix} node table."
             # Term is in the transform but has no name and no synonyms
             # (e.g. an upper-level CHEBI placeholder). We have no
             # canonical label to compare against — skip to avoid false
@@ -697,6 +756,11 @@ def evaluate_rule_b4(
         if canonical_name and object_label == canonical_name:
             continue
         if object_label in synonyms:
+            if pinned_labels is not None:
+                yield idx, row, (
+                    f"Rule B4: '{object_label}' occurs only as an untyped synonym for {object_id}. "
+                    f"The pinned canonical name is '{canonical_name}'. Verify the native synonym scope."
+                )
             continue
         reason = (
             f"Rule B4: object_label '{object_label}' does not match "
@@ -1264,7 +1328,13 @@ def main(argv: list[str]) -> int:
         action="store_true",
         help=argparse.SUPPRESS,
     )
+    p.add_argument(
+        "--pinned-ontologies", nargs=2, type=Path, metavar=("DIRECTORY", "SHA256SUMS"),
+        help="Require the named KG-Microbe node tables and their SHA-256 checksums for every in-use Rule B4 namespace.",
+    )
     args = p.parse_args(argv[1:])
+    if args.pinned_ontologies and args.lenient_b1:
+        p.error("--pinned-ontologies requires strict B1 validation")
     # `--strict-b1` is redundant once strict is the default, but pin
     # `strict_b1` so the rest of the function doesn't have to reason
     # about three states.
@@ -1289,6 +1359,18 @@ def main(argv: list[str]) -> int:
             rule_counts[label] = len(new)
             all_rejects.extend(new)
 
+    in_use_prefixes = {
+        (row.get("object_id") or "").strip().partition(":")[0] for row in rows
+        if ":" in (row.get("object_id") or "")
+    } & B4_PREFIXES
+    if args.pinned_ontologies:
+        directory, manifest = args.pinned_ontologies
+        targets = [args.sssom_path, manifest, *(directory / f"{p.lower()}_nodes.tsv" for p in in_use_prefixes)]
+        if args.reject_tsv.exists() and any(
+            path.exists() and path.samefile(args.reject_tsv) for path in targets
+        ):
+            print("ERROR: rejection output aliases a selected release input", file=sys.stderr)
+            return 1
     _collect("Rule A", evaluate_rule_a(rows))
     if args.strict_b1:
         _collect("Rule B1", evaluate_rule_b1(rows, metadata=metadata))
@@ -1320,18 +1402,19 @@ def main(argv: list[str]) -> int:
     # Rule B4: warn-and-skip if any in-use prefix's transform is absent.
     # We probe each B4 prefix that actually appears in the SSSOM so the
     # warning lists exactly the prefixes that would have been checked.
-    in_use_prefixes: set[str] = set()
-    for r in rows:
-        oid = (r.get("object_id") or "").strip()
-        if ":" in oid:
-            p = oid.split(":", 1)[0]
-            if p in B4_PREFIXES:
-                in_use_prefixes.add(p)
-    missing_prefixes = sorted(
+    missing_prefixes = [] if args.pinned_ontologies else sorted(
         p for p in in_use_prefixes
         if not (KGM_TRANSFORMS_DIR / f"{p.lower()}_nodes.tsv").is_file()
     )
-    if missing_prefixes:
+    if args.pinned_ontologies:
+        try:
+            labels = _pinned_ontology_labels(*args.pinned_ontologies, in_use_prefixes)
+        except (OSError, ValueError, csv.Error) as exc:
+            print(f"ERROR: incomplete pinned Rule B4 inputs: {exc}", file=sys.stderr)
+            return 1
+        _collect("Rule B4", evaluate_rule_b4(rows, pinned_labels=labels))
+        print(f"Verified pinned Rule B4 node tables: {', '.join(sorted(labels)) or '(none applicable)'}.")
+    elif missing_prefixes:
         print(
             f"WARNING: Rule B4 skipped — kg-microbe ontology transforms "
             f"not found at {KGM_TRANSFORMS_DIR} for prefix(es): "
@@ -1342,7 +1425,7 @@ def main(argv: list[str]) -> int:
             f"that case.)",
             file=sys.stderr,
         )
-    if missing_prefixes != sorted(in_use_prefixes):
+    if not args.pinned_ontologies and missing_prefixes != sorted(in_use_prefixes):
         # At least one prefix has its transform — run B4 over the rows;
         # _load_ontology_labels returns None for the missing prefixes
         # and evaluate_rule_b4 silently skips them.
@@ -1360,12 +1443,14 @@ def main(argv: list[str]) -> int:
     _collect("Rule L", evaluate_rule_l(prelude, rows))
 
     args.reject_tsv.parent.mkdir(parents=True, exist_ok=True)
-    _write_reject_tsv(
-        args.reject_tsv,
-        prelude,
-        fieldnames,
-        [(row, reason) for _, row, reason in all_rejects],
-    )
+    rejected_rows = [(row, reason) for _, row, reason in all_rejects]
+    if args.pinned_ontologies:
+        with TemporaryDirectory(dir=args.reject_tsv.parent) as staging:
+            diagnostic = Path(staging) / "rejects.tsv"
+            _write_reject_tsv(diagnostic, prelude, fieldnames, rejected_rows)
+            diagnostic.replace(args.reject_tsv)
+    else:
+        _write_reject_tsv(args.reject_tsv, prelude, fieldnames, rejected_rows)
 
     try:
         reject_display = args.reject_tsv.resolve().relative_to(REPO_ROOT)
@@ -1375,7 +1460,7 @@ def main(argv: list[str]) -> int:
     if not all_rejects:
         b1_label = "B1" if args.strict_b1 else "B1(lenient)"
         rule_summary = f"Rules A, {b1_label}, B2, B3, B5, C, D, E, F, G, H, I, J, K, L"
-        if "Rule B4" in rule_counts or not missing_prefixes:
+        if not missing_prefixes:
             rule_summary += ", B4"
         print(
             f"OK: {args.sssom_path.name} passed {rule_summary}. "

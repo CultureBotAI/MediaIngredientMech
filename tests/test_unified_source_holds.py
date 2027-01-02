@@ -12,6 +12,7 @@ gate = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(gate)
 
 HEADER = "ingredient_name\trejected_id\tmim_id\treason\n"
+HEXAHYDRATE_SOURCE_PAIRS = {("MgSO4 x 6H2O", "CHEBI:32599"), ("MgSO4·6H2O", "CHEBI:32599")}
 REVIEWED_PAIRS = {
     "1 M K2HPO4": "CHEBI:131527",
     "1 M KH2PO4": "CHEBI:63036",
@@ -152,8 +153,10 @@ def test_reviewed_source_hold_cohort_is_unmapped_without_borrowed_metadata():
     """These 33 reviewed labels had no independent MIM owner before ID lookup."""
     with gate.LEDGER.open() as stream:
         holds = [row for row in csv.DictReader(stream, delimiter="\t") if not row["mim_id"]]
-    assert {(row["ingredient_name"], row["rejected_id"]) for row in holds} == set(REVIEWED_PAIRS.items())
-    assert len(holds) == len(REVIEWED_PAIRS) == 33
+    assert len(REVIEWED_PAIRS) == 33
+    expected = set(REVIEWED_PAIRS.items()) | HEXAHYDRATE_SOURCE_PAIRS
+    assert {(row["ingredient_name"], row["rejected_id"]) for row in holds} == expected
+    assert len(holds) == len(expected)
     with gate.ARTIFACT.open() as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     for name in REVIEWED_PAIRS:
@@ -163,3 +166,17 @@ def test_reviewed_source_hold_cohort_is_unmapped_without_borrowed_metadata():
         assert row["mapping_status"] == "UNMAPPED", name
         assert all(row[field] == "" for field in (*gate.IDENTITY_COLUMNS, "synonyms")), name
         assert int(row["occurrence_count"]) > 0 and row["example_media"], name
+
+
+@pytest.mark.parametrize("column", gate.IDENTITY_COLUMNS)
+def test_hexahydrate_alias_veto_survives_owner_changes_without_blocking_the_parent(export, column):
+    bad = [
+        {"ingredient_name": label, column: parent}
+        for label, parent in sorted(HEXAHYDRATE_SOURCE_PAIRS)
+    ]
+    good = {"ingredient_name": "Magnesium sulfate", column: "CHEBI:32599"}
+    artifact, _ = export(*bad, good)
+    problems = gate.check(artifact, gate.LEDGER)
+    assert len(problems) == len(bad)
+    for row in bad:
+        assert any(f"{row['ingredient_name']} republishes rejected CHEBI:32599 in {column}" in p for p in problems)

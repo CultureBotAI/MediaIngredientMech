@@ -11,12 +11,75 @@ not exist — passes. These tests pin the loud-failure behaviour that prevents i
 import importlib.util
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
+import pytest
 import yaml
+from click.testing import CliRunner
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "src"))
+
+
+@pytest.mark.parametrize(
+    "epoch,expected",
+    [
+        ("0", "1970-01-01T00:00:00+00:00"),
+        ("3000000000", "2065-01-24T05:20:00+00:00"),
+        ("9999999999", "2286-11-20T17:46:39+00:00"),
+    ],
+)
+def test_source_epoch_applies_to_both_collections_without_rewriting_records(
+    tmp_path, monkeypatch, epoch, expected
+):
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", epoch)
+    record = {
+        "identifier": "X:1",
+        "preferred_term": "historical",
+        "mapping_status": "MAPPED",
+        "curation_history": [{"timestamp": "1999-04-05T06:07:08Z"}],
+    }
+    root = _tree(
+        tmp_path,
+        {"first": yaml.safe_dump(record)},
+        {"second": _record("X:2", "second", "UNMAPPED")},
+    )
+    out = tmp_path / "out"
+    result = CliRunner().invoke(
+        _load().main, ["--ingredients-dir", str(root), "--output-dir", str(out)]
+    )
+    assert result.exit_code == 0, result.output
+    for category in ("mapped", "unmapped"):
+        collection = yaml.safe_load((out / f"{category}_ingredients.yaml").read_bytes())
+        assert collection["generation_date"] == expected
+        if category == "mapped":
+            assert collection["ingredients"] == [record]
+
+
+@pytest.mark.parametrize(
+    "epoch", ["", " 1", "1.5", "+1", "-1", "01", "１２３", "9223372036854775807"]
+)
+def test_invalid_source_epoch_refuses_before_writing(tmp_path, monkeypatch, epoch):
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", epoch)
+    root = _tree(tmp_path, {"a": _record("X:1", "a")})
+    out = tmp_path / "out"
+    result = CliRunner().invoke(
+        _load().main, ["--ingredients-dir", str(root), "--output-dir", str(out)]
+    )
+    assert result.exit_code != 0
+    assert "SOURCE_DATE_EPOCH" in result.output
+    assert not out.exists()
+
+
+def test_unset_epoch_uses_current_utc_time(tmp_path, monkeypatch):
+    monkeypatch.delenv("SOURCE_DATE_EPOCH", raising=False)
+    root = _tree(tmp_path, {"a": _record("X:1", "a")})
+    earliest = datetime.now(timezone.utc)
+    collection, _ = _load().aggregate_individual_files(root, "mapped")
+    generated = datetime.fromisoformat(collection["generation_date"])
+    assert generated.tzinfo == timezone.utc
+    assert earliest <= generated <= datetime.now(timezone.utc)
 
 
 def _load():

@@ -17,10 +17,13 @@ from pathlib import Path
 import pytest
 import yaml
 
+from mediaingredientmech.occurrence_coverage import occurrence_view
 from mediaingredientmech.utils.culturemech_occurrences import (
     effective_occurrence_statistics,
     membership_counts,
+    membership_key,
 )
+from scripts import reviewed_recipe_membership as reviewed
 
 ROOT = Path(__file__).parent.parent
 SCRIPT = ROOT / "scripts" / "build_culturemech_membership.py"
@@ -70,7 +73,7 @@ def test_the_counts_are_reproducible_from_the_edges(edges, records):
     counts = membership_counts(ARTIFACT)
     disagree = []
     for record in records:
-        identifier = str(record.get("identifier") or "")
+        identifier = membership_key(record, by_id)
         if identifier not in by_id or record.get("mapping_status") == "REJECTED":
             continue
         effective = effective_occurrence_statistics(record, counts)
@@ -85,7 +88,7 @@ def test_the_counts_are_reproducible_from_the_edges(edges, records):
     )
     export_disagree = []
     for entry in exported:
-        identifier = str(entry.get("identifier") or "")
+        identifier = membership_key(entry, by_id)
         if identifier not in by_id or entry.get("mapping_status") == "REJECTED":
             continue
         media, occurrences = by_id[identifier]
@@ -150,6 +153,20 @@ def test_every_published_identifier_is_held_by_active_record(edges, records):
         for record in records
         if record.get("mapping_status") != "REJECTED"
     } - {""}
+    scope = reviewed.load_scope(ROOT)
+    if scope is not None:
+        reviewed.check_aggregate(ROOT, records)
+        permanent = {item["endpoint"] for item in scope["checked_groups"] if item["endpoint"]}
+        assert permanent == {"MIM:0001680"}
+        selected = [row for row in edges if row["mim_identifier"] in permanent]
+        assert len(selected) == sum(int(r["occurrences"]) for r in selected) == 36
+        assert len({r["recipe_id"] for r in selected}) == 36
+        owner = next(record for record in records if record["mim_id"] == "MIM:0001680")
+        counts = occurrence_view(owner, membership_counts(ARTIFACT))
+        assert (counts["media_count"], counts["total_occurrences"], counts["occurrence_statistics_state"]) == (
+            36, 36, "MEMBERSHIP"
+        )
+        active.update(permanent)
     absent = sorted({row["mim_identifier"] for row in edges} - active)
 
     assert absent == []

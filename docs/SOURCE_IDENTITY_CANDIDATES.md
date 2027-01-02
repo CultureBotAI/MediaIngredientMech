@@ -18,6 +18,49 @@ It grants no approval. Export requires two actually authored native scientific
 reviews of each target. The same module supports `--root`, `--review`,
 `--inspect`, `--output` and `--validate-only` for explicit isolated roots.
 
+### Preparing combined CM/KGM source inputs
+
+The maintained source-only writer is `scripts/assemble_source_inputs.py`
+(#1431). After independent review of its exact committed code, runtime,
+selection, declaration, original authority files and complete obligation
+crosswalk, invoke the retained Python 3.13 interpreter directly:
+
+```bash
+PY -I -B scripts/assemble_source_inputs.py --root /absolute/isolated/root \
+  --selection inputs/source-selection.json --selection-sha256 REVIEWED_SHA256
+```
+
+`PY` denotes the reviewed interpreter, not an environment update command.
+The selection fixes `schema_version: 1`, `head`, the exact `implementation`
+file hashes listed by the script, `runtime` (`executable`, `version`, `sha256`),
+`scope`, `declaration`, `curie_map`, `reviewed_crosswalk`, `output_directory`
+and `inputs`. Control refs contain exactly `path` and `sha256`; each input
+inventory entry contains `sha256` and `bytes`. All paths are root-relative.
+Inputs must already be immutable regular copies; the writer does not stage,
+download, edit, or silently select them. `-I` ignores `PYTHONPATH`: the script
+explicitly verifies the isolated source origins, committed bytes and runtime,
+and refuses foreign preloaded modules and selected bytecode caches.
+
+The separately reviewed scope has the closed
+`cm-v3-kgm-source-conservation-v1` profile, with `authorities` and `artifacts`.
+The fixed roles are defined in `export/source_input_selection.py`. Authority
+refs bind the accepted CM package and independently selected KGM owner,
+closure, transport, ledgers and complete original case/origin obligations.
+The declaration must match that separate selection. Generated artifact roles
+contain paths only: output digests and the ID-bearing crosswalk digest cannot
+enter the declaration that determines source-reference IDs.
+
+The writer reserves a new directory and 15 fixed files, preserves complete
+literal originals, and checks actual output readback with the independent
+inverse. The ordinary 131072-character CSV cell limit is unchanged, including
+the complete inline declaration. Its `manifest.json` can report only
+`SOURCE_INPUTS_ASSEMBLED_UNREVIEWED`; scientific approval, native conservation
+and publication authority remain false. Partial files or a success-shaped
+manifest without a genuine successful terminal and final lineage/input checks
+are not acceptance. Failed outputs are retained, never overwritten or cleaned
+up automatically. Native conservation, both current scientific reviews and all
+ordinary release/consumer gates still follow separately.
+
 ## Input contract
 
 The closed top-level JSON object has these fields (version 1):
@@ -32,6 +75,7 @@ The closed top-level JSON object has these fields (version 1):
 | `inputs` | Exact paths/hashes for both authoritative native `review.yaml` / derived `review.md` pairs and any additional captured evidence |
 | `external_review` | `{ "path": "…", "sha256": "…" }` identifying an ordinary current complete review of this root's `mappings/ingredient_mappings.sssom.tsv` |
 | `cases` | One case per source row, in original order; no omissions or duplicate positions |
+| `culturemech_intake_replay` | Optional exact `{ "path": "…", "sha256": "…" }` selecting the immutable CM intake `package.json`; see the replay contract below |
 
 `source` has exactly `nodes`, `nodes_sha256`, `occurrences`,
 `occurrences_sha256`, `id_column`, `label_column`, `occurrence_id_column`,
@@ -223,6 +267,85 @@ dependency, runtime and selected-input context while retaining the original
 generation origin rather than falsely replacing it with the validator's path.
 Consumers should pin the complete candidate manifest at their acceptance
 boundary; descriptive origin strings are never read or executed as input paths.
+
+## Original CultureMech preparation and review replay (#1431)
+
+The optional package declaration adds `culturemech-intake-v3-replay-v1` only after
+the native exporter reconstructs both original source-to-prepared and
+prepared-to-reviewed products. Ordinary requests omit that capability and proof.
+No copied success flag, rehashed artifact inventory or reviewed-only replay can
+stand in for original preparation.
+
+The supported package records two real implementation histories: preparation
+at `57961ca8651fc9803694d49a2a23849d0f8186ba`, and later strict verification at
+`53b7237e941534ce53493fce705ef954d143f90d`. The immutable code capsule retains the
+original preparation bytes and historical canonical helpers. They execute in a
+finite private namespace, with authentic materialized filenames, so preparation
+computes its own original implementation fingerprint. Later duplicate-key and
+complete-owner-membership guards run around both stages. Historical canonical
+inputs stay separate from the current permanent-ID corpus and canonical review.
+
+Inspection binds the full original package/source/owner/canonical/review closure
+and the current owner/registry/canonical closure into both native scientific
+reports. Export then performs both reconstructions in an exclusively owned
+`.temp/native-culturemech-replay/` directory, retaining diagnostic scratch. Every
+prepared and reviewed member and byte must match. Source archive membership and
+hashes are checked before the real CM verifier runs. The bounded child uses
+isolated, no-site, no-bytecode startup with an explicit minimal environment; it
+checks parent-frozen executable/script/ancestor identities before compiling the
+captured script bytes. Installed runtime hardlinks retain their existing policy;
+script/source aliases remain forbidden. This records the actual replay runtime,
+not an invented observation of the original MIM preparation environment.
+
+On success, `manifest.culturemech_intake_replay` contains exactly four
+`{path, sha256}` declarations—`source_manifest`, `prepared_intake`,
+`reviewed_intake`, `binding_review`—each also present identically in
+`manifest.inputs`, and `counts` with exactly `positive_inventory`, `context_only`,
+`held`, `supported_bindings`, `withheld_bindings`. Consumers must accept both
+required capabilities and run native reconstruction. A changed source table,
+historical case, owner, canonical evidence, dependency, report or input membership
+withdraws the corresponding prior proof.
+
+Replay does not select current KG-Microbe inputs, reconcile changed owners,
+invent scientific dispositions or promote the separately accepted intake into a
+combined release. Explicit consumer selection and complete row reconciliation,
+including context, held and zero-valued observations, remain separate gates.
+
+### Explicit combined source conservation (#1431)
+
+The source-only writer's `cm-v3-kgm-source-conservation-v1` declaration profile
+selects a distinct combined route. Its 13 authority references and 11 artifact
+paths remain inside `original_source_scope`; no new request field is needed.
+Pin the declaration, every authority and generated artifact in ordinary
+`review.inputs`. The combined node/occurrence paths and hashes must also match
+`review.source`. CM rows must carry one consistent declaration whose inline
+bytes equal the pinned file. Partial or unknown advertised profiles and a
+combined profile without the exact `culturemech_intake_replay` selection refuse.
+
+The captured producer authenticates the selected original CM package and KG
+owner evidence, then independently reconstructs complete cases, original rows,
+provider payloads, historical obligations and their reviewed crosswalk from the
+actual candidate files. It never calls the source assembler or treats a writer
+PASS receipt as proof. The selector, inverse and codec execute from captured
+bytes. All selected evidence remains required in both current scientific reports
+and the final native `manifest.inputs`; original holds and target/owner checks
+still apply. Historical CM support counts grant no current source approval.
+
+The new conservation capability is emitted only after that combined check,
+current native reviews and genuine original CM replay succeed. An ordinary or
+replay-only request keeps its existing contract and never gains this capability.
+Actual final CM/KGM admission must require all three values:
+`reviewed-source-bindings-v1`, `culturemech-intake-v3-replay-v1`, and
+`cm-v3-kgm-source-conservation-v1`. Omitting the profile can produce only a weaker
+product, which that final combined gate must reject. A consumer supporting only
+the older capabilities must continue to fail closed; its owner separately
+reviews and implements the combined admission requirement. This does not grant
+publication, owner-transition, final-artifact or KG installation authority.
+
+Pure synthetic and call-path tests qualify the implementation separately from
+an actual native combined run. Current selected-input staging, both scientific
+reports, genuine native execution and final consumer admission still require
+their own exact evidence. The existing replay-only fixtures remain unchanged.
 
 The old filename-based MIM addresses remain historical aliases, not new source
 identity approvals. This candidate contract neither rewrites those historical

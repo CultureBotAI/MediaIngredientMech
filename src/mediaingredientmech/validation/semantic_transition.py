@@ -28,10 +28,17 @@ from mediaingredientmech.stable_ids import LIFECYCLE_PATH, REGISTRY_PATH
 CAPABILITY = "mim-semantic-transition-evidence/v1"
 LEDGERS = (str(REGISTRY_PATH), str(LIFECYCLE_PATH))
 POLICY = "src/mediaingredientmech/validation/semantic_transition.py"
-# #1395: this capability reuses exactly the reviewed native CAS policy from
-# culturebotai-claw 4287dce16ee8b5f897bf70f915bdca9aa1484bb6. This is an
-# adapter authority, not a modification of any producer or vendored pin.
-CAS_POLICY_SHA256 = "3a04bc0435c4f6801994901cffbde9005ca1f589723cc79b32d079fdf6f6ad33"
+# #1395/#1437: independently reviewed whole-file adapter authorities, never
+# caller-selected policy. The 707 addition is outside the unchanged CAS closure.
+# This does not modify any producer or vendored pin.
+CAS_POLICY_SHA256S = frozenset(
+    {
+        # culturebotai-claw 4287dce16ee8b5f897bf70f915bdca9aa1484bb6
+        "3a04bc0435c4f6801994901cffbde9005ca1f589723cc79b32d079fdf6f6ad33",
+        # culturebotai-claw 7070392fcb5e31282499a599f7147b56b96e5aca
+        "2e43b009231d8ec6b1b9047b89294f2b850e136ff413aa327e5d085bc221bdb3",
+    }
+)
 
 
 def require(value, message):
@@ -269,7 +276,7 @@ def _cas(evidence, root, generation, manifest, before, candidate, owners, source
     )
     raw = evidence.read(claw, {"path": name, "sha256": pin})
     require(
-        pin == CAS_POLICY_SHA256 and identity.sha(raw) == CAS_POLICY_SHA256,
+        pin in CAS_POLICY_SHA256S and identity.sha(raw) == pin,
         "CAS producer implementation is not the reviewed adapter authority",
     )
     native = types.ModuleType("_captured_semantic_cas_contract")
@@ -384,20 +391,12 @@ def _cas(evidence, root, generation, manifest, before, candidate, owners, source
         == proof,
         "CAS mandatory held/retired accounting differs",
     )
-    endpoint = None
-    if generation.get("curation_successor") is not None:
-        endpoint = SimpleNamespace(
-            loaded=SimpleNamespace(
-                request={"operations": source["operations"]},
-                predecessor=SimpleNamespace(
-                    owners={
-                        name: SimpleNamespace(content=raw)
-                        for name, raw in source["predecessor_owners"].items()
-                    }
-                ),
-            )
-        )
-    publication._cas_source_correction(manifest, endpoint, generation.get("curation_successor"))
+    endpoint_ref = generation.get("curation_successor")
+    selected_claims = publication._cas_source_claims(manifest, endpoint_ref)
+    if selected_claims is not None and endpoint_ref is not None:
+        # These steps come only from verify_owner_steps' complete reconstruction,
+        # not a caller-selected ancestor or an asserted diagnostic pass (#1439).
+        publication._cas_source_withdrawals(selected_claims, source["corrections"])
 
 
 def verify(inputs, packet_ref, history, owners, ledgers):
@@ -779,18 +778,34 @@ def capture(root, stage, receipt_path, output):
     sources: list[dict] = []
     if "curation_successor" in generation:
         endpoint = document(root, generation["curation_successor"])
-        current, req = source_step(
-            "curation", endpoint["root"], endpoint["receipt"], endpoint["manifest"]
-        )
-        predecessor = req["predecessor"]
-        require(predecessor["kind"] == "adoption", "unsupported predecessor chain")
-        adopted, _ = source_step(
-            "adoption",
-            predecessor["identity"]["root"],
-            predecessor["receipt"],
-            predecessor["manifest"],
-        )
-        sources.extend((adopted, current))
+        kind, original = "curation", endpoint["root"]
+        receipt_ref, native_manifest_ref = endpoint["receipt"], endpoint["manifest"]
+        limit = publication.successor_native().MAX_SUCCESSOR_ANCESTRY + 2
+        while True:
+            require(
+                len(sources) < limit,
+                "source ancestry limit exceeded",
+            )
+            require(
+                all(
+                    not Path(original).is_relative_to(Path(step["root"]))
+                    and not Path(step["root"]).is_relative_to(Path(original))
+                    for step in sources
+                ),
+                "source roots overlap or cycle",
+            )
+            current, req = source_step(kind, original, receipt_ref, native_manifest_ref)
+            sources.append(current)
+            if kind == "adoption":
+                break
+            predecessor = req["predecessor"]
+            require(
+                predecessor["kind"] in {"adoption", "successor"}, "unsupported predecessor chain"
+            )
+            kind = "adoption" if predecessor["kind"] == "adoption" else "curation"
+            original = predecessor["identity"]["root"]
+            receipt_ref, native_manifest_ref = predecessor["receipt"], predecessor["manifest"]
+        sources.reverse()
     else:
         selected = generation["adoption"]
         receipt = document(root, selected["receipt"])

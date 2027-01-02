@@ -1,0 +1,43 @@
+identifier: CHEBI:27417
+preferred_term: p-xylene
+ingredient_type: SINGLE_INGREDIENT
+mapping_status: MAPPED
+ontology_mapping:
+  ontology_id: CHEBI:27417
+  ontology_label: p-xylene
+  ontology_source: CHEBI
+  mapping_quality: EXACT_MATCH
+  evidence:
+  - evidence_type: DATABASE_MATCH
+    evidence_source: DATABASE
+    source: ChEBI and BacDive_assay_catalog
+    notes: BacDive assay catalog /metabolites/1146, SHA-256 bcbbae81696b41691da740f78ec292204f6551675ba01e8d95217a62699e7205.
+      The source identifies the material. ChEBI structure key URLKBWYHVLBVBO-UHFFFAOYSA-N.
+chemical_properties:
+  molecular_formula: C8H10
+curation_history:
+- timestamp: '2026-12-08T05:37:36.005753+00:00'
+  curator: codex_defined_substrate_intake
+  action: CREATED_FROM_SUBSTRATE_VOCABULARY
+  changes: Registered the individually reviewed source material and its ChEBI identity.
+  new_status: MAPPED
+  llm_assisted: true
+  llm_model: GPT-6
+- timestamp: '2026-12-08T06:13:33.916216+00:00'
+  curator: codex_reviewed_chemical_inventory
+  action: RECORDED_REACTION_INPUT_CATEGORY
+  changes: Rhea biochemical reaction input material. Source SHA-256 e73c6b08d549759d59777495d451cdbef2ec29fb10a00103ff0247de0f2021c0.
+    Reviewed chemical identity SHA-256 a2f85b3c1c9b6050056c0bb87824200338b1ea88747cd703a38834a18255cfe4.
+  new_status: MAPPED
+  llm_assisted: true
+  llm_model: GPT-6
+  inventory_category_evidence:
+    category: BIOCHEMICAL_REACTION_SUBSTRATE
+    source: Rhea
+    source_role: reaction_input
+    source_material_id: CHEBI:27417
+    source_evidence_sha256: e73c6b08d549759d59777495d451cdbef2ec29fb10a00103ff0247de0f2021c0
+    identity_evidence_sha256: a2f85b3c1c9b6050056c0bb87824200338b1ea88747cd703a38834a18255cfe4
+mim_id: MIM:0003420
+inventory_categories:
+- BIOCHEMICAL_REACTION_SUBSTRATE

@@ -1,7 +1,7 @@
 # Unmapped Ingredients
 
-Generated: 2026-11-08T22:05:52.945178+00:00
-Total: 275 ingredients
+Generated: 2026-12-09T08:49:46+00:00
+Total: 219 ingredients
 
 | Identifier | Ontology ID | Preferred Term | Status | Source | Quality | Occurrences |
 |---|---|---|---|---|---|---|
@@ -27,7 +27,6 @@ Total: 275 ingredients
 | UNMAPPED_0070 |  | Allen Medium | UNMAPPED |  |  | 1 |
 | UNMAPPED_0157 |  | Aluminum-NTA | UNMAPPED |  |  | 0 |
 | UNMAPPED_0325 |  | Amphotericin | UNMAPPED |  |  | 0 |
-| UNMAPPED_0327 |  | Anaerobe Basal Broth CM0957 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0239 |  | apo-yersiniabactin | UNMAPPED |  |  | 0 |
 | UNMAPPED_0232 |  | Asolectin from soybean | UNMAPPED |  |  | 0 |
 | UNMAPPED_0221 |  | Avantafiber | UNMAPPED |  |  | 0 |
@@ -37,39 +36,27 @@ Total: 275 ingredients
 | UNMAPPED_0235 |  | B-glucan from yeast | UNMAPPED |  |  | 0 |
 | UNMAPPED_0113 |  | BCYE agar | UNMAPPED |  |  | 0 |
 | UNMAPPED_0169 |  | BC Lignin Sorghum | UNMAPPED |  |  | 0 |
-| UNMAPPED_0114 |  | BL Agar | UNMAPPED |  |  | 0 |
 | UNMAPPED_0330 |  | Bacto Bitone | UNMAPPED |  |  | 0 |
-| UNMAPPED_0332 |  | Bacto Heart Infusion Broth | UNMAPPED |  |  | 0 |
 | UNMAPPED_0333 |  | Bacto m TGE broth | UNMAPPED |  |  | 0 |
-| UNMAPPED_0115 |  | Bacto Middlebrook 7H10 agar | UNMAPPED |  |  | 0 |
 | UNMAPPED_0334 |  | Bacto Panton | UNMAPPED |  |  | 0 |
 | UNMAPPED_0096 |  | Barley grains | UNMAPPED |  |  | 1 |
 | UNMAPPED_0104 |  | Barley grains autoclaved | UNMAPPED |  |  | 1 |
-| UNMAPPED_0336 |  | Basal mineral NaCl medium | UNMAPPED |  |  | 0 |
 | UNMAPPED_0178 |  | benzimidazolyl cobamide | UNMAPPED |  |  | 0 |
 | UNMAPPED_0207 |  | Bioecolians | UNMAPPED |  |  | 0 |
 | UNMAPPED_0339 |  | Blood Agar Base | UNMAPPED |  |  | 0 |
-| UNMAPPED_0340 |  | Blood agar No 2 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0051 |  | Bold 1NV Medium | UNMAPPED |  |  | 2 |
-| UNMAPPED_0341 |  | Bordet-Gengou-Agar-Base | UNMAPPED |  |  | 0 |
-| UNMAPPED_0344 |  | Bovine horn meal | UNMAPPED |  |  | 0 |
 | UNMAPPED_0345 |  | Bovine serum | UNMAPPED |  |  | 0 |
-| UNMAPPED_0116 |  | Brewer anaerobic agar | UNMAPPED |  |  | 0 |
 | UNMAPPED_0023 |  | Bristol Medium | UNMAPPED |  |  | 6 |
 | UNMAPPED_0348 |  | Brucella Broth | UNMAPPED |  |  | 0 |
 | UNMAPPED_0740 |  | CMC + PY + Horse Serum | AMBIGUOUS |  |  | 0 |
-| UNMAPPED_0359 |  | CMRL 1066 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0049 |  | Ca | REJECTED |  |  | 0 |
 | UNMAPPED_0156 |  | Cadmium-NTA | UNMAPPED |  |  | 0 |
 | UNMAPPED_0170 | UBERON:0000955 | Calf brains | UNMAPPED | UBERON | NARROW_MATCH | 7 |
 | UNMAPPED_0229 |  | Calprotectin S1 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0230 |  | Calprotectin S1S2 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0353 |  | Casman-Agar-Base | UNMAPPED |  |  | 0 |
-| UNMAPPED_0355 |  | CeNO33 x 6 H2O | UNMAPPED |  |  | 0 |
 | UNMAPPED_0354 |  | Cellulose MN 300 | UNMAPPED |  |  | 0 |
-| UNMAPPED_0356 |  | Cereal leaves | UNMAPPED |  |  | 0 |
 | UNMAPPED_0357 |  | Cerophyll | UNMAPPED |  |  | 0 |
-| UNMAPPED_0248 | CHEBI:17029 | Chitin from shrimp shells | UNMAPPED | CHEBI | NARROW_MATCH | 0 |
 | UNMAPPED_0164 |  | Cholinium alpha ketoglutarate | UNMAPPED |  |  | 0 |
 | UNMAPPED_0163 |  | Cholinium aspartate | UNMAPPED |  |  | 0 |
 | UNMAPPED_0161 |  | Cholinium glutamate | UNMAPPED |  |  | 0 |
@@ -81,29 +68,22 @@ Total: 275 ingredients
 | UNMAPPED_0143 |  | cobalt (III)-EDTA | UNMAPPED |  |  | 0 |
 | UNMAPPED_0361 |  | Colloidal chitin | UNMAPPED |  |  | 0 |
 | UNMAPPED_0118 |  | Columbia blood agar base | UNMAPPED |  |  | 0 |
-| UNMAPPED_0363 |  | Complan | UNMAPPED |  |  | 0 |
 | UNMAPPED_0151 |  | Copper-NTA | UNMAPPED |  |  | 0 |
 | UNMAPPED_0130 |  | Corn meal agar | UNMAPPED |  |  | 0 |
-| UNMAPPED_0366 |  | Corn steep powder | UNMAPPED |  |  | 0 |
 | UNMAPPED_0213 |  | Cravingzgone | UNMAPPED |  |  | 0 |
 | UNMAPPED_0370 |  | Czapek-Dox liquid medium | UNMAPPED |  |  | 0 |
 | UNMAPPED_0119 |  | Czapek Dox agar | UNMAPPED |  |  | 0 |
 | UNMAPPED_0710 |  | DL-2-gamma-aminobutyrate | REJECTED |  |  | 0 |
 | UNMAPPED_0372 |  | dehydrated RCM medium | UNMAPPED |  |  | 0 |
-| UNMAPPED_0373 |  | dehydrated Wilkins-Chalgren medium | UNMAPPED |  |  | 0 |
 | UNMAPPED_0200 |  | Deoxysappanone B 7,3'-Dimethyl Ether | UNMAPPED |  |  | 0 |
-| UNMAPPED_0374 |  | Desicatted Ox-bile | UNMAPPED |  |  | 0 |
 | UNMAPPED_0167 |  | dextran, Mw ~1,270 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0168 |  | dextran, Mw ~200,000 | UNMAPPED |  |  | 0 |
-| UNMAPPED_0375 |  | Diced potato | UNMAPPED |  |  | 0 |
-| UNMAPPED_0376 |  | Dichloran-Glycerol-agar base | UNMAPPED |  |  | 0 |
 | UNMAPPED_0377 |  | Difco 0001 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0378 |  | Difco marine broth | UNMAPPED |  |  | 0 |
 | UNMAPPED_0192 |  | Dihydrodehydroerosone | UNMAPPED |  |  | 0 |
 | UNMAPPED_0278 |  | Dv_base_Y_medium | UNMAPPED |  |  | 1 |
 | UNMAPPED_0305 |  | Dv_base_medium | UNMAPPED |  |  | 5 |
 | UNMAPPED_0083 |  | DYIII Medium | UNMAPPED |  |  | 1 |
-| UNMAPPED_0380 |  | EBIOS | UNMAPPED |  |  | 0 |
 | UNMAPPED_0062 |  | Enriched Seawater Medium | UNMAPPED |  |  | 2 |
 | UNMAPPED_0188 |  | Epitheaflavic Acid | UNMAPPED |  |  | 0 |
 | UNMAPPED_0024 |  | Erdschreiber's Medium | UNMAPPED |  |  | 5 |
@@ -116,51 +96,33 @@ Total: 275 ingredients
 | UNMAPPED_0385 |  | FeSO43 x n H2O | UNMAPPED |  |  | 0 |
 | UNMAPPED_0149 |  | Ferric-NTA | UNMAPPED |  |  | 0 |
 | UNMAPPED_0211 |  | Fibersol-2-AG | UNMAPPED |  |  | 0 |
-| UNMAPPED_0387 |  | Fresh egg mixture | UNMAPPED |  |  | 0 |
 | UNMAPPED_0209 |  | Fructooligosaccharides from chicory | UNMAPPED |  |  | 0 |
 | UNMAPPED_0001 |  | Full composition available at source database | UNMAPPED |  |  | 196 |
 | UNMAPPED_0121 |  | GAM agar | UNMAPPED |  |  | 0 |
 | UNMAPPED_0388 |  | GAM broth | UNMAPPED |  |  | 0 |
-| UNMAPPED_0389 |  | GAM Broth mod. powder | UNMAPPED |  |  | 0 |
-| UNMAPPED_0390 |  | GAM Broth powder | UNMAPPED |  |  | 0 |
-| UNMAPPED_0397 |  | GYP-sodium acetate-mineral salts broth | UNMAPPED |  |  | 0 |
 | UNMAPPED_0238 |  | Galactan from Potato | UNMAPPED |  |  | 0 |
-| UNMAPPED_0391 |  | Gamborg B5 Medium incl. Vitamins | UNMAPPED |  |  | 0 |
 | UNMAPPED_0731 |  | Gelatin Hydrolyzed | REJECTED |  |  | 0 |
 | UNMAPPED_0145 |  | Gjerstad humics | UNMAPPED |  |  | 0 |
 | UNMAPPED_0122 |  | Glycerol-asparagine agar | UNMAPPED |  |  | 0 |
 | UNMAPPED_0817 |  | Glycyl-L-bromosuccinic Glutamic Acid | REJECTED |  |  | 0 |
 | UNMAPPED_0193 |  | Gossypol-Acetic Acid Complex | UNMAPPED |  |  | 0 |
-| UNMAPPED_0395 |  | Grace's Insect Medium | UNMAPPED |  |  | 0 |
 | UNMAPPED_0398 |  | HBO3 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0399 |  | Heart Infusion Broth | UNMAPPED |  |  | 0 |
-| UNMAPPED_0402 |  | Horikoshi-I medium | UNMAPPED |  |  | 0 |
-| UNMAPPED_0404 |  | Hy-Case Amino | UNMAPPED |  |  | 0 |
-| UNMAPPED_0405 |  | IMDM-Medium | UNMAPPED |  |  | 0 |
 | UNMAPPED_0220 |  | ISOT | UNMAPPED |  |  | 0 |
 | UNMAPPED_0218 |  | ISOT LC742-071714 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0219 |  | ISOT Lot160120 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0205 |  | ISOT Umich-01 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0206 |  | ISOT Umich-02.b | UNMAPPED |  |  | 0 |
-| UNMAPPED_0408 |  | ISP 7 Medium | UNMAPPED |  |  | 0 |
 | UNMAPPED_0406 |  | Infusion Broth | UNMAPPED |  |  | 0 |
 | UNMAPPED_0251 |  | Infusion from Potatoes | UNMAPPED |  |  | 2 |
-| UNMAPPED_0123 | CHEBI:24839 | Inorganic salts-starch agar | UNMAPPED | CHEBI | NARROW_MATCH | 0 |
 | UNMAPPED_0606 |  | Iron-EDTA | UNMAPPED |  |  | 0 |
 | UNMAPPED_0604 | NCIT:C598 | Iron (as FeCl3 in EDTA) | UNMAPPED | NCIT | NARROW_MATCH | 0 |
 | UNMAPPED_0234 |  | isopropyl 3-keto-N-acetyl-a-D-glucosamine | UNMAPPED |  |  | 0 |
 | UNMAPPED_0191 | CHEBI:185858 | Khayasin C | UNMAPPED | CHEBI | NARROW_MATCH | 0 |
-| UNMAPPED_0414 |  | L-15 medium | UNMAPPED |  |  | 0 |
 | UNMAPPED_0415 |  | L-15 powder | UNMAPPED |  |  | 0 |
 | UNMAPPED_0172 |  | LL17-29 | UNMAPPED |  |  | 0 |
-| UNMAPPED_0423 |  | LaNO33 x 6 H2O | UNMAPPED |  |  | 0 |
-| UNMAPPED_0419 |  | Lab Lemco powder | UNMAPPED |  |  | 0 |
 | UNMAPPED_0421 |  | Lactobacilli MRS broth | UNMAPPED |  |  | 0 |
 | UNMAPPED_0422 |  | Lactobacillus MRS broth | UNMAPPED |  |  | 0 |
-| UNMAPPED_0424 |  | Larchwood xylan | UNMAPPED |  |  | 0 |
-| UNMAPPED_0426 |  | Leptospira Medium Base EMJH | UNMAPPED |  |  | 0 |
-| UNMAPPED_0427 |  | Linsmaier & Skoog Medium including vitamins | UNMAPPED |  |  | 0 |
-| UNMAPPED_0428 |  | lipoprotein concentrate | UNMAPPED |  |  | 0 |
 | UNMAPPED_0429 |  | Liver Concentrate | UNMAPPED |  |  | 0 |
 | UNMAPPED_0438 |  | MEM-Medium | UNMAPPED |  |  | 0 |
 | UNMAPPED_0437 |  | MEM alpha Modification | UNMAPPED |  |  | 0 |
@@ -170,7 +132,6 @@ Total: 275 ingredients
 | UNMAPPED_0155 |  | Manganese-NTA | UNMAPPED |  |  | 0 |
 | UNMAPPED_0433 |  | Marine Broth | UNMAPPED |  |  | 0 |
 | UNMAPPED_0436 |  | Meat infusion | UNMAPPED |  |  | 0 |
-| UNMAPPED_0443 |  | Methanol-utilizing bacteria medium B | UNMAPPED |  |  | 0 |
 | UNMAPPED_0233 |  | methyl 3-keto-a-D-glucopyranoside | UNMAPPED |  |  | 0 |
 | UNMAPPED_0609 |  | Mineral salts medium base | UNMAPPED |  |  | 0 |
 | UNMAPPED_0450 |  | MnCl4 x 6 H2O | UNMAPPED |  |  | 0 |
@@ -179,8 +140,6 @@ Total: 275 ingredients
 | UNMAPPED_0264 |  | MoYLS4 | UNMAPPED |  |  | 1 |
 | UNMAPPED_0089 |  | Modified Bold 3N Medium | UNMAPPED |  |  | 1 |
 | UNMAPPED_0111 |  | Modified COMBO Medium | UNMAPPED |  |  | 1 |
-| UNMAPPED_0128 |  | Mueller Hinton II agar | UNMAPPED |  |  | 0 |
-| UNMAPPED_0455 |  | Murashige & Skoog medium | UNMAPPED |  |  | 0 |
 | UNMAPPED_0458 |  | N-Z-Amine® A | UNMAPPED |  |  | 0 |
 | UNMAPPED_0459 |  | N-Z-Case | UNMAPPED |  |  | 0 |
 | UNMAPPED_0457 |  | N-Z amine | UNMAPPED |  |  | 0 |
@@ -188,46 +147,33 @@ Total: 275 ingredients
 | UNMAPPED_0460 |  | Na-Nitrilotriacetat | UNMAPPED |  |  | 0 |
 | UNMAPPED_0463 |  | Na-tetrathionate | UNMAPPED |  |  | 0 |
 | UNMAPPED_0851 |  | Na2MoO4 x H2O | UNMAPPED |  |  | 0 |
-| UNMAPPED_0475 |  | Na3-NTA x H2O | UNMAPPED |  |  | 0 |
 | UNMAPPED_0477 |  | NaSiO3 x 9 H2O | UNMAPPED |  |  | 0 |
 | UNMAPPED_0050 |  | Natural sea-salt | UNMAPPED |  |  | 2 |
-| UNMAPPED_0479 |  | NdCl3 x 6 H2O | UNMAPPED |  |  | 0 |
 | UNMAPPED_0152 |  | Nickel-NTA | UNMAPPED |  |  | 0 |
 | UNMAPPED_0481 |  | Nutrient agar | UNMAPPED |  |  | 0 |
 | UNMAPPED_0227 |  | O-methyl-D-glucuronoxylan | UNMAPPED |  |  | 0 |
-| UNMAPPED_0487 |  | OXOID Legionella CYE-Agar base | UNMAPPED |  |  | 0 |
 | UNMAPPED_0129 |  | Oatmeal agar | UNMAPPED |  |  | 0 |
-| UNMAPPED_0099 |  | Organic Peat | UNMAPPED |  |  | 1 |
 | UNMAPPED_0486 |  | Oxgall | UNMAPPED |  |  | 0 |
 | UNMAPPED_0497 |  | PPLO broth | UNMAPPED |  |  | 0 |
 | UNMAPPED_0231 |  | Pectic galactan from potato | UNMAPPED |  |  | 1 |
-| UNMAPPED_0490 |  | Plain flour | UNMAPPED |  |  | 0 |
 | UNMAPPED_0291 |  | Planctomyces_artificial_seawater | UNMAPPED |  |  | 1 |
 | UNMAPPED_0491 |  | Polar lipid fraction | UNMAPPED |  |  | 0 |
-| UNMAPPED_0493 |  | poly-ß-hydroxybutyric acid | UNMAPPED |  |  | 0 |
-| UNMAPPED_0494 |  | Poly[R-3-hydroxybutyric acid] | UNMAPPED |  |  | 0 |
-| UNMAPPED_0492 |  | Poly hexamethylene carbonate | UNMAPPED |  |  | 0 |
+| UNMAPPED_0493 |  | poly-ß-hydroxybutyric acid | REJECTED |  |  | 0 |
+| UNMAPPED_0494 |  | Poly[R-3-hydroxybutyric acid] | REJECTED |  |  | 0 |
 | UNMAPPED_0498 |  | PrCl3 x H2O | UNMAPPED |  |  | 0 |
 | UNMAPPED_0210 |  | Prebiotin | UNMAPPED |  |  | 0 |
 | UNMAPPED_0216 |  | PreticX | UNMAPPED |  |  | 0 |
 | UNMAPPED_0499 |  | Probumin Universal Grade | UNMAPPED |  |  | 0 |
 | UNMAPPED_0212 |  | Promitor | UNMAPPED |  |  | 0 |
 | UNMAPPED_0500 |  | Proteose yeastolate | UNMAPPED |  |  | 0 |
-| UNMAPPED_0501 |  | Pulp of sour stone cherries | UNMAPPED |  |  | 0 |
-| UNMAPPED_0132 |  | R agar | UNMAPPED |  |  | 0 |
 | UNMAPPED_0166 |  | Red Arabinan from sugar-beet | UNMAPPED |  |  | 1 |
-| UNMAPPED_0507 |  | Reinforced clostridial medium | UNMAPPED |  |  | 0 |
 | UNMAPPED_0240 |  | Rhamnogalacturonan-II from apple juice concentrate | UNMAPPED |  |  | 0 |
 | UNMAPPED_0175 |  | Rhamnogalacturonan - from potato | UNMAPPED |  |  | 0 |
-| UNMAPPED_0508 |  | Riboflavin solution see Medium No. 462 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0511 |  | Rye grass | UNMAPPED |  |  | 0 |
-| UNMAPPED_0512 |  | S6 medium | UNMAPPED |  |  | 0 |
 | UNMAPPED_0513 |  | SABOURAUD- Glucose-Bouillon | UNMAPPED |  |  | 0 |
 | UNMAPPED_0286 |  | SDM_noCarbon | UNMAPPED |  |  | 1 |
 | UNMAPPED_0517 |  | Se-acid | UNMAPPED |  |  | 0 |
 | UNMAPPED_0002 |  | See source for composition | UNMAPPED |  |  | 143 |
-| UNMAPPED_0519 |  | Selenite-tungstate solution see Medium No. 431 | UNMAPPED |  |  | 0 |
-| UNMAPPED_0520 |  | Sigmacell alpha Type 50 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0615 | CHEBI:37586 | Sodium phosphate monobasic (phosphorus source) | UNMAPPED | CHEBI | NARROW_MATCH | 0 |
 | UNMAPPED_0303 |  | Soil Defined Carbon Mix | UNMAPPED |  |  | 1 |
 | UNMAPPED_0055 |  | Soil+Seawater Medium | UNMAPPED |  |  | 2 |
@@ -236,33 +182,24 @@ Total: 275 ingredients
 | UNMAPPED_0103 |  | Soilwater: Peat Medium | UNMAPPED |  |  | 1 |
 | UNMAPPED_0098 |  | Sphagnum extract | UNMAPPED |  |  | 1 |
 | UNMAPPED_0275 |  | Spring sampling GW821 filtered with 0.2uM filter | UNMAPPED |  |  | 6 |
-| UNMAPPED_0532 |  | Standard I Broth | UNMAPPED |  |  | 0 |
 | UNMAPPED_0534 |  | Sterile serum | UNMAPPED |  |  | 0 |
 | UNMAPPED_0616 |  | Sugarcane straw (lignocellulose substrate) | UNMAPPED |  |  | 0 |
 | UNMAPPED_0217 |  | Sunfiber | UNMAPPED |  |  | 0 |
 | UNMAPPED_0536 |  | Swine serum | UNMAPPED |  |  | 0 |
-| UNMAPPED_0543 |  | TNM-FH Medium | UNMAPPED |  |  | 0 |
 | UNMAPPED_0734 |  | Tetrazolium | REJECTED |  |  | 0 |
-| UNMAPPED_0538 |  | Thiamine solution see Medium No. 403 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0618 |  | Titanium(III) citrate | UNMAPPED |  |  | 0 |
 | UNMAPPED_0542 |  | Titriplex1 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0544 |  | Todd Hewitt Broth | UNMAPPED |  |  | 0 |
-| UNMAPPED_0545 |  | Tomato extract | UNMAPPED |  |  | 0 |
-| UNMAPPED_0553 |  | Trace minerals see Medium No. 151 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0554 |  | Trace minerals see Medium No. 197 | UNMAPPED |  |  | 0 |
-| UNMAPPED_0555 |  | Trace vitamins solution see Medium No. 284 | UNMAPPED |  |  | 0 |
-| UNMAPPED_0852 |  | Trisodium citrate x 3 H2O | UNMAPPED |  |  | 0 |
 | UNMAPPED_0557 |  | Trypticase soy agar | UNMAPPED |  |  | 0 |
 | UNMAPPED_0252 |  | Trypticase soy broth | UNMAPPED |  |  | 0 |
 | UNMAPPED_0138 |  | Tryptone soya broth (Oxoid) | UNMAPPED |  |  | 0 |
 | UNMAPPED_0560 |  | Tryptose-phosphate | UNMAPPED |  |  | 0 |
 | UNMAPPED_0561 |  | Tryptose-phosphate broth | UNMAPPED |  |  | 0 |
 | UNMAPPED_0564 |  | V8 canned vegetable juice | UNMAPPED |  |  | 0 |
-| UNMAPPED_0566 |  | Veal infusion broth | UNMAPPED |  |  | 0 |
 | UNMAPPED_0204 |  | Vitafiber | UNMAPPED |  |  | 0 |
 | UNMAPPED_0214 |  | Vitagos 5650 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0005 | NCIT:C944 | Vitamin B | UNMAPPED | NCIT | NARROW_MATCH | 23 |
-| UNMAPPED_0567 |  | Vitamin B12 solution see Medium No. 403 | UNMAPPED |  |  | 0 |
 | UNMAPPED_0072 |  | Volvox Medium | UNMAPPED |  |  | 1 |
 | UNMAPPED_0222 |  | Wako Isomaltooligosaccharides | UNMAPPED |  |  | 0 |
 | UNMAPPED_0063 |  | Waris Medium | UNMAPPED |  |  | 2 |
@@ -279,4 +216,11 @@ Total: 275 ingredients
 | UNMAPPED_0290 |  | ZMB | UNMAPPED |  |  | 1 |
 | UNMAPPED_0272 |  | ZMB_ALS | UNMAPPED |  |  | 33 |
 | UNMAPPED_0150 |  | Zinc-NTA | UNMAPPED |  |  | 0 |
-| UNMAPPED_0587 |  | α-D-Glucose monohydrate | UNMAPPED |  |  | 0 |
+| kgmicrobe.compound:angustmycin |  | Angustmycin | AMBIGUOUS |  |  | 0 |
+| UNMAPPED_0418 |  | L-alpha-Phosphatidylcholine | UNMAPPED |  |  | 4 |
+| UNMAPPED_0853 |  | NaHSeO3 | UNMAPPED |  |  | Unknown (MISSING) |
+| UNMAPPED_0854 |  | linear maltodextrin | UNMAPPED |  |  | Unknown (MISSING) |
+| UNMAPPED_0855 |  | chondroitin 6'-sulfate | UNMAPPED |  |  | Unknown (MISSING) |
+| UNMAPPED_0856 |  | [(1->4)-N-acetyl-beta-D-glucosaminyl](n)-N-acetyl-alpha-D-glucosamine | UNMAPPED |  |  | Unknown (MISSING) |
+| UNMAPPED_0857 |  | dermatan | UNMAPPED |  |  | Unknown (MISSING) |
+| UNMAPPED_0858 |  | poly(tetramethylene carbonate) | UNMAPPED |  |  | Unknown (MISSING) |

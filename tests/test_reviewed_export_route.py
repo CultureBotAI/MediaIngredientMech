@@ -6,6 +6,7 @@ covered subprocess, never current mapping/companion admission.
 """
 
 import json
+import shlex
 import subprocess
 from pathlib import Path
 
@@ -19,6 +20,10 @@ from mediaingredientmech.validation import reviewed_export_route as route
 from tests.test_reviewed_sssom import reviewed_fixture, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
+# The independently checked original #1325 endpoint, before campaign adoption.
+# Full repository history is already supplied by the ordinary pytest workflow.
+HISTORICAL_REVISION = "4f57a1f3a9ed6b20d2c103c4e7f46d14c6b571f5"
+HISTORICAL_TREE = "dbbe9d1e891ad818666db9ecb6018c3c0ea4b555"
 
 
 def git(root, *args):
@@ -364,9 +369,23 @@ def test_late_historical_drift_is_refused(current, history, monkeypatch):
         ordinary(current, history)
 
 
-@pytest.fixture(scope="module")
-def real_history(tmp_path_factory):
-    destination = tmp_path_factory.mktemp("native-history") / "checkout"
+def assert_historical_fixture(root):
+    assert git(root, "rev-parse", "HEAD") == HISTORICAL_REVISION, "wrong historical endpoint"
+    assert git(root, "rev-parse", "HEAD^{tree}") == HISTORICAL_TREE
+    assert git(root, "cat-file", "-t", projection.BASE_COMMIT) == "commit"
+    assert not (root / ".git/objects/info/alternates").exists()
+
+
+def clone_historical_fixture(source, destination):
+    # Fail explicitly in an incomplete clone; never replace the endpoint with
+    # current HEAD, fetch a moving ref, or skip the real historical proof.
+    for revision in (HISTORICAL_REVISION, projection.BASE_COMMIT):
+        try:
+            git(source, "cat-file", "-e", revision + "^{commit}")
+        except subprocess.CalledProcessError as error:
+            raise AssertionError(
+                "Historical routing fixture requires full Git history containing " + revision
+            ) from error
     subprocess.run(
         [
             "git",
@@ -374,17 +393,38 @@ def real_history(tmp_path_factory):
             "--no-hardlinks",
             "--dissociate",
             "--no-checkout",
-            str(ROOT),
+            str(source),
             str(destination),
         ],
         check=True,
         capture_output=True,
     )
-    from mediaingredientmech.validation.frozen_release_proof import REVISION
-    revision = REVISION
-    git(destination, "checkout", "--detach", revision)
-    assert not (destination / ".git/objects/info/alternates").exists()
-    return destination, revision
+    git(destination, "checkout", "--detach", HISTORICAL_REVISION)
+    assert_historical_fixture(destination)
+    return destination, HISTORICAL_REVISION
+
+
+@pytest.fixture(scope="module")
+def real_history(tmp_path_factory):
+    destination = tmp_path_factory.mktemp("native-history") / "checkout"
+    return clone_historical_fixture(ROOT, destination)
+
+
+def test_real_history_fixture_uses_the_fixed_endpoint(real_history):
+    assert real_history[1] == HISTORICAL_REVISION
+    assert_historical_fixture(real_history[0])
+
+
+def test_historical_fixture_refuses_another_committed_endpoint(history):
+    with pytest.raises(AssertionError, match="wrong historical endpoint"):
+        assert_historical_fixture(history[0])
+
+
+def test_historical_fixture_requires_the_missing_endpoint_before_cloning(tmp_path, history):
+    destination = tmp_path / "missing-history"
+    with pytest.raises(AssertionError, match="full Git history containing " + HISTORICAL_REVISION):
+        clone_historical_fixture(history[0], destination)
+    assert not destination.exists()
 
 
 def test_real_native_projected_default_keeps_complete_proof(real_history):
@@ -418,18 +458,44 @@ def test_real_native_checker_rejects_a_committed_scientific_change(tmp_path, rea
         route._projection_check(destination)
 
 
-def test_default_route_selectors_match_native_export_commands():
+def test_frozen_default_route_remains_a_separate_proof():
     workflow = yaml.safe_load((ROOT / ".github/workflows/qc-reviewed-sssom.yaml").read_text())
     runs = [x.get("run", "") for x in workflow["jobs"]["reviewed-sssom"]["steps"]]
-    checks = [x for x in runs if "mediaingredientmech.validation.frozen_release_proof" in x and "--export-companion" not in x]
+    commands = [
+        shlex.split(run.replace("\\\n", " "))
+        for run in runs
+        if "mediaingredientmech.validation.frozen_release_proof" in run
+    ]
+    checks = [command for command in commands if "--export-companion" not in command]
     assert len(checks) == 1
-    assert "--historical-root" not in checks[0]  # fixed Git-object pin, never caller-selected
-    assert f"--review {route.DEFAULT_REVIEW}" in checks[0]
-    assert f"--companion-review {route.DEFAULT_COMPANION}" in checks[0]
+    assert "--historical-root" not in checks[0]
+    assert checks[0][checks[0].index("--review") + 1] == route.DEFAULT_REVIEW
+    assert checks[0][checks[0].index("--companion-review") + 1] == route.DEFAULT_COMPANION
+    companions = [command for command in commands if "--export-companion" in command]
+    assert len(companions) == 1
+    assert companions[0][companions[0].index("--companion-review") + 1] == route.DEFAULT_COMPANION
+
+
+def test_successor_route_selectors_match_native_export_commands():
+    workflow = yaml.safe_load((ROOT / ".github/workflows/qc-reviewed-sssom.yaml").read_text())
+    job = workflow["jobs"]["reviewed-sssom"]
+    runs = [x.get("run", "") for x in job["steps"]]
+    checks = [x for x in runs if "mediaingredientmech.validation.reviewed_export_route" in x]
+    assert len(checks) == 1
+    mapping = "reports/successor_sssom_20261208/mapping-review.json"
+    companion = "reports/successor_sssom_20261208/companion-review.json"
+    ordinary = shlex.split(checks[0].replace("\\\n", " "))
+    assert ordinary[ordinary.index("--route") + 1] == "ordinary"
+    assert ordinary[ordinary.index("--review") + 1] == mapping
+    assert ordinary[ordinary.index("--companion-review") + 1] == companion
+    historical = ordinary[ordinary.index("--historical-root") + 1]
+    revision = ordinary[ordinary.index("--historical-revision") + 1]
+    assert historical.startswith("$RUNNER_TEMP/")
+    assert revision.startswith("$") and job["env"][revision[1:]] == HISTORICAL_REVISION
+    assert ["git", "worktree", "add", "--detach", historical, revision] in [
+        shlex.split(run) for run in runs[: runs.index(checks[0])] if run.startswith("git ")
+    ]
+    assert any(f"--review {mapping}" in x and "export.reviewed_sssom_release" in x for x in runs)
     assert any(
-        f"--review {route.DEFAULT_REVIEW}" in x and "export.reviewed_sssom" in x for x in runs
-    )
-    assert any(
-        f"--companion-review {route.DEFAULT_COMPANION}" in x and "--export-companion" in x
-        for x in runs
+        f"--review {companion}" in x and "export.ingredient_bundle export" in x for x in runs
     )

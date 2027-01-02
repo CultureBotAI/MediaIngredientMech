@@ -11,6 +11,7 @@ detecting fails rather than quietly passing.
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 from pathlib import Path
 
@@ -37,6 +38,68 @@ def _row(**kw):
     }
     row.update(kw)
     return row
+
+
+@pytest.fixture
+def pinned_chebi(tmp_path):
+    table = tmp_path / "chebi_nodes.tsv"
+    table.write_bytes(b"id\tname\tsynonym\r\nCHEBI:17234\tglucose\tD-glucose\r\n")
+    manifest = tmp_path / "nodes.sha256"
+    manifest.write_text(f"{hashlib.sha256(table.read_bytes()).hexdigest()}  {table.name}\n")
+    return table, manifest
+
+
+def test_pinned_rule_b4_uses_the_physical_table(pinned_chebi):
+    table, manifest = pinned_chebi
+    labels = mod._pinned_ontology_labels(table.parent, manifest, {"CHEBI"})
+    rows = [_row(), _row(object_label="D-glucose"), _row(object_label="wrong name"), _row(object_id="CHEBI:1")]
+    rejects = list(mod.evaluate_rule_b4(rows, pinned_labels=labels))
+    assert [idx for idx, row, reason in rejects] == [2, 3, 4]
+    assert "only as an untyped synonym" in rejects[0][2]
+    table.write_bytes(table.read_bytes().replace(b"\r\n", b"\n"))
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        mod._pinned_ontology_labels(table.parent, manifest, {"CHEBI"})
+
+
+def test_pinned_rule_b4_requires_all_selected_tables(pinned_chebi):
+    table, manifest = pinned_chebi
+    with pytest.raises(ValueError, match="missing checksum for micro_nodes.tsv"):
+        mod._pinned_ontology_labels(table.parent, manifest, {"CHEBI", "MICRO"})
+    manifest.write_text(manifest.read_text() * 2)
+    with pytest.raises(ValueError, match="duplicate checksum"):
+        mod._pinned_ontology_labels(table.parent, manifest, {"CHEBI"})
+
+
+def test_release_reads_quotes_in_kgx_labels_literally(tmp_path):
+    contents = b'id\tname\tsynonym\nCHEBI:1\t"example"\t\n'
+    (tmp_path / "chebi_nodes.tsv").write_bytes(contents)
+    labels = mod._load_ontology_labels("CHEBI", tmp_path, hashlib.sha256(contents).hexdigest())
+    assert labels["CHEBI:1"] == ('"example"', set())
+
+
+@pytest.mark.parametrize("input_name", ["mappings.tsv", "chebi_nodes.tsv", "nodes.sha256"])
+def test_release_reject_output_cannot_alias_its_inputs(pinned_chebi, input_name):
+    table, manifest = pinned_chebi
+    sssom = table.parent / "mappings.tsv"
+    sssom.write_text("subject_id\tobject_id\nMIM:0000001\tCHEBI:17234\n")
+    input_file = table.parent / input_name
+    before = input_file.read_bytes()
+    output = table.parent / "reject.tsv"
+    output.hardlink_to(input_file)
+    assert mod.main(["validator", str(sssom), "--pinned-ontologies", str(table.parent), str(manifest),
+                     "--reject-tsv", str(output)]) == 1
+    assert input_file.read_bytes() == output.read_bytes() == before
+
+
+@pytest.mark.parametrize("contents,reason", [
+    (b"id\tname\n", "columns"),
+    (b"id\tname\tsynonym\n", "no labeled CHEBI"),
+    (b"id\tname\tsynonym\nENVO:1\tx\ty\n", "no labeled CHEBI"),
+])
+def test_pinned_rule_b4_rejects_unusable_input(tmp_path, contents, reason):
+    (tmp_path / "chebi_nodes.tsv").write_bytes(contents)
+    with pytest.raises(ValueError, match=reason):
+        mod._load_ontology_labels("CHEBI", tmp_path, hashlib.sha256(contents).hexdigest())
 
 
 class TestRuleG:

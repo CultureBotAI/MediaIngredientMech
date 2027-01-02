@@ -107,6 +107,10 @@ bump-sssom-header *ARGS:
 qc-sssom:
     uv run --frozen python scripts/validate_sssom_invariants.py
 
+# Check the actual selected KG-Microbe tables in a reproducible release build.
+qc-release-sssom ontologies checksums sssom rejects:
+    uv run --frozen python scripts/validate_sssom_invariants.py "$3" --pinned-ontologies "$1" "$2" --reject-tsv "$4"
+
 # Export the complete explicit MIM ingredient graph into a new directory.
 export-kgx output="output/mim-kgx":
     uv run --frozen python -m mediaingredientmech.export.kgx --output "$1"
@@ -125,7 +129,7 @@ export-reviewed-sssom report="reports/stable_ids_1265_20261108/mapping-review.js
     uv run --frozen python -m mediaingredientmech.export.reviewed_sssom_release --root . --review "$1" --output "$2"
 
 qc-reviewed-sssom report="reports/stable_ids_1265_20261108/mapping-review.json" output="output/mim-reviewed-sssom":
-    uv run --frozen python -m mediaingredientmech.validation.frozen_release_proof --review "$1"
+    uv run --frozen python -m mediaingredientmech.validation.frozen_release_proof
     uv run --frozen python -m mediaingredientmech.export.reviewed_sssom_release --root . --review "$1" --output "$2" --validate-only
     uv run --frozen python scripts/validate_reviewed_sssom_schema.py "$2"
 
@@ -134,15 +138,15 @@ qc-reviewed-sssom report="reports/stable_ids_1265_20261108/mapping-review.json" 
 culturemech-intake *args:
     uv run --frozen python -m mediaingredientmech.intake.culturemech "$@"
 
-# Build a deterministic local candidate from a clean producer commit (no publication).
-package-reviewed-sssom output:
-    uv run --frozen python -m mediaingredientmech.export.sssom_release_package --output "$1"
+# Package a reviewed selection locally. Publication is a separate operation.
+package-reviewed-sssom output report="reports/stable_ids_1265_20261108/mapping-review.json":
+    uv run --frozen python -m mediaingredientmech.export.sssom_release_package --output "$1" --review "$2"
 
 # New ordinary current reviews still replay the immutable historical proof (#1325).
 # This does not select a review, create a historical root or export products.
 qc-current-reviewed-sssom report companion historical_root historical_revision output:
     uv run --frozen python -m mediaingredientmech.validation.reviewed_export_route --route ordinary --review "$1" --companion-review "$2" --historical-root "$3" --historical-revision "$4"
-    uv run --frozen python -m mediaingredientmech.export.reviewed_sssom --root . --review "$1" --output "$5" --validate-only
+    case "$1" in reports/successor_sssom_20261208/mapping-review.json) module=reviewed_sssom_release ;; *) module=reviewed_sssom ;; esac; uv run --frozen python -m "mediaingredientmech.export.$module" --root . --review "$1" --output "$5" --validate-only
     uv run --frozen python scripts/validate_reviewed_sssom_schema.py "$5"
 
 # Separate reviewed source identities; inspection is not scientific approval.

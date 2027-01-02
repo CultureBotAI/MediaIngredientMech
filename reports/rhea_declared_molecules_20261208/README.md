@@ -1,0 +1,5 @@
+The first material, vobasine (CHEBI:10015), has a permanent native owner, MIM:0009438. Its original source term, charge, formula and standard InChI were checked independently. The native registry, individual and collection records, canonical SSSOM and KGM ChEBI labels passed a fresh readback.
+
+The dependent branch starts from the 9,437 owners in #1677. The native writer registered 539 new molecular forms, including vobasine, and added the category to eight existing materials. All 9,976 native owners passed readback. The previous 9,081 canonical SSSOM rows were preserved. Ten incumbent updates were withheld in this cohort. Three historical SMILES gave a different structure key. Seven could not be parsed by the primary reader. The 18 field-level assessments remain available in the review record.
+
+The inventory category describes evidence for a biochemical reaction input. Each new owner is limited to the original ChEBI material form. The submission adds no source-identity edges. The existing December release remains a separate publication.

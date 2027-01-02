@@ -2,7 +2,8 @@
 """Export lists of mapped and unmapped ingredients from curated YAML files.
 
 Generates JSON, CSV, and Markdown lists for both mapped and unmapped ingredients.
-Uses the curated collection files as source.
+Uses the curated collection files as source. Set SOURCE_DATE_EPOCH (Unix seconds)
+to reproduce the UTC timestamp in the Markdown tables.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ import json
 import re
 import sys
 from collections.abc import Mapping
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 import click
@@ -26,11 +27,16 @@ _src = _project_root / "src"
 if str(_src) not in sys.path:
     sys.path.insert(0, str(_src))
 
+from mediaingredientmech.occurrence_coverage import (  # noqa: E402
+    Coverage,
+    default_coverage,
+    occurrence_view,
+)
 from mediaingredientmech.synonym_policy import is_resolving_synonym  # noqa: E402
 from mediaingredientmech.utils.culturemech_occurrences import (  # noqa: E402
-    effective_occurrence_statistics,
     membership_counts,
 )
+from mediaingredientmech.utils.export_time import export_time  # noqa: E402
 
 console = Console()
 
@@ -153,6 +159,7 @@ def export_to_json(
     ingredients: list[dict],
     output_path: Path,
     counts_by_id: Mapping[str, tuple[int, int]] | None = None,
+    coverage: Coverage | None = None,
 ):
     """Export ingredients to JSON format."""
     records = []
@@ -175,19 +182,7 @@ def export_to_json(
                 "mapping_quality": om.get("mapping_quality", ""),
             })
 
-        # Add statistics
-        if ing.get("occurrence_statistics") or (
-            counts_by_id
-            and ing.get("mapping_status") != "REJECTED"
-            and str(ing.get("identifier") or "") in counts_by_id
-        ):
-            media_count, total_occurrences = effective_occurrence_statistics(
-                ing, counts_by_id
-            )
-            record.update({
-                "total_occurrences": total_occurrences,
-                "media_count": media_count,
-            })
+        record.update(occurrence_view(ing, counts_by_id, coverage))
 
         records.append(record)
 
@@ -201,6 +196,7 @@ def export_to_csv(
     ingredients: list[dict],
     output_path: Path,
     counts_by_id: Mapping[str, tuple[int, int]] | None = None,
+    coverage: Coverage | None = None,
 ):
     """Export ingredients to CSV format."""
     fieldnames = [
@@ -217,6 +213,9 @@ def export_to_csv(
         # working, and one reading by header name picks it up. Issue #229.
         "synonyms",
         "mim_id",
+        "occurrence_statistics_state",
+        "occurrence_statistics_reason",
+        "occurrence_statistics_provenance",
     ]
 
     with open(output_path, "w", newline="") as f:
@@ -242,19 +241,10 @@ def export_to_csv(
                     "mapping_quality": om.get("mapping_quality", ""),
                 })
 
-            # Add statistics
-            if ing.get("occurrence_statistics") or (
-                counts_by_id
-                and ing.get("mapping_status") != "REJECTED"
-                and str(ing.get("identifier") or "") in counts_by_id
-            ):
-                media_count, total_occurrences = effective_occurrence_statistics(
-                    ing, counts_by_id
-                )
-                row.update({
-                    "total_occurrences": total_occurrences,
-                    "media_count": media_count,
-                })
+            view = occurrence_view(ing, counts_by_id, coverage)
+            provenance = view.get("occurrence_statistics_provenance")
+            view["occurrence_statistics_provenance"] = json.dumps(provenance, sort_keys=True) if provenance else ""
+            row.update(view)
 
             writer.writerow(row)
 
@@ -443,6 +433,9 @@ def export_to_markdown(
     output_path: Path,
     title: str,
     counts_by_id: Mapping[str, tuple[int, int]] | None = None,
+    coverage: Coverage | None = None,
+    *,
+    generated: datetime | None = None,
 ):
     """Export ingredients to Markdown table format.
 
@@ -454,7 +447,7 @@ def export_to_markdown(
     lines = [
         f"# {title}",
         "",
-        f"Generated: {datetime.now(timezone.utc).isoformat()}",
+        f"Generated: {(generated or export_time()).isoformat()}",
         f"Total: {len(ingredients)} ingredients",
         "",
         "| Identifier | Ontology ID | Preferred Term | Status | Source | Quality | Occurrences |",
@@ -474,13 +467,9 @@ def export_to_markdown(
             source = om.get("ontology_source", "")
             quality = om.get("mapping_quality", "")
 
-        occurrences = ""
-        if ing.get("occurrence_statistics") or (
-            counts_by_id
-            and ing.get("mapping_status") != "REJECTED"
-            and str(ing.get("identifier") or "") in counts_by_id
-        ):
-            occurrences = str(effective_occurrence_statistics(ing, counts_by_id)[1])
+        view = occurrence_view(ing, counts_by_id, coverage)
+        occurrences = str(view["total_occurrences"]) if view["total_occurrences"] is not None else f"Unknown ({view['occurrence_statistics_state']})"
+
 
         lines.append(f"| {id_val} | {ont_id} | {term} | {status} | {source} | {quality} | {occurrences} |")
 
@@ -522,6 +511,7 @@ def main(
     format: str,
 ):
     """Export lists of mapped and unmapped ingredients."""
+    generated = export_time() if format in ("markdown", "all") else None
     console.print("\n[bold]Ingredient List Exporter[/bold]")
 
     # Create output directory
@@ -540,6 +530,7 @@ def main(
     console.print(f"\n[bold]Total: {len(all_ingredients)} ingredients[/bold]")
 
     counts_by_id = membership_counts(Path("mappings/culturemech_recipe_membership.tsv"))
+    coverage = default_coverage(Path.cwd())
 
     # Export in requested formats
     formats_to_export = ["json", "csv", "markdown"] if format == "all" else [format]
@@ -550,33 +541,33 @@ def main(
         if fmt == "json":
             # Mapped JSON
             mapped_json = output_dir / "mapped_ingredients.json"
-            count = export_to_json(mapped, mapped_json, counts_by_id)
+            count = export_to_json(mapped, mapped_json, counts_by_id, coverage)
             console.print(f"  ✓ {mapped_json} ({count} records)")
 
             # Unmapped JSON
             unmapped_json = output_dir / "unmapped_ingredients.json"
-            count = export_to_json(unmapped, unmapped_json, counts_by_id)
+            count = export_to_json(unmapped, unmapped_json, counts_by_id, coverage)
             console.print(f"  ✓ {unmapped_json} ({count} records)")
 
             # All JSON
             all_json = output_dir / "all_ingredients.json"
-            count = export_to_json(all_ingredients, all_json, counts_by_id)
+            count = export_to_json(all_ingredients, all_json, counts_by_id, coverage)
             console.print(f"  ✓ {all_json} ({count} records)")
 
         elif fmt == "csv":
             # Mapped CSV
             mapped_csv = output_dir / "mapped_ingredients.csv"
-            count = export_to_csv(mapped, mapped_csv, counts_by_id)
+            count = export_to_csv(mapped, mapped_csv, counts_by_id, coverage)
             console.print(f"  ✓ {mapped_csv} ({count} records)")
 
             # Unmapped CSV
             unmapped_csv = output_dir / "unmapped_ingredients.csv"
-            count = export_to_csv(unmapped, unmapped_csv, counts_by_id)
+            count = export_to_csv(unmapped, unmapped_csv, counts_by_id, coverage)
             console.print(f"  ✓ {unmapped_csv} ({count} records)")
 
             # All CSV
             all_csv = output_dir / "all_ingredients.csv"
-            count = export_to_csv(all_ingredients, all_csv, counts_by_id)
+            count = export_to_csv(all_ingredients, all_csv, counts_by_id, coverage)
             console.print(f"  ✓ {all_csv} ({count} records)")
 
             # per-LABEL resolution with explicit precedence (#232)
@@ -587,17 +578,17 @@ def main(
         elif fmt == "markdown":
             # Mapped MD
             mapped_md = output_dir / "mapped_ingredients.md"
-            count = export_to_markdown(mapped, mapped_md, "Mapped Ingredients", counts_by_id)
+            count = export_to_markdown(mapped, mapped_md, "Mapped Ingredients", counts_by_id, coverage, generated=generated)
             console.print(f"  ✓ {mapped_md} ({count} records)")
 
             # Unmapped MD
             unmapped_md = output_dir / "unmapped_ingredients.md"
-            count = export_to_markdown(unmapped, unmapped_md, "Unmapped Ingredients", counts_by_id)
+            count = export_to_markdown(unmapped, unmapped_md, "Unmapped Ingredients", counts_by_id, coverage, generated=generated)
             console.print(f"  ✓ {unmapped_md} ({count} records)")
 
             # All MD
             all_md = output_dir / "all_ingredients.md"
-            count = export_to_markdown(all_ingredients, all_md, "All Ingredients", counts_by_id)
+            count = export_to_markdown(all_ingredients, all_md, "All Ingredients", counts_by_id, coverage, generated=generated)
             console.print(f"  ✓ {all_md} ({count} records)")
 
     # Summary

@@ -7,13 +7,25 @@ A source correction preserves publication beforeimages and adds no release appro
 from __future__ import annotations
 
 import argparse
+import base64
 import builtins
 import copy
+import csv
+import hashlib
+import importlib.machinery
+import importlib.metadata
+import io
+import json
 import os
+import stat
+import subprocess
+import sys
+import sysconfig
 import time
 import types
 import uuid
 from datetime import datetime, timezone
+from email.parser import Parser
 from pathlib import Path
 from typing import Any
 
@@ -46,12 +58,14 @@ PUBLICATION = (
     "mappings/stable_sssom_publication.json",
 )
 LEDGERS = (str(REGISTRY_PATH), str(LIFECYCLE_PATH))
+MAX_SUCCESSOR_ANCESTRY = 8
 DESCRIPTION = "Exact reviewed source correction; permanent identity and residual holds retained"
 # This finite v1 does not change composition, roles, identity scope or source occurrences.
 EDITABLE = {
     "identifier",
     "mapping_status",
     "ontology_mapping",
+    "additional_ontology_mappings",
     "chemical_properties",
     "kg_microbe_node_id",
     "legacy_identifiers",
@@ -167,8 +181,820 @@ def _check_parents(parents):
         )
 
 
+def _ancestry(target, reference):
+    """Bound the real-root chain before invoking any recursively captured producer.
+
+    This is only a structural precheck. Each endpoint must subsequently pass its
+    own native reconstruction; matching JSON hashes never authorize a transition.
+    """
+    api = native()
+    roots = [target]
+    references = []
+    while True:
+        require(reference["kind"] in {"adoption", "successor"}, "unsupported predecessor kind")
+        root = api.root_path(reference["identity"]["root"], "ancestor")
+        for previous in roots:
+            _disjoint(previous, root)
+        roots.append(root)
+        references.append(copy.deepcopy(reference))
+        require(len(roots) <= MAX_SUCCESSOR_ANCESTRY + 2, "successor ancestry limit exceeded")
+        if reference["kind"] == "adoption":
+            require(not os.path.lexists(root / MARKER), "branching or cyclic adoption lineage")
+            return references
+        files = api.Inputs(root)
+        manifest = files.ref(reference["manifest"])
+        receipt = files.ref(reference["receipt"])
+        request = files.ref(manifest["request"])
+        marker = api.document(files.read(MARKER))
+        require(
+            marker["root"] == str(root)
+            and marker["request"] == manifest["request"]
+            and marker["predecessor"]
+            == request["predecessor"]
+            == manifest["predecessor"]
+            == receipt["predecessor"],
+            "branching or stale successor ancestry",
+        )
+        reference = request["predecessor"]
+
+
+_RUNTIME_SEEDS = {
+    "PyYAML": "yaml",
+    "python-dotenv": "dotenv",
+    "jsonschema": "jsonschema",
+    "linkml": "linkml",
+    "linkml-runtime": "linkml_runtime",
+}
+
+
+def _runtime_file(path, snapshot):
+    """Pin installed metadata/origins; package-manager hardlinks are permitted."""
+    path = Path(path).absolute()
+    no_alias(path)
+    for parent in path.parents:
+        info = parent.stat()
+        identity = [info.st_dev, info.st_ino]
+        require(
+            snapshot["directories"].setdefault(str(parent), identity) == identity,
+            "installed runtime parent changed",
+        )
+    before = path.stat()
+    require(stat.S_ISREG(before.st_mode), "installed runtime file is not regular")
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), "rb") as stream:
+        opened = os.fstat(stream.fileno())
+        require(
+            (opened.st_dev, opened.st_ino) == (before.st_dev, before.st_ino),
+            "installed runtime file changed while opening",
+        )
+        raw = stream.read()
+    after = path.stat()
+    require(
+        (after.st_dev, after.st_ino) == (before.st_dev, before.st_ino),
+        "installed runtime file replaced",
+    )
+    value = {"identity": [after.st_dev, after.st_ino], "sha256": hashlib.sha256(raw).hexdigest()}
+    require(
+        snapshot["files"].setdefault(str(path), value) == value, "installed runtime file changed"
+    )
+    return raw
+
+
+def _runtime_root(root, snapshot):
+    """Accept an installed interpreter/venv library, never a project path entry."""
+    no_alias(root)
+    version = f"python{sys.version_info.major}.{sys.version_info.minor}"
+    require(
+        root.name in {"site-packages", "dist-packages"}
+        and root.parent.name in {version, "python3"}
+        and root.parent.parent.name in {"lib", "lib64"},
+        "dependency metadata is outside an installed runtime library",
+    )
+    prefix = root.parents[2]
+    base = Path(sys._base_executable).resolve()  # type: ignore[attr-defined]
+    _runtime_file(base, snapshot)
+    if prefix != Path(sys.base_prefix).resolve():
+        config = _runtime_file(prefix / "pyvenv.cfg", snapshot).decode("utf-8")
+        values = dict(line.split("=", 1) for line in config.splitlines() if "=" in line)
+        values = {key.strip(): value.strip() for key, value in values.items()}
+        versions = {values[key] for key in ("version", "version_info") if key in values}
+        require(
+            Path(values["home"]).resolve() == base.parent
+            and versions == {".".join(map(str, sys.version_info[:3]))}
+            and (prefix / "bin/python3").resolve() == base,
+            "dependency library is not an environment of the selected interpreter",
+        )
+    info = root.stat()
+    identity = [info.st_dev, info.st_ino]
+    require(
+        snapshot["directories"].setdefault(str(root), identity) == identity,
+        "installed runtime root changed",
+    )
+
+
+def _runtime_module(name, paths):
+    """Resolve namespace/package components without importing their code."""
+    locations = paths
+    result = []
+    for index in range(1, len(name.split(".")) + 1):
+        part = ".".join(name.split(".")[:index])
+        spec: Any = importlib.machinery.PathFinder.find_spec(part, locations)
+        require(spec is not None, "installed dependency module is unavailable: " + part)
+        loaded = sys.modules.get(part)
+        if loaded is not None:
+            require(
+                getattr(loaded, "__file__", None) == spec.origin,
+                "loaded dependency origin differs: " + part,
+            )
+            if spec.submodule_search_locations is not None:
+                require(
+                    list(getattr(loaded, "__path__", ())) == list(spec.submodule_search_locations),
+                    "loaded dependency search path differs: " + part,
+                )
+        if spec.origin is not None:
+            result.append((part, str(Path(spec.origin).absolute())))
+        locations = list(spec.submodule_search_locations or ())
+    return result
+
+
+def _runtime_distribution(name, snapshot):
+    distribution = importlib.metadata.distribution(name)
+    root = Path(str(distribution.locate_file(""))).absolute()
+    _runtime_root(root, snapshot)
+    files: Any = distribution.files
+    require(files, "installed dependency has no RECORD: " + name)
+    metadata = [
+        p
+        for p in files
+        if len(p.parts) == 2 and p.parts[0].endswith(".dist-info") and p.name == "METADATA"
+    ]
+    require(len(metadata) == 1, "installed dependency metadata is ambiguous")
+    info = root / metadata[0].parent
+    # Parse the captured buffers, not a second importlib.metadata read: a late
+    # METADATA/RECORD replacement cannot silently change the dependency graph.
+    record = _runtime_file(info / "RECORD", snapshot).decode("utf-8")
+    records = {}
+    for row in csv.reader(io.StringIO(record)):
+        require(len(row) == 3 and row[0] not in records, "invalid installed RECORD")
+        records[row[0]] = row[1]
+    raw = _runtime_file(root / metadata[0], snapshot)
+    require(
+        records.get(str(metadata[0]))
+        == "sha256=" + base64.urlsafe_b64encode(hashlib.sha256(raw).digest()).decode().rstrip("="),
+        "installed METADATA differs from RECORD",
+    )
+    direct = info / "direct_url.json"
+    if os.path.lexists(direct):
+        require(
+            not json.loads(_runtime_file(direct, snapshot)).get("dir_info", {}).get("editable"),
+            "editable dependency is not an installed runtime",
+        )
+    return root, Parser().parsestr(raw.decode("utf-8")), records
+
+
+def _runtime_dependencies():
+    """Select the actual fixed replay dependencies and their declared closure.
+
+    Installed third-party packages remain the trusted runtime, not captured MIM
+    producers. RECORD/origin checks qualify their roots without forwarding caller
+    path entries or executing site/.pth/customization hooks (#1448).
+    """
+    snapshot: dict[str, Any] = {
+        "prefix": sys.prefix,
+        "exec_prefix": sys.exec_prefix,
+        "paths": [],
+        "directories": {},
+        "files": {},
+        "modules": {},
+    }
+    # Qualify the requirement parser before its first possible import. This is
+    # the same installed packaging dependency already required by LinkML, not
+    # permission to execute a project/PYTHONPATH module with that name.
+    parser_root, parser_metadata, parser_records = _runtime_distribution("packaging", snapshot)
+    require(
+        parser_metadata["Name"].casefold() == "packaging"
+        and {
+            "packaging/__init__.py",
+            "packaging/requirements.py",
+            "packaging/specifiers.py",
+            "packaging/utils.py",
+        }
+        <= set(parser_records),
+        "requirement parser installation is incomplete",
+    )
+    for name, digest in parser_records.items():
+        path = Path(name)
+        if path.parts[0] != "packaging" or path.suffix != ".py":
+            continue
+        require(".." not in path.parts, "requirement parser path escapes its installation")
+        module = ".".join(path.with_suffix("").parts)
+        if module.endswith(".__init__"):
+            module = module[: -len(".__init__")]
+        require(
+            _runtime_module(module, sys.path) == _runtime_module(module, [str(parser_root)]),
+            "requirement parser is shadowed outside its installation",
+        )
+        raw = _runtime_file(parser_root / path, snapshot)
+        require(
+            digest
+            == "sha256="
+            + base64.urlsafe_b64encode(hashlib.sha256(raw).digest()).decode().rstrip("="),
+            "requirement parser differs from RECORD",
+        )
+        loaded = sys.modules.get(module)
+        require(
+            loaded is None or getattr(loaded, "__file__", None) == str(parser_root / path),
+            "loaded requirement parser differs from its installation",
+        )
+    _runtime_check(snapshot)
+    from packaging.requirements import Requirement
+    from packaging.specifiers import SpecifierSet
+    from packaging.utils import canonicalize_name
+
+    selected: dict[str, Any] = {}
+    extras: dict[str, set[str]] = {}
+    pending = [Requirement(name) for name in _RUNTIME_SEEDS]
+    while pending:
+        request = pending.pop()
+        key: str = canonicalize_name(request.name)
+        distribution = selected.get(key) or _runtime_distribution(request.name, snapshot)
+        _, metadata, _ = distribution
+        require(
+            canonicalize_name(metadata["Name"]) == key
+            and request.specifier.contains(metadata["Version"], prereleases=True),
+            "installed dependency metadata/version differs: " + key,
+        )
+        requested = set(request.extras) | extras.get(key, set())
+        if key in selected and requested == extras[key]:
+            continue
+        selected[key], extras[key] = distribution, requested
+        python = metadata.get("Requires-Python")
+        require(
+            not python
+            or SpecifierSet(python).contains(
+                ".".join(map(str, sys.version_info[:3])), prereleases=True
+            ),
+            "installed dependency excludes the selected Python",
+        )
+        for value in metadata.get_all("Requires-Dist", []):
+            dependency = Requirement(value)
+            if dependency.marker is None or any(
+                dependency.marker.evaluate({"extra": extra}) for extra in {"", *requested}
+            ):
+                pending.append(dependency)
+    records: dict[str, str] = {}
+    owned: dict[str, dict[str, str]] = {}
+    candidates: dict[str, list[str]] = {}
+    roots: set[str] = set()
+    for key, (root, _metadata, installed) in selected.items():
+        roots.add(str(root))
+        owned[key] = {}
+        candidates[key] = []
+        for name, digest in installed.items():
+            entry = Path(name)
+            if ".." in entry.parts or entry.is_absolute():
+                continue  # Wheel console scripts are outside the import library.
+            path = root / entry
+            owned[key][str(path)] = digest
+            require(
+                records.setdefault(str(path), digest) == digest,
+                "installed distributions disagree about a shared file",
+            )
+            if entry.suffix == ".py" and all(part.isidentifier() for part in entry.parts[:-1]):
+                parts = list(entry.with_suffix("").parts)
+                if parts[-1] == "__init__":
+                    parts.pop()
+                if parts and all(part.isidentifier() for part in parts):
+                    candidates[key].append(".".join(parts))
+        require(candidates[key], "installed dependency has no registered Python module: " + key)
+    # Preserve precedence only among independently qualified roots. No other
+    # parent sys.path/PYTHONPATH entry becomes accessible to the isolated child.
+    snapshot["paths"] = list(
+        dict.fromkeys(
+            str(Path(value).absolute())
+            for value in sys.path
+            if value and str(Path(value).absolute()) in roots
+        )
+    )
+    require(
+        set(snapshot["paths"]) == roots, "installed dependency roots are not on the parent path"
+    )
+    anchors: dict[str, str] = {
+        canonicalize_name(key): value for key, value in _RUNTIME_SEEDS.items()
+    }
+    for key, names in candidates.items():
+        name = anchors.get(key) or sorted(names, key=lambda value: (value.count("."), value))[0]
+        origins = _runtime_module(name, snapshot["paths"])
+        require(origins, "installed dependency has no registered origin")
+        require(
+            origins[-1][0] == name and owned[key].get(origins[-1][1], "").startswith("sha256="),
+            "dependency anchor is not bound to its own distribution RECORD/root",
+        )
+        # Check the normal parent resolution too, including any already-loaded
+        # anchor; a project/PYTHONPATH shadow cannot be promoted into the child.
+        require(
+            _runtime_module(name, sys.path) == origins,
+            "dependency is shadowed outside its installation",
+        )
+        for module, origin in origins:
+            # Namespace/package parents may belong to another selected wheel.
+            # Their provenance cannot supply the final anchor's own association.
+            digest = records.get(origin)
+            require(
+                digest is not None and digest.startswith("sha256="),
+                "dependency origin is not hashed in its installed RECORD",
+            )
+            raw = _runtime_file(Path(origin), snapshot)
+            require(
+                "sha256="
+                + base64.urlsafe_b64encode(hashlib.sha256(raw).digest()).decode().rstrip("=")
+                == digest,
+                "installed dependency origin differs from RECORD",
+            )
+            loaded = sys.modules.get(module)
+            require(
+                loaded is None or getattr(loaded, "__file__", None) == origin,
+                "loaded dependency origin differs from its installation",
+            )
+            snapshot["modules"][module] = origin
+    _runtime_check(snapshot)
+    return snapshot
+
+
+def _runtime_check(snapshot):
+    for name, expected in snapshot["directories"].items():
+        path = Path(name)
+        no_alias(path)
+        info = path.stat()
+        require(
+            path.is_dir() and [info.st_dev, info.st_ino] == expected,
+            "installed runtime directory changed",
+        )
+    current: dict[str, Any] = {"directories": {}, "files": {}}
+    for name, expected in snapshot["files"].items():
+        _runtime_file(Path(name), current)
+        require(current["files"][name] == expected, "installed runtime file changed")
+    for module, origin in snapshot["modules"].items():
+        require(
+            _runtime_module(module, snapshot["paths"])[-1] == (module, origin),
+            "installed runtime module origin changed",
+        )
+
+
+# Exact bootstrap literals from the supported a5ac25db and d64/7b/ed8 producers.
+# These are launch adapters, not alternate producer implementations. Retain the
+# original body and envelope; add isolated runtime qualification around it.
+_RECORDED_REPLAY_BOOTSTRAPS = frozenset(
+    {
+        "912bfafa61bc9fb1a22f60e07b92d5f39281cbac596b609b51bb72adff4b655b",
+        "acf55484373e9ef4ea3c1ca34c505e150b81d9b588c32932c1253fa21c36cd39",
+    }
+)
+_RUNTIME_BOOTSTRAP = r"""
+import hashlib, importlib.machinery, io, json, os, stat, sys
+from pathlib import Path
+_runtime_input = sys.stdin.buffer.read()
+_runtime = json.loads(_runtime_input)["runtime"]
+def _runtime_require(value, message):
+    if not value:
+        raise ValueError("Authenticated replay child: installed runtime " + message)
+def _runtime_verify():
+    for name, expected in _runtime["directories"].items():
+        path = Path(name)
+        _runtime_require(not any(p.is_symlink() for p in (path, *path.parents)), "directory alias")
+        info = path.stat()
+        _runtime_require(path.is_dir() and [info.st_dev, info.st_ino] == expected, "directory changed")
+    for name, expected in _runtime["files"].items():
+        path = Path(name)
+        _runtime_require(not path.is_symlink(), "file alias")
+        with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), "rb") as stream:
+            before = os.fstat(stream.fileno())
+            _runtime_require(stat.S_ISREG(before.st_mode)
+                and [before.st_dev, before.st_ino] == expected["identity"], "file identity changed")
+            _runtime_require(hashlib.sha256(stream.read()).hexdigest() == expected["sha256"], "file changed")
+            after = path.stat()
+            _runtime_require([after.st_dev, after.st_ino] == expected["identity"], "file replaced")
+    for module, origin in _runtime["modules"].items():
+        paths = _runtime["paths"]
+        spec = None
+        parts = module.split(".")
+        for index in range(1, len(parts) + 1):
+            spec = importlib.machinery.PathFinder.find_spec(".".join(parts[:index]), paths)
+            _runtime_require(spec is not None, "module disappeared")
+            paths = list(spec.submodule_search_locations or ())
+        _runtime_require(spec.origin == origin, "module origin changed")
+_runtime_require(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode,
+                 "requires isolated startup")
+_runtime_verify()
+sys.prefix, sys.exec_prefix = _runtime["prefix"], _runtime["exec_prefix"]
+for _runtime_path in _runtime["paths"]:
+    if _runtime_path not in sys.path:
+        sys.path.append(_runtime_path)
+sys.stdin = io.TextIOWrapper(io.BytesIO(_runtime_input))
+"""
+
+
+_REPLAY_LAUNCH = (
+    "import sys; exec(compile(sys.argv[1], sys.argv[2], 'exec'), "
+    "{'__name__': '__main__', '__file__': sys.argv[2]})"
+)
+# This interpreter bootstrap is part of this captured source, not a replacement
+# for any historical producer. Only stdlib code runs before the entire inherited
+# file/ancestor snapshot is checked. The original replay and Claw transformations
+# then execute from their authenticated buffers in the fresh native child.
+_REPLAY_BOOTSTRAP = r"""
+import base64, builtins, hashlib, io, json, os, stat, subprocess, sys, types
+from pathlib import Path
+
+envelope = json.load(sys.stdin)
+files = {name: {**value, "content": base64.b64decode(value["content"], validate=True)}
+         for name, value in envelope["files"].items()}
+def require(value, message):
+    if not value:
+        raise ValueError("Authenticated replay child: " + message)
+def identity(info):
+    return [info.st_dev, info.st_ino]
+def location(path, value):
+    require(not any(p.is_symlink() for p in (path, *path.parents)), "filesystem alias")
+    for name, expected in value["parents"]:
+        require(identity(Path(name).stat()) == expected, "input parent changed")
+    info = path.lstat()
+    require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1, "file alias")
+    require(identity(info) == value["identity"], "file identity changed")
+def git(root, *args):
+    result = subprocess.run(["git", "--no-optional-locks", *args], cwd=root,
+                            capture_output=True, timeout=60)
+    require(result.returncode == 0, "Git identity unavailable")
+    return result.stdout
+def verify():
+    for root, expected in envelope["identities"].items():
+        require(os.path.samefile(root, git(root, "rev-parse", "--show-toplevel").decode().strip()),
+                "Git root changed")
+        require(git(root, "remote", "get-url", "origin").decode().strip() == expected["origin"]
+                and git(root, "rev-parse", "HEAD").decode().strip() == expected["head"]
+                and hashlib.sha256(git(root, "ls-files", "--stage", "-z")).hexdigest()
+                    == expected["index_sha256"], "Git identity changed")
+    for root, expected in envelope["heads"].items():
+        require(git(root, "rev-parse", "HEAD").decode().strip() == expected, "Claw HEAD changed")
+    for name in envelope["absences"]:
+        require(not os.path.lexists(name), "unexpected lineage marker")
+    for name, value in files.items():
+        path = Path(name)
+        location(path, value)
+        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        with os.fdopen(descriptor, "rb") as stream:
+            info = os.fstat(stream.fileno())
+            require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+                    and identity(info) == value["identity"], "opened file identity changed")
+            require(stream.read() == value["content"], "captured input changed")
+            info = os.fstat(stream.fileno())
+            require(info.st_nlink == 1 and identity(info) == value["identity"], "opened file changed")
+        location(path, value)
+
+require(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode,
+        "isolated startup required")
+verify()
+# The parent selects the existing interpreter's installed dependency directories.
+# Do not run site.main()/addsitedir(): they execute .pth and customization code.
+# Python 3.13 normally sets virtualenv prefixes in site, which -S also suppresses.
+# Local producers still come only from the captured loaders, never ambient src.
+sys.prefix = envelope["runtime"]["prefix"]
+sys.exec_prefix = envelope["runtime"]["exec_prefix"]
+for name in envelope["runtime"]["paths"]:
+    require(isinstance(name, str) and Path(name).is_absolute(), "invalid runtime path")
+    if name not in sys.path:
+        sys.path.append(name)
+original_compile, original_exec, original_import = compile, exec, __import__
+compiled = {}
+private = types.ModuleType("builtins")
+private.__dict__.update(vars(builtins))
+private_subprocess = types.ModuleType("subprocess")
+private_subprocess.__dict__.update(vars(subprocess))
+def guarded_run(args, **kwargs):
+    require(isinstance(args, (list, tuple)) and args and args[0] == "git",
+            "unsupported nested producer child invocation")
+    return subprocess.run(args, **kwargs)
+private_subprocess.run = guarded_run
+def guarded_import(name, globals=None, locals=None, fromlist=(), level=0):
+    if name == "builtins" and level == 0:
+        return private
+    if name == "subprocess" and level == 0:
+        return private_subprocess
+    return original_import(name, globals, locals, fromlist, level)
+def guarded_compile(source, filename, mode, flags=0, dont_inherit=False, optimize=-1, **kwargs):
+    name = str(Path(filename).absolute())
+    require(name in envelope["code"], "unrecorded producer compilation: " + name)
+    verify()
+    captured = files[name]["content"]
+    supplied = source.encode("utf-8") if isinstance(source, str) else source
+    require(supplied == captured, "producer reread differs from authenticated buffer")
+    result = original_compile(captured, name, mode, flags, dont_inherit, optimize, **kwargs)
+    compiled[id(result)] = result
+    return result
+def guarded_exec(code, globals=None, locals=None, *, closure=None):
+    require(isinstance(code, types.CodeType) and compiled.get(id(code)) is code,
+            "execution requires authenticated compilation")
+    verify()
+    require(isinstance(globals, dict), "explicit producer namespace required")
+    globals.setdefault("__builtins__", private.__dict__)
+    return original_exec(code, globals, locals, **({"closure": closure} if closure else {}))
+private.__dict__.update(compile=guarded_compile, exec=guarded_exec, __import__=guarded_import)
+entry = envelope["entry"]
+sys.argv = [entry]
+sys.stdin = io.TextIOWrapper(io.BytesIO(base64.b64decode(envelope["input"], validate=True)))
+guarded_exec(guarded_compile(files[entry]["content"], entry, "exec"),
+             {"__name__": "__main__", "__file__": entry, "__builtins__": private.__dict__})
+verify()
+"""
+
+
+class _ProducerBytes:
+    """Execute recorded producers from authenticated buffers, never a late reread.
+
+    Historical loaders retain their own code and namespaces. A private builtins
+    module carries this boundary through helper execs, ``vars(builtins)``, native
+    imports and dynamically compiled exporter scripts. No process-wide module or
+    builtin is patched. Native capture, reconstruction and terminal checks remain
+    mandatory after this pre-execution boundary (#1420).
+    """
+
+    subprocess: Any
+
+    def __init__(self, sources, *, metadata=(), identities=None, heads=None, absences=()):
+        self.roots = tuple(sources)
+        self.files = {}
+        self.metadata = tuple(metadata)
+        self.identities = identities or {}
+        self.heads = heads or {}
+        self.absences = tuple(absences)
+        for root, pins in sources.items():
+            require(isinstance(pins, dict) and pins, "empty recorded producer closure")
+            for name, expected in pins.items():
+                path = _path(root, name)
+                frozen = FrozenFile.capture(path)
+                require(
+                    native().sha(frozen.content) == expected,
+                    "recorded producer bytes differ: " + name,
+                )
+                self.files[path] = frozen
+        self.compiled = {}
+        self._compile, self._exec, self._import = (
+            builtins.compile,
+            builtins.exec,
+            builtins.__import__,
+        )
+        self.builtins = types.ModuleType("builtins")
+        self.builtins.__dict__.update(vars(builtins))
+        self.builtins.__dict__.update(
+            compile=self.compile, exec=self.execute, __import__=self.imported
+        )
+        self.parent = getattr(subprocess, "_authenticated_producer_guard", None)
+        self._raw_run = subprocess.run
+        self._runtime = None
+        # Historical guards retain parent._run. Keep runtime qualification at
+        # that shared boundary, including their original envelope construction.
+        self._run = self.parent._run if self.parent is not None else self._runtime_run
+        self.subprocess = types.ModuleType("subprocess")
+        self.subprocess.__dict__.update(vars(subprocess))
+        self.subprocess.run = self.run
+        self.subprocess._authenticated_producer_guard = self
+        self.verify()
+
+    def verify(self):
+        for root, identity in self.identities.items():
+            require(_identity(root) == identity, "recorded producer Git identity changed")
+        for root, head in self.heads.items():
+            require(
+                native().git(root, "rev-parse", "HEAD").decode().strip() == head,
+                "recorded Claw HEAD changed",
+            )
+        for path in self.absences:
+            require(not os.path.lexists(path), "branching or cyclic adoption lineage")
+        for frozen in (*self.files.values(), *self.metadata):
+            frozen.verify()
+
+    def imported(self, name, globals=None, locals=None, fromlist=(), level=0):
+        if level == 0 and name == "builtins":
+            return self.builtins
+        if level == 0 and name == "subprocess":
+            return self.subprocess
+        return self._import(name, globals, locals, fromlist, level)
+
+    def _runtime_run(self, args, **kwargs):
+        if isinstance(args, (list, tuple)) and args and args[0] == "git":
+            return self._raw_run(args, **kwargs)
+        require(
+            isinstance(args, (list, tuple))
+            and (
+                (len(args) == 3 and args[:2] == [sys.executable, "-c"])
+                or (len(args) == 6 and args[:5] == [sys.executable, "-I", "-S", "-B", "-c"])
+            )
+            and isinstance(args[-1], str)
+            and hashlib.sha256(args[-1].encode()).hexdigest() in _RECORDED_REPLAY_BOOTSTRAPS
+            and isinstance(kwargs.get("input"), bytes)
+            and not kwargs.get("shell"),
+            "unsupported authenticated replay bootstrap",
+        )
+        envelope = json.loads(kwargs["input"])
+        require(
+            set(envelope)
+            in (
+                {"entry", "input", "files", "code", "identities", "heads", "absences"},
+                {"entry", "input", "files", "code", "identities", "heads", "absences", "runtime"},
+            ),
+            "unsupported authenticated replay envelope",
+        )
+        if self._runtime is None:
+            self._runtime = _runtime_dependencies()
+        _runtime_check(self._runtime)
+        envelope["runtime"] = self._runtime
+        # The exact recorded bootstrap runs unchanged, between current runtime
+        # checks. Producer buffers, identities, inputs and native checks survive.
+        result = self._raw_run(
+            [
+                sys.executable,
+                "-I",
+                "-S",
+                "-B",
+                "-c",
+                _RUNTIME_BOOTSTRAP + args[-1] + "\n_runtime_verify()\n",
+            ],
+            **{**kwargs, "input": native().encoded(envelope)},
+        )
+        _runtime_check(self._runtime)
+        return result
+
+    def run(self, args, **kwargs):
+        # Native Git reads are not producer execution and must not recurse into
+        # verify(), which itself checks Git provenance through these imports.
+        if isinstance(args, (list, tuple)) and args and args[0] == "git":
+            return self._run(args, **kwargs)
+        require(
+            isinstance(args, (list, tuple))
+            and len(args) == 5
+            and args[:3] == [sys.executable, "-c", _REPLAY_LAUNCH]
+            and isinstance(kwargs.get("input"), bytes)
+            and not kwargs.get("shell"),
+            "unsupported recorded producer child invocation",
+        )
+        entry = Path(args[4]).absolute()
+        require(
+            entry in self.files
+            and entry.as_posix().endswith("/src/mediaingredientmech/curate/stable_sssom_replay.py")
+            and args[3].encode("utf-8") == self.files[entry].content,
+            "recorded replay child source differs",
+        )
+        guards: list[_ProducerBytes]
+        current: _ProducerBytes | None
+        guards, current = [], self
+        while current is not None:
+            guards.append(current)
+            current = current.parent
+        envelope: dict[str, Any]
+        envelope = {
+            "entry": str(entry),
+            "input": base64.b64encode(kwargs["input"]).decode("ascii"),
+            "runtime": {
+                "prefix": sys.prefix,
+                "exec_prefix": sys.exec_prefix,
+                "paths": list(
+                    dict.fromkeys(sysconfig.get_path(key) for key in ("purelib", "platlib"))
+                ),
+            },
+            "files": {},
+            "code": [],
+            "identities": {},
+            "heads": {},
+            "absences": [],
+        }
+        for guard in guards:
+            guard.verify()
+            for frozen in (*guard.files.values(), *guard.metadata):
+                value = {
+                    "content": base64.b64encode(frozen.content).decode("ascii"),
+                    "identity": list(frozen.identity),
+                    "parents": [[str(path), list(identity)] for path, identity in frozen.parents],
+                }
+                previous = envelope["files"].setdefault(str(frozen.path), value)
+                require(previous == value, "conflicting inherited replay capture")
+            envelope["code"].extend(str(path) for path in guard.files)
+            for field in ("identities", "heads"):
+                for root, value in getattr(guard, field).items():
+                    previous = envelope[field].setdefault(str(root), value)
+                    require(previous == value, "conflicting inherited replay identity")
+            envelope["absences"].extend(str(path) for path in guard.absences)
+        result = self._run(
+            [sys.executable, "-I", "-S", "-B", "-c", _REPLAY_BOOTSTRAP],
+            **{**kwargs, "input": native().encoded(envelope)},
+        )
+        for guard in guards:
+            guard.verify()
+        return result
+
+    def compile(self, source, filename, mode, flags=0, dont_inherit=False, optimize=-1, **kwargs):
+        path = Path(filename).absolute()
+        require(path in self.files, "unrecorded producer compilation: " + str(path))
+        self.verify()
+        frozen = self.files[path]
+        supplied = source.encode("utf-8") if isinstance(source, str) else source
+        require(supplied == frozen.content, "producer reread differs from authenticated buffer")
+        # Even an unchanged reread never becomes the executable input.
+        code = self._compile(
+            frozen.content, str(frozen.path), mode, flags, dont_inherit, optimize, **kwargs
+        )
+        self.compiled[id(code)] = (code, frozen)
+        return code
+
+    def execute(self, code, globals=None, locals=None, *, closure=None):
+        require(
+            isinstance(code, types.CodeType),
+            "producer execution requires authenticated compilation",
+        )
+        require(
+            id(code) in self.compiled and self.compiled[id(code)][0] is code,
+            "producer code was not compiled from authenticated buffers",
+        )
+        self.verify()
+        require(isinstance(globals, dict), "explicit producer namespace required")
+        globals.setdefault("__builtins__", self.builtins.__dict__)
+        kwargs = {"closure": closure} if closure is not None else {}
+        return self._exec(code, globals, locals, **kwargs)
+
+    def load(self, root, name):
+        self.verify()
+        path = _path(root, name)
+        require(path in self.files, "recorded loader omitted from producer closure")
+        frozen = self.files[path]
+        loader = types.ModuleType("_authenticated_recorded_producer_" + uuid.uuid4().hex)
+        loader.__file__ = str(path)
+        loader.__dict__["__builtins__"] = self.builtins.__dict__
+        self.execute(self.compile(frozen.content, str(path), "exec"), loader.__dict__)
+        result = loader.load(root, frozen.content)
+        self.verify()
+        return result
+
+
+def _producer_bytes(references):
+    """Authenticate the complete recorded source ancestry before loading code."""
+    api = native()
+    sources: dict[Path, dict[str, str]]
+    heads: dict[Path, str]
+    sources, metadata, identities, heads, absences = {}, [], {}, {}, []
+
+    def include(root, pins):
+        group = sources.setdefault(root, {})
+        for name, expected in pins.items():
+            name = str(_path(root, name).relative_to(root))
+            require(
+                name not in group or group[name] == expected, "conflicting recorded producer pin"
+            )
+            group[name] = expected
+
+    def claw(value):
+        root = api.root_path(value["root"], "recorded Claw producer")
+        require(root not in heads or heads[root] == value["head"], "conflicting recorded Claw HEAD")
+        heads[root] = value["head"]
+        require(
+            api.git(root, "rev-parse", "HEAD").decode().strip() == value["head"],
+            "recorded Claw HEAD changed",
+        )
+        include(root, value["files"])
+
+    for reference in references:
+        root = api.root_path(reference["identity"]["root"], "recorded producer")
+        identities[root] = reference["identity"]
+        inputs = api.Inputs(root)
+        manifest = inputs.ref(reference["manifest"])
+        inputs.ref(reference["receipt"])
+        inputs.ref(manifest["request"])
+        require(
+            manifest["producer"] == reference["producer"], "recorded producer reference differs"
+        )
+        include(root, reference["producer"]["files"])
+        claw(manifest["claw"])
+        if reference["kind"] == "successor":
+            inputs.read(MARKER, manifest["outputs"][MARKER])
+        else:
+            absences.append(root / MARKER)
+        if reference["publication_proof"] is not None:
+            proof = reference["publication_proof"]
+            publication = inputs.ref(proof["manifest"])
+            inputs.ref(proof["receipt"])
+            require(
+                publication["producer"] == proof["producer"],
+                "recorded publication producer differs",
+            )
+            include(root, proof["producer"]["files"])
+            request = inputs.ref(publication["request"])
+            generation = inputs.ref(request["generation"])
+            claw(generation["claw"])
+        metadata.extend(inputs.files.values())
+    return _ProducerBytes(
+        sources, metadata=metadata, identities=identities, heads=heads, absences=absences
+    )
+
+
 class Predecessor:
-    """Actual unchanged adoption, executed only through its pinned native loader."""
+    """Unchanged real endpoint, executed through its own recorded native loader."""
 
     def __init__(self, target, reference):
         api = native()
@@ -186,12 +1012,13 @@ class Predecessor:
                 "historical_reviews",
             },
         )
-        require(reference["kind"] == "adoption", "exactly one adoption predecessor required")
+        references = _ancestry(target, reference)
+        self.target = target
+        self.successor = reference["kind"] == "successor"
         api.keys(reference["identity"], {"root", "repository", "origin", "head", "index_sha256"})
         self.root = api.root_path(reference["identity"]["root"], "predecessor")
         _disjoint(target, self.root)
         require(_identity(self.root) == reference["identity"], "predecessor Git identity changed")
-        require(not os.path.lexists(self.root / MARKER), "branching or cyclic predecessor lineage")
         self.reference = copy.deepcopy(reference)
         self.files = api.Inputs(self.root)
         self.manifest = self.files.ref(reference["manifest"])
@@ -208,43 +1035,80 @@ class Predecessor:
             "predecessor producer reference differs",
         )
         # The original loader and every executable byte must be part of the original receipt.
-        name = "src/mediaingredientmech/curate/adoption_producer.py"
-        raw = self.files.read(name, reference["producer"]["files"][name])
-        loader = types.ModuleType("_curation_original_adoption_" + uuid.uuid4().hex)
-        loader.__file__ = str(self.root / name)
-        loader.__dict__["__builtins__"] = vars(builtins)
-        exec(compile(raw, loader.__file__, "exec"), loader.__dict__)
-        self.capture, self.api = loader.load(self.root, raw)
+        name = "src/mediaingredientmech/curate/" + (
+            "curation_successor_producer.py" if self.successor else "adoption_producer.py"
+        )
+        self.files.read(name, reference["producer"]["files"][name])
+        self.producer_bytes = _producer_bytes(references)
+        self.files.verify()
+        self.capture, self.api = self.producer_bytes.load(self.root, name)
         require(
             {k: api.sha(v[0]) for k, v in self.capture.files.items()}
             == reference["producer"]["files"],
             "original producer closure differs",
         )
-        self.verify_native()
-        before = {
-            name: FrozenFile.capture(self.root / api.relative(ref["path"]))
-            for name, ref in self.receipt["beforeimages"].items()
-        }
-        self.loaded, checked, held, staged, _ = self.api._prepared(
-            self.root, self.stage, before=before
-        )
-        require(checked == self.manifest, "predecessor manifest changed during capture")
-        self.api._acceptance(self.loaded, held, self.receipt["acceptance"]["path"])
-        self.held = [
-            held,
-            *before.values(),
-            *staged.values(),
-            FrozenFile.capture(self.root / self.receipt["operational_fit"]["path"]),
-        ]
-        self.held.extend(
-            FrozenFile.capture(self.root / api.relative(ref["path"]))
-            for ref in self.receipt["retired_sources"].values()
-        )
-        self.owners = self.api.inventory(self.root)
+        if self.successor:
+            options = {}
+            if reference["publication_proof"] is not None:
+                proof = reference["publication_proof"]
+                publication_receipt = self.files.ref(proof["receipt"])
+                options = {
+                    "publication": {
+                        n: FrozenFile.capture(_path(self.root, r["path"])) if r else None
+                        for n, r in publication_receipt["beforeimages"].items()
+                    },
+                    "publication_receipt": self.files.files[proof["receipt"]["path"]],
+                }
+            self.endpoint = self.api.Endpoint(
+                self.root,
+                {
+                    "schema_version": 1,
+                    "capability": CAPABILITY,
+                    "root": str(self.root),
+                    **{key: reference[key] for key in ("stage", "manifest", "receipt", "producer")},
+                },
+                **options,
+            )
+            self.loaded = self.endpoint.loaded
+            self.held = self.endpoint.held
+            self.source_context = self.loaded.source_context
+            require(
+                all(
+                    spec in reference["historical_reviews"]
+                    for spec in self.loaded.request["predecessor"]["historical_reviews"]
+                ),
+                "inherited qualified review obligations changed",
+            )
+        else:
+            self.verify_native()
+            before = {
+                name: FrozenFile.capture(self.root / api.relative(ref["path"]))
+                for name, ref in self.receipt["beforeimages"].items()
+            }
+            self.loaded, checked, held, staged, _ = self.api._prepared(
+                self.root, self.stage, before=before
+            )
+            require(checked == self.manifest, "predecessor manifest changed during capture")
+            self.api._acceptance(self.loaded, held, self.receipt["acceptance"]["path"])
+            self.held = [
+                held,
+                *before.values(),
+                *staged.values(),
+                FrozenFile.capture(self.root / self.receipt["operational_fit"]["path"]),
+            ]
+            self.held.extend(
+                FrozenFile.capture(self.root / api.relative(ref["path"]))
+                for ref in self.receipt["retired_sources"].values()
+            )
+            self.source_context = self.loaded.context
+        self.owners = api.inventory(self.root)
         self.maintained = {
             **self.owners,
             **{name: FrozenFile.capture(self.root / name) for name in (*api.AGGREGATES, *LEDGERS)},
         }
+        self.marker = FrozenFile.capture(self.root / MARKER) if self.successor else None
+        if self.marker:
+            self.maintained[MARKER] = self.marker
         self.publication = _optional(self.root, PUBLICATION)
         self.publication_parents = _parents(self.root, PUBLICATION)
         require(
@@ -305,12 +1169,8 @@ class Predecessor:
                 "prior publication stage mismatch",
             )
             loader_name = "src/mediaingredientmech/curate/stable_publication_producer.py"
-            raw = self.files.read(loader_name, proof["producer"]["files"][loader_name])
-            loader = types.ModuleType("_original_publication_" + uuid.uuid4().hex)
-            loader.__file__ = str(self.root / loader_name)
-            loader.__dict__["__builtins__"] = vars(builtins)
-            exec(compile(raw, loader.__file__, "exec"), loader.__dict__)
-            capture, pub = loader.load(self.root, raw)
+            self.files.read(loader_name, proof["producer"]["files"][loader_name])
+            capture, pub = self.producer_bytes.load(self.root, loader_name)
             require(
                 {n: api.sha(v[0]) for n, v in capture.files.items()} == proof["producer"]["files"],
                 "prior publication producer differs",
@@ -327,11 +1187,22 @@ class Predecessor:
                 for n, r in pub_receipt["beforeimages"].items()
             }
             publication, _, held, staged, _ = pub._prepared(
-                self.root, pub_stage, before=archives, historical=True
+                self.root,
+                pub_stage,
+                before=archives,
+                historical=True,
+                # The successor route requires its already authenticated native
+                # receipt; legacy adoption publishers retain their old signature.
+                **(
+                    {"publication_receipt": self.files.files[proof["receipt"]["path"]]}
+                    if self.successor
+                    else {}
+                ),
             )
             pub._acceptance(publication, held, pub_receipt["acceptance"]["path"])
             self.held.extend([held, *staged.values(), *[f for f in archives.values() if f]])
             self.prior_publication = publication
+            self.publication_api, self.publication_stage = pub, pub_stage
             previous = api.document(self.publication[PUBLICATION[3]].content)
             while previous is not None:
                 require(
@@ -362,9 +1233,18 @@ class Predecessor:
                 previous = previous["historical_publication"]
         else:
             require(reference["publication_proof"] is None, "unexpected prior publication proof")
+        if self.successor:
+            self.verify_native()
         self.check()
 
     def verify_native(self):
+        if self.successor:
+            if self.reference["publication_proof"] is not None:
+                proof = self.reference["publication_proof"]
+                return self.publication_api.verify_completed(
+                    self.root, self.publication_stage, self.root / proof["receipt"]["path"]
+                )
+            return self.endpoint.verify_native()
         result = self.api.verify_completed(
             self.root, self.stage, self.root / self.reference["receipt"]["path"]
         )
@@ -375,6 +1255,10 @@ class Predecessor:
         return result
 
     def check(self):
+        # Keep the terminal adoption's marker absence live even when an older
+        # captured successor producer did not retain that negative observation.
+        _ancestry(self.target, self.reference)
+        self.producer_bytes.verify()
         require(
             _identity(self.root) == self.reference["identity"], "predecessor Git context changed"
         )
@@ -382,7 +1266,7 @@ class Predecessor:
         self.files.verify()
         self.loaded.check()
         require(
-            native().hashes(self.api.inventory(self.root)) == native().hashes(self.owners),
+            native().hashes(native().inventory(self.root)) == native().hashes(self.owners),
             "predecessor owner membership changed",
         )
         for frozen in (*self.maintained.values(), *self.held):
@@ -395,12 +1279,25 @@ class Predecessor:
             require(_identity(inputs.root) == spec["identity"], "historical root changed")
             inputs.verify()
 
+    def inherited_holds(self, mim_id):
+        if not self.successor:
+            return None
+        op = self.loaded.operations.get(mim_id)
+        if op is not None:
+            return op["residual_holds"]
+        # Older recorded producers need not implement this new helper.
+        predecessor = self.loaded.predecessor
+        method = getattr(predecessor, "inherited_holds", None)
+        return method(mim_id) if method else None
+
     def closure(self):
-        groups: dict[str, dict[str, str | None]] = {}
+        groups: dict[str, dict[str, str | None]] = (
+            copy.deepcopy(self.loaded.predecessor.closure()) if self.successor else {}
+        )
         for root, files in [
             (self.root, self.files.files),
             (self.loaded.inputs.root, self.loaded.inputs.files),
-            (self.loaded.legacy.root, self.loaded.legacy.files),
+            *([] if self.successor else [(self.loaded.legacy.root, self.loaded.legacy.files)]),
             (self.root, self.maintained),
             *[(i.root, i.files) for _, i, _ in self.history],
         ]:
@@ -502,8 +1399,9 @@ def _validate_change(loaded, operation, before, after):
         operation["residual_holds"] == operation["inherited_holds"],
         "hold retirement is outside successor v1",
     )
-    old_aliases, new_aliases = set(before.get("legacy_identifiers", [])), set(
-        after.get("legacy_identifiers", [])
+    old_aliases, new_aliases = (
+        set(before.get("legacy_identifiers", [])),
+        set(after.get("legacy_identifiers", [])),
     )
     rejected = operation["rejected_identifiers"]
     require(
@@ -521,12 +1419,24 @@ def _validate_change(loaded, operation, before, after):
         ),
         "only the reviewed restored placeholder may be added as an alias",
     )
+    primary_mapping = after.get("ontology_mapping") or {}
+    require(isinstance(primary_mapping, dict), "invalid active ontology mapping")
+    require(
+        all(alias != primary_mapping.get("ontology_id") for alias in rejected),
+        "rejected identifier remains in active ontology mapping",
+    )
+    # #1435: historical evidence can name the rejected identity without making
+    # it resolving. Separately reviewed inexact relations and WITHHOLD proposals
+    # retain their own meaning; a supported exact assertion would restore it.
     require(
         all(
-            alias not in api.encoded(after.get("ontology_mapping", {})).decode()
-            for alias in rejected
+            item.get("ontology_id") not in rejected
+            for item in (after.get("additional_ontology_mappings") or [])
+            if isinstance(item, dict)
+            and item.get("review_status") == "SUPPORTED"
+            and item.get("predicate_id") == "skos:exactMatch"
         ),
-        "rejected identifier remains in active ontology mapping",
+        "rejected identifier remains in supported additional exact mapping",
     )
     # Raw tokens remain present; false labels are explicitly non-searchable native evidence.
     old_synonyms = before.get("synonyms", [])
@@ -676,14 +1586,25 @@ class Loaded:
             _optional_hashes(self.publication) == req["predecessor"]["publication_beforeimages"],
             "starting publication history differs",
         )
-        self.marker = (before or {}).get(MARKER)
-        require(self.marker is None, "unexpected old lineage marker")
-        if after_inventory is None:
-            require(not os.path.lexists(self.root / MARKER), "occupied successor marker")
+        self.marker = (
+            (before or {}).get(MARKER)
+            if after_inventory is not None
+            else _optional(self.root, (MARKER,))[MARKER]
+        )
+        expected_marker = self.predecessor.marker
+        require(
+            (self.marker is None and expected_marker is None)
+            or (
+                self.marker is not None
+                and expected_marker is not None
+                and self.marker.content == expected_marker.content
+            ),
+            "starting successor marker differs from verified predecessor",
+        )
         self.after_inventory = after_inventory
         self.source_context = self.inputs.ref(req["source_context"])
         require(
-            self.source_context == self.predecessor.loaded.context,
+            self.source_context == self.predecessor.source_context,
             "original source/origin/hold context changed",
         )
         self.claw = api.Claw(req["claw_root"])
@@ -732,6 +1653,11 @@ class Loaded:
             require(op["evidence"], "correction evidence required")
             for ref in op["evidence"]:
                 self.inputs.read(ref["path"], ref["sha256"])
+            inherited = self.predecessor.inherited_holds(op["mim_id"])
+            require(
+                inherited is None or op["inherited_holds"] == inherited,
+                "prior successor residual holds changed or omitted",
+            )
             delta = _validate_change(self, op, records[name], after)
             if after.get("identifier") != records[name].get("identifier"):
                 aliases = index.aliases.get(after.get("identifier"), ())
@@ -824,7 +1750,7 @@ class Loaded:
                 api.hashes(api.inventory(self.root)) == api.hashes(self.owners),
                 "target owner inventory changed",
             )
-            require(not os.path.lexists(self.root / MARKER), "successor marker appeared")
+            _optional_check(self.root, {MARKER: self.marker})
         elif states is None:
             self.inputs.verify(mutable)
             require(
@@ -1130,7 +2056,8 @@ def _states(loaded):
         **loaded.owners,
         **{n: loaded.inputs.files[n] for n in (*native().AGGREGATES, *LEDGERS)},
         **loaded.publication,
-        **{n: None for n in (*loaded.moves.values(), MARKER) if n not in loaded.owners},
+        **{n: None for n in loaded.moves.values() if n not in loaded.owners},
+        MARKER: loaded.marker,
     }
 
 

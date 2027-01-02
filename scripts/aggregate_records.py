@@ -5,6 +5,9 @@ This script performs the reverse operation of export_individual_records.py,
 combining individual ingredient YAML files back into collection format for
 reporting and backward compatibility.
 
+Set SOURCE_DATE_EPOCH to the source revision's Unix time (seconds) for a
+reproducible UTC generation_date. With the variable unset, use the current time.
+
 --output-dir is REQUIRED. It used to default to data/collections/, which nothing
 in the repo reads, so a bare invocation looked successful while changing nothing
 that mattered (#169).
@@ -19,6 +22,7 @@ Usage:
 
 from __future__ import annotations
 
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -57,6 +61,18 @@ def _exporter_authored_fields() -> tuple[str, ...]:
 
 
 PER_RECORD_ONLY_FIELDS: tuple[str, ...] = _exporter_authored_fields()
+
+
+def _source_generation_time() -> datetime | None:
+    value = os.environ.get("SOURCE_DATE_EPOCH")
+    if value is None:
+        return None
+    if not value.isascii() or not value.isdecimal() or (len(value) > 1 and value.startswith("0")):
+        raise click.BadParameter("expected non-negative ASCII Unix seconds", param_hint="SOURCE_DATE_EPOCH")
+    try:
+        return datetime.fromtimestamp(int(value), tz=timezone.utc)
+    except (OverflowError, OSError, ValueError) as error:
+        raise click.BadParameter("outside the supported UTC calendar range", param_hint="SOURCE_DATE_EPOCH") from error
 
 
 def _order_like(records: list[dict], reference: Path | None) -> list[dict]:
@@ -115,6 +131,7 @@ def aggregate_individual_files(
     validate: bool = False,
     exclude_fields: tuple[str, ...] = PER_RECORD_ONLY_FIELDS,
     order_reference: Path | None = None,
+    generation_time: datetime | None = None,
 ) -> tuple[dict | None, list[str]]:
     """Aggregate individual YAML files into a collection.
 
@@ -228,8 +245,9 @@ def aggregate_individual_files(
     ingredients = _order_like(ingredients, order_reference)
 
     # Create collection with metadata
+    generation_time = generation_time or _source_generation_time() or datetime.now(timezone.utc)
     collection = {
-        'generation_date': datetime.now(timezone.utc).isoformat(),
+        'generation_date': generation_time.isoformat(),
         'total_count': len(ingredients),
         'mapped_count': mapped_count,
         'unmapped_count': unmapped_count,
@@ -266,6 +284,7 @@ def aggregate_individual_files(
 )
 def main(ingredients_dir: str | None, output_dir: str | None, validate: bool):
     """Aggregate individual ingredient YAML files into collections."""
+    generation_time = _source_generation_time()
     # Set default paths
     if ingredients_dir is None:
         ingredients_dir_path = _project_root / "data" / "ingredients"
@@ -309,6 +328,7 @@ def main(ingredients_dir: str | None, output_dir: str | None, validate: bool):
                 category,
                 validate=validate,
                 order_reference=output_dir_path / f"{category}_ingredients.yaml",
+                generation_time=generation_time,
             )
             total_errors += len(errors)
 

@@ -144,6 +144,17 @@ classes:
         multivalued: true
         inlined_as_list: true
         description: Alternative names and raw text variants
+      additional_ontology_mappings:
+        range: AdditionalOntologyMapping
+        multivalued: true
+        inlined_as_list: true
+        description: >-
+          Independently reviewed external assertions on this permanent owner.
+          Never a substitute for the most-specific primary ontology_mapping,
+          a source identity, an alias, or automatic ancestor expansion.
+        bindings:
+          - binds_value_of: ontology_id
+            obligation_level: REQUIRED
       mapping_status:
         range: MappingStatusEnum
         required: true
@@ -151,6 +162,14 @@ classes:
       occurrence_statistics:
         range: OccurrenceStats
         description: Usage statistics across media recipes
+      inventory_categories:
+        range: MaterialInventoryCategoryEnum
+        multivalued: true
+        description: >-
+          Evidence-backed categories under which this material appears in an
+          inventory. Record the source in its curation history. These categories
+          may coexist with independently documented medium uses and apply to
+          both mapped and unmapped permanent records.
       curation_history:
         range: CurationEvent
         multivalued: true
@@ -216,6 +235,8 @@ classes:
         description: >-
           Classification of entry type: single chemical ingredient vs whole named medium.
           SINGLE_INGREDIENT: Pure chemical (NaCl, agar, glucose).
+          CHEMICAL_CLASS: A defined chemical group with variable members. The owner
+          represents the whole source class. Any exact ontology mapping identifies that class.
           NAMED_MEDIUM: A complete, named medium formulation/recipe (R2A agar, LB
           broth) -- "defined" = record granularity (a whole named medium), NOT
           "chemically defined"; undefined components are expected.
@@ -420,6 +441,60 @@ classes:
         multivalued: true
         inlined_as_list: true
         description: Evidence supporting this mapping
+
+  AdditionalOntologyMapping:
+    description: >-
+      One explicitly reviewed external assertion. WITHHOLD preserves the proposal
+      and its evidence but cannot enter supported export. Native cross-field
+      validation binds subject_id to mim_id and refuses conflicting targets.
+    attributes:
+      subject_id:
+        required: true
+        pattern: '^MIM:[0-9]{7}$'
+        description: Permanent mim_id of the owner reviewed for this assertion
+      ontology_id:
+        required: true
+        pattern: '^(CHEBI|FOODON|ENVO|UBERON|NCIT|mesh|BTO|MICRO):[A-Za-z0-9][A-Za-z0-9._~-]*$'
+        description: Explicit external ontology target; no inferred ancestors
+      ontology_label:
+        required: true
+        slot_uri: rdfs:label
+        description: Reviewed canonical label of the target
+      ontology_source:
+        required: true
+        range: OntologySourceEnum
+      predicate_id:
+        required: true
+        range: AdditionalMappingPredicateEnum
+      review_status:
+        required: true
+        range: AdditionalMappingReviewEnum
+      reviewed_by:
+        required: true
+        description: Identity of the reviewer who assessed this exact assertion
+      reviewed_at:
+        required: true
+        range: datetime
+      review_note:
+        required: true
+        description: Claim-specific rationale; does not clear other holds
+      llm_assisted:
+        required: true
+        range: boolean
+        description: Whether an LLM assisted this assessment; never infer human approval
+      mapping_justification:
+        required: true
+        pattern: '^semapv:[A-Za-z][A-Za-z0-9_]*$'
+        description: Explicitly assessed SSSOM mapping method; never inherited from primary
+      evidence:
+        required: true
+        multivalued: true
+        inlined_as_list: true
+        range: MappingEvidence
+        description: >-
+          Evidence for this exact owner/target/predicate. Each entry needs source,
+          supports and explanation. SUPPORTED requires supporting evidence and
+          no refutation; withheld proposals preserve contrary evidence.
 
   ChemicalProperties:
     description: Chemical structure and properties for CHEBI-mapped ingredients
@@ -660,6 +735,10 @@ classes:
           new labels (live data has 110+ distinct values).
       changes:
         description: Description of what changed
+      inventory_category_evidence:
+        range: MaterialInventoryCategoryEvidence
+        inlined: true
+        description: Reviewed source and chemical identity for RECORDED_REACTION_INPUT_CATEGORY.
       previous_status:
         range: MappingStatusEnum
         description: Status before this action
@@ -673,6 +752,47 @@ classes:
         description: LLM model identifier (if llm_assisted=true)
       notes:
         description: Additional context for this action
+
+  MaterialInventoryCategoryEvidence:
+    description: >-
+      Evidence for an ingredient's source inventory category. The original
+      material identifier and two evidence digests support independent review.
+    attributes:
+      category:
+        range: MaterialInventoryCategoryEnum
+        required: true
+      source:
+        range: string
+        required: true
+        description: Authority that supplied the typed material (currently Rhea).
+      source_role:
+        range: string
+        required: true
+        pattern: '^reaction_input$'
+      source_material_id:
+        range: string
+        required: true
+        pattern: '^(CHEBI:[1-9][0-9]*|rheav:Compound_[1-9][0-9]*)$'
+        description: Whole material CURIE declared by the source.
+      original_source_key:
+        pattern: '^KGMVOCABv1:[0-9a-f]{64}$'
+        description: Original KGM endpoint key for a source-defined Rhea polymer.
+      source_name_sha256:
+        pattern: '^[0-9a-f]{64}$'
+        description: Digest of the verbatim standalone name of the source-defined polymer.
+      polymer_index:
+        pattern: '^n$'
+        description: Literal variable degree of polymerization in the source.
+      source_evidence_sha256:
+        range: string
+        required: true
+        pattern: '^[0-9a-f]{64}$'
+        description: Digest of the scoped source-material evidence.
+      identity_evidence_sha256:
+        range: string
+        required: true
+        pattern: '^[0-9a-f]{64}$'
+        description: Digest of the adjudication linking this material to the permanent owner.
 
   RoleCitation:
     description: Citation supporting a role assignment (DOI, publication, database reference)
@@ -1203,6 +1323,24 @@ enums:
         description: Assertion or observation obtained from a database or curated data resource.
       OTHER:
         description: A known study or data-source type outside these categories; explain it in notes or explanation.
+
+  AdditionalMappingPredicateEnum:
+    permissible_values:
+      skos:exactMatch:
+        description: Exact external identity, without replacing the MIM owner
+      skos:closeMatch:
+        description: Similarity without identity
+      skos:broadMatch:
+        description: The external target is broader than the MIM owner
+      skos:narrowMatch:
+        description: The external target is narrower than the MIM owner
+
+  AdditionalMappingReviewEnum:
+    permissible_values:
+      SUPPORTED:
+        description: Reviewed support; ordinary complete-row release review is still required
+      WITHHOLD:
+        description: Retained proposal that must stay out of supported export
 
   MappingStatusEnum:
     permissible_values:
@@ -1780,6 +1918,16 @@ enums:
           absence would otherwise conflate a record nobody has looked at with one
           whose candidate was rejected. Never written by an automated matcher
           into an accepted link.
+  MaterialInventoryCategoryEnum:
+    description: Categories of material evidence used for inclusion in the registry.
+    permissible_values:
+      BIOCHEMICAL_REACTION_SUBSTRATE:
+        description: >-
+          The source identifies the material as an input to a biochemical
+          reaction. This evidence is sufficient for inclusion in the material
+          registry. Culture-medium use and empirical substrate testing require
+          their own evidence.
+
   IngredientTypeEnum:
     description: Classification of ingredient entry type
     permissible_values:
@@ -1787,6 +1935,11 @@ enums:
         description: >-
           Pure chemical compound or single ingredient (e.g., NaCl, agar, glucose, water).
           Can be mapped to chemical ontologies like CHEBI.
+      CHEMICAL_CLASS:
+        description: >-
+          A named class of chemical entities that share a defining property and can
+          differ in molecular structure. The owner denotes the entire class identified
+          by the source. Any exact ontology mapping must identify the same class.
       NAMED_MEDIUM:
         description: >-
           A complete, named medium formulation or recipe with multiple ingredients

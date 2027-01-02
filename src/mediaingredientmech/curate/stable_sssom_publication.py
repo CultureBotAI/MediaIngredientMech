@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from mediaingredientmech.additional_mappings import assertions, row_assertion
 from mediaingredientmech.curate.adoption_filesystem import _new_owner
 from mediaingredientmech.curate.apply_receipt import reserve_receipt_outputs
 from mediaingredientmech.curate.publication_guard import (
@@ -63,11 +64,24 @@ SIDECAR_FIELDS = (
 _CAPTURE: Any = globals().get("_PRODUCER_CAPTURE")
 _ADOPTION: Any = None
 SOURCE_HANDOFF = "native-source-publication-handoff-v1"
-# This counterpart implements the completed-endpoint branch of this exact
-# source guard. A successor revision needs a new reviewed counterpart, never
-# an inferred exemption based on a claimed version string (#1401).
+# This counterpart implements the completed-endpoint branches of these exact
+# source guards. Both retain the same owner/input/archive/identity contract;
+# the repeat-curation source additionally retains authenticated ancestry and
+# producer execution, rechecked through source.predecessor below (#1423).
+# Another revision needs an explicitly reviewed counterpart, never an inferred
+# exemption based on a claimed version string (#1401).
 SOURCE_HANDOFF_SOURCE = "src/mediaingredientmech/curate/curation_successor.py"
-SOURCE_HANDOFF_SOURCE_SHA = "6b34ede05a681531d07715ea68a847692b90c51f25a0884d6f8a577eecd13766"
+SOURCE_HANDOFF_SOURCE_SHA = "30182aa967f4a78f3afc76b4cee3a9f82d4d58fc43617f8e31e804fa2b0b2e4f"
+SOURCE_HANDOFF_SOURCE_SHAS = frozenset(
+    {
+        "6b34ede05a681531d07715ea68a847692b90c51f25a0884d6f8a577eecd13766",  # #1401
+        "a5ac25dbdbbbb0fecb88a3d7fb3a0bc338175be98ac09d71ae8e52644c28cd1b",  # Original repeat-curation counterpart
+        "d64bb16c03c65566f466bec34fdc89d04d05357d8296c986aa40fe6e9a404798",  # Original #1420/#1425 defensive recovery
+        "7b37340f59057386c0ba4a4c85e70e14752b75ce4d362213749c90a9511648a0",  # #1430 type-only recovery
+        "ed8dcf4328c17fc8e78dab08f357fa53b60bd5c037ca85b3810dc6b3440973c9",  # #1435 structured identity rejection
+        SOURCE_HANDOFF_SOURCE_SHA,  # #1448 installed replay runtime; endpoint guards unchanged
+    }
+)
 
 
 def native():
@@ -162,8 +176,8 @@ class _SourcePublicationGuard:
         self.capture.verify()
         actual = {name: self.api.sha(raw) for name, (raw, _) in self.capture.files.items()}
         require(
-            actual.get(SOURCE_HANDOFF_SOURCE) == SOURCE_HANDOFF_SOURCE_SHA
-            and self.producer["source_sha256"] == SOURCE_HANDOFF_SOURCE_SHA
+            actual.get(SOURCE_HANDOFF_SOURCE) in SOURCE_HANDOFF_SOURCE_SHAS
+            and self.producer["source_sha256"] == actual[SOURCE_HANDOFF_SOURCE]
             and self.producer["files"] == actual
             and self.producer["runtime"] == self.capture.runtime,
             "unsupported source handoff executable/dependency/runtime",
@@ -214,7 +228,7 @@ class _SourcePublicationGuard:
         return {
             "capability": SOURCE_HANDOFF,
             "source_manifest": self.endpoint.reference["manifest"],
-            "source_sha256": SOURCE_HANDOFF_SOURCE_SHA,
+            "source_sha256": self.producer["source_sha256"],
             "source_files": self.producer["files"],
             "source_runtime": self.producer["runtime"],
             "current_owner_inventory_sha256": self.api.digest(self.owners),
@@ -667,8 +681,9 @@ def generate(
             not os.path.lexists(root / "data/curation_successor.json"),
             "explicit successor endpoint required",
         )
-        adoption_stage, adoption_receipt = _path(root, adoption_stage), _path(
-            root, adoption_receipt
+        adoption_stage, adoption_receipt = (
+            _path(root, adoption_stage),
+            _path(root, adoption_receipt),
         )
         api.verify_completed(root, adoption_stage, adoption_receipt)
         adopted, adoption_files = _adoption_capture(root, adoption_stage, adoption_receipt)
@@ -828,8 +843,8 @@ def _render_candidate(raw, fields, rows):
     return prelude.encode() + _tsv(fields, rows)
 
 
-def _cas_source_correction(manifest, endpoint, endpoint_ref):
-    """Require real reviewed source withdrawal, never a diagnostic success flag (#1383)."""
+def _cas_source_claims(manifest, endpoint_ref):
+    """Current claims still select the actual current endpoint, never an ancestor."""
     proof = manifest.get("cas_dispositions")
     if proof is None:
         return
@@ -837,39 +852,105 @@ def _cas_source_correction(manifest, endpoint, endpoint_ref):
     correction = claims["source_correction"]
     retired = [entry for entry in claims["entries"] if entry["action"] == "RETIRE_INVALID_CAS"]
     require(
-        not retired or (endpoint is not None and correction == endpoint_ref),
+        not retired or (endpoint_ref is not None and correction == endpoint_ref),
         "CAS retirement requires the genuinely selected source-correction endpoint",
     )
     if correction is not None:
         require(
-            endpoint is not None and correction == endpoint_ref,
+            endpoint_ref is not None and correction == endpoint_ref,
             "CAS source-correction proof differs",
         )
-    if endpoint is None:
-        return
-    operations = {
-        operation["mim_id"]: operation for operation in endpoint.loaded.request["operations"]
-    }
+    return claims
+
+
+def _cas_correction_steps(endpoint):
+    """Project already reconstructed native endpoints, including old producers (#1439).
+
+    This is not an ancestor loader. Only the real selected Endpoint and its
+    authenticated Predecessor objects supply this ordered proof; no caller
+    reference or copied receipt can introduce another source correction.
+    """
+    api = native()
+    steps: list[dict] = []
+    roots: list[Path] = []
+    limit = successor_native().MAX_SUCCESSOR_ANCESTRY + 1
+    while True:
+        root = endpoint.root
+        require(
+            all(not root.is_relative_to(p) and not p.is_relative_to(root) for p in roots),
+            "CAS correction roots overlap or cycle",
+        )
+        roots.append(root)
+        require(
+            len(roots) <= limit,
+            "CAS correction ancestry limit exceeded",
+        )
+        loaded = endpoint.loaded
+        operations = loaded.request["operations"]
+        steps.append(
+            {
+                "root": str(root),
+                "operations": operations,
+                "before": api.hashes(loaded.owners),
+                "after": endpoint.manifest["after_inventory"],
+                "selected_before": {
+                    op["mim_id"]: loaded.owners[op["before"]["path"]].content for op in operations
+                },
+            }
+        )
+        predecessor = loaded.predecessor
+        kind = predecessor.reference["kind"]
+        require(kind in {"adoption", "successor"}, "unsupported CAS correction predecessor")
+        if kind == "adoption":
+            break
+        endpoint = predecessor.endpoint
+    return list(reversed(steps))
+
+
+def _cas_source_withdrawals(claims, steps):
+    """Same owner proof for native publication and scoped semantic reconstruction."""
+    require(steps, "CAS source correction chain missing")
     for entry in claims["entries"]:
         owner = entry["owner"]
-        if entry["action"] == "RETIRE_INVALID_CAS":
-            operation = operations.get(owner["mim_id"])
+        retired = entry["action"] == "RETIRE_INVALID_CAS"
+        for step in reversed(steps):
+            operations = {op["mim_id"]: op for op in step["operations"]}
             require(
-                operation is not None
-                and operation["after_path"] == owner["path"]
-                and operation["proposal"]["sha256"] == owner["sha256"]
-                and entry["row"]["object_id"] in operation["rejected_identifiers"],
-                "CAS retirement lacks actual reviewed corrective owner/rejection",
+                step["after"].get(owner["path"]) == owner["sha256"],
+                "CAS owner differs from source correction postimage",
+            )
+            operation = operations.get(owner["mim_id"])
+            if operation is not None:
+                require(retired, "held owner was changed by source correction")
+                raw = step["selected_before"][owner["mim_id"]]
+                before = native().load_yaml(raw)
+                token = entry["row"]["object_id"]
+                require(
+                    operation["after_path"] == owner["path"]
+                    and operation["proposal"]["sha256"] == owner["sha256"]
+                    and native().sha(raw)
+                    == operation["before"]["sha256"]
+                    == step["before"].get(operation["before"]["path"])
+                    and operation["before"]["sha256"] != owner["sha256"]
+                    and token in before.get("legacy_identifiers", [])
+                    and token in operation["rejected_identifiers"],
+                    "CAS retirement lacks actual reviewed corrective owner/rejection",
+                )
+                # Stop at the latest selection, even if an older one would pass.
+                break
+            require(
+                step["before"].get(owner["path"]) == owner["sha256"],
+                "CAS owner differs from unchanged source complement",
             )
         else:
-            require(
-                owner["mim_id"] not in operations, "held owner was changed by source correction"
-            )
-            original = endpoint.loaded.predecessor.owners.get(owner["path"])
-            require(
-                original is not None and native().sha(original.content) == owner["sha256"],
-                "held owner differs from preserved adoption predecessor",
-            )
+            require(not retired, "CAS retirement lacks actual reviewed corrective owner/rejection")
+
+
+def _cas_source_correction(manifest, endpoint, endpoint_ref):
+    """Require real reviewed source withdrawal, never a diagnostic success flag (#1383)."""
+    claims = _cas_source_claims(manifest, endpoint_ref if endpoint is not None else None)
+    if claims is not None and endpoint is not None:
+        _cas_source_withdrawals(claims, _cas_correction_steps(endpoint))
 
 
 def _selection(loaded):
@@ -877,6 +958,17 @@ def _selection(loaded):
     api = native()
     _, old_fields, old = read_sssom(Path(CANONICAL), content=loaded.before[CANONICAL].content)
     _, fields, candidate = read_sssom(Path("candidate"), content=loaded.candidate)
+    for record in loaded.records.values():
+        for assertion in assertions(record):
+            if record.get("mapping_status") == "MAPPED" and record.get("ontology_mapping"):
+                matches = [
+                    row
+                    for row in candidate
+                    if row["subject_id"] == assertion["subject_id"]
+                    and row["object_id"] == assertion["ontology_id"]
+                ]
+                require(len(matches) == 1, "complete additional assertion candidate required")
+                row_assertion(record, matches[0])
     require(old_fields == fields, "column migration requires a separate reviewed implementation")
     index = build_record_index(loaded.records)
     old_by_key: dict[tuple[str, str, str], list[dict]] = {}
@@ -907,6 +999,7 @@ def _selection(loaded):
         )
         before_rows = old_by_key.pop(key, [])
         proposed = dict(row)
+        assertion = row_assertion(loaded.records[owner], row)
         # Keep original source vocabulary and comments byte-for-byte as tokens /
         # substrings. Old validation stamps remain in history, not new approval.
         for field, separator in (("source", "|"), ("comment", " ")):
@@ -915,7 +1008,7 @@ def _selection(loaded):
                 *(entry["row"].get(field, "") for entry in before_rows),
                 row.get(field, ""),
             ]:
-                for token in (value.split("|") if field == "source" else [value]):
+                for token in value.split("|") if field == "source" else [value]:
                     if token and token not in values:
                         values.append(token)
             proposed[field] = separator.join(values)
@@ -932,6 +1025,9 @@ def _selection(loaded):
                 "reason": None,
             }
         )
+        if assertion is not None and assertion["review_status"] == "WITHHOLD":
+            items[-1]["mandatory_disposition"] = "INSTALL_WITHHOLD"
+            items[-1]["additional_mapping_review"] = assertion
         if position in cas_held:
             obligation = cas_held[position]
             require(
@@ -1482,7 +1578,7 @@ def _outputs(loaded):
         require(
             row.get("mandatory_disposition") is None
             or row["disposition"] == row["mandatory_disposition"],
-            "historical invalid CAS requires INSTALL_WITHHOLD regardless of review votes",
+            "held assertion requires INSTALL_WITHHOLD regardless of review votes",
         )
         row["disposition"], row["reason"] = None, None
     require(expected == draft, "complete derived selection differs; no arbitrary candidate edits")

@@ -47,6 +47,21 @@ curation_history:
   changes: '#1265: assigned permanent MIM:0001312; retained mapping identifier and
     legacy aliases.'
   llm_assisted: true
+- timestamp: '2026-12-08T06:13:33.916216+00:00'
+  curator: codex_reviewed_chemical_inventory
+  action: RECORDED_REACTION_INPUT_CATEGORY
+  changes: Rhea biochemical reaction input material. Source SHA-256 c28a6cab23e89413bd331149720a9ede8b0bd06c5dc2cfa7731eb29e413894c2.
+    Reviewed chemical identity SHA-256 a87d9a61bf02e09741ef193ef61a9b4f5ccac351d1a64fef51cb27e91eafa7ac.
+  new_status: MAPPED
+  llm_assisted: true
+  llm_model: GPT-6
+  inventory_category_evidence:
+    category: BIOCHEMICAL_REACTION_SUBSTRATE
+    source: Rhea
+    source_role: reaction_input
+    source_material_id: CHEBI:17594
+    source_evidence_sha256: c28a6cab23e89413bd331149720a9ede8b0bd06c5dc2cfa7731eb29e413894c2
+    identity_evidence_sha256: a87d9a61bf02e09741ef193ef61a9b4f5ccac351d1a64fef51cb27e91eafa7ac
 chemical_properties:
   cas_rn: 123-31-9
   data_source: CultureBotHT compounds_to_cas.csv
@@ -59,3 +74,5 @@ mim_id: MIM:0001312
 legacy_identifiers:
 - MIM:Hydroquinone
 - CHEBI:17594
+inventory_categories:
+- BIOCHEMICAL_REACTION_SUBSTRATE

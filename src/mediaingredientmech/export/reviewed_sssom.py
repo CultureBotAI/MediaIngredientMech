@@ -24,6 +24,7 @@ from pathlib import Path, PurePosixPath
 
 import yaml
 
+from mediaingredientmech.additional_mappings import row_assertion
 from mediaingredientmech.curie import mim_curie_for_stem
 from mediaingredientmech.review_claims import validate_review_decision
 from mediaingredientmech.sssom_metadata import subset_date_metadata
@@ -611,20 +612,46 @@ def load_review(root: Path, review_path: Path) -> dict:
             verified[name] = content
             snapshots[path] = expected
     metadata, fields, rows = read_sssom(source, content=source_bytes)
-    owners, records = _owners(root, rows, verified)
-    if set(review["record_inputs"]) != set(owners):
-        raise ValueError("record_inputs must exactly cover independently resolved owners")
     decisions = review.get("decisions")
     if not isinstance(decisions, list) or len(decisions) != len(rows):
         raise ValueError("Review decisions must completely cover source rows")
     indexed: dict = {}
-    proofs: dict = {}
-    evidence_inputs = {name: verified[name] for name in review["inputs"]}
     for decision in decisions:
         position = decision.get("source_position")
         if type(position) is not int or not 1 <= position <= len(rows) or position in indexed:
             raise ValueError("Invalid/duplicate review source position")
+        indexed[position] = decision
+    identity = None
+    if "owner_resolution" in review:
+        if review["owner_resolution"] != "registered-permanent-withholds/v1":
+            raise ValueError("Unknown reviewed owner resolution")
+        identity = capture_permanent_identity(root, metadata, reviewed_inputs=verified)
+        owners = []
+        records = {}
+        for position, row in enumerate(rows, 1):
+            identifier = validate_id(row["subject_id"])
+            if identifier not in identity.owners:
+                raise ValueError(f"No active permanent owner: {identifier}")
+            owner, record = identity.owners[identifier]
+            # The historical payload remains visible for a withheld row whose
+            # current owner was renamed or reclassified. Positive claims still
+            # require the registered MAPPED owner and its current exact label.
+            if indexed[position].get("disposition") != "WITHHOLD":
+                identity.require(identifier, row["subject_label"])
+            owners.append(owner)
+            records[owner] = record
+    else:
+        owners, records = _owners(root, rows, verified)
+    if set(review["record_inputs"]) != set(owners):
+        raise ValueError("record_inputs must exactly cover independently resolved owners")
+    proofs: dict = {}
+    evidence_inputs = {name: verified[name] for name in review["inputs"]}
+    for position, decision in indexed.items():
         row, owner = rows[position - 1], owners[position - 1]
+        assertion = row_assertion(records[owner], row)
+        if assertion is not None and assertion["review_status"] == "WITHHOLD":
+            if decision.get("disposition") != "WITHHOLD":
+                raise ValueError("Additional ontology mapping is held by the current owner")
         validate_review_decision(
             decision,
             row,
@@ -636,7 +663,6 @@ def load_review(root: Path, review_path: Path) -> dict:
         if decision["disposition"] == "SUPPORTED":
             _safe_synonyms(row, records[owner])
             _safe_identifiers(row)
-        indexed[position] = decision
     cas_proof = _cas_backlog(
         root, source, metadata, rows, indexed, verified, review.get("cas_disposition_transition")
     )
@@ -657,11 +683,8 @@ def load_review(root: Path, review_path: Path) -> dict:
         if row["predicate_id"] in {"skos:narrowMatch", "skos:broadMatch"}
         and permanent_subject(row["subject_id"])
     ]
-    identity = (
-        capture_permanent_identity(root, metadata, reviewed_inputs=verified)
-        if permanent_rows
-        else None
-    )
+    if permanent_rows and identity is None:
+        identity = capture_permanent_identity(root, metadata, reviewed_inputs=verified)
     if identity is not None:
         snapshots.update(identity.hashes)
     for row in selected:
