@@ -101,3 +101,27 @@ def test_rejected_labels_are_not_rendered_as_synonyms(tmp_path, monkeypatch):
     assert "Rejected enrichment labels" in rejected_section
     assert "Wrong upstream candidate" in rejected_section
     assert "not synonyms and do not resolve" in rejected_section
+
+
+def test_record_wrapping_is_limited_to_structure_strings_and_urls():
+    css = (render.TEMPLATES_DIR / "style.css").read_text()
+    assert "body { overflow-wrap: anywhere" not in css
+    assert "overflow-x: auto" in css
+    assert ".structure, .web-address { overflow-wrap: anywhere; }" in css
+
+    template = render.make_env().get_template("ingredient.html.j2")
+    page = template.render(
+        ingredient={
+            "identifier": "CHEBI:16842",
+            "preferred_term": "Formaldehyde",
+            "chemical_properties": {"smiles": "C=O", "inchi": "InChI=1S/CH2O/c1-2/h1H2"},
+            "ontology_mapping": {
+                "evidence": [{"notes": "See https://example.org/ingredients/1 and CHEBI:16842"}],
+            },
+        },
+        path_up="../../",
+    )
+    assert page.count('class="structure"') == 2
+    assert page.count('class="web-address"') == 1
+    assert 'placeholder="Name, synonym or ID"' in page
+    assert 'placeholder="Name, synonym or ID"' in render.INDEX_TEMPLATE

@@ -23,7 +23,7 @@
     <p class="explanation small">{{ ev.explanation }}</p>
   {% endif %}
   {% if ev.notes %}
-    <p class="muted small prewrap">{{ ev.notes }}</p>
+    <p class="muted small prewrap">{{ ev.notes|linked_text }}</p>
   {% endif %}
 </div>
 {% endfor %}

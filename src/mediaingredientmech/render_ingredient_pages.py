@@ -102,8 +102,9 @@ def linked_text(value: object) -> Markup:
         candidate = match.group().rstrip(".,;")
         parts.append(escape(text[offset : match.start()]))
         url = reference_url(candidate)
+        css = ' class="web-address"' if url == candidate else ""
         parts.append(
-            f'<a href="{escape(url, quote=True)}" rel="noreferrer">{escape(candidate)}</a>'
+            f'<a href="{escape(url, quote=True)}" rel="noreferrer"{css}>{escape(candidate)}</a>'
             if url
             else escape(candidate)
         )
@@ -210,7 +211,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <header>
 <form class="record-search" action="../browser.html" method="get" role="search">
   <label class="sr-only" for="index-search-input">Search ingredients</label>
-  <input type="search" id="index-search-input" name="q" placeholder="Search ingredients, synonyms, or ontology IDs...">
+  <input type="search" id="index-search-input" name="q" placeholder="Name, synonym or ID">
   {content_controls}
   <button type="submit">Filter in browser</button>
 </form>

@@ -4,7 +4,7 @@
 {% set cp = ingredient.chemical_properties %}
 {% for k, v in cp.items() %}
   <dt>{{ k|replace('_', ' ')|capitalize }}</dt>
-  <dd>
+  <dd{% if k in ('smiles', 'inchi', 'molecular_formula') %} class="structure"{% endif %}>
     {% if k == 'cas_rn' %}
       <a href="https://commonchemistry.cas.org/detail?cas_rn={{ v }}" rel="nofollow noreferrer">{{ v }}</a>
     {% else %}

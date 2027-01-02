@@ -140,7 +140,6 @@
         @media (max-width: 720px) {
             .header h1 {
                 font-size: clamp(1.5rem, 7vw, 2rem);
-                overflow-wrap: anywhere;
             }
             .layout {
                 grid-template-columns: 1fr;
@@ -180,9 +179,9 @@
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
-        .ingredient-card { overflow-wrap: anywhere; min-width: 0; }
-        .ingredient-header { gap: .5rem; }
-        .ingredient-title { min-width: 0; }
+        .ingredient-card { min-width: 0; }
+        .ingredient-header { gap: .5rem; flex-wrap: wrap; }
+        .ingredient-title, .ingredient-ontology, .meta-item, .synonyms { overflow-x: auto; }
 
         .ingredient-card:hover {
             transform: translateY(-2px);
@@ -404,7 +403,7 @@
                 <input type="text"
                        id="search"
                        class="search-box"
-                       placeholder="Search ingredients, components, synonyms, or ontology IDs...">
+                       placeholder="Name, synonym or ID">
 
                 <div class="filters">
                     <div id="content-options"></div>
