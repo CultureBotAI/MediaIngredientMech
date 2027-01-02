@@ -34,6 +34,12 @@ PACKAGE_ROOT = Path(render.__file__).resolve().parent
 CONTENT_DIR = Path(content_release.__file__).resolve().parent
 VISUALIZATION_ASSETS = ("data/ingredient_umap.json", "data/ingredient_graph.json")
 CONTENT_ASSETS = ("record-facets.css", "record-facets.js")
+TREE_ASSETS = (
+    "mech_tree/mech-tree.css",
+    "mech_tree/mech-tree.js",
+    "mech_tree/portable-adapter.js",
+    "mech_tree/LICENSE-CODE",
+)
 
 
 def digest(path: Path) -> str:
@@ -69,7 +75,7 @@ def resolver_documents(repo: Path) -> dict[str, str]:
         page = f"ingredient/{entry.mim_id.replace(':', '_')}/index.html"
         documents[page] = template.render(
             mim_id=entry.mim_id,
-            label=record["preferred_term"] if status == "active" else entry.label_at_minting,
+            label=render.ingredient_label(record) if status == "active" else entry.label_at_minting,
             status=status,
             canonical_url=resolver_url(entry.mim_id),
             detail_href=f"../../records/ingredient/{render.slug_for(record, source)}.html",
@@ -200,6 +206,7 @@ def check_site(repo: Path, output: Path) -> None:
         *VISUALIZATION_ASSETS,
         "records/index.html",
         "tree.html",
+        *TREE_ASSETS,
         *CONTENT_ASSETS,
         "records/style.css",
         "index.html",
@@ -270,11 +277,16 @@ def build_site(repo: Path, output: Path) -> int:
             }
             successful.append({"ingredient": ingredient, "slug": slug})
             tree_rows.append({
-                "id": ingredient["mim_id"], "label": ingredient.get("preferred_term") or ingredient["mim_id"],
-                "group": "Ingredients", "categories": [ingredient.get("ingredient_type") or "Unassigned ingredient type"],
+                "id": ingredient["mim_id"],
+                "label": render.ingredient_label(ingredient),
+                "group": "Ingredients",
+                "categories": [ingredient.get("ingredient_type") or "Unassigned ingredient type"],
                 "url": page,
             })
         render.write_index(index, successful)
+        (stage / "mech_tree").mkdir()
+        for name in TREE_ASSETS:
+            shutil.copyfile(render.TEMPLATES_DIR / name, stage / name)
         (stage / "tree.html").write_text(
             env.get_template("tree.html").render(tree_rows=tree_rows), encoding="utf-8")
         shutil.copyfile(render.TEMPLATES_DIR / "style.css", index / "style.css")
@@ -290,6 +302,7 @@ def build_site(repo: Path, output: Path) -> int:
             *VISUALIZATION_ASSETS,
             "records/index.html",
             "tree.html",
+            *TREE_ASSETS,
             *CONTENT_ASSETS,
             "records/style.css",
             "index.html",
