@@ -383,6 +383,10 @@ check-chebi-currency *args:
     # artifact CI does not have. Issue #197.
     uv run python scripts/check_chebi_currency.py {{args}}
 
+# Check active material identifiers against the reviewed catalog and source receipts.
+check-membership-identifiers *args:
+    uv run --frozen python scripts/check_membership_identifier_coverage.py {{args}}
+
 # Rebuild the CultureMech membership edge list from an occurrence table
 build-membership occurrences="../CultureMech/output/ingredient_occurrences.tsv":
     #!/usr/bin/env bash
