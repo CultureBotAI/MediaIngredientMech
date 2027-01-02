@@ -12,8 +12,10 @@ ordinary curation batch must pass, and unbounded drift must not.
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -25,6 +27,20 @@ _spec = importlib.util.spec_from_file_location(
 )
 gate = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(gate)
+
+
+@pytest.mark.skipif(not shutil.which("just"), reason="requires just")
+def test_rebuild_unified_passes_reviewed_stable_id_digest():
+    root = Path(__file__).resolve().parents[1]
+    contract = "src/mediaingredientmech/stable_ids.py"
+    report = root / "reports/stable_ids_1265_20261108/package-and-alias-regressions.json"
+    reviewed = json.loads(report.read_bytes())["files"][contract]
+    assert hashlib.sha256((root / contract).read_bytes()).hexdigest() == reviewed
+    commands = subprocess.check_output(
+        ["just", "--dry-run", "rebuild-unified"], cwd=root, stderr=subprocess.STDOUT, text=True
+    )
+    builder, = (line for line in commands.splitlines() if "build_unified_ingredient_mapping.py" in line)
+    assert f"--mim-stable-id-contract-sha256 {reviewed}" in builder
 
 
 def _write(path: Path, text: str) -> None:

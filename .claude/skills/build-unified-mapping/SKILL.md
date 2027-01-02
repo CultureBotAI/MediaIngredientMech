@@ -1,6 +1,6 @@
 ---
 name: build-unified-mapping
-description: Build a single unified ingredient mapping TSV across CultureMech, MediaIngredientMech, and CommunityMech — one row per unique ingredient name with all available identifiers
+description: Rebuild the unified CultureMech ingredient table and select supported MediaIngredientMech matches
 category: integration
 requires_database: false
 requires_internet: false
@@ -8,115 +8,78 @@ version: 1.0.0
 tags: [unified-mapping, cross-repo, integration, tsv, ingredients, chebi, cas-rn, kg-microbe]
 ---
 
-# Build Unified Ingredient Mapping Skill
+# Build the unified ingredient mapping
 
-## Overview
+The table has one row per ingredient name in CultureMech recipes. It includes
+unresolved names so readers can count occurrences without assuming a match.
 
-**Purpose**: Produce a single canonical TSV (and YAML summary) that maps every unique ingredient name observed across CultureMech media to all available identifiers from MediaIngredientMech.
+## Rebuild and check the table
 
-**Output columns**:
-
-| Column | Description |
-|--------|-------------|
-| `ingredient_name` | Name as it appears in CultureMech media |
-| `culturemech_term_id` | Ontology term ID recorded in CultureMech (`term.id`; CHEBI/FOODON) |
-| `occurrence_count` | How many CultureMech media use this ingredient |
-| `mim_id` | MediaIngredientMech record identifier (CHEBI:XXXXX or UNMAPPED_XXXX) |
-| `chebi_id` | ChEBI ontology ID |
-| `cas_rn` | CAS Registry Number |
-| `kg_microbe_node_id` | KG-Microbe CHEBI node ID (if ingredient present in KG graph) |
-| `mapping_status` | MAPPED / UNMAPPED / HAS_TERM_ID_NO_MIM / UNMATCHED_IN_MIM |
-| `example_media` | Up to 3 CultureMech media IDs using this ingredient |
-
-**Match logic** (priority order):
-1. CultureMech `term.id` (CHEBI) → look up in MIM by CHEBI ID
-2. Ingredient name / synonym → look up in MIM name index
-
-## When to Use This Skill
-
-- Generating a snapshot of cross-repo ingredient coverage for reporting
-- Identifying which CultureMech ingredients still lack CHEBI or CAS-RN
-- Input for downstream KG export or ontology alignment pipelines
-- Periodic audit: how many of the ~3,853 CultureMech ingredient names are fully mapped?
-- Sharing a flat reference file with collaborators who don't want to parse YAML
-
-## How to Run
+Run these commands from MediaIngredientMech with the Claw and CultureMech
+checkouts available and Claw's virtual environment installed.
 
 ```bash
-# Run the producer maintained in the default sibling culturebotai-claw checkout
-
-# Default: both TSV and YAML summary in workspace/
-python ../culturebotai-claw/scripts/build_unified_ingredient_mapping.py
-
-# Custom output path
-python ../culturebotai-claw/scripts/build_unified_ingredient_mapping.py --output workspace/my_mapping.tsv
-
-# TSV only
-python ../culturebotai-claw/scripts/build_unified_ingredient_mapping.py --format tsv
-
-# Or via culturebotai-claw's justfile (NOT a recipe in this repo)
-just --justfile ../culturebotai-claw/justfile build-unified-mapping
+just rebuild-unified
+just check-unified-rejections
+just check-unified-freshness
 ```
 
-**Output files**:
-- `workspace/unified_ingredient_mapping.tsv` — full flat table (one row per unique CultureMech ingredient name)
-- `workspace/unified_ingredient_mapping.yaml` — summary with status breakdown and top 50 fully-mapped ingredients
+If your checkouts are elsewhere, pass the two paths in order, for example
+`just rebuild-unified ../culturebotai-claw ../CultureMech`.
 
-## Coverage Expectations (as of 2026-04-09)
+The recipe builds a temporary TSV with Claw, applies the
+[release withdrawals](../../../conf/sssom-release-withdrawals.json), checks
+[identity rejections](../../../docs/UNIFIED_MAPPING_REJECTIONS.md), then
+replaces the table and writes its receipt. **Rebuild whenever the withdrawal
+list changes, including when a withdrawal is removed.** The checks alone
+cannot restore fields cleared by an earlier withdrawal. Copying raw Claw
+output skips the withdrawal filter.
 
-| Metric | Count | % of 3,853 unique names |
-|--------|-------|------------------------|
-| Matched to MIM record | 1,185 | 30% |
-| Have CHEBI ID | 1,212 | 31% |
-| Have CAS-RN | 1,107 | 28% |
-| Have KG-Microbe node ID | 775 | 20% |
-| Fully mapped (CHEBI + CAS) | 1,094 | 28% |
+Review and commit both files together.
 
-The ~70% not matched to MIM are largely: complex trace mineral stocks, undefined buffer solutions, duplicate name variants (hydrate forms), catalog-coded entries, and FEBA-specific formulations that haven't been curated into MIM yet.
+```bash
+git diff -- UNIFIED_INGREDIENT_MAPPING.tsv UNIFIED_INGREDIENT_MAPPING.provenance.json
+git add -- UNIFIED_INGREDIENT_MAPPING.tsv UNIFIED_INGREDIENT_MAPPING.provenance.json
+```
 
-## Interpreting `mapping_status`
+## Select supported matches
+
+Select only rows where `mapping_status` equals `MAPPED`. A populated identifier
+alone does not establish a supported match. These five statuses appear in the
+published table.
 
 | Status | Meaning |
-|--------|---------|
-| `MAPPED` | In MIM with full ontology mapping |
-| `UNMAPPED` | In MIM but lacking ontology term (unmapped record) |
-| `HAS_TERM_ID_NO_MIM` | CultureMech has a `term.id` but no MIM record |
-| `UNMATCHED_IN_MIM` | Not found in MIM by name or CHEBI |
+|---|---|
+| `MAPPED` | The recipe name resolves to a mapped MediaIngredientMech record. |
+| `UNMAPPED` | There is no supported mapping for this name. An unmapped record may still exist. |
+| `CHEBI_NO_MIM` | CultureMech supplies a ChEBI ID without a matching MediaIngredientMech record. |
+| `TERM_ID_NO_MIM` | CultureMech supplies another term ID without a matching MediaIngredientMech record. |
+| `WITHDRAWN` | The release withdrew the mapping for this record and target. Keep the recipe counts and examples, and exclude the row from matches. |
+
+Count supported rows by column name in either table layout.
+
+```bash
+python3 - <<'PY'
+import csv
+
+with open("UNIFIED_INGREDIENT_MAPPING.tsv", encoding="utf-8", newline="") as stream:
+    rows = csv.DictReader(stream, delimiter="\t")
+    print(sum(row["mapping_status"] == "MAPPED" for row in rows))
+PY
+```
+
+## Read the other columns
+
+- `ingredient_name`, `occurrence_count` and `example_media` describe source usage.
+- `mim_id` is the legacy lookup key. It can look like a withdrawn external
+  identifier. New rebuilds append the permanent `mim_record_id` column.
+- `chebi_id`, `cas_rn`, `kg_microbe_node_id` and `culturemech_term_id` carry
+  available external identifiers. `synonyms` lists alternative names.
 
 ## Increasing Coverage
 
-To increase the match rate:
 1. **Add CHEBI IDs to CultureMech media** → `just feba-enrich-ontology` in culturebotai-claw
 2. **Add unmapped ingredients to MIM** → `just feba-create-mim-ingredients` in culturebotai-claw
 3. **Add CAS-RNs to MIM** → use
    `../culturebotai-claw/scripts/enrich_mim_cas_rn.py` from this checkout
-4. **Re-run this skill** to regenerate the unified mapping
-
-## Workflow
-
-```
-1. Run the script
-   python ../culturebotai-claw/scripts/build_unified_ingredient_mapping.py
-
-2. Review coverage
-   # Count fully-mapped rows
-   awk -F'\t' '$5!="" && $6!=""' workspace/unified_ingredient_mapping.tsv | wc -l
-
-   # Find unmapped high-frequency ingredients
-   awk -F'\t' 'NR>1 && $9=="UNMATCHED_IN_MIM" {print $3"\t"$1}' \
-     workspace/unified_ingredient_mapping.tsv | sort -rn | head -20
-
-3. Commit the output (optional — it's in workspace/ which is gitignored by default)
-   cp workspace/unified_ingredient_mapping.tsv UNIFIED_INGREDIENT_MAPPING.tsv
-   git add UNIFIED_INGREDIENT_MAPPING.tsv
-   git commit -m "Update unified ingredient mapping"
-```
-
-## Related
-
-- **Script**: `../culturebotai-claw/scripts/build_unified_ingredient_mapping.py`
-- **Justfile recipe**: `just build-unified-mapping` in culturebotai-claw
-- **CAS-RN enrichment**: `../culturebotai-claw/scripts/enrich_mim_cas_rn.py`
-- **KG matching**: `../culturebotai-claw/scripts/match_mim_to_kg.py`
-- **merge-ingredients skill**: deduplication within MIM (different from this cross-repo join)
-- **map-media-ingredients skill**: mapping individual ingredient names to ontology terms
+4. Run `just rebuild-unified` again and check the table and receipt

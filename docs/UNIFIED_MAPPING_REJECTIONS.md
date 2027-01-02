@@ -29,8 +29,12 @@ identity, synonyms, or metadata. It does not mint an identity or change YAML,
 SSSOM, or the policy for unreviewed candidate alternatives. Source occurrence
 counts and example media remain available. The original source identifier remains in this ledger
 and in the CultureMech source recipes as provenance, outside the export's active
-identity columns. The TSV schema is unchanged. Other cross-ontology disagreements
-retain the existing publication policy until reviewed.
+identity columns. Other cross-ontology disagreements retain the existing
+publication policy until reviewed.
+
+`just rebuild-unified` passes the [reviewed SHA-256](../reports/stable_ids_1265_20261108/package-and-alias-regressions.json)
+of `src/mediaingredientmech/stable_ids.py` via `--mim-stable-id-contract-sha256`
+so Claw can verify the owner IDs before appending `mim_record_id` to the TSV.
 
 After changing the ledger, rebuild with an updated claw checkout, run
 `just check-unified-rejections`, and commit the generated TSV and provenance
@@ -48,3 +52,23 @@ contains 33 label/ID pairs with no independent MIM owner. Its regression checks
 require those labels to retain source counts and examples while publishing no
 borrowed identity or synonym fields. The existing identity-scoped ledger entries
 remain unchanged.
+
+## Withdrawn release mappings
+
+A row marked `WITHDRAWN` still counts the ingredient in its source recipes.
+Do not use it as a supported match. The legacy `mim_id` remains the lookup
+key for the curated record, even when it looks like an external identifier.
+For example, the variable hydrate keeps its local key so the rejection check
+can still distinguish it from the anhydrous compound.
+
+During a rebuild, MediaIngredientMech reads the [release withdrawals](../conf/sssom-release-withdrawals.json)
+and verifies the referenced SSSOM rows. It matches the permanent
+`mim_record_id` and target together, including aliases of that record.
+It removes the withdrawn target from `chebi_id`, `cas_rn`,
+`kg_microbe_node_id` and `culturemech_term_id` wherever it occurs.
+Other records can still use the same target. The staged table must pass
+the source rejection check before it replaces the previous table.
+
+For the older snapshot without `mim_record_id`, the checker uses only
+unambiguous identifier-to-record matches in the local label index.
+New builds require the permanent ID column.

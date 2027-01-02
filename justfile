@@ -218,17 +218,21 @@ stamp-unified-freshness:
 #
 # The roots go in the environment as well as on the command line: claw resolves
 # them through kg_microbe_fleet.roots, which raises MechRootError when
-# CULTUREMECH_ROOT is unset even if --culturemech was passed. Each line is its
-# own shell, so a failed build aborts the recipe before the stamp -- which
-# matters, because stamping an artifact the build never rewrote records the stale
-# file as current (#699).
+# CULTUREMECH_ROOT is unset even if --culturemech was passed. Stage the raw
+# table until withdrawals and identity rejections pass, then stamp the result.
 rebuild-unified CLAW="../../KG-Hub/KG-Microbe/culturebotai-claw" CULTUREMECH="../CultureMech" OUTPUT="UNIFIED_INGREDIENT_MAPPING.tsv":
-    CULTUREMECH_ROOT="$(cd {{CULTUREMECH}} && pwd)" MEDIAINGREDIENTMECH_ROOT="$(pwd)" \
-        {{CLAW}}/.venv/bin/python {{CLAW}}/scripts/build_unified_ingredient_mapping.py \
-        --culturemech {{CULTUREMECH}} --mim . \
-        --output {{OUTPUT}} --format tsv
-    just check-unified-rejections
-    just stamp-unified-freshness
+    #!/usr/bin/env bash
+    set -euo pipefail
+    stage=$(mktemp -d "$3.build.XXXXXX")
+    trap 'rm -f "$stage/raw.tsv"; rmdir "$stage"' EXIT
+    export CULTUREMECH_ROOT="$(cd "$2" && pwd)" MEDIAINGREDIENTMECH_ROOT="$PWD"
+    "$1/.venv/bin/python" "$1/scripts/build_unified_ingredient_mapping.py" --mim-stable-id-contract-sha256 9261173f4a9f5d9ed52f034d5a27308e1a44978aa58a9b47aa5a2294c2ce1e1b \
+        --culturemech "$2" --mim . --output "$stage/raw.tsv" --format tsv
+    uv run --frozen python scripts/check_unified_rejections.py --apply-withdrawals --artifact "$stage/raw.tsv"
+    mv "$stage/raw.tsv" "$3"
+    if [[ "$3" == "UNIFIED_INGREDIENT_MAPPING.tsv" ]]; then
+        just stamp-unified-freshness
+    fi
 
 # A merged raw label survives only as a synonym on its target, and merges add no
 # SSSOM row — so before #229 `D-lactate` resolved to UNMAPPED_0654 and, after the
