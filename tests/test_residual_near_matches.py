@@ -30,6 +30,39 @@ def _load(name: str):
 report = _load("report_residual_near_matches")
 
 
+def test_near_matches_use_the_shared_groundings_and_review_directory(tmp_path, monkeypatch):
+    import csv
+    from unittest.mock import Mock
+
+    proposer = _load("propose_residual_groundings")
+    assert report.GROUNDINGS == proposer.OUT
+    assert report.GROUNDINGS == _REPO / "mappings/culturemech_residual_groundings.tsv"
+    assert report.OUT == _REPO / "mappings/culturemech_residual_near_matches.tsv"
+
+    # Exercise the CLI defaults in a disposable directory with an offline lookup.
+    source = tmp_path / report.GROUNDINGS.relative_to(_REPO)
+    output = tmp_path / report.OUT.relative_to(_REPO)
+    source.parent.mkdir()
+    source.write_text(
+        "label\toccurrences\tverdict\n"
+        "Example salt\t2\tNO_EXACT_HIT\n"
+        "Example salts\t3\tMULTIPLE_EXACT\n"
+    )
+    monkeypatch.setattr(report, "GROUNDINGS", source)
+    monkeypatch.setattr(report, "OUT", output)
+    adapter = Mock()
+    adapter.basic_search.return_value = ["CHEBI:123"]
+    adapter.label.return_value = "example salts"
+    monkeypatch.setattr("oaklib.get_adapter", lambda source: adapter)
+
+    assert report.main(["--sources", "CHEBI"]) == 0
+    with output.open() as handle:
+        (row,) = csv.DictReader(handle, delimiter="\t")
+    assert row["label"] == "Example salt"
+    assert row["candidate_curie"] == "CHEBI:123"
+    assert row["verdict"] == ""
+
+
 class TestHydrationStateIsAlwaysFlagged:
     """MAPPING_SEMANTICS Section 3: a different hydration state is a different compound."""
 

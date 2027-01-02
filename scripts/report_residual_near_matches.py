@@ -46,8 +46,8 @@ import sys
 from pathlib import Path
 
 _REPO = Path(__file__).resolve().parent.parent
-GROUNDINGS = _REPO / "reports" / "culturemech_residual_groundings_final.tsv"
-OUT = _REPO / "reports" / "culturemech_residual_near_matches.tsv"
+GROUNDINGS = _REPO / "mappings" / "culturemech_residual_groundings.tsv"
+OUT = GROUNDINGS.with_name("culturemech_residual_near_matches.tsv")
 
 # Only a candidate at least this similar is worth a curator's attention; below it the
 # report becomes noise and stops being read, which is its own failure mode.
