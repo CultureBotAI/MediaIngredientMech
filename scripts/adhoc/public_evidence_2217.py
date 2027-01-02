@@ -32,7 +32,10 @@ REPORT = "reports/successor_sssom_20261208/"
 HOME_PREFIX = b"/" + b"Users/"
 LINUX_PREFIX = b"/" + b"home/"
 HOME = HOME_PREFIX + rb"[^/ \t\r\n]+/"
-ROOT = HOME + rb"Documents/VIMSS/ontology/(?:Mechs|KG-Hub/KG-Microbe)/"
+# These are literal components of archived input, never a local checkout path.
+# Escape the parent separately from the two permitted repository layouts.
+ARCHIVE_PARENT = posixpath.join(b"Documents", b"VIMSS", b"ontology")
+ROOT = HOME + re.escape(ARCHIVE_PARENT) + rb"/(?:Mechs|KG-Hub/KG-Microbe)/"
 SCRATCH = HOME + rb"\.gemini/antigravity-cli/brain/[^/]+/scratch/"
 
 

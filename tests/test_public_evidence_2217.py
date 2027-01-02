@@ -7,11 +7,33 @@ import pytest
 
 from scripts.adhoc import public_evidence_2217 as evidence
 
+# Keep sample inputs independent of the parser's own prefix constants.
+MAC_ROOT = b"/" + b"Users/"
+LINUX_ROOT = b"/" + b"home/"
+
+
+def test_only_archived_repository_layouts_are_projected():
+    home = MAC_ROOT + b"sample-account/"
+    parent = home + b"Documents/VIMSS/ontology/"
+    medium = parent + b"Mechs/MediaIngredientMech/docs/start.md"
+    graph = parent + b"KG-Hub/KG-Microbe/kg-microbe/data/source.tsv"
+    assert evidence.project("notes/info.md", b"file://" + medium) == b"../docs/start.md"
+    assert evidence.project("record.yaml", graph) == b"kg-microbe/data/source.tsv"
+    for other in (
+        home + b"Projects/VIMSS/ontology/Mechs/MediaIngredientMech/x",
+        parent + b"Mechs-old/MediaIngredientMech/x",
+        parent + b"KG-Hub/KG-Microbe-old/kg-microbe/x",
+    ):
+        with pytest.raises(ValueError, match="Private root"):
+            evidence.project("notes/info.md", b"file://" + other)
+
 
 def test_public_citation_preserved_without_masking_a_private_path():
-    link = b"https://www.thermofisher.com/us/en" + evidence.LINUX_PREFIX + b"technical-resources/"
+    link = b"https://www.thermofisher.com/us/en" + LINUX_ROOT + b"technical-resources/"
     assert evidence.project("source.yaml", link) == link
-    for root in (evidence.HOME_PREFIX, evidence.LINUX_PREFIX):
+    with pytest.raises(ValueError, match="Private root"):
+        evidence.project("source.yaml", link.replace(b"us/en", b"us/other"))
+    for root in (MAC_ROOT, LINUX_ROOT):
         with pytest.raises(ValueError, match="Private root"):
             evidence.project("source.yaml", link + b" " + root + b"account/local")
 
@@ -19,7 +41,7 @@ def test_public_citation_preserved_without_masking_a_private_path():
 @pytest.mark.parametrize("profile", sorted(evidence.SOURCES))
 def test_canary_needs_only_the_source_record(tmp_path, monkeypatch, profile):
     monkeypatch.chdir(tmp_path)
-    original = evidence.HOME_PREFIX + b"sample-account/Documents/VIMSS/ontology/Mechs/CultureMech/x"
+    original = MAC_ROOT + b"sample-account/Documents/VIMSS/ontology/Mechs/CultureMech/x"
     revision = evidence.SOURCES[profile][0]
     path = Path(evidence.RECORD)
     path.parent.mkdir(parents=True)
@@ -38,7 +60,7 @@ def test_canary_needs_only_the_source_record(tmp_path, monkeypatch, profile):
     assert [p for p in Path().rglob("*") if p.is_file()] == [path]
 
 
-@pytest.mark.parametrize("prefix", [evidence.HOME_PREFIX, evidence.LINUX_PREFIX])
+@pytest.mark.parametrize("prefix", [MAC_ROOT, LINUX_ROOT])
 def test_final_output_checked_before_any_write(tmp_path, monkeypatch, prefix):
     monkeypatch.chdir(tmp_path)
     revision = evidence.SOURCES["1999"][0]
