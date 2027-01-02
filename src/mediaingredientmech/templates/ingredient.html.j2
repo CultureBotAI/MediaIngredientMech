@@ -12,6 +12,7 @@
 <nav class="breadcrumb" aria-label="Record navigation">
   <a href="{{ path_up }}../index.html">Home</a> &middot;
   <a href="{{ path_up }}../browser.html">Browse ingredients</a> &middot;
+  <a href="{{ path_up }}../tree.html">Ingredient Tree</a> &middot;
   <a href="{{ path_up }}../text_map.html">Text Map</a> &middot;
   <a href="{{ path_up }}../ingredient_umap.html">KG PaCMAP</a> &middot;
   <a href="{{ path_up }}../ingredient_graph.html">Graph Layout</a> &middot;
@@ -25,7 +26,7 @@
 <header>
   <form class="record-search" action="{{ path_up }}../browser.html" method="get" role="search">
     <label class="sr-only" for="record-search-input">Search ingredients</label>
-    <input type="search" id="record-search-input" name="q" placeholder="Search ingredients, synonyms, or ontology IDs...">
+    <input type="search" id="record-search-input" name="q" placeholder="Name, synonym or ID">
     <button type="submit">Search</button>
   </form>
   <h1>{{ ingredient.preferred_term }}</h1>

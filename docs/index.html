@@ -46,7 +46,7 @@
   .top-nav a{display:inline-block;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.55);
              border:1px solid var(--line);color:var(--ink);font-size:.86rem;font-weight:600;text-decoration:none}
   .top-nav a:hover,.top-nav a.active{background:rgba(255,255,255,.9);color:var(--accent);text-decoration:none}
-  .hero h1{margin:0 0 .2em;font-size:2.7rem;letter-spacing:-.02em;overflow-wrap:anywhere}
+  .hero h1{margin:0 0 .2em;font-size:min(7.5vw, 2.7rem);letter-spacing:-.02em}
   .hero .tagline{margin:0 auto;max-width:660px;font-size:1.15rem}
   .hero-search{max-width:640px;margin:24px auto 0;display:flex;gap:8px;background:rgba(255,255,255,.92);
                padding:6px;border-radius:999px;border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.07)}
@@ -134,7 +134,7 @@
     <nav class="top-nav" aria-label="Primary navigation">
       <a class="active" href="index.html">Home</a>
       <a href="browser.html">Browse</a>
-      <a href="tree.html">Ingredient tree</a>
+      <a href="tree.html">Ingredient Tree</a>
       <a href="https://culturebotai.github.io/mechs/kgm/?mech=MediaIngredientMech">KG-Microbe map</a>
       <a href="text_map.html">Text Map</a>
       <a href="ingredient_umap.html">KG PaCMAP</a>
@@ -149,7 +149,7 @@
     <p class="tagline">Curated media-ingredient ontology mappings — CHEBI &middot; FOODON &middot; NCIT &middot; CAS.</p>
     <form class="hero-search" action="browser.html" method="get" role="search">
       <label class="sr-only" for="hero-search-input">Search ingredients</label>
-      <input type="search" id="hero-search-input" name="q" placeholder="Search ingredients by name, synonym, or ontology ID (CHEBI, FOODON, CAS)...">
+      <input type="search" id="hero-search-input" name="q" placeholder="Name, synonym or ID">
       <button type="submit">Search</button>
     </form>
     <div class="stats">
