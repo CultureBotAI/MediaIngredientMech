@@ -21,6 +21,7 @@ from mediaingredientmech.utils.culturemech_occurrences import (
     effective_occurrence_statistics,
     membership_counts,
 )
+from mediaingredientmech.validation.frozen_release_proof import REVISION, git
 
 ROOT = Path(__file__).parent.parent
 SCRIPT = ROOT / "scripts" / "build_culturemech_membership.py"
@@ -49,6 +50,35 @@ def records() -> list[dict]:
         (ROOT / "data/curated/mapped_ingredients.yaml").read_text(encoding="utf-8")
     )
     return data["ingredients"]
+
+
+def test_no_new_counts_without_recipe_links(edges, records):
+    """A missing last edge must not hide a positive count from the comparison below (#2256)."""
+    catalog = "docs/data/mapped_ingredients.json"
+
+    def unlinked(rows, linked):
+        gaps = set()
+        for row in rows:
+            if row["identifier"] in linked or row.get("mapping_status") == "REJECTED":
+                continue
+            stats = row.get("occurrence_statistics") or row
+            counts = (stats.get("media_count", 0), stats.get("total_occurrences", 0))
+            if any(counts):
+                gaps.add((row["mim_id"], row["identifier"], *counts))
+        return gaps
+
+    # Refresh deliberately retains old unmatched counts. Allow only those exact
+    # record, identifier and count combinations already unlinked in the frozen export.
+    old_edges = git(
+        ROOT, "cat-file", "blob", f"{REVISION}:mappings/culturemech_recipe_membership.tsv"
+    )
+    old_ids = {line.partition("\t")[0] for line in old_edges.decode().splitlines()[2:]}
+    old_catalog = json.loads(git(ROOT, "cat-file", "blob", f"{REVISION}:{catalog}"))
+    retained = unlinked(old_catalog, old_ids)
+    linked = {row["mim_identifier"] for row in edges}
+    exported = json.loads((ROOT / catalog).read_bytes())
+    missing = (unlinked(records, linked) | unlinked(exported, linked)) - retained
+    assert not missing, f"Positive counts without recipe links: {sorted(missing)}"
 
 
 def test_the_counts_are_reproducible_from_the_edges(edges, records):

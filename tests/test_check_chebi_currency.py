@@ -293,3 +293,40 @@ def test_oaklibs_semsql_base_is_not_the_raw_bucket():
 
     assert "s3.amazonaws.com" not in base
     assert "bbop-sqlite" not in base
+
+
+@pytest.mark.parametrize(
+    "headers, message",
+    [
+        ({"Content-Length": "3"}, "same size"),
+        ({"Content-Length": "4"}, "different sizes"),
+        ({}, "no Content-Length"),
+    ],
+)
+def test_refresh_reports_only_what_length_proves(tmp_path, monkeypatch, capsys, headers, message):
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+
+    mod = _load()
+    db = _fake_db(tmp_path, "252")
+    db.with_suffix(".db.gz").write_bytes(b"abc")
+    owl = _fake_owl(tmp_path, REAL_HEADER)
+
+    def head(request, timeout):
+        assert request.get_method() == "HEAD"
+        return nullcontext(SimpleNamespace(headers=headers))
+
+    monkeypatch.setattr(mod.urllib.request, "urlopen", head)
+    args = ["--local-db", str(db), "--kgm-chebi", str(owl)]
+    for flags, expected in [([], 0), (["--strict"], 1)]:
+        assert mod.main(args + flags) == expected
+        out = capsys.readouterr().out
+        assert "BEHIND by 1" in out and message in out
+        assert "unknown" in out and "byte-identical" not in out
+        assert "WOULD change the build" not in out and "would NOT help" not in out
+
+
+def test_refresh_recipe_does_not_promise_an_upgrade_from_the_size_check():
+    recipe = (ROOT / "justfile").read_text().split("refresh-chebi:", 1)[1].split("\n\n", 1)[0]
+    assert "a refresh WOULD help" not in recipe
+    assert "FORCE=1 just refresh-chebi" in recipe
