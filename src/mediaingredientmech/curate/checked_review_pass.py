@@ -11,7 +11,7 @@ from hashlib import sha256
 from pathlib import Path
 from types import CodeType, FunctionType
 
-from .review_metrics import Measurements
+from mediaingredientmech.curate.review_metrics import Measurements
 
 PARSER = "scripts/record_review.py"
 SCHEMA = "schema/record_review.yaml"
