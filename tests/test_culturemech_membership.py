@@ -17,7 +17,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from mediaingredientmech.occurrence_coverage import occurrence_view
+from mediaingredientmech.occurrence_coverage import default_coverage, occurrence_view
 from mediaingredientmech.utils.culturemech_occurrences import (
     effective_occurrence_statistics,
     membership_counts,
@@ -56,9 +56,9 @@ def records() -> list[dict]:
 
 def test_the_counts_are_reproducible_from_the_edges(edges, records):
     """The documented definition the issue asks for: counting a record's edges
-    reproduces `media_count`, and summing their `occurrences` reproduces
-    `total_occurrences` across the effective statistics helper and exported
-    catalogs without mutating reviewed record YAML bytes (#817, #877).
+    reproduces observed media and occurrence counts. The export publishes
+    those counts for covered owners. For owners without stored coverage it
+    preserves the documented nullable state and its provenance (#2026).
 
     REJECTED records are excluded because curation deliberately zeroes them and
     transfers their counts to the representative they were merged into, while
@@ -86,19 +86,32 @@ def test_the_counts_are_reproducible_from_the_edges(edges, records):
     exported = json.loads(
         (ROOT / "docs/data/mapped_ingredients.json").read_text(encoding="utf-8")
     )
-    export_disagree = []
-    for entry in exported:
-        identifier = membership_key(entry, by_id)
-        if identifier not in by_id or entry.get("mapping_status") == "REJECTED":
+    exported_by_owner = {entry["mim_id"]: entry for entry in exported}
+    assert len(exported_by_owner) == len(exported) == len(records)
+    assert set(exported_by_owner) == {record["mim_id"] for record in records}
+    coverage = default_coverage(ROOT)
+    for record in records:
+        identifier = membership_key(record, by_id)
+        if identifier not in by_id or record.get("mapping_status") == "REJECTED":
             continue
-        media, occurrences = by_id[identifier]
-        actual = (entry.get("media_count"), entry.get("total_occurrences"))
-        if actual != (media, occurrences):
-            export_disagree.append((entry.get("preferred_term"), actual, media, occurrences))
-
-    assert not export_disagree, (
-        f"{len(export_disagree)} exported record(s) disagree: {export_disagree[:3]}"
-    )
+        owner = record["mim_id"]
+        entry = exported_by_owner[owner]
+        assert entry["identifier"] == record["identifier"], owner
+        view = occurrence_view(record, counts, coverage)
+        assert {field: entry[field] for field in view} == view, owner
+        assert entry.get("occurrence_statistics_provenance") == view.get(
+            "occurrence_statistics_provenance"
+        ), owner
+        public_counts = (entry["media_count"], entry["total_occurrences"])
+        if record.get("occurrence_statistics") is None:
+            declared = coverage is not None and coverage.for_record(record) is not None
+            state = "UNKNOWN" if declared else "MISSING"
+            assert entry["occurrence_statistics_state"] == state, owner
+            assert public_counts == (None, None), owner
+        else:
+            assert entry["occurrence_statistics_state"] == "MEMBERSHIP", owner
+            assert all(type(value) is int for value in public_counts), owner
+            assert public_counts == tuple(by_id[identifier]), owner
 
 
 def test_an_ingredient_in_more_than_fifty_recipes_is_represented(edges):
