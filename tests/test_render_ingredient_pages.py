@@ -1,8 +1,26 @@
 """Ingredient detail pages expose typed component partonomy (#369)."""
 
+from urllib.parse import quote
+
 import yaml
 
 from mediaingredientmech import render_ingredient_pages as render
+from tests.test_browser_accessibility import Elements
+
+
+def test_ingredient_cross_site_search_uses_the_recipe_browser():
+    term = "L-α + Mg/Fe & 5% #1?"
+    page = render.make_env().get_template("ingredient.html.j2").render(
+        ingredient={"identifier": "CHEBI:1", "preferred_term": term}
+    )
+    host = "https://culturebotai.github.io/"
+    links = [
+        a["href"]
+        for a in Elements(page).find("a")
+        if a.get("href", "").startswith(host) and a["href"] != host + "mechs/"
+    ]
+    assert links == [host + "CultureMech/app/browser.html?q=" + quote(term, safe="")]
+    assert "Search CultureMech" in page
 
 
 def test_component_partonomy_is_rendered_with_micro_link(tmp_path, monkeypatch):
