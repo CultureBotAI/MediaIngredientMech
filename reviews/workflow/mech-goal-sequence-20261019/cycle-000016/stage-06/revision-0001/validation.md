@@ -29,8 +29,8 @@
 
 - **Command:**
   ```bash
-  PYTHONPATH="/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/src" \
-    /Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/.venv/bin/python \
+  PYTHONPATH="culturebotai-claw/src" \
+    culturebotai-claw/.venv/bin/python \
     -m kg_microbe_workflows validate \
     --profile workflow/mech-workflow.yaml \
     --parent workflow/parent/mech-cycle.yaml \
@@ -43,10 +43,10 @@
 
 - **Command:**
   ```bash
-  PYTHONPATH="/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/src" \
-    /Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/.venv/bin/python \
+  PYTHONPATH="culturebotai-claw/src" \
+    culturebotai-claw/.venv/bin/python \
     -m kg_microbe_workflows validate-evidence \
-    --root /Users/marcin/Documents/VIMSS/ontology/Mechs/MediaIngredientMech \
+    --root MediaIngredientMech \
     --required-output infra_snapshot \
     --required-output implementation_plan \
     --required-output validation \

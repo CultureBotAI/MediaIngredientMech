@@ -97,4 +97,4 @@ In accordance with the Stage 1 objective ("Preserve unresolved candidates and se
 ## 5. Summary of Stage 1 Changes
 
 - **New ingredient records added**: `0` (bounded frontier exhausted across two consecutive recorded passes).
-- **Synchronized workflow index updated**: `reviews/workflow/latest.yaml` updated from `/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/workspace/session-orchestration/20261019/mediaingredientmech/verified-evidence-index.json` to include the 42nd verified entry (`cycle: 14`, `stage: 6`, PR `#1143`, merge commit `0dac278466699129a083343a921c2e0ca18a9ab4`).
+- **Synchronized workflow index updated**: `reviews/workflow/latest.yaml` updated from `culturebotai-claw/workspace/session-orchestration/20261019/mediaingredientmech/verified-evidence-index.json` to include the 42nd verified entry (`cycle: 14`, `stage: 6`, PR `#1143`, merge commit `0dac278466699129a083343a921c2e0ca18a9ab4`).

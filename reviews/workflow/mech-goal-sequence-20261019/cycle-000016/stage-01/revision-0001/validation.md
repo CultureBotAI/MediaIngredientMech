@@ -34,7 +34,7 @@ $ .venv/bin/python -m pytest --no-cov -p no:cacheprovider -q tests/test_check_in
 
 ### 1.3 Tracked Review Index Verification (`reviews/workflow/latest.yaml`)
 
-- Synchronized `reviews/workflow/latest.yaml` (`sha256: 1d11dac511eec641c34ff01b7a287923fcb30d0dd59e44bc26b9ac1727aba827`) with all `45` `verified_closure` entries from `/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/workspace/session-orchestration/20261019/mediaingredientmech/verified-evidence-index.json` through Cycle 15 Stage 6 (`pr_number: 1285`, `head_sha: b5dd68e8de29d649a274f1916d5b4f242af24554`, `merge_commit_sha: 1f0af5c6feb9cf2564f5813f1d5e3a97aa07e782`, `receipt_sha256: 672041c8aa7ad9035be07d503e199714f0cfa09b884e9afd8a105b07e4cc818a`).
+- Synchronized `reviews/workflow/latest.yaml` (`sha256: 1d11dac511eec641c34ff01b7a287923fcb30d0dd59e44bc26b9ac1727aba827`) with all `45` `verified_closure` entries from `culturebotai-claw/workspace/session-orchestration/20261019/mediaingredientmech/verified-evidence-index.json` through Cycle 15 Stage 6 (`pr_number: 1285`, `head_sha: b5dd68e8de29d649a274f1916d5b4f242af24554`, `merge_commit_sha: 1f0af5c6feb9cf2564f5813f1d5e3a97aa07e782`, `receipt_sha256: 672041c8aa7ad9035be07d503e199714f0cfa09b884e9afd8a105b07e4cc818a`).
 
 ---
 
@@ -51,9 +51,9 @@ component partonomy: 2956 records, 83 decompositions, 502 components, 0 violatio
 ### 2.2 SSSOM Invariants Validation (`scripts/validate_sssom_invariants.py`)
 
 ```text
-$ .venv/bin/python scripts/validate_sssom_invariants.py --reject-tsv /Users/marcin/.gemini/antigravity-cli/brain/871d5f12-29f1-4c33-b908-05d17ceb16a1/scratch/needs_curator_review.tsv
-WARNING: Rule B4 skipped — kg-microbe ontology transforms not found at /Users/marcin/Documents/VIMSS/ontology/Mechs/kg-microbe/data/transformed/ontologies for prefix(es): BTO, CHEBI, ENVO, FOODON, MICRO, UBERON. To enable Rule B4 locally, check out kg-microbe at the sibling path and run its `just transform` recipe. (CI typically lacks these transforms; the validator does not exit-2 on B4 alone in that case.)
-OK: ingredient_mappings.sssom.tsv passed Rules A, B1, B2, B3, B5, C, D, E, F, G, H, I, J, K, L. /Users/marcin/.gemini/antigravity-cli/brain/871d5f12-29f1-4c33-b908-05d17ceb16a1/scratch/needs_curator_review.tsv written with header only.
+$ .venv/bin/python scripts/validate_sssom_invariants.py --reject-tsv review-scratch/needs_curator_review.tsv
+WARNING: Rule B4 skipped — kg-microbe ontology transforms not found at kg-microbe/data/transformed/ontologies for prefix(es): BTO, CHEBI, ENVO, FOODON, MICRO, UBERON. To enable Rule B4 locally, check out kg-microbe at the sibling path and run its `just transform` recipe. (CI typically lacks these transforms; the validator does not exit-2 on B4 alone in that case.)
+OK: ingredient_mappings.sssom.tsv passed Rules A, B1, B2, B3, B5, C, D, E, F, G, H, I, J, K, L. review-scratch/needs_curator_review.tsv written with header only.
 ```
 - **Exit code**: `0` (temporary scratch file removed immediately after verification)
 
