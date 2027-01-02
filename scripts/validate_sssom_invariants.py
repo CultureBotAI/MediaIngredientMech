@@ -125,8 +125,9 @@ import csv
 import re
 import sys
 from collections.abc import Iterable, Iterator
-from functools import cache, lru_cache
+from functools import cached_property
 from pathlib import Path
+from typing import NamedTuple
 
 import yaml
 
@@ -209,55 +210,94 @@ _SCALAR_RE = re.compile(r"^\s+(\w+):\s*(.+?)\s*$", re.MULTILINE)
 _STEM_UNSAFE_RE = re.compile(r"[^A-Za-z0-9_\-.]")
 
 
-@lru_cache(maxsize=1)
-def _subject_to_path() -> dict[str, Path]:
-    """`MIM:<escaped stem>` -> the record file, built by escaping every stem.
-
-    Built forwards, from the filenames, because the `~HEX` escape is
-    variable-width (`f"~{ord(c):02X}"` — `02` is a *minimum*) and therefore
-    ambiguous to decode: `~3911` is `chr(0x391) + "1"`, and nothing in the
-    string says so. Encoding each real stem has no such ambiguity.
-
-    This is why the naive `subject_id[4:]` it replaces was wrong: it looked for
-    `~28R~29-lactate.yaml` when the file is `(R)-lactate.yaml`. All 19 escaped
-    subjects in the published set resolved to nothing, which silently disabled
-    Rule A's registry-corroboration tier for them and would have done the same
-    to Rule D.
-    """
-    index: dict[str, Path] = {}
-    for path in INGREDIENTS_DIR.glob("*.yaml"):
-        escaped = _STEM_UNSAFE_RE.sub(lambda m: f"~{ord(m.group(0)):02X}", path.stem)
-        record = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-        subject = record.get("mim_id") or f"MIM:{escaped}"
-        if subject in index:
-            raise ValueError(f"Duplicate record identity: {subject}")
-        index[subject] = path
-    return index
+class _Record(NamedTuple):
+    text: str
+    data: dict
 
 
-def _yaml_path_for_subject(subject_id: str) -> Path:
-    """Map ``MIM:<slug>`` -> ``data/ingredients/mapped/<slug>.yaml``.
+class _Records:
+    """One validation's mapped files. Standalone rules start with fresh inputs."""
 
-    Returns the literal-stem path when the subject is not in the index, so
-    callers keep their existing "missing file" behaviour rather than raising.
-    """
-    hit = _subject_to_path().get(subject_id)
-    if hit is not None:
-        return hit
-    if not subject_id.startswith("MIM:"):
-        return INGREDIENTS_DIR / f"{subject_id}.yaml"
-    return INGREDIENTS_DIR / f"{subject_id[4:]}.yaml"
+    def __init__(self, rows: Iterable[dict[str, str]] = (), metadata: dict | None = None):
+        self._files: dict[Path, _Record] = {}
+        self.identity = None
+        self.identity_error = None
+        if not any(
+            (row.get("predicate_id") or "").strip() in ASYMMETRIC_PREDICATES
+            and permanent_subject((row.get("subject_id") or "").strip())
+            for row in rows
+        ):
+            return
+        # B1 already captures and verifies the complete corpus. Use those same
+        # bytes and parsed owners for the other rules, without reopening them.
+        try:
+            self.identity = capture_permanent_identity(INGREDIENTS_DIR.parents[2], metadata or {})
+        except (ValueError, OSError, yaml.YAMLError) as exc:
+            self.identity_error = str(exc)
+            return
+        contents = {path: raw for path, raw, _ in self.identity.captures}
+        for relative, data in self.identity.owners.values():
+            path = self.identity.root / relative
+            if path.parent == INGREDIENTS_DIR:
+                text = contents[path].decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+                self._files[path] = _Record(text, data)
+
+    def read(self, path: Path) -> _Record:
+        if path not in self._files:
+            text = path.read_text(encoding="utf-8")
+            self._files[path] = _Record(text, yaml.safe_load(text) or {})
+        return self._files[path]
+
+    @cached_property
+    def paths(self) -> dict[str, Path]:
+        """Index mapped records by permanent ID, falling back to escaped legacy stems.
+
+        Built forwards, from the filenames, because the `~HEX` escape is
+        variable-width (`f"~{ord(c):02X}"` — `02` is a *minimum*) and therefore
+        ambiguous to decode: `~3911` is `chr(0x391) + "1"`, and nothing in the
+        string says so. Encoding each real stem has no such ambiguity.
+
+        This is why the naive `subject_id[4:]` it replaces was wrong: it looked for
+        `~28R~29-lactate.yaml` when the file is `(R)-lactate.yaml`. All 19 escaped
+        subjects in the published set resolved to nothing, which silently disabled
+        Rule A's registry-corroboration tier for them and would have done the same
+        to Rule D.
+        """
+        index: dict[str, Path] = {}
+        paths = self._files if self.identity else INGREDIENTS_DIR.glob("*.yaml")
+        for path in paths:
+            escaped = _STEM_UNSAFE_RE.sub(lambda m: f"~{ord(m.group(0)):02X}", path.stem)
+            record = self.read(path).data
+            subject = record.get("mim_id") or f"MIM:{escaped}"
+            if subject in index:
+                raise ValueError(f"Duplicate record identity: {subject}")
+            index[subject] = path
+        return index
+
+    def path_for(self, subject_id: str) -> Path:
+        """Map ``MIM:<slug>`` -> ``data/ingredients/mapped/<slug>.yaml``.
+
+        Returns the literal-stem path when the subject is not in the index, so
+        callers keep their existing "missing file" behaviour rather than raising.
+        """
+        hit = self.paths.get(subject_id)
+        if hit is not None:
+            return hit
+        if not subject_id.startswith("MIM:"):
+            return INGREDIENTS_DIR / f"{subject_id}.yaml"
+        return INGREDIENTS_DIR / f"{subject_id[4:]}.yaml"
 
 
-def has_registry_chemistry(subject_id: str) -> bool:
+def has_registry_chemistry(subject_id: str, records: _Records | None = None) -> bool:
     """True iff the subject's YAML carries a non-empty ``cas_rn`` or
     ``pubchem_cid`` (a.k.a. ``pubchem``) under ``chemical_properties:``.
 
     Intentionally tolerant: returns False on missing-file / parse-error.
     """
-    path = _yaml_path_for_subject(subject_id)
+    records = records or _Records()
+    path = records.path_for(subject_id)
     try:
-        text = path.read_text(encoding="utf-8")
+        text = records.read(path).text
     except (FileNotFoundError, OSError):
         return False
     block_match = _CHEM_BLOCK_RE.search(text)
@@ -348,9 +388,12 @@ def _confidence(row: dict[str, str]) -> float:
         return 0.0
 
 
-def evaluate_rule_a(rows: Iterable[dict[str, str]]) -> Iterator[tuple[int, dict[str, str], str]]:
+def evaluate_rule_a(
+    rows: Iterable[dict[str, str]], *, records: _Records | None = None,
+) -> Iterator[tuple[int, dict[str, str], str]]:
     """Yield ``(row_number, row, reason)`` for every Rule A reject.
     Row numbers are 1-based, counting from the data row (header is row 0)."""
+    records = records or _Records()
     for idx, row in enumerate(rows, start=1):
         source = row.get("source", "") or ""
         if not _is_auto_classifier_only(source):
@@ -368,7 +411,7 @@ def evaluate_rule_a(rows: Iterable[dict[str, str]]) -> Iterator[tuple[int, dict[
 
         # tier 3: registry corroboration via subject YAML
         subject_id = (row.get("subject_id") or "").strip()
-        if subject_id and has_registry_chemistry(subject_id):
+        if subject_id and has_registry_chemistry(subject_id, records):
             continue
 
         reason = (
@@ -387,10 +430,11 @@ def _registry_slug_for(subject_id: str) -> str | None:
     if not subject_id.startswith("MIM:"):
         return None
     if re.fullmatch(r"MIM:[0-9]{7}", subject_id):
-        path = _yaml_path_for_subject(subject_id)
+        records = _Records()
+        path = records.path_for(subject_id)
         if not path.is_file():
             return None
-        record = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        record = records.read(path).data
         mapping = _REGISTRY_OBJECT_RE.fullmatch(str(record.get("identifier", "")))
         if mapping:
             return mapping.group(2)
@@ -444,7 +488,7 @@ def _other_exact_match_targets(
 
 def evaluate_rule_b1(
     rows: list[dict[str, str]],
-    *, metadata: dict | None = None,
+    *, metadata: dict | None = None, records: _Records | None = None,
 ) -> Iterator[tuple[int, dict[str, str], str]]:
     """Yield ``(row_number, row, reason)`` for every narrowMatch /
     broadMatch row whose subject lacks a matching registry row.
@@ -456,17 +500,9 @@ def evaluate_rule_b1(
     # subject_id -> True if registry row exists; cached because we may
     # ask many times per subject.
     cache: dict[str, bool] = {}
-    identity = None
-    identity_error = None
-    if any(
-        (row.get("predicate_id") or "").strip() in ASYMMETRIC_PREDICATES
-        and permanent_subject((row.get("subject_id") or "").strip())
-        for row in rows
-    ):
-        try:
-            identity = capture_permanent_identity(INGREDIENTS_DIR.parents[2], metadata or {})
-        except (ValueError, OSError, yaml.YAMLError) as exc:
-            identity_error = str(exc)
+    records = records or _Records(rows, metadata)
+    identity = records.identity
+    identity_error = records.identity_error
     for idx, row in enumerate(rows, start=1):
         predicate = (row.get("predicate_id") or "").strip()
         if predicate not in ASYMMETRIC_PREDICATES:
@@ -747,8 +783,7 @@ def evaluate_rule_c(
 _IDENTIFIER_RE = re.compile(r"^identifier:\s*(\S+)\s*$", re.MULTILINE)
 
 
-@cache
-def record_identifier(subject_id: str) -> str | None:
+def record_identifier(subject_id: str, records: _Records | None = None) -> str | None:
     """The `identifier:` of the subject's YAML, or None if unreadable.
 
     Deliberately a regex over the top-level key rather than a YAML parse:
@@ -756,8 +791,9 @@ def record_identifier(subject_id: str) -> str | None:
     Tolerant of a missing file, like `has_registry_chemistry` — a subject with
     no record is Rule B1 / #300 territory, not this rule's business.
     """
+    records = records or _Records()
     try:
-        text = _yaml_path_for_subject(subject_id).read_text(encoding="utf-8")
+        text = records.read(records.path_for(subject_id)).text
     except (FileNotFoundError, OSError):
         return None
     m = _IDENTIFIER_RE.search(text)
@@ -1001,8 +1037,7 @@ def evaluate_rule_j(
 OTHER_BASELINE = REPO_ROOT / "mappings" / "other_cross_record_baseline.tsv"
 
 
-@lru_cache(maxsize=1)
-def _preferred_term_owners() -> dict[str, frozenset[str]]:
+def _preferred_term_owners(records: _Records | None = None) -> dict[str, frozenset[str]]:
     """
     Map a casefolded ``preferred_term`` to the subjects that own it.
 
@@ -1027,19 +1062,13 @@ def _preferred_term_owners() -> dict[str, frozenset[str]]:
     target keeps its own name rather than losing it. An explicit representative
     that does not resolve never falls back to a different identifier owner.
     """
-    records: list[tuple[str, dict]] = []
-    for subject_id, path in _subject_to_path().items():
-        try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-        except (OSError, yaml.YAMLError):
-            continue
-        records.append((subject_id, data))
-
-    return preferred_term_owners(dict(records))
+    records = records or _Records()
+    return preferred_term_owners({
+        subject: records.read(path).data for subject, path in records.paths.items()
+    })
 
 
-@lru_cache(maxsize=1)
-def _other_baseline() -> frozenset[tuple[str, str]]:
+def _other_baseline(records: _Records | None = None) -> frozenset[tuple[str, str]]:
     """
     Return the ``(subject_id, casefolded token)`` pairs already known to Rule K.
 
@@ -1050,9 +1079,10 @@ def _other_baseline() -> frozenset[tuple[str, str]]:
     """
     if not OTHER_BASELINE.exists():
         return frozenset()
+    records = records or _Records()
     aliases = {}
-    for subject, path in _subject_to_path().items():
-        record = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    for subject, path in records.paths.items():
+        record = records.read(path).data
         for alias in record.get("legacy_identifiers", []):
             if alias.startswith("MIM:"):
                 aliases.setdefault(alias, set()).add(subject)
@@ -1066,7 +1096,7 @@ def _other_baseline() -> frozenset[tuple[str, str]]:
 
 
 def evaluate_rule_k(
-    rows: Iterable[dict[str, str]]
+    rows: Iterable[dict[str, str]], *, records: _Records | None = None,
 ) -> Iterator[tuple[int, dict[str, str], str]]:
     """Rule K — `other` does not publish a name another record owns.
 
@@ -1082,8 +1112,9 @@ def evaluate_rule_k(
     behaviour, not a curation slip, which is why the known set is baselined
     rather than failed outright.
     """
-    owners = _preferred_term_owners()
-    baseline = _other_baseline()
+    records = records or _Records()
+    owners = _preferred_term_owners(records)
+    baseline = _other_baseline(records)
     for row_num, row in enumerate(rows, start=1):
         subject_id = (row.get("subject_id") or "").strip()
         offenders: list[str] = []
@@ -1112,7 +1143,7 @@ def evaluate_rule_k(
 
 
 def evaluate_rule_d(
-    rows: Iterable[dict[str, str]]
+    rows: Iterable[dict[str, str]], *, records: _Records | None = None,
 ) -> Iterator[tuple[int, dict[str, str], str]]:
     """Rule D — the identity row asserts identity, so it must say exactMatch.
 
@@ -1138,6 +1169,7 @@ def evaluate_rule_d(
     grades the *ontology grounding*; identity with one's own primary identifier
     is not graded, it is definitional.
     """
+    records = records or _Records()
     for row_num, row in enumerate(rows, start=1):
         predicate = (row.get("predicate_id") or "").strip()
         if predicate == "skos:exactMatch":
@@ -1146,7 +1178,7 @@ def evaluate_rule_d(
         object_id = (row.get("object_id") or "").strip()
         if not subject_id.startswith("MIM:") or not object_id:
             continue
-        if record_identifier(subject_id) != object_id:
+        if record_identifier(subject_id, records) != object_id:
             continue
         yield (
             row_num,
@@ -1162,17 +1194,15 @@ def evaluate_rule_d(
 # ---------------------------------------------------------------------------
 # Rule E — reviewed non-identity labels cannot be published as synonyms
 # ---------------------------------------------------------------------------
-@cache
-def rejected_labels(subject_id: str) -> dict[str, str]:
+def rejected_labels(subject_id: str, records: _Records | None = None) -> dict[str, str]:
     """Return ``casefolded text -> curated spelling`` for one MIM subject.
 
     A missing or unreadable record yields no labels, matching Rule D's tolerant
     lookup behavior. Subject/file coverage is checked independently.
     """
+    records = records or _Records()
     try:
-        data = yaml.safe_load(
-            _yaml_path_for_subject(subject_id).read_text(encoding="utf-8")
-        ) or {}
+        data = records.read(records.path_for(subject_id)).data
     except (OSError, yaml.YAMLError):
         return {}
     out: dict[str, str] = {}
@@ -1188,12 +1218,13 @@ def rejected_labels(subject_id: str) -> dict[str, str]:
 
 
 def evaluate_rule_e(
-    rows: Iterable[dict[str, str]],
+    rows: Iterable[dict[str, str]], *, records: _Records | None = None,
 ) -> Iterator[tuple[int, dict[str, str], str]]:
     """Yield rows that publish a curator-rejected label through ``other``."""
+    records = records or _Records()
     for row_num, row in enumerate(rows, start=1):
         subject_id = (row.get("subject_id") or "").strip()
-        rejected = rejected_labels(subject_id)
+        rejected = rejected_labels(subject_id, records)
         if not rejected:
             continue
         published = {
@@ -1277,6 +1308,7 @@ def main(argv: list[str]) -> int:
     prelude, fieldnames, rows = _read_sssom(args.sssom_path)
     metadata = yaml.safe_load("\n".join(line[1:].removeprefix(" ") for line in prelude)) or {}
 
+    records = _Records(rows, metadata)
     # Aggregate rejects across rules. A row may fail multiple rules; we
     # keep one entry per (row_number, rule) so the curator sees every
     # contributing reason. Insertion order = rule order = stable output.
@@ -1289,14 +1321,14 @@ def main(argv: list[str]) -> int:
             rule_counts[label] = len(new)
             all_rejects.extend(new)
 
-    _collect("Rule A", evaluate_rule_a(rows))
+    _collect("Rule A", evaluate_rule_a(rows, records=records))
     if args.strict_b1:
-        _collect("Rule B1", evaluate_rule_b1(rows, metadata=metadata))
+        _collect("Rule B1", evaluate_rule_b1(rows, records=records))
     else:
         # Lenient (diagnostic) B1: emit per-row warnings to stderr but
         # do not contribute to exit-2 or the reject TSV. Triggered only
         # by --lenient-b1; CI runs strict.
-        b1_findings = list(evaluate_rule_b1(rows, metadata=metadata))
+        b1_findings = list(evaluate_rule_b1(rows, records=records))
         if b1_findings:
             print(
                 f"WARNING: Rule B1 (lenient mode, --lenient-b1): "
@@ -1349,14 +1381,14 @@ def main(argv: list[str]) -> int:
         _collect("Rule B4", evaluate_rule_b4(rows))
 
     _collect("Rule C", evaluate_rule_c(rows))
-    _collect("Rule D", evaluate_rule_d(rows))
-    _collect("Rule E", evaluate_rule_e(rows))
+    _collect("Rule D", evaluate_rule_d(rows, records=records))
+    _collect("Rule E", evaluate_rule_e(rows, records=records))
     _collect("Rule F", evaluate_rule_f(rows))
     _collect("Rule G", evaluate_rule_g(prelude, rows))
     _collect("Rule H", evaluate_rule_h(rows))
     _collect("Rule I", evaluate_rule_i(rows))
     _collect("Rule J", evaluate_rule_j(rows))
-    _collect("Rule K", evaluate_rule_k(rows))
+    _collect("Rule K", evaluate_rule_k(rows, records=records))
     _collect("Rule L", evaluate_rule_l(prelude, rows))
 
     args.reject_tsv.parent.mkdir(parents=True, exist_ok=True)

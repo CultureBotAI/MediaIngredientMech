@@ -451,3 +451,27 @@ def test_terminal_identity_drift_rolls_back_publication(stable_fixture, monkeypa
         reviewed.export_reviewed(root, path, output)
     assert fired
     assert {p.name: p.read_bytes() for p in output.iterdir()} == before
+
+
+def test_cli_reuses_permanent_owner_parse_across_rules(stable_fixture, monkeypatch):
+    root, _, owner, record, row, _ = stable_fixture
+    bad = dict(row, object_source="mesh", mapping_date="2026-11-10",
+               other=record["synonyms"][0]["synonym_text"])
+    make_review(stable_fixture, rows=[bad])
+    module = invariant()
+    monkeypatch.setattr(module, "INGREDIENTS_DIR", (root / owner).parent)
+    parses = []
+    load = yaml.load
+
+    def count(*args, **kwargs):
+        data = load(*args, **kwargs)
+        if data == record:
+            parses.append(data["mim_id"])
+        return data
+
+    monkeypatch.setattr(yaml, "load", count)
+    rejects = root / "rejects.tsv"
+    assert module.main(["validate", str(root / "source.sssom.tsv"), "--reject-tsv", str(rejects)]) == 2
+    _, _, findings = module._read_sssom(rejects)
+    assert len(findings) == 1 and findings[0]["reject_reason"].startswith("Rule E:")
+    assert parses == [row["subject_id"]]

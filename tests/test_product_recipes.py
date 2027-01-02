@@ -17,7 +17,9 @@ def recipe(name):
 
 
 def test_pytest_recipes_provide_the_coverage_plugin():
-    for name in ("test", "test-cov", "curie-validate", "test-record-reviews"):
+    for name in ("test", "test-cov"):
+        assert "just test-native tests/" in recipe(name), name
+    for name in ("test-native", "curie-validate", "test-record-reviews"):
         command, = (line for line in recipe(name).splitlines() if " pytest " in line)
         assert "--extra dev" in command or "--with pytest-cov" in command, name
 

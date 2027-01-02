@@ -1,10 +1,9 @@
 """The CHEBI accession ceiling in `conf/id_label_targets.yaml` (#210).
 
 `max_accession` decides which of two FATAL verdicts a curator is shown for an
-id that already failed to resolve: `ID_OUT_OF_RANGE` ("beyond anything this
-ontology mints — most likely from another registry") or the plain
-`ID_NOT_FOUND`. Nothing passes or fails because of it; only the diagnosis
-changes.
+id that already failed to resolve. ID_OUT_OF_RANGE means its numeric accession
+exceeded the cutoff. ID_NOT_FOUND covers other misses. Either can be a
+misidentified accession from another registry.
 
 That makes it look cosmetic, and it is not. The ceiling was `CHEBI: 300000`,
 below ChEBI's own range — the local semsql build already reaches accession
@@ -112,14 +111,16 @@ def test_ceiling_clears_chebi_real_accession_range():
     assert ceiling > max(int(c.split(":")[1]) for c in RESTORED_ANTIBIOTICS)
 
 
-def test_ceiling_stays_below_pubchem_width():
-    """It tracks the FOREIGN namespace's digit count, not ChEBI's growth.
-
-    PubChem CIDs reach 8 digits. Raise the ceiling past that and
-    `ID_OUT_OF_RANGE` can never fire, so the verdict becomes dead code rather
-    than a lenient one.
-    """
-    assert _ceiling() < 10_000_000
+@pytest.mark.parametrize(
+    "accession, verdict",
+    [(867561, "ID_NOT_FOUND"), (1000000, "ID_NOT_FOUND"), (1000001, "ID_OUT_OF_RANGE")],
+)
+def test_documented_unresolved_examples_match_the_numeric_cutoff(accession, verdict):
+    curie = f"CHEBI:{accession}"
+    assert _classify("Example", curie) == verdict
+    assert verdict in mod._ERROR_VERDICTS
+    notes = (_REPO / "conf/id_label_targets.yaml").read_text()
+    assert f"{curie} -> {verdict}" in notes
 
 
 @pytest.mark.parametrize("curie,label", sorted(RESTORED_ANTIBIOTICS.items()))
@@ -149,17 +150,6 @@ def test_resolvable_above_old_ceiling_id_never_reaches_the_check():
 def test_eight_digit_foreign_id_still_reports_out_of_range():
     """Raising the ceiling must not disarm the verdict it exists to produce."""
     assert _classify("Nicotinate", "CHEBI:10716816") == "ID_OUT_OF_RANGE"
-
-
-def test_bogus_six_digit_id_is_still_fatal():
-    """CHEBI:867561 (#170) is a genuine PubChem CID inside ChEBI's real range.
-
-    A width heuristic cannot see it at ANY workable ceiling — which is the
-    limitation #304 records. It must still fail, just under the other verdict.
-    """
-    verdict = _classify("Whatever", "CHEBI:867561")
-    assert verdict == "ID_NOT_FOUND"
-    assert verdict in mod._ERROR_VERDICTS
 
 
 def test_both_ceiling_verdicts_are_fatal():

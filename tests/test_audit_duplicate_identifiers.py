@@ -261,3 +261,32 @@ def test_hydrate_signal_has_no_false_positives_on_known_traps():
                  "Cadmium chloride hemipentahydrate", "Sodium Thiosulfate Pentahydrate",
                  "Potassium tellurite hydrate"):
         assert mod.HYDRATE.search(real), real
+
+
+def test_new_duplicate_points_to_collision_check_before_regrounding(repo, monkeypatch):
+    path = repo / "data/curated/mapped_ingredients.yaml"
+    doc = yaml.safe_load(path.read_text())
+    doc["ingredients"].append(rec("CHEBI:66870", "Existing owner"))
+    path.write_text(yaml.safe_dump(doc))
+    assert run(repo, "--write-baseline").returncode == 0
+    tool = "scripts/reground_mapped_record.py"
+    clean = run(repo, "--check")
+    assert clean.returncode == 0 and tool not in clean.stdout
+
+    # Exercise the real refusal on the scratch collection, including with --apply.
+    (repo / tool).write_bytes((ROOT / tool).read_bytes())
+    monkeypatch.setenv("PYTHONPATH", str(ROOT / "src"))
+    before = path.read_bytes()
+    refused = subprocess.run(
+        [sys.executable, tool, "--identifier", "CHEBI:2", "--to", "CHEBI:66870",
+         "--reason", "collision test", "--apply"],
+        cwd=repo, text=True, capture_output=True,
+    )
+    assert refused.returncode != 0 and "CHEBI:66870 is already held" in refused.stderr
+    assert path.read_bytes() == before
+
+    doc["ingredients"][2]["identifier"] = "CHEBI:66870"
+    path.write_text(yaml.safe_dump(doc))
+    failure = run(repo, "--check")
+    assert failure.returncode == 2 and "NEW      CHEBI:66870" in failure.stdout
+    assert tool in failure.stdout and "already held" in failure.stdout

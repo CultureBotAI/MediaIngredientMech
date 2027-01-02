@@ -415,7 +415,7 @@ refresh-chebi:
     # recipe used to delete 4.7 GB to discover that.
     if ! uv run python scripts/check_chebi_currency.py --strict; then
       echo ""
-      echo "Refresh anyway? Only worth it if the message above says a refresh WOULD help."
+      echo "The archive size cannot tell us whether a refresh will install a newer release."
       echo "Re-run with FORCE=1 to proceed: FORCE=1 just refresh-chebi"
       [ "${FORCE:-}" = "1" ] || exit 1
     fi
@@ -745,12 +745,10 @@ apply-role-research-results batch *args="":
 score-causal-graph-readiness *args="":
     uv run python scripts/score_causal_graph_readiness.py {{args}}
 
-# Project data/curated/ onto the per-record tree, validate, and verify they agree
+# Overwrite individual records from data/curated/ and validate the result
 sync-individual:
-    # Treats the COLLECTION as the source of truth, so it OVERWRITES anything
-    # edited directly under data/ingredients/. `just sync-curated` is the
-    # opposite direction and is what you want after a script edited per-record
-    # files.
+    @echo 'WARNING — exporting data/curated/ will overwrite unsynced edits under data/ingredients/.' >&2
+    @echo 'Use just qc-roundtrip to check first or just sync-curated to keep individual edits.' >&2
     just export-individual && just validate-individual && just qc-roundtrip
 
 # Create snapshot of current data
@@ -760,9 +758,19 @@ snapshot:
     cp data/curated/*.yaml data/snapshots/$$timestamp/ && \
     echo "Snapshot created: data/snapshots/$$timestamp"
 
+# Run selected pytest cases, keeping the run directory only on failure
+test-native *args:
+    #!/usr/bin/env bash
+    set -eu
+    mkdir -p .temp
+    scratch=$(mktemp -d .temp/pytest.XXXXXXXX)
+    echo "Test scratch directory is $scratch" >&2
+    uv run --frozen --extra dev pytest "$@" --basetemp="$scratch" -o tmp_path_retention_policy=failed
+    rm -rf -- "$scratch"
+
 # Run tests
 test:
-    uv run --frozen --extra dev pytest tests/
+    just test-native tests/
     # Enforce the maintained package independently. Report all scripts without
     # coupling their legacy denominator to the package gate (issue #432).
     uv run --frozen --extra dev coverage report --include='src/mediaingredientmech/*' --fail-under=35
@@ -770,7 +778,7 @@ test:
 
 # Run tests with coverage report
 test-cov:
-    uv run --frozen --extra dev pytest tests/ --cov=mediaingredientmech --cov-report=term-missing --cov-report=html
+    just test-native tests/ --cov=mediaingredientmech --cov-report=term-missing --cov-report=html
 
 # Format maintained package code with Black. The legacy generated LinkML module
 # is excluded in pyproject.toml; scripts/ enter this gate as they are promoted
