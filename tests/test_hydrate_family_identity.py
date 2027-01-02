@@ -15,6 +15,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tests import historical_owner_context as historical
 from tests.stable_id_helpers import current_subject
 
 ROOT = Path(__file__).parent.parent
@@ -526,11 +527,38 @@ def test_reviewed_hydrate_memberships_are_split_from_anhydrous_parents(
         stats[identifier][0] += 1
         stats[identifier][1] += int(row["occurrences"])
 
+    magnesium_legacy, _, _, _ = LOCAL_SULFATE_HYDRATES["MgSO4 x 6 H2O"]
     for identifier, _, _, count in LOCAL_SULFATE_HYDRATES.values():
-        assert tuple(stats[identifier]) == (count, count)
+        endpoint = "MIM:0001680" if identifier == magnesium_legacy else identifier
+        assert tuple(stats[endpoint]) == (count, count)
 
     assert tuple(stats["CHEBI:31404"]) == (12, 12)
     assert tuple(stats["CHEBI:30769"]) == (113, 116)
+
+
+def test_magnesium_hexahydrate_memberships_follow_the_reviewed_owner(membership_rows):
+    legacy, parent, _, count = LOCAL_SULFATE_HYDRATES["MgSO4 x 6 H2O"]
+    old_rows = historical.rows(historical.context_bytes()[historical.MEMBERSHIP])
+    old_members = sorted(
+        (row["recipe_id"], int(row["occurrences"]))
+        for row in old_rows
+        if row["mim_identifier"] == legacy
+    )
+    current_members = sorted(
+        (row["recipe_id"], int(row["occurrences"]))
+        for row in membership_rows
+        if row["mim_identifier"] == "MIM:0001680"
+    )
+    recipes = {recipe for recipe, _ in old_members}
+    assert len(recipes) == len(old_members) == count
+    assert all(occurrences == 1 for _, occurrences in old_members)
+    assert current_members == old_members
+    assert not any(row["mim_identifier"] == legacy for row in membership_rows)
+    # The reviewed cohort has no independent anhydrous assignment in these recipes.
+    for rows in (old_rows, membership_rows):
+        assert not any(
+            row["mim_identifier"] == parent and row["recipe_id"] in recipes for row in rows
+        )
 
 
 def test_citric_bullet_duplicate_is_merged_into_monohydrate(records, sssom_rows):

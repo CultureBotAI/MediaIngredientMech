@@ -14,6 +14,7 @@ how PR #275's Sodium succinate dibasic broke CI.
 
 from __future__ import annotations
 
+import csv
 import importlib.util
 import re
 from pathlib import Path
@@ -193,7 +194,41 @@ def test_parent_label_does_not_bypass_local_oak_lookup(tmp_path, monkeypatch):
 
 
 def test_parent_label_checks_micro_allowlist():
-    with pytest.raises(SystemExit, match=re.escape("MICRO:0002390 failed CURIE validation")):
+    from mediaingredientmech import micro_source
+
+    # A real context node in the pinned snapshot has no source admission.
+    curie = "MICRO:0000031"
+    with (micro_source.SOURCE / "micro_nodes.tsv").open(encoding="utf-8", newline="") as stream:
+        rows = csv.DictReader(stream, delimiter="\t")
+        labels = [row["name"] for row in rows if row["id"] == curie]
+    assert labels == ["fermentation product"]
+    assert micro_source.source_term(curie) is None
+    problem = f"{curie} failed CURIE validation: MICRO_UNVERIFIED"
+    with pytest.raises(SystemExit, match=re.escape(problem)):
+        mod.ontology_label(curie, labels[0])
+
+
+def test_parent_label_cannot_replace_a_missing_micro_admission(monkeypatch):
+    from mediaingredientmech import micro_source
+
+    lookup = micro_source.source_term
+    term = lookup("MICRO:0002390")
+    assert term is not None
+
+    def without_admission(curie):
+        return None if curie == "MICRO:0002390" else lookup(curie)
+
+    monkeypatch.setattr(micro_source, "source_term", without_admission)
+    problem = "MICRO:0002390 failed CURIE validation: MICRO_UNVERIFIED"
+    with pytest.raises(SystemExit, match=re.escape(problem)):
+        mod.ontology_label("MICRO:0002390", term.label)
+
+
+def test_reviewed_micro_2390_still_requires_its_pinned_label():
+    label = "Oxoid Blood Agar Base No. 2"
+    assert mod.ontology_label("MICRO:0002390") == label
+    assert mod.ontology_label("MICRO:0002390", label) == label
+    with pytest.raises(SystemExit, match="label differs from the pinned MICRO source"):
         mod.ontology_label("MICRO:0002390", "unreviewed term")
 
 
