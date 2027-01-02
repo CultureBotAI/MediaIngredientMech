@@ -13,6 +13,7 @@ import argparse
 import csv
 import re
 import sys
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -121,6 +122,8 @@ REMOVE_NON_PARTONOMY = {
         "class label, not physical constituents of a mixture."
     ),
 }
+
+REVIEWED_PARENTS = MIGRATED_COMPONENT_PARENTS | frozenset(REMOVE_NON_PARTONOMY)
 
 
 def _normalise(value: object) -> str:
@@ -250,7 +253,7 @@ def _history(record: dict[str, Any], action: str, changes: str) -> None:
 def migrate(records: list[dict[str, Any]]) -> tuple[int, int]:
     """Mutate ``records`` and return (typed, removed) record counts."""
 
-    expected = MIGRATED_COMPONENT_PARENTS | set(REMOVE_NON_PARTONOMY)
+    expected = REVIEWED_PARENTS
     migration_records = [
         record for record in records if str(record.get("preferred_term") or "") in expected
     ]
@@ -381,7 +384,13 @@ def main(argv: list[str] | None = None) -> int:
 
     paths = sorted(INGREDIENTS_DIR.rglob("*.yaml"))
     records = [yaml.safe_load(path.read_text(encoding="utf-8")) or {} for path in paths]
-    typed, removed = migrate(records)
+    # Only the reviewed parents can change. Copy them before migrate edits nested fields.
+    originals = [
+        (path, record, deepcopy(record))
+        for path, record in zip(paths, records, strict=True)
+        if str(record.get("preferred_term") or "") in REVIEWED_PARENTS
+    ]
+    migrate(records)
     violations = validate_component_partonomy(records)
     if violations:
         for violation in violations:
@@ -389,14 +398,17 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: migrated corpus has {len(violations)} violation(s)", file=sys.stderr)
         return 2
 
+    changed = [(path, record) for path, record, old in originals if record != old]
     if args.apply:
-        for path, record in zip(paths, records, strict=True):
-            if record.get("component_assertion") or any(
-                event.get("curator") == CURATOR for event in record.get("curation_history") or []
-            ):
-                write_validated_ingredient(record, path)
+        for path, record in changed:
+            write_validated_ingredient(record, path)
     mode = "APPLIED" if args.apply else "DRY RUN"
-    print(f"{mode}: {typed} typed decompositions, {removed} non-partonomies removed")
+    if changed:
+        typed = sum("component_assertion" in record for _, record in changed)
+        removed = len(changed) - typed
+        print(f"{mode}: {typed} typed decompositions, {removed} non-partonomies removed")
+    else:
+        print(f"{mode}: 0 records changed")
     return 0
 
 
