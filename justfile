@@ -190,13 +190,12 @@ stable-sssom-apply stage acceptance receipt *args:
 stable-sssom-verify stage receipt:
     uv run --frozen python -m mediaingredientmech.curate.stable_sssom_publication verify --root . --stage "$1" --receipt "$2"
 
-# UNIFIED_INGREDIENT_MAPPING.tsv is built by claw from MIM's records plus
+# UNIFIED_INGREDIENT_MAPPING.tsv is built by claw from MIM's records and label index plus
 # CultureMech's recipes and committed here. Nothing recorded what it was built
 # from, so it went three weeks and forty PRs stale unnoticed (#359) and ended up
 # disagreeing with the SSSOM about record identity (#624). A rebuild needs three
-# checkouts, but staleness is visible from MIM alone: the snapshot is stale
-# exactly when data/ingredients has moved since it was built. The check is a
-# drift budget, not absolute freshness: failing on a single edited record would
+# checkouts. New stamps track docs/data/label_index.csv separately. For
+# data/ingredients the check uses a drift budget. Failing on a single edit would
 # red-light every curation PR, and the only remedy needs three checkouts (#654).
 # Pass --max-drift to change the budget.
 #
@@ -323,15 +322,19 @@ validate-terms-all:
     echo "  - Engine A skipped $skipped file(s) with non-OBO ontology prefixes (covered by validate-products)"
     exit $rc
 
+product_counts := "Totals count label checks. Each mapped_ingredients.csv row is checked twice, once for ontology_label and once for preferred_term."
+
 # id↔label gate (Engine B): verify (id,label) pairs in DATA PRODUCTS
 # (SSSOM/CSV/review TSVs) correspond to the ontology. canonical_or_synonym
 # for product surface labels. Exits 2 on any mismatch / unknown id.
 validate-products:
+    @echo "{{product_counts}}"
     uv run python scripts/validate_id_label_correspondence.py -c conf/id_label_targets.yaml
 
 # Baseline (non-failing): write a unified id↔label drift report across YAML
 # data + products to reports/label_drift.tsv. Use before enforcing.
 report-label-drift:
+    @echo "{{product_counts}}"
     uv run python scripts/validate_id_label_correspondence.py -c conf/id_label_targets.yaml --report reports/label_drift.tsv
 
 # NOTE: the id↔label validator + its shared tests are governed byte-identically
@@ -408,7 +411,7 @@ refresh-chebi:
     # recipe used to delete 4.7 GB to discover that.
     if ! uv run python scripts/check_chebi_currency.py --strict; then
       echo ""
-      echo "Refresh anyway? Only worth it if the message above says a refresh WOULD help."
+      echo "The archive size cannot tell us whether a refresh will install a newer release."
       echo "Re-run with FORCE=1 to proceed: FORCE=1 just refresh-chebi"
       [ "${FORCE:-}" = "1" ] || exit 1
     fi
@@ -504,20 +507,7 @@ qc-roundtrip:
     # The other assertions the CI roundtrip job makes, so a record change
     # that passes this recipe does not then fail CI (#810, #744). Indexes are
     # regenerated into a scratch directory and compared, never written in place.
-    idx="$(mktemp -d)"
-    trap 'rm -rf "$tmp" "$tree" "$idx"' EXIT
-    uv run --frozen python scripts/generate_index_files.py --output-dir "$idx" >/dev/null
-    stale=0
-    for f in "$idx"/*; do
-      if ! cmp -s "$f" "data/curated/$(basename "$f")"; then
-        echo "stale: data/curated/$(basename "$f")" >&2
-        stale=1
-      fi
-    done
-    if [ "$stale" -ne 0 ]; then
-      echo "error: data/curated indexes are stale — run 'just export-indexes' and commit the result." >&2
-      exit 1
-    fi
+    uv run --frozen python scripts/generate_index_files.py --check >/dev/null
     uv run --frozen python scripts/check_visualization_currency.py --strict
 
 # Write per-record edits BACK into data/curated/, then re-export to a fixed point
@@ -751,12 +741,10 @@ apply-role-research-results batch *args="":
 score-causal-graph-readiness *args="":
     uv run python scripts/score_causal_graph_readiness.py {{args}}
 
-# Project data/curated/ onto the per-record tree, validate, and verify they agree
+# Overwrite individual records from data/curated/ and validate the result
 sync-individual:
-    # Treats the COLLECTION as the source of truth, so it OVERWRITES anything
-    # edited directly under data/ingredients/. `just sync-curated` is the
-    # opposite direction and is what you want after a script edited per-record
-    # files.
+    @echo 'WARNING — exporting data/curated/ will overwrite unsynced edits under data/ingredients/.' >&2
+    @echo 'Use just qc-roundtrip to check first or just sync-curated to keep individual edits.' >&2
     just export-individual && just validate-individual && just qc-roundtrip
 
 # Create snapshot of current data
@@ -766,9 +754,19 @@ snapshot:
     cp data/curated/*.yaml data/snapshots/$$timestamp/ && \
     echo "Snapshot created: data/snapshots/$$timestamp"
 
+# Run selected pytest cases, keeping the run directory only on failure
+test-native *args:
+    #!/usr/bin/env bash
+    set -eu
+    mkdir -p .temp
+    scratch=$(mktemp -d .temp/pytest.XXXXXXXX)
+    echo "Test scratch directory is $scratch" >&2
+    uv run --frozen --extra dev pytest "$@" --basetemp="$scratch" -o tmp_path_retention_policy=failed
+    rm -rf -- "$scratch"
+
 # Run tests
 test:
-    uv run --frozen --extra dev pytest tests/
+    just test-native tests/
     # Enforce the maintained package independently. Report all scripts without
     # coupling their legacy denominator to the package gate (issue #432).
     uv run --frozen --extra dev coverage report --include='src/mediaingredientmech/*' --fail-under=35
@@ -776,7 +774,7 @@ test:
 
 # Run tests with coverage report
 test-cov:
-    uv run --frozen --extra dev pytest tests/ --cov=mediaingredientmech --cov-report=term-missing --cov-report=html
+    just test-native tests/ --cov=mediaingredientmech --cov-report=term-missing --cov-report=html
 
 # Format maintained package code with Black. The legacy generated LinkML module
 # is excluded in pyproject.toml; scripts/ enter this gate as they are promoted
@@ -837,7 +835,7 @@ curie-verify-micro:
 [group('QC')]
 curie-validate:
     uv run python scripts/validate_published_curies.py
-    uv run python -m pytest tests/test_curie_normalizer.py -q --no-cov
+    uv run --with pytest --with pytest-cov python -m pytest tests/test_curie_normalizer.py -q --no-cov
 
 # =============================================================================
 # Curation history (append-only provenance)

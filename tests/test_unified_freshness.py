@@ -232,3 +232,30 @@ def test_both_category_directories_feed_the_digest(tmp_path):
     before = gate.inputs_digest(root)
     _write(root / "unmapped" / "b.yaml", "identifier: UNMAPPED_0001\n")
     assert gate.inputs_digest(root) != before
+
+
+def test_label_index_alone_can_stale_a_snapshot(snapshot):
+    artifact, provenance, _ = snapshot
+    index = artifact.parent / "docs/data/label_index.csv"
+    _write(index, "label,identifier\nA,X:1\n")
+    gate.stamp(*snapshot)
+    record = json.loads(provenance.read_text())
+    assert record["mim_record_count"] == 2
+    assert gate.check(*snapshot) == []
+    _write(index, "label,identifier\nA,X:2\n")
+    assert any("label_index.csv" in reason for reason in gate.check(*snapshot))
+    gate.stamp(*snapshot)
+    assert gate.check(*snapshot) == []
+    index.unlink()
+    assert any("label_index.csv" in reason for reason in gate.check(*snapshot))
+
+
+def test_pre_index_stamp_keeps_its_record_checks(git_snapshot):
+    artifact, provenance, inputs, repo = git_snapshot
+    old = json.loads(provenance.read_text())
+    old.pop("mim_label_index_sha256")
+    provenance.write_text(json.dumps(old))
+    _write(repo / "docs/data/label_index.csv", "label,identifier\nA,X:1\n")
+    assert gate.check(artifact, provenance, inputs, repo=repo) == []
+    _write(inputs / "mapped/a.yaml", "identifier: X:2\n")
+    assert gate.check(artifact, provenance, inputs, max_drift=0, repo=repo)

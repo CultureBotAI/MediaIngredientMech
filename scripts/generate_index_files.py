@@ -9,6 +9,7 @@ import argparse
 import csv
 import json
 import sys
+import tempfile
 from collections.abc import Mapping
 from pathlib import Path
 
@@ -209,13 +210,8 @@ def generate_markdown_index(
     print(f"✓ Created {output_path}")
 
 
-def main(argv: list[str] | None = None):
-    """Generate all index files."""
-    parser = argparse.ArgumentParser(description="Generate the data/curated index files.")
-    # `just qc-roundtrip` regenerates into a scratch directory and diffs, so the
-    # local check never rewrites tracked files (#810).
-    parser.add_argument("--output-dir", type=Path, default=Path("data/curated"))
-    args = parser.parse_args(argv)
+def generate_indexes(output_dir: Path) -> None:
+    """Generate all index files from the two curated collections."""
     print("=" * 80)
     print("GENERATING INDEX FILES")
     print("=" * 80)
@@ -234,7 +230,6 @@ def main(argv: list[str] | None = None):
 
     counts_by_id = membership_counts(Path("mappings/culturemech_recipe_membership.tsv"))
 
-    output_dir = args.output_dir
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Generate JSON
@@ -268,5 +263,46 @@ def main(argv: list[str] | None = None):
     print("  MD:   *.md (human-readable)")
 
 
+def check_indexes(output_dir: Path) -> int:
+    """Compare only the index families, leaving collections and reports alone."""
+    with tempfile.TemporaryDirectory() as tmp:
+        scratch = Path(tmp)
+        generate_indexes(scratch)
+        expected = {path.name for path in scratch.iterdir()}
+        present = {
+            path.name
+            for pattern in ("*_index.csv", "*_index.json", "*_INGREDIENTS.md")
+            for path in output_dir.glob(pattern)
+            if path.is_file()
+        }
+        failed = False
+        for name in sorted(expected | present):
+            path = output_dir / name
+            if name not in present:
+                reason = "missing"
+            elif name not in expected:
+                reason = "extra"
+            elif path.read_bytes() != (scratch / name).read_bytes():
+                reason = "stale"
+            else:
+                continue
+            print(f"{reason}: {path}", file=sys.stderr)
+            failed = True
+    if failed:
+        print("Check extra indexes and run 'just export-indexes' to refresh the indexes.", file=sys.stderr)
+    return int(failed)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Generate the data/curated index files.")
+    parser.add_argument("--output-dir", type=Path, default=Path("data/curated"))
+    parser.add_argument("--check", action="store_true", help="Compare indexes without rewriting them")
+    args = parser.parse_args(argv)
+    if args.check:
+        return check_indexes(args.output_dir)
+    generate_indexes(args.output_dir)
+    return 0
+
+
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

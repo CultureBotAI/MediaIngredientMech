@@ -68,20 +68,17 @@ synonym_scope: exact_related
 # load-bearing for every surface that genuinely passes.
 plausibility_severity: error
 
-# Numeric accession ceiling per ontology. An id that does NOT resolve AND sits
-# above the ceiling is REPORTED SEPARATELY from a plain missing id, because the
-# two need different repairs: an accession beyond anything the ontology has ever
-# minted is most likely an identifier from another registry wearing an OBO
-# prefix (a PubChem CID under a CHEBI: prefix reaches 8 digits), whereas one
-# inside the range is more likely retired, mistyped, or simply newer than the
-# local build. Both verdicts are fatal — the ceiling only picks which diagnosis
-# a curator is shown. It is a WEAK heuristic: it must never be the sole reason
-# to reject an id that an ontology can confirm (see #197).
+# Only a failed lookup reaches this numeric comparison. An accession strictly
+# above the ceiling gets ID_OUT_OF_RANGE. At or below it, ID_NOT_FOUND applies.
+# Both are fatal. The ceiling changes the diagnosis only.
 #
-# Each ceiling tracks the DIGIT COUNT OF THE FOREIGN NAMESPACE it is meant to
-# separate out, not a guess at how far the ontology has minted. CHEBI's 1000000
-# is "7 digits, because PubChem CIDs run to 8" — so raise it only if PubChem (or
-# whatever registry is leaking in) changes width, NOT when ChEBI mints higher.
+# Unresolved examples with the CHEBI ceiling of 1000000 (#304)
+#   CHEBI:867561 -> ID_NOT_FOUND      (PubChem CID from #170)
+#   CHEBI:1000000 -> ID_NOT_FOUND
+#   CHEBI:1000001 -> ID_OUT_OF_RANGE
+# The last two accessions both have seven digits. Registry ranges overlap,
+# so neither the digit count nor this threshold identifies the source registry.
+# Check the identifier against the ontology before changing a mapping.
 #
 # CHEBI was 300000 until 2026-08-07 (#210). That was below ChEBI's own range —
 # the local semsql build already reaches accession 747618 (release 252), and
@@ -89,7 +86,7 @@ plausibility_severity: error
 # reported as though it came from another registry. #193 acted on that wording
 # and demoted 17 real terms; 11 resolved locally the whole time (#197, #205).
 # 1000000 matches MAX_ACCESSION in src/mediaingredientmech/curie.py, which had
-# already been corrected; tests/test_id_label_plausibility.py pins the two in
+# already been corrected; tests/test_chebi_accession_ceiling.py pins the two in
 # sync so they cannot drift apart again.
 max_accession:
   CHEBI: 1000000
