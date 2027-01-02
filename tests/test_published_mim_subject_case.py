@@ -38,18 +38,23 @@ published CURIE dangles.** That is strictly stronger -- the old table only
 covered 64 known subjects, this covers all of them -- and it does not have to be
 rewritten every time a filename legitimately changes.
 
-The 64 are kept below as a regression cohort: they are the ones known to have
-moved, so they are the ones most likely to lose their alias.
+Since #1265 the published subjects are permanent IDs. Compare the current set
+with both the frozen publication and the CI base to catch later losses (#300).
+The 64 legacy spellings remain a separate alias regression cohort.
 """
 
 from __future__ import annotations
 
 import csv
+import os
+import subprocess
 from pathlib import Path
 
 import pytest
 
-from mediaingredientmech.curie import mim_curie_for_stem
+from mediaingredientmech.export.reviewed_sssom import read_sssom
+from mediaingredientmech.stable_ids import load_registry
+from mediaingredientmech.validation.frozen_release_proof import REVISION
 
 ROOT = Path(__file__).resolve().parent.parent
 SSSOM = ROOT / "mappings" / "ingredient_mappings.sssom.tsv"
@@ -126,10 +131,14 @@ CASE_MANGLED = [
 ]
 
 
+def mapping_subjects(content: bytes) -> set[str]:
+    _, _, rows = read_sssom(SSSOM, content=content)
+    return {row["subject_id"] for row in rows if row["subject_id"].startswith("MIM:")}
+
+
 @pytest.fixture(scope="module")
 def subjects() -> set[str]:
-    return {ln.split("\t", 1)[0] for ln in SSSOM.read_text(encoding="utf-8").splitlines()
-            if ln.startswith("MIM:")}
+    return mapping_subjects(SSSOM.read_bytes())
 
 
 @pytest.fixture(scope="module")
@@ -138,6 +147,8 @@ def aliases() -> dict[str, str]:
     with ALIASES.open(newline="", encoding="utf-8") as f:
         result = {r["old_curie"]: r["current_curie"]
                   for r in csv.DictReader(f, delimiter="\t")}
+    for event in load_registry(ROOT).events:
+        result[event.mim_id] = event.replaced_by
     for group in ("mapped", "unmapped"):
         for path in (ROOT / "data/ingredients" / group).glob("*.yaml"):
             record = yaml.safe_load(path.read_text())
@@ -164,6 +175,51 @@ def resolve(curie: str, aliases: dict[str, str], live: set[str]) -> str | None:
         seen.add(cur)
         cur = aliases[cur]
     return cur
+
+
+def missing_subjects(previous, subjects, aliases, live):
+    """Dropping the last mapping requires a redirect even if the old record survives."""
+    # A live intermediate name cannot make an alias cycle a valid redirect.
+    endpoints = live.difference(aliases)
+    return sorted(
+        old
+        for old in previous - subjects
+        if old not in aliases or resolve(old, aliases, endpoints) is None
+    )
+
+
+def test_previously_published_subjects_still_resolve(subjects, aliases, live):
+    # tests.yaml supplies the PR, queue or pre-push base. HEAD also covers local edits.
+    previous = set()
+    for base in {REVISION, os.environ.get("RECORD_REVIEW_BASE", "HEAD")}:
+        content = subprocess.check_output(
+            ["git", "--no-replace-objects", "cat-file", "blob", f"{base}:{SSSOM.relative_to(ROOT)}"],
+            cwd=ROOT,
+        )
+        previous.update(mapping_subjects(content))
+    missing = missing_subjects(previous, subjects, aliases, live)
+    assert not missing, f"Published MIM subjects disappeared without a live alias: {missing}"
+
+
+@pytest.mark.parametrize(
+    "old,new",
+    [
+        ("MIM:EDTA_Stock", "MIM:Edta_Stock"),
+        ("MIM:0000001", "MIM:0000002"),
+    ],
+)
+def test_disappeared_subject_requires_an_alias_to_a_live_record(old, new):
+    previous, current = {old}, {new}
+    assert missing_subjects(previous, current, {}, current) == [old]
+    # A record can still exist after its last mapping disappears.
+    assert missing_subjects(previous, current, {}, previous | current) == [old]
+    assert missing_subjects(previous, current, {old: "MIM:dead"}, current) == [old]
+    cycle = {old: "MIM:loop", "MIM:loop": old}
+    assert missing_subjects(previous, current, cycle, current) == [old]
+    assert missing_subjects(previous, current, {old: new, new: old}, current) == [old]
+    assert missing_subjects(previous, current, {old: new}, current) == []
+    assert missing_subjects(previous, current, {old: "MIM:via", "MIM:via": new}, current) == []
+    assert missing_subjects(previous, previous | current, {}, previous | current) == []
 
 
 def test_every_published_subject_resolves_to_a_live_record(subjects, aliases, live):

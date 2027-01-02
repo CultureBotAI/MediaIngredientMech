@@ -22,6 +22,28 @@ from mediaingredientmech.export.sssom_withdrawals import require
 from mediaingredientmech.stable_ids import parse_registry
 from mediaingredientmech.validation.frozen_release_proof import REVISION
 
+# Only these exact inherited rows have the corrections below (#902). Keep the
+# frozen reasons verbatim after the note, including the remaining concerns.
+_RECEIPT_NOTES = {
+    "3bba8f8a074aa70b2dbce52fa90ce949f7a3b7efff95545cb4d0082a54010316": (
+        "The NCIT row now uses skos:exactMatch and the local registry rows were removed. "
+        "The mapping review remains open. Archived wording before receipt 11 "
+        "(review-record-issues-20261003)"
+    ),
+    "0ee8daae289d50ad95061941e70d59be2a809323e588ff5b1cda85a84dae10d0": (
+        "The 5% (w/v) token was removed. The no-water aliases and the AMINO_ACID_SOURCE role "
+        "remain unresolved. Archived wording before receipt 13 (issue878-hydrate-contradictions)"
+    ),
+    "8a6adc528467bfba376dc5f3a53d8daf5bd5da6daa0fb8c72a989f376c325432": (
+        "The MgSO4·H2O token and its cross-record baseline entry were removed. The related-form "
+        "aliases remain unresolved. Archived wording before receipt 13 (issue878-hydrate-contradictions)"
+    ),
+    "ed6111485d33cd0498e87687b4e0b2747ac7c57d4d226c541f4cfc55dc30998e": (
+        "The label 'sodium sulfate, anhydrous' was removed. The roles remain unsupported. "
+        "Archived wording before receipt 13 (issue878-hydrate-contradictions)"
+    ),
+}
+
 
 def raw_cells(record: str) -> tuple[list[str], str]:
     """Retain literal CSV quoting/whitespace while projecting unused columns away."""
@@ -227,6 +249,10 @@ def select_current(root: Path, historical: dict) -> dict:
                     + decision["disposition"],
                     review_evidence=ip.MAPPING_REVIEW,
                     evidence_key=str(index + 1),
+                )
+            elif decision["disposition"] == "WITHHOLD" and digest in _RECEIPT_NOTES:
+                decision["review_reason"] = (
+                    f"{_RECEIPT_NOTES[digest]} — {decision['review_reason']}"
                 )
         if not context_same:
             decision.update(disposition="WITHHOLD")

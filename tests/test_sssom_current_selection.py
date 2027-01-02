@@ -1,5 +1,7 @@
 """Ordinary ingredient work cannot break the frozen proof or inherit approval."""
 
+import csv
+import io
 import json
 import shutil
 import subprocess
@@ -123,6 +125,45 @@ def test_current_row_changes_never_promote(corpus, historical, change):
             r["row"] == old_row and r["disposition"] == "WITHHOLD"
             for r in selected["current_selection"]["retired_rows"]
         )
+
+
+def test_current_export_distinguishes_corrected_fields_from_open_concerns(corpus, historical):
+    """Replay the archived holds, including assertion-dispositions lines 2202 and 2665."""
+    cases = {
+        "MIM:0001139": ("skos:exactMatch", "mapping review"),
+        "MIM:0001448": ("5% (w/v)", "no-water aliases and the AMINO_ACID_SOURCE role"),
+        "MIM:0001681": ("MgSO4·H2O", "related-form aliases"),
+        "MIM:0001829": ("sodium sulfate, anhydrous", "roles"),
+    }
+    before = deepcopy(historical["decisions"])
+    selected = current.select_current(corpus, historical)
+    products, _ = release.products(selected)
+    rows = csv.DictReader(
+        io.StringIO(products["mapping-dispositions.tsv"].decode()), delimiter="\t"
+    )
+    changed = set()
+    for row, original, mapping in zip(rows, before, selected["rows"], strict=True):
+        subject = row["subject_id"]
+        reason = row["review_reason"]
+        if subject not in cases:
+            assert reason == original["review_reason"]
+            continue
+        correction, remaining = cases[subject]
+        if subject == "MIM:0001139":
+            assert mapping["predicate_id"] == correction
+        else:
+            assert correction not in mapping["other"]
+        assert row["disposition"] == original["disposition"] == "WITHHOLD"
+        assert reason.endswith(original["review_reason"])
+        current_note = reason.removesuffix(original["review_reason"])
+        if (
+            correction in current_note
+            and f"{remaining} remain" in current_note
+            and "before receipt" in current_note
+        ):
+            changed.add(subject)
+    assert cases.keys() - changed == set()
+    assert historical["decisions"] == before
 
 
 def test_unchanged_current_export_has_exact_counts(corpus, historical, tmp_path):
