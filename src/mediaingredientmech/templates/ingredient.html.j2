@@ -122,10 +122,7 @@
 <section id="cross-mech-links">
   <h2>Cross-Mech &amp; External Links</h2>
   <ul>
-    <li><a href="https://culturebotai.github.io/CultureMech/app.html?q={{ ingredient.preferred_term | urlencode }}">Search CultureMech media recipes for {{ ingredient.preferred_term }}</a></li>
-    <li><a href="https://culturebotai.github.io/PathwayMech/?q={{ ingredient.preferred_term | urlencode }}">Search PathwayMech pathways for {{ ingredient.preferred_term }}</a></li>
-    <li><a href="https://culturebotai.github.io/CMMMech/?q={{ ingredient.preferred_term | urlencode }}">Search CMMMech chemical/metabolic mechanisms for {{ ingredient.preferred_term }}</a></li>
-    <li><a href="https://culturebotai.github.io/NaturalProductMech/?q={{ ingredient.preferred_term | urlencode }}">Search NaturalProductMech for {{ ingredient.preferred_term }}</a></li>
+    <li><a href="https://culturebotai.github.io/CultureMech/app/browser.html?q={{ ingredient.preferred_term | urlencode | replace('/', '%2F') }}">Search CultureMech media recipes for {{ ingredient.preferred_term }}</a></li>
     {% set ident_url = curie_to_url(ingredient.identifier) %}
     {% if ident_url %}
     <li><a href="{{ ident_url }}" rel="noreferrer">External Ontology Record ({{ ingredient.identifier }})</a></li>
