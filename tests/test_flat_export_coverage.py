@@ -163,6 +163,22 @@ def test_gate_fails_when_a_synonym_is_unpublished(tmp_path):
     assert "D-lactate" in out.stdout
 
 
+def test_index_coverage_allows_only_the_rejected_tombstone_label_to_drop(export_lists, tmp_path):
+    survivor = rec("X:1", "Current")
+    survivor["synonyms"] = [{"synonym_text": "Alias", "synonym_type": "REJECTED_LABEL"}]
+    records = [survivor, rec("X:1", "Old", ["Alias", "Keep"], status="REJECTED")]
+    repo = build(tmp_path, records, [["X:1", "Current", ""], ["X:1", "Old", "Alias|Keep"]])
+    index = repo / "docs/data/label_index.csv"
+    export_lists.export_label_index(records, index)
+    assert "Alias" not in index.read_text()
+    result = run(repo)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+    index.write_text("".join(row for row in index.read_text().splitlines(True)
+                             if not row.startswith("Keep,")))
+    assert run(repo).returncode == 2
+
+
 def test_gate_fails_when_the_synonyms_column_is_missing_entirely(tmp_path):
     """The pre-#229 artifact shape must not read as success."""
     repo = build(tmp_path, [rec("CHEBI:16004", "(R)-lactate", ["D-lactate"])],
