@@ -7,17 +7,17 @@ When research shows that a raw label is the same supplied substance as the
 existing mapped record, the answer is a merge, not a second record.
 
 What a merge does:
-  * add the raw label to the target as a RAW_TEXT synonym
+  * require matching ingredient types and keep the source's RAW_TEXT spellings
+  * transfer media totals and per-source counts as for mapped duplicates
   * carry the source's upstream source_id (kgmicrobe.trait: or
     kgmicrobe.compound:) into the target's curation_history, since it lives only
-    in free-text `notes` and the source record goes away (#220)
-  * delete the source record and fix the collection counts
+    in free-text `notes` (#220)
+  * keep the permanent source ID as a REJECTED record pointing to the target
   * add NO SSSOM row -- the target already has one, and SSSOM subjects are
     preferred_terms of mapped records, never synonyms
 
 Generalised from the one-off in #214, which was the first time this was needed.
-Merging two MAPPED records is a different and harder problem (occurrence, role
-and SSSOM-row reconciliation) -- see #226.
+Merging two MAPPED records also needs role and SSSOM reconciliation (#226).
 
 Input is a TSV with columns: source_term, target_curie, target_preferred_term,
 rationale. `target_preferred_term` disambiguates a CURIE held by more than one
@@ -38,10 +38,12 @@ from pathlib import Path
 
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from mediaingredientmech.utils.yaml_handler import save_yaml  # noqa: E402
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
+from mediaingredientmech.utils.role_iteration import ALL_ROLE_SLOTS  # noqa: E402
+from mediaingredientmech.utils.yaml_handler import save_yaml  # noqa: E402
+from scripts.merge_mapped_records import transfer_occurrences  # noqa: E402
+
 MAPPED = ROOT / "data" / "curated" / "mapped_ingredients.yaml"
 UNMAPPED = ROOT / "data" / "curated" / "unmapped_ingredients.yaml"
 
@@ -73,22 +75,21 @@ def resolve_source(unmapped: dict, term: str) -> dict:
     return hits[0]
 
 
-# Everything a source record can carry that a synonym on the target cannot
-# represent. The merge would silently drop these, so refuse instead: this batch
-# happened to have none, but the script is meant to be reused.
-UNMERGEABLE = ("chemical_properties", "nutritional_roles", "functional_roles",
-               "ontology_mapping", "evidence", "ingredient_type")
+# Only transfer raw spellings and counts. Richer annotations need review.
+UNMERGEABLE = (*ALL_ROLE_SLOTS, "chemical_properties", "functional_roles",
+               "ontology_mapping", "evidence", "components", "supplied_form")
 
 
-def unmergeable_fields(rec: dict) -> list[str]:
+def unmergeable_fields(rec: dict, target: dict) -> list[str]:
     lost = [f for f in UNMERGEABLE if rec.get(f)]
+    if rec.get("ingredient_type") != target.get("ingredient_type"):
+        lost.append(f"ingredient_type {rec.get('ingredient_type')} != {target.get('ingredient_type')}")
     occ = rec.get("occurrence_statistics") or {}
-    if occ.get("total_occurrences") or occ.get("media_count"):
-        lost.append(f"occurrence_statistics({occ.get('total_occurrences')}/{occ.get('media_count')})")
-    extra = [s.get("synonym_text") for s in (rec.get("synonyms") or [])
-             if s.get("synonym_text") != rec.get("preferred_term")]
-    if extra:
-        lost.append(f"synonyms({len(extra)} beyond the self-reference)")
+    if occ.get("sample_media") or occ.get("concentration_range"):
+        lost.append("occurrence_statistics details")
+    if any(s.get("synonym_type") != "RAW_TEXT" and s.get("synonym_text") != rec["preferred_term"]
+           for s in rec.get("synonyms") or []):
+        lost.append("non-raw synonyms")
     return lost
 
 
@@ -129,33 +130,52 @@ def main() -> int:
         if src.get("mapping_status") != "UNMAPPED":
             problems.append(f"{term!r}: status is {src.get('mapping_status')}, not UNMAPPED")
             continue
-        lost = unmergeable_fields(src)
-        if lost:
-            problems.append(
-                f"{term!r}: source carries data a synonym cannot represent "
-                f"({', '.join(lost)}); merge it by hand or extend this script")
-            continue
         try:
             tgt = resolve_target(mapped, curie, (d.get("target_preferred_term") or "").strip())
         except LookupError as exc:
             problems.append(f"row {i}: {exc}")
             continue
 
-        existing = {s.get("synonym_text") for s in tgt.setdefault("synonyms", [])}
+        if tgt.get("mapping_status") != "MAPPED":
+            problems.append(f"row {i}: {curie} is not MAPPED")
+            continue
+        lost = unmergeable_fields(src, tgt)
+        if lost:
+            problems.append(
+                f"{term!r}: source carries data a synonym cannot represent "
+                f"({', '.join(lost)}). Review this merge separately.")
+            continue
+
+        names = tgt.setdefault("synonyms", [])
+        existing = {tgt["preferred_term"], *(s["synonym_text"] for s in names)}
+        for synonym in src.get("synonyms") or []:
+            text = synonym["synonym_text"]
+            if synonym.get("synonym_type") == "RAW_TEXT" and text not in existing:
+                names.append(dict(synonym))
+                existing.add(text)
         if term not in existing:
-            tgt["synonyms"].append(
-                {"synonym_text": term, "synonym_type": "RAW_TEXT", "source": "microbedecoder"})
+            names.append({"synonym_text": term, "synonym_type": "RAW_TEXT", "source": "merged_record"})
+        moved, media = transfer_occurrences(src, tgt)
         sid = source_id(src)
         tgt.setdefault("curation_history", []).append({
             "timestamp": stamp,
             "curator": args.curator,
             "action": "MERGED_FROM_UNMAPPED_DUPLICATE",
             "changes": (f"Absorbed {src['identifier']} {term!r} as a RAW_TEXT synonym -- "
-                        f"{d['rationale']}. No new SSSOM row; {curie} is already mapped."
+                        f"moved {moved} occurrences in {media} media. {d['rationale']}. "
+                        f"No new SSSOM row. {curie} is already mapped."
                         + (f" Source: {sid}." if sid else "")),
             "llm_assisted": True,
         })
-        unmapped["ingredients"].remove(src)
+        # A permanent MIM ID must still resolve after the mapping is rejected.
+        src["mapping_status"] = "REJECTED"
+        src["representative"] = curie
+        src["occurrence_statistics"] = {"total_occurrences": 0, "media_count": 0}
+        src.setdefault("curation_history", []).append({
+            "timestamp": stamp, "curator": args.curator, "action": "MERGED_INTO",
+            "changes": f"Merged into {curie} {tgt['preferred_term']!r}. {d['rationale']}",
+            "previous_status": "UNMAPPED", "new_status": "REJECTED", "llm_assisted": True,
+        })
         merged.append((src["identifier"], term, curie, tgt["preferred_term"]))
 
     unmapped["total_count"] = len(unmapped["ingredients"])
