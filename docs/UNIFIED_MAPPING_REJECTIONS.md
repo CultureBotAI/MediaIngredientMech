@@ -52,3 +52,23 @@ contains 33 label/ID pairs with no independent MIM owner. Its regression checks
 require those labels to retain source counts and examples while publishing no
 borrowed identity or synonym fields. The existing identity-scoped ledger entries
 remain unchanged.
+
+## Withdrawn release mappings
+
+A row marked `WITHDRAWN` still counts the ingredient in its source recipes.
+Do not use it as a supported match. The legacy `mim_id` remains the lookup
+key for the curated record, even when it looks like an external identifier.
+For example, the variable hydrate keeps its local key so the rejection check
+can still distinguish it from the anhydrous compound.
+
+During a rebuild, MediaIngredientMech reads the [release withdrawals](../conf/sssom-release-withdrawals.json)
+and verifies the referenced SSSOM rows. It matches the permanent
+`mim_record_id` and target together, including aliases of that record.
+It removes the withdrawn target from `chebi_id`, `cas_rn`,
+`kg_microbe_node_id` and `culturemech_term_id` wherever it occurs.
+Other records can still use the same target. The staged table must pass
+the source rejection check before it replaces the previous table.
+
+For the older snapshot without `mim_record_id`, the checker uses only
+unambiguous identifier-to-record matches in the local label index.
+New builds require the permanent ID column.

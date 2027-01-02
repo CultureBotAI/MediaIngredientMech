@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reject reviewed bad identities in the unified export, without external deps.
+"""Check reviewed identity rejections and release withdrawals in the unified export.
 
 See docs/UNIFIED_MAPPING_REJECTIONS.md for identity and exact-label scopes.
 """
@@ -8,14 +8,22 @@ from __future__ import annotations
 
 import argparse
 import csv
-from pathlib import Path
 import re
+import sys
 import unicodedata
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "mappings/unified_mapping_rejections.tsv"
 ARTIFACT = ROOT / "UNIFIED_INGREDIENT_MAPPING.tsv"
-IDENTITY_COLUMNS = ("chebi_id", "culturemech_term_id", "mim_id", "kg_microbe_node_id", "cas_rn")
+sys.path.insert(0, str(ROOT / "src"))
+from mediaingredientmech.export.unified_withdrawals import (  # noqa: E402
+    IDENTITY_COLUMNS,
+    filter_table,
+    legacy_owners,
+    withdrawn_pairs,
+)
+
 REJECTION_ID = re.compile(r"[A-Za-z][A-Za-z0-9.]*:[A-Za-z0-9][A-Za-z0-9._~-]*\Z")
 
 
@@ -80,7 +88,24 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifact", type=Path, default=ARTIFACT)
     parser.add_argument("--ledger", type=Path, default=LEDGER)
+    parser.add_argument(
+        "--apply-withdrawals", action="store_true",
+        help="Filter a freshly built table with stable owner IDs before checking it.",
+    )
     args = parser.parse_args()
+    # Pre-owner snapshots remain readable, but a rebuild must supply stable IDs.
+    try:
+        raw = args.artifact.read_bytes()
+        legacy = None
+        if not args.apply_withdrawals and b"mim_record_id" not in raw.partition(b"\n")[0]:
+            legacy = legacy_owners(ROOT)
+        filtered = filter_table(raw, withdrawn_pairs(ROOT), legacy=legacy)
+        if filtered != raw:
+            if not args.apply_withdrawals:
+                parser.error(f"{args.artifact}: withdrawn mapping still present")
+            args.artifact.write_bytes(filtered)
+    except (ValueError, KeyError, OSError, csv.Error) as exc:
+        parser.error(f"{args.artifact}: {exc}")
     problems = check(args.artifact, args.ledger)
     if problems:
         print("\n".join(problems))
