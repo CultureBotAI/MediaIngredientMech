@@ -328,3 +328,150 @@ def test_site_refuses_unknown_record_id(corpus, builder, tmp_path):
     source.write_text(source.read_text().replace("MIM:0000001", "MIM:0000099"))
     with pytest.raises(ValueError, match="unknown or retired"):
         builder.build_site(repo, tmp_path / "site")
+
+
+def test_tree_noscript_reaches_a_native_record(corpus, builder, tmp_path):
+    repo, _ = corpus
+    output = tmp_path / "site"
+    builder.build_site(repo, output)
+    tree = (output / "tree.html").read_text()
+    fallback = re.search(r'<noscript>.*?<a href="([^"]+)"', tree, re.S)
+    assert fallback and fallback[1] == "records/index.html"
+    index = output / fallback[1]
+    record = re.search(r'<a href="(ingredient/[^"]+\.html)"', index.read_text())
+    assert record and "MIM:0000001" in (index.parent / record[1]).read_text()
+
+
+def test_tree_navigation_from_catalogue_maps_and_records(corpus, builder, tmp_path):
+    repo, _ = corpus
+    text_map = (builder.render.TEMPLATES_DIR / "text_map.html").read_text()
+    (repo / "docs/text_map.html").write_text(text_map.replace("__MAP_DATA_JSON__", "{}"))
+    output = tmp_path / "site"
+    builder.build_site(repo, output)
+    pages = {
+        "index.html": "tree.html",
+        "browser.html": "tree.html",
+        "text_map.html": "tree.html",
+        "ingredient_umap.html": "tree.html",
+        "ingredient_graph.html": "tree.html",
+        "records/index.html": "../tree.html",
+        "records/ingredient/mapped/Mix_tea.html": "../../../tree.html",
+        "ingredient/MIM_0000001/index.html": "../../tree.html",
+    }
+    for page, href in pages.items():
+        path = output / page
+        assert re.search(
+            rf'<a href="{re.escape(href)}"[^>]*>Ingredient Tree</a>', path.read_text()
+        ), page
+        assert (path.parent / href).resolve() == output / "tree.html"
+
+
+def test_tree_category_labels_preserve_bookmarks(corpus, builder, tmp_path):
+    import shutil
+    import subprocess
+
+    if not shutil.which("node"):
+        pytest.skip("Node.js runs the local tree adapter")
+    repo, _ = corpus
+    output = tmp_path / "site"
+    builder.build_site(repo, output)
+    tree = (output / "tree.html").read_text()
+    # Use the actual wrapper and portable adapter, stopping where the viewer mounts.
+    payload = re.search(r'<script id="tree-records" type="application/json">(.*?)</script>', tree, re.S)
+    wrapper = re.findall(r"<script>(.*?)</script>", tree, re.S)[-1]
+    adapter = (builder.render.TEMPLATES_DIR / "mech_tree/portable-adapter.js").read_text()
+    result = subprocess.run(
+        [
+            "node",
+            "-e",
+            """
+            const document = {
+              getElementById: () => ({textContent: process.argv[1]}),
+              querySelector: () => ({addEventListener() {}}),
+            };
+            const MechTree = {mount(_, adapter) {
+              const group = adapter.groups()[0];
+              const rows = adapter.records('Ingredients', 'UNDEFINED_MIXTURE');
+              console.log(JSON.stringify([group.children[0], rows.items[0].id]));
+            }};
+            """
+            + adapter
+            + wrapper,
+            payload[1],
+        ],
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    category, member = json.loads(result.stdout)
+    assert category == {"id": "UNDEFINED_MIXTURE", "label": "Undefined mixture", "count": 1}
+    assert member == "MIM:0000001"
+
+
+@pytest.mark.parametrize("fields", [{}, {"preferred_term": " \t "}], ids=["absent", "blank"])
+def test_tree_falls_back_to_permanent_id_and_keeps_safe_text(corpus, builder, tmp_path, fields):
+    repo, _ = corpus
+    registry = Registry(
+        (Mint("MIM:0000001", "Tea", "2026-11-08"), Mint("MIM:0000002", "Mint", "2026-11-08"))
+    )
+    (repo / REGISTRY_PATH).write_bytes(dump_registry(registry))
+    (repo / LIFECYCLE_PATH).write_bytes(dump_lifecycle(registry))
+    source = repo / "data/ingredients/unmapped/Mint + salt.yaml"
+    source.parent.mkdir()
+    source.write_text(yaml.safe_dump({"mim_id": "MIM:0000002", "identifier": "TEST:2", **fields}))
+    output = tmp_path / "site"
+    builder.build_site(repo, output)
+    tree = (output / "tree.html").read_text()
+    payload = re.search(r'<script id="tree-records" type="application/json">(.*?)</script>', tree, re.S)
+    assert payload and "<script>" not in payload[1]
+    rows = json.loads(payload[1])
+    assert rows == [
+        {
+            "id": "MIM:0000001",
+            "label": "Tea <script>alert(1)</script>",
+            "group": "Ingredients",
+            "categories": ["UNDEFINED_MIXTURE"],
+            "url": "records/ingredient/mapped/Mix_tea.html",
+        },
+        {
+            "id": "MIM:0000002",
+            "label": "MIM:0000002",
+            "group": "Ingredients",
+            "categories": ["Unassigned ingredient type"],
+            "url": "records/ingredient/unmapped/Mint_salt.html",
+        },
+    ]
+    for row in rows:
+        detail = (output / row["url"]).read_text()
+        assert row["id"] in detail and 'href="../../../tree.html"' in detail
+    assert 'href="browser.html"' in tree
+    assert 'href="tree.html"' in (output / "browser.html").read_text()
+    index = (output / "records/index.html").read_text()
+    assert 'href="ingredient/unmapped/Mint_salt.html">MIM:0000002</a>' in index
+
+
+def test_tree_ships_viewer_assets_literally(corpus, builder, tmp_path, monkeypatch):
+    import shutil
+
+    repo, _ = corpus
+    templates = tmp_path / "templates"
+    shutil.copytree(builder.render.TEMPLATES_DIR, templates)
+    monkeypatch.setattr(builder.render, "TEMPLATES_DIR", templates)
+    assets = templates / "mech_tree"
+    for name, close in [
+        ("mech-tree.js", "</script>"),
+        ("portable-adapter.js", "</script>"),
+        ("mech-tree.css", "</style>"),
+        ("LICENSE-CODE", "-->"),
+    ]:
+        with (assets / name).open("ab") as stream:
+            stream.write(b"\n/* literal fixture {{ harmless }} " + close.encode() + b" */\n")
+    output = tmp_path / "site"
+    builder.build_site(repo, output)
+    tree = (output / "tree.html").read_text()
+    assert "ProteinTraitsMech" in tree
+    assert "literal fixture" not in tree
+    for source in assets.iterdir():
+        relative = f"mech_tree/{source.name}"
+        assert f'"{relative}"' in tree
+        assert (output / relative).read_bytes() == source.read_bytes()
