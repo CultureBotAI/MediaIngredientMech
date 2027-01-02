@@ -111,6 +111,21 @@ def test_real_manifest_pins_graph_test_and_historical_native_files():
     )
 
 
+def test_changed_graph_checkout_code_is_refused_before_git(tmp_path, monkeypatch):
+    manifest = history.read_manifest(ROOT)
+    manifest_path = tmp_path / history.MANIFEST
+    manifest_path.parent.mkdir(parents=True)
+    manifest_path.write_bytes((ROOT / history.MANIFEST).read_bytes())
+    consumer = tmp_path / manifest["consumer"]
+    consumer.parent.mkdir(parents=True)
+    original = (ROOT / manifest["consumer"]).read_bytes()
+    assert original.count(b'"--depth=1"') == 1
+    consumer.write_bytes(original.replace(b'"--depth=1"', b'"--depth=2"'))
+    monkeypatch.setattr(history, "git", lambda *a, **kw: pytest.fail("changed code reached Git"))
+    with pytest.raises(history.HistoryError, match="native proof consumer changed"):
+        history.acquire(tmp_path)
+
+
 def test_frozen_postimage_archive_is_explicit_and_qualified():
     from mediaingredientmech.validation.frozen_release_proof import REVISION
     manifest = history.read_manifest(ROOT, "conf/frozen-release-proof-history.json")
